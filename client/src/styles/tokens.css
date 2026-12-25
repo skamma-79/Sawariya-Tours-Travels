@@ -1,0 +1,21 @@
+:root {
+  --theme-primary: #8B451F;
+  --theme-secondary: #F4E5C5;
+  --theme-accent: #D6A84B;
+  --theme-bg: #FAF7F2;
+  --theme-surface: #FFFFFF;
+  --theme-text: #1A1614;
+  --theme-muted: #5C534B;
+  --theme-border: rgba(26, 22, 20, 0.1);
+  --theme-hero-gradient: linear-gradient(135deg, #1B1410 0%, #3E2114 52%, #74411E 100%);
+  --theme-font-heading: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --theme-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --shadow-sm: 0 6px 20px rgba(26, 22, 20, 0.06);
+  --shadow-md: 0 18px 42px rgba(26, 22, 20, 0.12);
+  --shadow-glow: 0 0 0 1px rgba(214, 168, 75, 0.35), 0 16px 38px rgba(214, 168, 75, 0.18);
+  --container-max: 1260px;
+}

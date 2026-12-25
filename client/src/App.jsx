@@ -1,0 +1,27 @@
+import { BrowserRouter } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
+import { CurrencyProvider } from './context/CurrencyContext';
+import { LanguageProvider } from './context/LanguageContext';
+import TopUtilityBar from './components/layout/TopUtilityBar';
+import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
+import AppRoutes from './routes/AppRoutes';
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ThemeProvider>
+        <CurrencyProvider>
+          <LanguageProvider>
+            <div className="site-header">
+              <TopUtilityBar />
+              <Navbar />
+            </div>
+            <main><AppRoutes /></main>
+            <Footer />
+          </LanguageProvider>
+        </CurrencyProvider>
+      </ThemeProvider>
+    </BrowserRouter>
+  );
+}
