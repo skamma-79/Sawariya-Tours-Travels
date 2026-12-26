@@ -1,7 +1,7 @@
 export function buildWhatsAppUrl({ page, item, currency, language, message }) {
   const phone = import.meta.env.VITE_WHATSAPP_PRIMARY || '917374817474';
   const contextLines = [
-    'Hello Sawariya Tours and Travels,',
+    'Hello Sawariya Tour and Travels,',
     message || 'I would like to inquire about a trip.',
     `Source Page: ${page || window.location.pathname}`,
     item ? `Selected Item: ${item}` : null,

@@ -45,13 +45,14 @@ export const STATE_THEMES = {
     id: 'delhi',
     name: 'Delhi / NCR',
     themeName: 'Capital Gateway',
-    tagline: 'IGI T1/T2/T3 Arrivals, Heritage Monuments & Golden Triangle Start',
+    tagline: 'Heritage Monuments & Golden Triangle Start',
     heroGradient: 'linear-gradient(135deg, #191314 0%, #4E181A 55%, #7A2021 100%)',
     colors: { primary: '#7A2021', secondary: '#F3ECE4', accent: '#C89B3C', bg: '#FAF7F4', surface: '#FFFFFF', text: '#1C1917', muted: '#57534E' },
     fonts: { heading: "'Cormorant Garamond', Georgia, serif", body: "'Inter', system-ui, sans-serif" },
     cities: [
-      { id: 'new-delhi', name: 'New Delhi', attractions: ['India Gate', 'Qutub Minar', 'Humayun Tomb', 'Lotus Temple'] },
-      { id: 'old-delhi', name: 'Old Delhi', attractions: ['Red Fort', 'Jama Masjid', 'Chandni Chowk'] }
+      { id: 'new-delhi', name: 'New Delhi', attractions: ['India Gate', 'Rashtrapati Bhavan', 'Humayun’s Tomb', 'Lodhi Gardens'] },
+      { id: 'old-delhi', name: 'Old Delhi', attractions: ['Red Fort', 'Jama Masjid', 'Chandni Chowk', 'Raj Ghat'] },
+      { id: 'south-delhi', name: 'South Delhi & Mehrauli', attractions: ['Qutub Minar', 'Lotus Temple', 'Hauz Khas Village', 'Mehrauli Archaeological Park'] }
     ]
   },
   'uttar-pradesh': {

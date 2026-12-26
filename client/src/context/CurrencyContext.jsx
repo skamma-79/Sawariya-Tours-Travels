@@ -63,7 +63,11 @@ export function CurrencyProvider({ children }) {
 
   const formatPrice = (amountInINR) => {
     const info = rates[currency] || FALLBACK_RATES.INR;
-    const converted = Math.round(amountInINR * info.rate);
+    const raw = amountInINR * info.rate;
+    if (raw > 0 && raw < 1) {
+      return `${info.symbol}${raw.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+    const converted = Math.round(raw);
     return `${info.symbol}${converted.toLocaleString('en-IN')}`;
   };
 

@@ -1,32 +1,159 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ArrowRight, CarFront, Clock, Hotel, MapPin, MessageCircle, Sparkles } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { useCurrency } from '../context/CurrencyContext';
+import { useLanguage } from '../context/LanguageContext';
+import { PACKAGES } from '../data/catalog';
+import { STATE_CONTENT, STATE_DISPLAY_NAMES, buildCustomTripUrl } from '../data/stateContent';
+import PackageCard from '../components/packages/PackageCard';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { updatePageMeta } from '../utils/seo';
 
 export default function CityDetails() {
   const { stateId, cityId } = useParams();
-  const { allThemes } = useTheme();
+  const { allThemes, setActiveState } = useTheme();
+  const { currency } = useCurrency();
+  const { language } = useLanguage();
   const state = allThemes[stateId];
   const city = state?.cities.find((c) => c.id === cityId);
+  const stateContent = STATE_CONTENT[stateId];
+  const cityContent = stateContent?.cities?.[cityId];
 
-  if (!state || !city) return <div className="container section"><h2>City not found</h2><Link to="/explore">Back to Explore India</Link></div>;
+  useEffect(() => {
+    if (!state || !city) return;
+    setActiveState(state.id);
+    updatePageMeta({
+      title: `${city.name}, ${state.name} Travel Guide & Tours | Sawariya Tour and Travels`,
+      description: cityContent?.description || `Private chauffeur sightseeing and optional hotel stays in ${city.name}, ${state.name}.`,
+      canonicalPath: `/explore/${state.id}/${city.id}`
+    });
+  }, [state, city, cityContent?.description, setActiveState]);
+
+  if (!state || !city) {
+    return (
+      <div className="container section">
+        <h2>City not found</h2>
+        <Link className="btn btn-primary" to="/explore">Back to Explore India</Link>
+      </div>
+    );
+  }
+
+  const displayName = STATE_DISPLAY_NAMES[state.id] || state.name;
+  const heroImage = cityContent?.image || stateContent?.heroImage;
+  const description = cityContent?.description || `Explore ${city.name} in ${state.name} with a private AC car, flexible sightseeing stops, and optional hotel stay arrangements.`;
+  const idealStay = cityContent?.idealStay || '1–2 nights';
+  const hotelNote = cityContent?.hotelNote || 'Optional 3★ / 4★ / 5★ hotel stays can be added to your itinerary.';
+
+  const customCityUrl = buildCustomTripUrl({
+    state: displayName,
+    cities: city.name,
+    days: 2,
+    nights: 1,
+    accommodation: stateContent?.defaultAccommodation || 'Standard Stay',
+    vehicle: stateContent?.recommendedVehicle || 'Maruti Suzuki Ertiga',
+    preferences: `Tailored ${city.name} (${state.name}) sightseeing tour with optional hotel stay.`
+  });
+
+  const matchingPackages = PACKAGES.filter((pkg) =>
+    pkg.state === state.id ||
+    pkg.cities.some((pkgCity) => city.name.toLowerCase().includes(pkgCity.toLowerCase()) || pkgCity.toLowerCase().includes(city.name.toLowerCase()))
+  ).slice(0, 3);
+
+  const whatsappUrl = buildWhatsAppUrl({
+    page: `/explore/${state.id}/${city.id}`,
+    item: `${city.name} (${state.name}) Tour & Taxi`,
+    currency,
+    language
+  });
 
   return (
-    <section className="section">
-      <div className="container">
-        <p className="muted"><Link to="/explore">India</Link> → <Link to={`/explore/${state.id}`}>{state.name}</Link> → {city.name}</p>
-        <h1>{city.name} Travel Guide &amp; Private Chauffeur Tours</h1>
-        <p className="muted">Plan sightseeing, airport transfers, and hotel-inclusive or car-only packages in {city.name}.</p>
-
-        <h2>Top Tourist Attractions in {city.name}</h2>
-        <div className="grid-3">
-          {city.attractions.map((a) => (
-            <div className="card" key={a}><div className="card-body"><h4>{a}</h4><p className="muted">Available in custom &amp; fixed sightseeing itineraries.</p></div></div>
-          ))}
-        </div>
-        <div style={{ marginTop: '1.5rem', display: 'flex', gap: 10 }}>
-          <Link to="/custom-trip" className="btn btn-primary">Build {city.name} Custom Trip</Link>
-          <Link to="/book-a-ride" className="btn btn-outline">Book {city.name} Taxi</Link>
+    <div className="city-page">
+      <div className="state-breadcrumb">
+        <div className="container">
+          <Link to="/">Home</Link><span>/</span>
+          <Link to="/explore">India</Link><span>/</span>
+          <Link to={`/explore/${state.id}`}>{state.name}</Link><span>/</span>
+          <span>{city.name}</span>
         </div>
       </div>
-    </section>
+
+      <section
+        className="state-hero city-hero"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(12,19,31,.88), rgba(12,19,31,.52) 58%, rgba(12,19,31,.2)), url('${heroImage}')`
+        }}
+      >
+        <div className="container state-hero-content">
+          <span className="state-eyebrow"><Sparkles size={14} /> {cityContent?.subtitle?.toUpperCase() || state.themeName.toUpperCase()}</span>
+          <h1>{city.name}</h1>
+          <p>{description}</p>
+          <div className="state-hero-meta">
+            <span className="state-season"><Clock size={16} /> Recommended stay: {idealStay}</span>
+            <span className="state-season"><Hotel size={16} /> Optional Hotel Stay Available</span>
+          </div>
+          <div className="state-hero-actions">
+            <Link to={customCityUrl} className="btn btn-accent">
+              Build {city.name} Custom Trip <ArrowRight size={16} />
+            </Link>
+            <Link to={`/book-a-ride?state=${encodeURIComponent(state.id)}&tripCategory=${encodeURIComponent(city.name)}&pickup=${encodeURIComponent(city.name)}&destination=${encodeURIComponent(city.name)}`} className="btn btn-ghost-light">
+              <CarFront size={16} /> Book {city.name} Taxi
+            </Link>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
+              <MessageCircle size={16} /> WhatsApp Quote
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section state-cities-section">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <span className="section-kicker">— &nbsp; TOP SIGHTSEEING</span>
+              <h2>Attractions covered in {city.name}</h2>
+              <p className="muted">All spots can be covered in a flexible private AC car with photo stops and local driver guidance.</p>
+            </div>
+          </div>
+          <div className="grid-3">
+            {city.attractions.map((attraction) => (
+              <article className="state-highlight-card" key={attraction}>
+                <span className="state-highlight-icon"><MapPin size={18} /></span>
+                <h3>{attraction}</h3>
+                <p>Available in custom multi-day itineraries and private same-day {city.name} sightseeing tours.</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="city-stay-box">
+            <div>
+              <span className="section-kicker"><Hotel size={14} /> STAY &amp; COMFORT</span>
+              <h3>Hotel Stay Options in {city.name}</h3>
+              <p className="muted">{hotelNote}</p>
+            </div>
+            <Link to={customCityUrl} className="btn btn-primary">
+              Add Hotel &amp; Customize <ArrowRight size={15} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {matchingPackages.length > 0 && (
+        <section className="section state-packages-section">
+          <div className="container">
+            <div className="section-header">
+              <div>
+                <span className="section-kicker">— &nbsp; PACKAGES INCLUDING {city.name.toUpperCase()}</span>
+                <h2>Recommended tours</h2>
+              </div>
+              <Link className="text-link" to={`/explore/${state.id}`}>Back to {state.name} guide <ArrowRight size={15} /></Link>
+            </div>
+            <div className="grid-3">
+              {matchingPackages.map((pkg) => <PackageCard key={pkg.slug} pkg={pkg} />)}
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
   );
 }

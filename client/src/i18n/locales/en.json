@@ -1,0 +1,298 @@
+{
+  "brand": {
+    "name": "Sawariya Tour and Travels",
+    "legal": "Legal Name: Sawariya Tour and Travels",
+    "base": "Base: Jaipur, Rajasthan, India"
+  },
+  "units": {
+    "km": "km",
+    "hrs": "hrs",
+    "perKm": "/ km",
+    "perDay": "/ day",
+    "minDay": "Min. day",
+    "approxHrs": "~{{hours}} hrs",
+    "distanceKm": "{{km}} km",
+    "daysNights": "{{days}}D / {{nights}}N"
+  },
+  "utility": {
+    "support": "24/7 Chauffeur Support",
+    "whatsapp": "WhatsApp",
+    "chooseCurrency": "Choose currency",
+    "chooseLanguage": "Choose language",
+    "liveRates": "Live rates",
+    "ratesLoading": "Rates loading",
+    "indicativeRates": "Indicative rates"
+  },
+  "nav": {
+    "home": "Home",
+    "explore": "Explore India",
+    "packages": "Packages",
+    "fleet": "Car Rental",
+    "routes": "Routes",
+    "customTrip": "Custom Trip",
+    "about": "About",
+    "planTrip": "Plan My Trip",
+    "savedTrips": "Saved trips",
+    "yourShortlist": "YOUR SHORTLIST",
+    "brandKicker": "SAWARIYA JOURNEYS",
+    "exploreHeading": "Explore",
+    "emptyWishlist": "Tap the heart on any tour package to save it here.",
+    "explorePackages": "Explore tour packages",
+    "needHelp": "Need help planning?",
+    "exploreByState": "Explore by State",
+    "topCities": "Top Cities & Experiences",
+    "byCategory": "By Category",
+    "popularPackages": "Popular Packages",
+    "ourFleet": "Our Chauffeur Fleet",
+    "rentalOptions": "Rental Options",
+    "popularNorthRoutes": "Popular North India Routes",
+    "moreIntercityRoutes": "More Intercity Routes",
+    "planYourJourney": "Plan Your Journey",
+    "companyPolicies": "Company & Policies",
+    "viewAllDestinations": "View All Destinations",
+    "travelByMood": "Travel by Mood",
+    "browseAllPackages": "Browse All Packages",
+    "customizeYourTrip": "Customize Your Trip",
+    "compareFullFleet": "Compare Full Fleet & Tariffs",
+    "bookVehicle": "Book a Vehicle",
+    "allRideCategories": "All Ride Categories",
+    "requestOneWayQuote": "Request One-Way Quote",
+    "removeTrip": "Remove",
+    "clearAll": "Clear all"
+  },
+  "hero": {
+    "eyebrow": "PRIVATE CHAUFFEUR JOURNEYS FROM JAIPUR",
+    "title": "Discover royal India at your own pace",
+    "subtitle": "Tailor-made tours across Rajasthan, Delhi, Uttar Pradesh and beyond — in a clean private car with an experienced chauffeur and transparent pricing.",
+    "planTrip": "Plan My Trip",
+    "pickerLabel": "CHOOSE A REGION THEME · ALL INDIA — ROYAL, PREMIUM, TIMELESS",
+    "cardToursTitle": "Tailor-made tour packages",
+    "exploreTours": "Explore tours",
+    "buildCustomTrip": "Build a custom trip",
+    "cardRideTitle": "Private car & chauffeur",
+    "bookCar": "Book a car",
+    "getFareQuote": "Get fare quote",
+    "quickMade": "MADE FOR YOUR JOURNEY",
+    "quickMadeDesc": "Explore curated journeys or build a personal India itinerary.",
+    "quickRide": "YOUR RIDE, YOUR WAY",
+    "quickRideDesc": "Outstation rides and local sightseeing."
+  },
+  "destinations": {
+    "kicker": "WHERE WOULD YOU LIKE TO GO?",
+    "title": "Discover India",
+    "items": {
+      "delhi": { "title": "Delhi", "subtitle": "Capital & heritage landmarks" },
+      "rajasthan": { "title": "Rajasthan", "subtitle": "Jaipur · Udaipur · Jaisalmer" },
+      "uttar-pradesh": { "title": "Uttar Pradesh", "subtitle": "Agra · Varanasi · Ayodhya" },
+      "goa": { "title": "Goa", "subtitle": "Beaches & coastal escapes" },
+      "kerala": { "title": "Kerala", "subtitle": "Backwaters & tea hills" },
+      "kashmir": { "title": "Kashmir", "subtitle": "Dal Lake & mountain valleys" },
+      "himachal-pradesh": { "title": "Himachal Pradesh", "subtitle": "Manali & Himalayan valleys" },
+      "golden-triangle": { "title": "Golden Triangle", "subtitle": "Delhi – Agra – Jaipur" }
+    }
+  },
+  "marquee": ["Jaipur-based team", "Private AC cars", "Experienced chauffeurs", "Transparent tariffs", "Flexible itineraries"],
+  "flagship": {
+    "kicker": "FLAGSHIP JOURNEY",
+    "title": "Golden Triangle: Delhi – Agra – Jaipur",
+    "desc": "Explore three of India’s most iconic cities at your own pace, with one private chauffeur and a flexible day-wise itinerary.",
+    "badge": "5D / 4N · one chauffeur",
+    "badgeRoute": "Delhi → Agra → Jaipur",
+    "startingFrom": "STARTING FROM",
+    "meta": "per vehicle · 5D / 4N · ≈ 760 km",
+    "viewItinerary": "View full itinerary",
+    "enquireWhatsapp": "Enquire on WhatsApp"
+  },
+  "stats": {
+    "states": "States with curated tours",
+    "cities": "Cities & destinations",
+    "packages": "Ready-made tour packages",
+    "languages": "Website languages",
+    "support": "Chauffeur support"
+  },
+  "routesSection": {
+    "kicker": "— INTERCITY TARIFF MATRIX",
+    "title": "Popular outstation routes",
+    "oneWay": "One-way",
+    "roundTrip": "Round trip",
+    "badge": "Private chauffeur",
+    "oneWayFareFrom": "One-way sedan fare from",
+    "roundTripFareFrom": "Round trip sedan fare from",
+    "getQuote": "Get a quote",
+    "footnote": "Sedan fares include fuel and chauffeur allowance. Tolls, parking and state permits are charged at actuals."
+  },
+  "circuitsSection": {
+    "kicker": "— EXPERIENCES · SWIPE TO EXPLORE",
+    "title": "Curated travel circuits",
+    "from": "From"
+  },
+  "packagesSection": {
+    "kicker": "FIXED COMPANY PACKAGES",
+    "title": "Tour packages",
+    "tabs": {
+      "All": "All",
+      "Golden Triangle": "Golden Triangle",
+      "Rajasthan": "Rajasthan",
+      "Delhi & UP": "Delhi & UP",
+      "Same-Day Tours": "Same-Day Tours",
+      "Multi-Day Heritage": "Multi-Day Heritage",
+      "Pan-India": "Pan-India"
+    },
+    "promoKicker": "MADE AROUND YOU",
+    "promoTitle": "Want a custom India itinerary?",
+    "promoDesc": "Choose your dates, destinations, pace and vehicle. We’ll shape a journey around you.",
+    "promoBullets": ["Tailored destinations", "Flexible travel pace", "Clear private-car pricing"],
+    "promoCta": "Build your custom trip",
+    "hotelOptional": "Hotel optional",
+    "sameDayReturn": "Same-day return",
+    "startingAt": "Starting at",
+    "indicativeFare": "Indicative per-group / vehicle fare",
+    "viewDetails": "View details",
+    "bookNow": "Book now",
+    "customizeTrip": "Customize trip",
+    "getQuote": "Get a quote",
+    "viewFullItinerary": "View full itinerary",
+    "hideItinerary": "Hide itinerary",
+    "included": "Included",
+    "notIncluded": "Not included"
+  },
+  "citiesSection": {
+    "kicker": "— POPULAR CITIES",
+    "title": "Explore top cities",
+    "action": "Explore all India"
+  },
+  "moodsSection": {
+    "kicker": "— INSPIRED BY HOW YOU FEEL",
+    "title": "Travel by mood",
+    "action": "See all travel styles",
+    "items": {
+      "Family Holiday": "Family Holiday",
+      "Romantic Escape": "Romantic Escape",
+      "Adventure": "Adventure",
+      "Spiritual Travel": "Spiritual Travel",
+      "Wildlife": "Wildlife",
+      "Luxury Travel": "Luxury Travel",
+      "Weekend Getaway": "Weekend Getaway",
+      "Nature Retreat": "Nature Retreat",
+      "Heritage Experience": "Heritage Experience",
+      "Group Trip": "Group Trip"
+    }
+  },
+  "fleetSection": {
+    "kicker": "OUR VERIFIED FLEET",
+    "title": "Compare our fleet",
+    "viewFullFleet": "View full fleet",
+    "available": "Available",
+    "representativeImage": "Representative image",
+    "bookCar": "Book a car",
+    "bookThisVehicle": "Book This Vehicle",
+    "idealForLabel": "Ideal For",
+    "indicativeTariff": "Indicative Tariff",
+    "guideKicker": "A QUICK GUIDE",
+    "guideTitle": "Which car should I pick?",
+    "guideItems": [
+      { "group": "Small family / couple", "car": "Sedan" },
+      { "group": "Family trip", "car": "Ertiga / Innova" },
+      { "group": "Larger family / group", "car": "Innova Crysta" },
+      { "group": "Large group", "car": "Urbania / minibus / coach — coming soon" }
+    ],
+    "comingTitle": "Coming to our fleet",
+    "comingItems": ["Tempo Traveller", "Force Urbania", "Cruiser & larger vans", "Minibus", "Luxury coach", "Large travel bus", "Luxury / premium cars"]
+  },
+  "tariffs": {
+    "kicker": "— NO HIDDEN FEES",
+    "title": "Transparent tariff rules",
+    "items": [
+      { "title": "Fuel", "copy": "Fuel charges are shown clearly in your final quote." },
+      { "title": "Chauffeur allowance (bata)", "copy": "Daily driver bata is itemized before you confirm." },
+      { "title": "Toll taxes", "copy": "Actual toll charges are shared transparently." },
+      { "title": "State border permits", "copy": "Applicable state permits are disclosed in advance." },
+      { "title": "Parking", "copy": "Parking charges depend on your stops and destination." },
+      { "title": "Minimum km / day", "copy": "Outstation plans use a 250 km per day minimum." }
+    ]
+  },
+  "booking": {
+    "kicker": "— SIMPLE & HONEST",
+    "title": "How booking works",
+    "steps": [
+      { "title": "Share your plan", "copy": "Tell us your dates, route and group size." },
+      { "title": "Get a clear quote", "copy": "Review the vehicle, inclusions and fare details." },
+      { "title": "Confirm your booking", "copy": "Our team confirms availability and pickup details." },
+      { "title": "Meet your chauffeur", "copy": "Enjoy the journey with support along the way." }
+    ],
+    "trust": [
+      { "title": "Owner-driven service", "copy": "Direct communication with our Jaipur-based team." },
+      { "title": "Transparent tariffs", "copy": "Clear estimates and itemized trip details." },
+      { "title": "Private vehicles only", "copy": "Your own car and chauffeur for your group." },
+      { "title": "Direct contact", "copy": "Real people to help plan and confirm your trip." }
+    ]
+  },
+  "reviews": {
+    "kicker": "— GENUINE GUEST REVIEWS",
+    "title": "What our guests say"
+  },
+  "faq": {
+    "kicker": "— HELP",
+    "title": "Frequently asked questions",
+    "items": [
+      { "q": "Are foreign tourists (EU, UK, US, AU, NZ) supported with currency & date formats?", "a": "Yes. Select your currency (USD, EUR, GBP, AUD, NZD, etc.) and language in the top utility bar. AU/NZ travellers see DD/MM/YYYY, km distances, and transparent chauffeur notes." },
+      { "q": "Are tolls, state permits, parking, and driver bata included in starting fares?", "a": "Indicative starting fares are estimates. Final quotations clearly itemize base fare, driver allowance, tolls, parking, state permits, and applicable taxes." },
+      { "q": "Can I customize my itinerary with the Custom Trip Builder?", "a": "Yes. The 8-step Custom Trip Builder creates a quotation request for manual review and confirmation by Sawariya Tour and Travels." },
+      { "q": "What vehicles are available in Phase 1?", "a": "Maruti Suzuki Swift Dzire, Toyota Etios, Maruti Suzuki Ertiga, and Toyota Innova Crysta. Larger partner vehicles can be requested for group tours." },
+      { "q": "Can I book a one-way intercity ride?", "a": "Yes. Request one-way or round-trip quotes for the listed routes. The final fare is confirmed with your pickup date, vehicle, and itinerary." },
+      { "q": "Can I add a hotel to my tour package?", "a": "Yes. Hotel options can be requested with your enquiry. Hotel availability and pricing are confirmed separately." },
+      { "q": "How do I confirm a chauffeur booking?", "a": "Share your dates and travel plan for a clear quote. Our team will confirm vehicle availability, pickup details, and booking terms directly." }
+    ]
+  },
+  "footer": {
+    "intro": "Private chauffeur tours, car rentals and outstation rides from Jaipur, Rajasthan.",
+    "phoneLabel": "Phone / WhatsApp",
+    "currencyDisclaimer": "Indicative foreign currency prices are estimates. Final confirmation & settlement can be reviewed in INR.",
+    "topDestinations": "Top Destinations",
+    "rajasthanTours": "Rajasthan Tours",
+    "jaipurSightseeing": "Jaipur Sightseeing",
+    "delhiGateway": "Delhi / NCR Gateway",
+    "upHeritage": "Uttar Pradesh Heritage",
+    "keralaBackwaters": "Kerala Backwaters",
+    "coreServices": "Core Services",
+    "fixedPackages": "Fixed Tour Packages",
+    "customTripBuilder": "Custom Trip Builder",
+    "vehicleRental": "Vehicle Rental / Fleet",
+    "outstationRides": "Outstation Rides",
+    "myBookings": "My Bookings",
+    "policiesSupport": "Policies & Support",
+    "terms": "Terms & Conditions",
+    "privacy": "Privacy Policy",
+    "cancellation": "Cancellation Policy",
+    "refund": "Refund Policy",
+    "payment": "Payment Policy",
+    "bookingPolicy": "Booking Policy",
+    "rights": "Sawariya Tour and Travels (SawariyaToursTravels.in). All rights reserved."
+  },
+  "pages": {
+    "packagesTitle": "Tour Packages",
+    "packagesSubtitle": "Filter fixed company packages by category, state, and indicative budget.",
+    "allCategories": "All Categories",
+    "allStates": "All States",
+    "maxBudget": "Max Budget ({{currency}}): {{amount}}",
+    "noPackages": "No packages match this filter",
+    "noPackagesHint": "Try increasing your max budget or switching state/category filters.",
+    "resetFilters": "Reset Filters",
+    "fleetTitle": "Vehicle Rental & Private Chauffeur Fleet",
+    "fleetSubtitle": "Phase 1 confirmed fleet catalog. Larger vehicles (Tempo Traveller, Force Urbania, Minibus, Luxury Coach) can be arranged via partner network on request.",
+    "bookRideTitle": "Book a Ride",
+    "tripCategory": "Trip Category",
+    "preferredVehicle": "Preferred Vehicle",
+    "pickupLocation": "Pickup Location",
+    "destination": "Destination",
+    "pickupDate": "Pickup Date",
+    "pickupTime": "Pickup Time",
+    "name": "Name",
+    "phone": "Phone",
+    "submitRideRequest": "Submit Ride Request",
+    "notFoundKicker": "404 · PAGE NOT FOUND",
+    "notFoundTitle": "We couldn’t find that page",
+    "notFoundDesc": "The route you opened may have moved or does not exist. Explore our India destinations, tour packages, or private chauffeur fleet below.",
+    "backHome": "Back to Home"
+  }
+}

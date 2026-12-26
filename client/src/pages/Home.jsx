@@ -2,58 +2,108 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
-  Compass, Heart, MapPin, Minus, Plus, ShieldCheck, Sparkles, Star, X,
-  Plane, CarFront
+  Compass, Heart, MapPin, Minus, Plus, ShieldCheck, Sparkles,
+  CarFront
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
-import { PACKAGES, CIRCUITS, INITIAL_FLEET, AIRPORT_TRANSFERS, OUTSTATION_ROUTES, MOODS, FAQS } from '../data/catalog';
+import { PACKAGES, CIRCUITS, FLEET_IMAGES, INITIAL_FLEET, OUTSTATION_ROUTES, MOODS, FAQS } from '../data/catalog';
+import { FOUNDER_PROFILE } from '../data/brand';
+import { GUEST_REVIEWS } from '../data/reviews';
+import { findRideCity } from '../data/rideDestinations';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { updatePageMeta } from '../utils/seo';
+import BookRideForm from '../components/fleet/BookRideForm';
+import FleetCard from '../components/fleet/FleetCard';
+import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
+import PackageItineraryDetails from '../components/packages/PackageItineraryDetails';
+import GuestReviewsSection from '../components/reviews/GuestReviewsSection';
 
-const photos = [
-  'photo-1599661046827-dacff0c0f09a',
-  'photo-1564507592333-c60657eea523',
-  'photo-1514222134-b57cbb8ce073',
-  'photo-1524492412937-b28074a5d7da',
-  'photo-1514222134-b57cbb8ce073',
-  'photo-1500530855697-b586d89ba3ee',
-  'photo-1501785888041-af3ef285b470',
-  'photo-1518509562904-e7ef99cdcc86',
-  'photo-1530789253388-582c481c54b0',
-  'photo-1519681393784-d120267933ba'
-].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=85`);
-const vehiclePhotos = [
-  'photo-1503376780353-7e6692767b70',
-  'photo-1549317661-bd32c8ce0db2',
-  'photo-1519641471654-76ce0107ad1b',
-  'photo-1533473359331-0135ef1b58bf'
-].map((id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`);
+const homeImages = {
+  amberFort: '/images/home/rajasthan-amber-fort.jpg',
+  hawaMahal: '/images/home/jaipur-hawa-mahal.jpg',
+  indiaGate: '/images/home/delhi-india-gate.jpg',
+  tajMahal: '/images/home/agra-taj-mahal.jpg',
+  varanasi: '/images/home/varanasi-ghats.jpg',
+  goa: '/images/home/goa-beach.jpg',
+  kerala: '/images/home/kerala-backwaters.jpg',
+  udaipur: '/images/home/udaipur-lake-palace.jpg',
+  jaisalmer: '/images/home/jaisalmer-desert.jpg',
+  jodhpur: '/images/home/jodhpur-blue-city.jpg',
+  ranthambore: '/images/home/ranthambore-tiger.jpg',
+  kashmir: '/images/home/kashmir-dal-lake.jpg',
+  himachal: '/images/home/himachal-manali.jpg',
+  oldDelhi: '/images/cities/old-delhi-red-fort.jpg',
+  southDelhi: '/images/cities/south-delhi-qutub.jpg',
+  ayodhya: '/images/cities/ayodhya-ram-mandir.jpg',
+  mathura: '/images/cities/mathura-prem-mandir.jpg',
+  pushkar: '/images/cities/pushkar-lake-ghats.jpg',
+  ajmer: '/images/cities/ajmer-ana-sagar.jpg',
+  northGoa: '/images/cities/north-goa-aguada.jpg',
+  munnar: '/images/cities/munnar-tea-gardens.jpg',
+  gulmarg: '/images/cities/gulmarg-snow-valley.jpg',
+  jalMahal: 'https://upload.wikimedia.org/wikipedia/commons/7/77/Jaipur%2C_Jal_Mahal.jpg',
+  cityPalaceJaipur: 'https://upload.wikimedia.org/wikipedia/commons/6/69/City_Palace%2C_Jaipur.jpg',
+  cityPalaceUdaipur: 'https://upload.wikimedia.org/wikipedia/commons/6/69/Udaipur_City_Palace.jpg',
+  agraFort: 'https://upload.wikimedia.org/wikipedia/commons/8/8d/Agra_03-2016_16_Agra_Fort.jpg',
+  fatehpurSikri: 'https://upload.wikimedia.org/wikipedia/commons/4/47/Fatehpur_Sikri_042.JPG',
+  bikanerFort: 'https://upload.wikimedia.org/wikipedia/commons/6/66/Junagarh_Fort_%28inside_area%29.jpg',
+  shimlaRidge: 'https://commons.wikimedia.org/wiki/Special:FilePath/Christ_Church_Shimla.jpg?width=1200'
+};
+const circuitImages = {
+  'Golden Triangle Classic': homeImages.agraFort,
+  'Royal Forts of Rajasthan': homeImages.bikanerFort,
+  'Spiritual UP Trail': homeImages.mathura,
+  'Desert & Lakes Circuit': homeImages.cityPalaceUdaipur,
+  'Himalayan Escape': homeImages.shimlaRidge,
+  'South India Backwaters': homeImages.kerala
+};
+const packageImages = {
+  'golden-triangle-classic': homeImages.fatehpurSikri,
+  'jaipur-same-day-sightseeing': homeImages.jalMahal,
+  'varanasi-ayodhya-spiritual-tour': homeImages.varanasi,
+  'royal-rajasthan-heritage': homeImages.cityPalaceJaipur,
+  'delhi-heritage-day-tour': homeImages.southDelhi,
+  'agra-taj-same-day': homeImages.agraFort,
+  'udaipur-lakes-escape': homeImages.cityPalaceUdaipur,
+  'desert-lakes-rajasthan': homeImages.jaisalmer,
+  'himalayan-escape': homeImages.himachal,
+  'kerala-backwaters': homeImages.kerala,
+  'goa-coastal-escape': homeImages.goa,
+  'kashmir-paradise-tour': homeImages.kashmir
+};
+const moodImages = {
+  'Family Holiday': homeImages.ajmer,
+  'Romantic Escape': homeImages.udaipur,
+  Adventure: homeImages.gulmarg,
+  'Spiritual Travel': homeImages.pushkar,
+  Wildlife: homeImages.ranthambore,
+  'Luxury Travel': homeImages.cityPalaceJaipur,
+  'Weekend Getaway': homeImages.goa,
+  'Nature Retreat': homeImages.munnar,
+  'Heritage Experience': homeImages.oldDelhi,
+  'Group Trip': homeImages.ayodhya
+};
 
 const destinations = [
-  { title: 'Delhi', subtitle: 'Capital & IGI gateway', to: '/explore/delhi', image: photos[2] },
-  { title: 'Rajasthan', subtitle: 'Jaipur · Udaipur · Jaisalmer', to: '/explore/rajasthan', image: photos[0] },
-  { title: 'Uttar Pradesh', subtitle: 'Agra · Varanasi · Ayodhya', to: '/explore/uttar-pradesh', image: photos[1] },
-  { title: 'Golden Triangle', subtitle: 'Delhi – Agra – Jaipur', to: '/packages/golden-triangle-classic', image: photos[3] },
-  { title: 'Himachal / Kashmir', subtitle: 'Mountain escapes', to: '/explore/himachal-pradesh', image: photos[8] },
-  { title: 'Kerala / Goa', subtitle: 'Backwaters & beaches', to: '/explore/kerala', image: photos[7] }
+  { key: 'delhi', to: '/explore/delhi', image: homeImages.oldDelhi },
+  { key: 'rajasthan', to: '/explore/rajasthan', image: homeImages.amberFort },
+  { key: 'uttar-pradesh', to: '/explore/uttar-pradesh', image: homeImages.ayodhya },
+  { key: 'goa', to: '/explore/goa', image: homeImages.northGoa },
+  { key: 'kerala', to: '/explore/kerala', image: homeImages.munnar },
+  { key: 'kashmir', to: '/explore/kashmir', image: homeImages.gulmarg },
+  { key: 'himachal-pradesh', to: '/explore/himachal-pradesh', image: homeImages.himachal },
+  { key: 'golden-triangle', to: '/packages/golden-triangle-classic', image: homeImages.fatehpurSikri }
 ];
-const marqueeBenefits = ['Jaipur-based team', 'Private AC cars', 'Experienced chauffeurs', 'Transparent tariffs', 'Airport meet & greet'];
 const cityCards = [
-  { name: 'Jaipur', subtitle: 'The Pink City', to: '/explore/rajasthan/jaipur', image: photos[0] },
-  { name: 'New Delhi', subtitle: 'Imperial capital', to: '/explore/delhi/new-delhi', image: photos[2] },
-  { name: 'Agra', subtitle: 'City of the Taj', to: '/explore/uttar-pradesh/agra', image: photos[1] },
-  { name: 'Udaipur', subtitle: 'City of Lakes', to: '/explore/rajasthan/udaipur', image: photos[4] },
-  { name: 'Varanasi', subtitle: 'The eternal city', to: '/explore/uttar-pradesh/varanasi', image: photos[3] },
-  { name: 'Jaisalmer', subtitle: 'Golden desert city', to: '/explore/rajasthan/jaisalmer', image: photos[5] }
-];
-const reviewTrips = [
-  'Golden Triangle Classic', 'Royal Forts of Rajasthan', 'Spiritual UP Trail',
-  'Jaipur sightseeing', 'Delhi heritage tour', 'Agra same-day tour',
-  'Airport transfer', 'Outstation ride', 'Custom India itinerary',
-  'Udaipur lakes escape', 'Desert & Lakes circuit', 'Himalayan Escape',
-  'South India Backwaters', 'Private car rental', 'Other'
+  { name: 'Jaipur', subtitle: 'The Pink City', to: '/explore/rajasthan/jaipur', image: homeImages.hawaMahal },
+  { name: 'New Delhi', subtitle: 'Imperial capital', to: '/explore/delhi/new-delhi', image: homeImages.indiaGate },
+  { name: 'Agra', subtitle: 'City of the Taj', to: '/explore/uttar-pradesh/agra', image: homeImages.tajMahal },
+  { name: 'Udaipur', subtitle: 'City of Lakes', to: '/explore/rajasthan/udaipur', image: homeImages.udaipur },
+  { name: 'Varanasi', subtitle: 'The eternal city', to: '/explore/uttar-pradesh/varanasi', image: homeImages.varanasi },
+  { name: 'Jaisalmer', subtitle: 'Golden desert city', to: '/explore/rajasthan/jaisalmer', image: homeImages.jaisalmer },
+  { name: 'Jodhpur', subtitle: 'The Blue City', to: '/explore/rajasthan/jodhpur', image: homeImages.jodhpur }
 ];
 const packageTabs = ['All', 'Golden Triangle', 'Rajasthan', 'Delhi & UP', 'Same-Day Tours', 'Multi-Day Heritage', 'Pan-India'];
 const regionHeroTitles = {
@@ -66,42 +116,56 @@ const regionHeroTitles = {
   kashmir: 'KASHMIR — ALPINE SERENITY',
   'himachal-pradesh': 'HIMACHAL — MOUNTAIN ESCAPE'
 };
-const regionSlideOffsets = {
-  'all-india': 0, rajasthan: 1, jaipur: 2, delhi: 3,
-  'uttar-pradesh': 4, goa: 5, kerala: 6, kashmir: 7, 'himachal-pradesh': 8
+const heroSlides = {
+  'all-india': [
+    { image: homeImages.tajMahal, caption: 'Taj Mahal — Agra, Uttar Pradesh' },
+    { image: homeImages.amberFort, caption: 'Amber Fort — Jaipur, Rajasthan' },
+    { image: homeImages.varanasi, caption: 'The Ganges ghats — Varanasi, Uttar Pradesh' }
+  ],
+  rajasthan: [
+    { image: homeImages.amberFort, caption: 'Amber Fort — Jaipur' },
+    { image: homeImages.jodhpur, caption: 'Mehrangarh Fort — Jodhpur' },
+    { image: homeImages.jaisalmer, caption: 'The Thar dunes — Jaisalmer' }
+  ],
+  jaipur: [
+    { image: homeImages.hawaMahal, caption: 'Hawa Mahal — Jaipur' },
+    { image: homeImages.amberFort, caption: 'Amber Fort — Jaipur' }
+  ],
+  delhi: [{ image: homeImages.indiaGate, caption: 'India Gate — New Delhi' }],
+  'uttar-pradesh': [
+    { image: homeImages.varanasi, caption: 'The Ganges ghats — Varanasi' },
+    { image: homeImages.tajMahal, caption: 'Taj Mahal — Agra' }
+  ],
+  goa: [{ image: homeImages.goa, caption: 'Palolem Beach — Goa' }],
+  kerala: [{ image: homeImages.kerala, caption: 'Alleppey Backwaters — Kerala' }],
+  kashmir: [{ image: homeImages.kashmir, caption: 'Dal Lake — Srinagar, Kashmir' }],
+  'himachal-pradesh': [{ image: homeImages.himachal, caption: 'Manali valley — Himachal Pradesh' }]
 };
-const regionSlideCaptions = {
-  'all-india': ['Amber Fort — Jaipur, Rajasthan', 'Taj Mahal — Agra, Uttar Pradesh', 'India Gate — New Delhi'],
-  rajasthan: ['Amber Fort — Jaipur', 'Mehrangarh Fort — Jodhpur', 'Jaisalmer Fort — Jaisalmer'],
-  jaipur: ['Hawa Mahal — Jaipur', 'Amber Fort — Jaipur', 'City Palace — Jaipur'],
-  delhi: ['India Gate — New Delhi', 'Humayun’s Tomb — Delhi', 'Red Fort — Old Delhi'],
-  'uttar-pradesh': ['Taj Mahal — Agra', 'Kashi Ghats — Varanasi', 'Ram Mandir — Ayodhya'],
-  goa: ['Old Goa — Goa', 'Palolem Beach — South Goa', 'Aguada Fort — North Goa'],
-  kerala: ['Alleppey Backwaters — Kerala', 'Tea Gardens — Munnar', 'Fort Kochi — Kerala'],
-  kashmir: ['Dal Lake — Srinagar', 'Gulmarg — Kashmir', 'Pahalgam — Kashmir'],
-  'himachal-pradesh': ['The Ridge — Shimla', 'Solang Valley — Manali', 'Kufri — Himachal']
-};
+
+const normalizeCategory = (value = '') => value.trim().toLowerCase().replace(/&/g, 'and');
 
 function SectionTitle({ kicker, title, action }) {
   return <div className="section-header"><div><div className="section-kicker">{kicker}</div><h2>{title}</h2></div>{action}</div>;
 }
 
-function useLocalList(key) {
+function useLocalList(key, fallback = []) {
   const [value, setValue] = useState(() => {
     try {
-      const savedValue = JSON.parse(localStorage.getItem(key) || '[]');
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const savedValue = JSON.parse(raw);
       if (!Array.isArray(savedValue)) throw new TypeError(`${key} data must be a list`);
-      return savedValue;
+      return savedValue.length ? savedValue : fallback;
     } catch (error) {
       console.error(`Unable to read saved ${key} data.`, error);
-      return [];
+      return fallback;
     }
   });
   return [value, setValue];
 }
 
 export default function Home() {
-  const { allThemes, activeState, setActiveState, theme } = useTheme();
+  const { allThemes, activeState, setActiveState } = useTheme();
   const { formatPrice, currency } = useCurrency();
   const { language, t } = useLanguage();
   const [pkgTab, setPkgTab] = useState('All');
@@ -109,31 +173,40 @@ export default function Home() {
   const [slideIndex, setSlideIndex] = useState(0);
   const [tripType, setTripType] = useState('One-way');
   const [circuitProgress, setCircuitProgress] = useState(0);
-  const [savedTrips, setSavedTrips] = useLocalList('stt_wishlist');
-  const [reviews, setReviews] = useLocalList('stt_reviews');
-  const [reviewIndex, setReviewIndex] = useState(0);
-  const [reviewModal, setReviewModal] = useState(false);
-  const [reviewRating, setReviewRating] = useState(0);
+  const [savedTrips, setSavedTrips] = useLocalList('stt_wishlist', []);
   const [expandedPackage, setExpandedPackage] = useState(null);
   const circuitsRef = useRef(null);
   const packagesRef = useRef(null);
-  const visiblePackages = useMemo(() => pkgTab === 'All' ? PACKAGES : PACKAGES.filter((pkg) => pkg.category === pkgTab), [pkgTab]);
+  const visiblePackages = useMemo(() => {
+    if (pkgTab === 'All') return PACKAGES;
+    const target = normalizeCategory(pkgTab);
+    return PACKAGES.filter((pkg) => normalizeCategory(pkg.category) === target);
+  }, [pkgTab]);
   const spotlight = PACKAGES[0];
-  const slideCount = 8;
-  const slideOffset = regionSlideOffsets[activeState] || 0;
-  const activeSlides = Array.from({ length: slideCount }, (_, index) => photos[(index + slideOffset) % photos.length]);
-  const slideCaptions = regionSlideCaptions[activeState] || regionSlideCaptions['all-india'];
+  const activeSlides = heroSlides[activeState] || heroSlides['all-india'];
+  const slideCount = activeSlides.length;
+
+  const marqueeBenefits = t('marquee', { returnObjects: true });
+  const promoBullets = t('packagesSection.promoBullets', { returnObjects: true });
+  const guideItems = t('fleetSection.guideItems', { returnObjects: true });
+  const comingItems = t('fleetSection.comingItems', { returnObjects: true });
+  const tariffItems = t('tariffs.items', { returnObjects: true });
+  const bookingSteps = t('booking.steps', { returnObjects: true });
+  const trustItems = t('booking.trust', { returnObjects: true });
+  const faqItems = t('faq.items', { returnObjects: true });
 
   useEffect(() => {
     updatePageMeta({
-      title: 'Sawariya Tours and Travels | Private Chauffeur Journeys Across India',
-      description: 'Explore private chauffeur tours, curated India packages, airport transfers, and transparent outstation fares with Sawariya Tours and Travels.',
+      title: 'Sawariya Tour and Travels | Private Chauffeur Journeys Across India',
+      description: 'Explore private chauffeur tours, curated India packages, and transparent outstation fares with Sawariya Tour and Travels.',
       canonicalPath: '/',
       schema: {
         '@context': 'https://schema.org',
         '@type': 'TravelAgency',
-        name: 'Sawariya Tours and Travels',
+        name: 'Sawariya Tour and Travels',
         url: 'https://SawariyaToursTravels.in',
+        foundingDate: String(FOUNDER_PROFILE.foundedYear),
+        founder: { '@type': 'Person', name: FOUNDER_PROFILE.name, email: FOUNDER_PROFILE.email },
         telephone: ['+91-7374817474', '+91-8561997438'],
         address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' }
       }
@@ -171,145 +244,187 @@ export default function Home() {
   };
   const scrollCircuits = (direction) => circuitsRef.current?.scrollBy({ left: direction * 360, behavior: 'smooth' });
   const scrollPackages = (direction) => packagesRef.current?.scrollBy({ left: direction * 360, behavior: 'smooth' });
-  const postReview = (event) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const review = {
-      id: `${Date.now()}`,
-      name: formData.get('name').trim(),
-      location: formData.get('location').trim(),
-      trip: formData.get('trip'),
-      message: formData.get('review').trim(),
-      rating: reviewRating
-    };
-    const nextReviews = [review, ...reviews];
-    setReviews(nextReviews);
-    localStorage.setItem('stt_reviews', JSON.stringify(nextReviews));
-    setReviewIndex(0);
-    setReviewModal(false);
-    setReviewRating(0);
-  };
 
   return (
     <div>
       <section className="hero-banner hero-showcase" aria-label="Featured India journeys">
-        {activeSlides.map((image, index) => (
-          <div key={`${image}-${index}`} className={`hero-slide ${slideIndex === index ? 'hero-slide-active' : ''}`} style={{ backgroundImage: `linear-gradient(90deg, rgba(10,16,27,.82), rgba(10,16,27,.20)), linear-gradient(0deg, rgba(10,16,27,.64), transparent 55%), url("${image}")` }} />
+        {activeSlides.map((slide, index) => (
+          <div key={`${slide.image}-${index}`} className={`hero-slide ${slideIndex === index ? 'hero-slide-active' : ''}`} style={{ backgroundImage: `linear-gradient(90deg, rgba(10,16,27,.82), rgba(10,16,27,.20)), linear-gradient(0deg, rgba(10,16,27,.64), transparent 55%), url("${slide.image}")` }} />
         ))}
         <div className="container hero-content">
-          <span className="hero-eyebrow"><Sparkles size={14} /> PRIVATE CHAUFFEUR JOURNEYS FROM JAIPUR</span>
-          <h1>{t('heroTitle') === 'Private Chauffeur Tours Across India' ? 'Discover royal India at your own pace' : t('heroTitle')}</h1>
-          <p>Tailor-made tours across Rajasthan, Delhi, Uttar Pradesh and beyond — in a clean private car with an experienced chauffeur and transparent pricing.</p>
-          <Link to="/custom-trip" className="btn btn-accent">{t('planTrip')} <ArrowRight size={16} /></Link>
-          <div className="hero-region-picker">
-            <span className="hero-picker-label">CHOOSE A REGION THEME · ALL INDIA — ROYAL, PREMIUM, TIMELESS</span>
-            <div className="theme-pills">
-              {Object.values(allThemes).map((region) => (
-                <button key={region.id} className={`theme-pill ${activeState === region.id ? 'theme-pill-active' : ''}`} onClick={() => setActiveState(region.id)} aria-pressed={activeState === region.id}>
-                  <span className="theme-swatches"><i style={{ background: region.colors.primary }} /><i style={{ background: region.colors.accent }} /><i style={{ background: region.colors.secondary }} /></span>
-                  {region.name}
-                </button>
-              ))}
+          <div className="hero-primary-copy">
+            <span className="hero-eyebrow"><Sparkles size={14} /> {t('hero.eyebrow')}</span>
+            <h1>{t('hero.title')}</h1>
+            <p>{t('hero.subtitle')}</p>
+            <Link to="/custom-trip" className="btn btn-accent">{t('hero.planTrip')} <ArrowRight size={16} /></Link>
+            <div className="hero-region-picker">
+              <span className="hero-picker-label">{t('hero.pickerLabel')}</span>
+              <div className="theme-pills">
+                {Object.values(allThemes).map((region) => (
+                  <button key={region.id} className={`theme-pill ${activeState === region.id ? 'theme-pill-active' : ''}`} onClick={() => setActiveState(region.id)} aria-pressed={activeState === region.id}>
+                    <span className="theme-swatches"><i style={{ background: region.colors.primary }} /><i style={{ background: region.colors.accent }} /><i style={{ background: region.colors.secondary }} /></span>
+                    {region.name}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-          <div className="hero-controls">
-            <div className="hero-slide-copy"><strong>{regionHeroTitles[activeState] || 'DISCOVER INDIA — YOUR WAY'}</strong><span>{String(slideIndex + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')} · {slideCaptions[slideIndex % slideCaptions.length]}</span></div>
-            <div className="hero-segments">{activeSlides.map((_, index) => <button key={index} aria-label={`Go to slide ${index + 1}`} className={`hero-segment ${index === slideIndex ? 'hero-segment-active' : ''}`} onClick={() => setSlideIndex(index)}><i /></button>)}</div>
-            <div className="hero-arrows"><button onClick={() => changeSlide(-1)} aria-label="Previous slide"><ChevronLeft size={18} /></button><button onClick={() => changeSlide(1)} aria-label="Next slide"><ChevronRight size={18} /></button></div>
+            <div className="hero-controls">
+              <div className="hero-slide-copy"><strong>{regionHeroTitles[activeState] || 'DISCOVER INDIA — YOUR WAY'}</strong><span>{String(slideIndex + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')} · {activeSlides[slideIndex]?.caption}</span></div>
+              <div className="hero-segments">{activeSlides.map((_, index) => <button key={index} aria-label={`Go to slide ${index + 1}`} className={`hero-segment ${index === slideIndex ? 'hero-segment-active' : ''}`} onClick={() => setSlideIndex(index)}><i /></button>)}</div>
+              <div className="hero-arrows"><button onClick={() => changeSlide(-1)} aria-label="Previous slide"><ChevronLeft size={18} /></button><button onClick={() => changeSlide(1)} aria-label="Next slide"><ChevronRight size={18} /></button></div>
+            </div>
           </div>
           <div className="hero-floating-cards" aria-label="Popular travel services">
             <article className="hero-floating-card">
               <span className="hero-card-icon"><MapPin size={20} /></span>
-              <div><h2>Tailor-made tour packages</h2><div className="hero-card-actions"><Link className="hero-card-primary" to="/packages">Explore tours <ArrowRight size={14} /></Link><Link className="hero-card-outline" to="/custom-trip">Build a custom trip</Link></div></div>
+              <div><h2>{t('hero.cardToursTitle')}</h2><div className="hero-card-actions"><Link className="hero-card-primary" to="/packages">{t('hero.exploreTours')} <ArrowRight size={14} /></Link><Link className="hero-card-outline" to="/custom-trip">{t('hero.buildCustomTrip')}</Link></div></div>
             </article>
             <article className="hero-floating-card">
               <span className="hero-card-icon"><CarFront size={20} /></span>
-              <div><h2>Private car &amp; chauffeur</h2><div className="hero-card-actions"><Link className="hero-card-primary" to="/book-a-ride">Book a car <ArrowRight size={14} /></Link><Link className="hero-card-outline" to="/book-a-ride">Get fare quote</Link></div></div>
+              <div><h2>{t('hero.cardRideTitle')}</h2><div className="hero-card-actions"><Link className="hero-card-primary" to="/book-a-ride">{t('hero.bookCar')} <ArrowRight size={14} /></Link><Link className="hero-card-outline" to="/book-a-ride">{t('hero.getFareQuote')}</Link></div></div>
             </article>
           </div>
         </div>
       </section>
 
       <section className="quick-actions container reveal">
-        <article className="quick-card"><span className="quick-icon"><Compass /></span><div><div className="section-kicker">MADE FOR YOUR JOURNEY</div><h2>Tailor-made tour packages</h2><p>Explore curated journeys or build a personal India itinerary.</p><div className="quick-links"><Link to="/packages">Explore tours <ArrowRight size={15} /></Link><Link to="/custom-trip">Build a custom trip <ArrowRight size={15} /></Link></div></div></article>
-        <article className="quick-card"><span className="quick-icon"><MapPin /></span><div><div className="section-kicker">YOUR RIDE, YOUR WAY</div><h2>Private car &amp; chauffeur</h2><p>Airport pickups, outstation rides and local sightseeing.</p><div className="quick-links"><Link to="/book-a-ride">Book a car <ArrowRight size={15} /></Link><Link to="/book-a-ride">Get fare quote <ArrowRight size={15} /></Link></div></div></article>
+        <article className="quick-card"><span className="quick-icon"><Compass /></span><div><div className="section-kicker">{t('hero.quickMade')}</div><h2>{t('hero.cardToursTitle')}</h2><p>{t('hero.quickMadeDesc')}</p><div className="quick-links"><Link to="/packages">{t('hero.exploreTours')} <ArrowRight size={15} /></Link><Link to="/custom-trip">{t('hero.buildCustomTrip')} <ArrowRight size={15} /></Link></div></div></article>
+        <article className="quick-card"><span className="quick-icon"><MapPin /></span><div><div className="section-kicker">{t('hero.quickRide')}</div><h2>{t('hero.cardRideTitle')}</h2><p>{t('hero.quickRideDesc')}</p><div className="quick-links"><Link to="/book-a-ride">{t('hero.bookCar')} <ArrowRight size={15} /></Link><Link to="/book-a-ride">{t('hero.getFareQuote')} <ArrowRight size={15} /></Link></div></div></article>
       </section>
 
       <section className="section destination-section">
         <div className="container">
-          <SectionTitle kicker="WHERE WOULD YOU LIKE TO GO?" title="Discover India" />
+          <SectionTitle kicker={t('destinations.kicker')} title={t('destinations.title')} />
           <div className="destination-grid">
-            {destinations.map((destination) => <Link className="destination-card reveal" to={destination.to} key={destination.title} style={{ backgroundImage: `linear-gradient(0deg, rgba(8,15,25,.75), transparent 80%), url("${destination.image}")` }}><span><strong>{destination.title}</strong><small>{destination.subtitle}</small></span><ArrowRight size={18} /></Link>)}
+            {destinations.map((destination) => <Link className="destination-card reveal" to={destination.to} key={destination.key} style={{ backgroundImage: `linear-gradient(0deg, rgba(8,15,25,.75), transparent 80%), url("${destination.image}")` }}><span><strong>{t(`destinations.items.${destination.key}.title`)}</strong><small>{t(`destinations.items.${destination.key}.subtitle`)}</small></span><ArrowRight size={18} /></Link>)}
           </div>
         </div>
       </section>
 
-      <div className="usp-marquee" aria-label="Our service highlights"><div className="marquee-track">{[...marqueeBenefits, ...marqueeBenefits].map((item, index) => <span key={`${item}-${index}`}><Sparkles size={13} />{item}</span>)}</div></div>
+      <div className="usp-marquee" aria-label="Our service highlights"><div className="marquee-track">{[...(Array.isArray(marqueeBenefits) ? marqueeBenefits : []), ...(Array.isArray(marqueeBenefits) ? marqueeBenefits : [])].map((item, index) => <span key={`${item}-${index}`}><Sparkles size={13} />{item}</span>)}</div></div>
 
       <section className="section section-alt">
-        <div className="container flagship-layout reveal">
-          <div className="flagship-collage"><img src={photos[1]} alt="Taj Mahal in Agra" /><img src={photos[2]} alt="India Gate in New Delhi" /><img src={photos[0]} alt="Amber Fort in Jaipur" /><span className="flagship-badge">5D / 4N · one chauffeur<br />Delhi → Agra → Jaipur</span></div>
-          <div className="flagship-copy"><div className="section-kicker">FLAGSHIP JOURNEY</div><h2>Golden Triangle: Delhi – Agra – Jaipur</h2><p>Explore three of India’s most iconic cities at your own pace, with one private chauffeur and a flexible day-wise itinerary.</p><div className="flagship-price">STARTING FROM <strong>{formatPrice(spotlight.priceINR)}</strong><small>per vehicle · 5D / 4N · ≈ 760 km</small></div><div className="quick-links"><Link className="btn btn-primary" to={`/packages/${spotlight.slug}`}>View full itinerary <ArrowRight size={15} /></Link><a className="btn btn-outline" href={buildWhatsAppUrl({ page: '/', item: spotlight.title, currency, language })} target="_blank" rel="noreferrer">Enquire on WhatsApp</a></div></div>
-        </div>
-      </section>
-      <section className="stats-strip"><div className="container stats-grid">{[['6', 'States with curated tours'], ['27+', 'Cities & destinations'], ['9', 'Ready-made tour packages'], ['11', 'Website languages'], ['24/7', 'Chauffeur support']].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></section>
-
-      <section className="section">
-        <div className="container"><SectionTitle kicker="— DELHI IGI · JAIPUR · AGRA · VARANASI" title="Airport pickup & drop" action={<Link to="/book-a-ride" className="text-link">View all airport transfers <ArrowRight size={15} /></Link>} />
-          <div className="airport-grid">{AIRPORT_TRANSFERS.map((item) => <article className="airport-card reveal" key={item.code}><span className="airport-plane"><Plane size={17} /></span><span className="iata-code">{item.code}</span><h3>{item.airport}</h3><p>{item.zones}</p><div className="airport-card-bottom"><strong>Starting sedan fare <b>{formatPrice(item.fareINR)}</b></strong><Link to="/book-a-ride" className="airport-book">Book pickup</Link></div></article>)}</div>
+        <div className="container reveal">
+          <GoldenTriangleShowcase pkg={spotlight} mode="home" />
         </div>
       </section>
 
+      <section className="stats-strip"><div className="container stats-grid">{[['7', t('stats.states')], ['24+', t('stats.cities')], [String(PACKAGES.length), t('stats.packages')], ['13', t('stats.languages')], ['24/7', t('stats.support')]].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></section>
+
       <section className="section section-alt">
-        <div className="container"><SectionTitle kicker="— INTERCITY TARIFF MATRIX" title="Popular outstation routes" action={<div className="segmented-control"><button className={tripType === 'One-way' ? 'selected' : ''} onClick={() => setTripType('One-way')}>One-way</button><button className={tripType === 'Round trip' ? 'selected' : ''} onClick={() => setTripType('Round trip')}>Round trip</button></div>} />
-          <div className="table-wrap"><table className="fleet-table route-table"><thead><tr><th>Route</th><th>Distance</th><th>Approx. drive</th><th>{tripType} estimate</th><th /></tr></thead><tbody>{OUTSTATION_ROUTES.map((route, index) => {
+        <div className="container"><SectionTitle kicker={t('routesSection.kicker')} title={t('routesSection.title')} action={<div className="segmented-control" aria-label="Choose trip type"><button type="button" aria-pressed={tripType === 'One-way'} className={tripType === 'One-way' ? 'selected' : ''} onClick={() => setTripType('One-way')}>{t('routesSection.oneWay')}</button><button type="button" aria-pressed={tripType === 'Round trip'} className={tripType === 'Round trip' ? 'selected' : ''} onClick={() => setTripType('Round trip')}>{t('routesSection.roundTrip')}</button></div>} />
+          <div className="route-grid">{OUTSTATION_ROUTES.map((route, index) => {
             const fares = [3660,3096,3180,5040,4320,7020,10140,2460,4320,2460];
             const fare = fares[index] || route.fareINR;
-            return <tr key={route.route}><td><strong>{route.route}</strong></td><td>{route.distance}</td><td>{route.duration}</td><td><strong>{formatPrice(Math.round(fare * (tripType === 'Round trip' ? 1.8 : 1)))}</strong></td><td><Link to="/book-a-ride" className="text-link">Get a quote <ArrowRight size={14} /></Link></td></tr>;
-          })}</tbody></table></div><p className="tariff-footnote">Sedan fares incl. fuel &amp; chauffeur allowance. Tolls, parking &amp; state permits at actuals.</p>
+            const [pickupCity = '', destinationCity = ''] = route.route.split('→').map((part) => part.trim());
+            const destMatch = findRideCity(destinationCity);
+            const routeParams = new URLSearchParams();
+            if (destMatch?.stateId) routeParams.set('state', destMatch.stateId);
+            if (destMatch?.name || destinationCity) routeParams.set('tripCategory', destMatch?.name || destinationCity);
+            if (pickupCity) routeParams.set('pickup', pickupCity);
+            if (destinationCity) routeParams.set('destination', destinationCity);
+            return <article className="route-card reveal" key={route.route}>
+              <div className="route-card-top"><span className="route-card-icon"><MapPin size={17} /></span><span className="route-card-type">{t('routesSection.badge')}</span></div>
+              <h3>{route.route}</h3>
+              <div className="route-card-meta"><span><CarFront size={14} /> {t('units.distanceKm', { km: route.distanceKm })}</span><span><span className="route-clock" aria-hidden="true">◷</span> {t('units.approxHrs', { hours: route.durationHours })}</span></div>
+              <div className="route-card-bottom"><div><small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : t('routesSection.oneWayFareFrom')}</small><strong>{formatPrice(Math.round(fare * (tripType === 'Round trip' ? 1.8 : 1)))}</strong></div><Link to={`/book-a-ride?${routeParams.toString()}`} className="route-card-quote">{t('routesSection.getQuote')} <ArrowRight size={14} /></Link></div>
+            </article>;
+          })}</div><p className="tariff-footnote">{t('routesSection.footnote')}</p>
         </div>
       </section>
 
       <section className="section">
-        <div className="container"><SectionTitle kicker="— EXPERIENCES · SWIPE TO EXPLORE" title="Curated travel circuits" action={<div className="carousel-actions"><button onClick={() => scrollCircuits(-1)} aria-label="Previous circuits"><ChevronLeft /></button><button onClick={() => scrollCircuits(1)} aria-label="Next circuits"><ChevronRight /></button></div>} />
-          <div className="circuit-track" ref={circuitsRef} onScroll={(event) => { const el = event.currentTarget; setCircuitProgress(el.scrollWidth > el.clientWidth ? el.scrollLeft / (el.scrollWidth - el.clientWidth) : 0); }}>{CIRCUITS.map((circuit, index) => <article className="circuit-card" key={circuit.title}><img src={photos[(index + 1) % photos.length]} alt={circuit.title} /><span className="circuit-number">{String(index + 1).padStart(2, '0')}</span><span className="duration-chip">{circuit.days}</span><div className="circuit-content"><h3>{circuit.title}</h3><p>{circuit.desc}</p><strong>From {formatPrice(circuit.priceINR)}</strong><Link to="/custom-trip" aria-label={`Plan ${circuit.title}`}><ArrowRight size={17} /></Link></div></article>)}</div>
+        <div className="container"><SectionTitle kicker={t('circuitsSection.kicker')} title={t('circuitsSection.title')} action={<div className="carousel-actions"><button onClick={() => scrollCircuits(-1)} aria-label="Previous circuits"><ChevronLeft /></button><button onClick={() => scrollCircuits(1)} aria-label="Next circuits"><ChevronRight /></button></div>} />
+          <div className="circuit-track" ref={circuitsRef} onScroll={(event) => { const el = event.currentTarget; setCircuitProgress(el.scrollWidth > el.clientWidth ? el.scrollLeft / (el.scrollWidth - el.clientWidth) : 0); }}>{CIRCUITS.map((circuit, index) => <article className="circuit-card" key={circuit.title}><img src={circuitImages[circuit.title] || homeImages.tajMahal} alt={circuit.title} loading="lazy" /><span className="circuit-number">{String(index + 1).padStart(2, '0')}</span><span className="duration-chip">{circuit.days}</span><div className="circuit-content"><h3>{circuit.title}</h3><p>{circuit.desc}</p><strong>{t('circuitsSection.from')} {formatPrice(circuit.priceINR)}</strong><Link to="/custom-trip" aria-label={`Plan ${circuit.title}`}><ArrowRight size={17} /></Link></div></article>)}</div>
           <div className="carousel-progress"><i style={{ transform: `scaleX(${Math.max(0.08, circuitProgress)})` }} /></div>
         </div>
       </section>
 
       <section className="section section-alt" id="tour-packages">
-        <div className="container"><SectionTitle kicker="FIXED COMPANY PACKAGES" title="Tour packages" action={<div className="carousel-actions package-carousel-actions"><button onClick={() => scrollPackages(-1)} aria-label="Previous packages"><ChevronLeft /></button><button onClick={() => scrollPackages(1)} aria-label="Next packages"><ChevronRight /></button></div>} />
-          <div className="package-tabs" role="tablist">{packageTabs.map((tab) => <button key={tab} role="tab" aria-selected={pkgTab === tab} className={pkgTab === tab ? 'active' : ''} onClick={() => setPkgTab(tab)}>{tab}</button>)}</div>
-          <div className="package-grid" ref={packagesRef}><aside className="custom-promo"><span className="promo-icon"><Compass /></span><div className="section-kicker">MADE AROUND YOU</div><h3>Want a custom India itinerary?</h3><p>Choose your dates, destinations, pace and vehicle. We’ll shape a journey around you.</p><ul><li><Check size={15} /> Tailored destinations</li><li><Check size={15} /> Flexible travel pace</li><li><Check size={15} /> Clear private-car pricing</li></ul><Link to="/custom-trip" className="btn btn-accent">Build your custom trip <ArrowRight size={15} /></Link></aside>
-            {visiblePackages.map((pkg, index) => <article className="package-card reveal" key={pkg.slug}><div className="package-image"><img src={photos[(index + 2) % photos.length]} alt={pkg.title} /><span className="package-category">{pkg.category}</span><span className="duration-chip">{pkg.duration.split(' / ')[0]}</span><button className={`wishlist-toggle ${savedTrips.includes(pkg.slug) ? 'is-saved' : ''}`} aria-label={savedTrips.includes(pkg.slug) ? `Remove ${pkg.title} from saved trips` : `Save ${pkg.title}`} onClick={() => toggleSavedTrip(pkg.slug)}><Heart size={18} fill={savedTrips.includes(pkg.slug) ? 'currentColor' : 'none'} /></button></div>
-              <div className="package-body"><h3>{pkg.title}</h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo.startsWith('No hotel') ? 'Same-day return' : 'Hotel optional'}</span></div><div className="package-price"><span>Starting at <strong>{formatPrice(pkg.priceINR)}</strong></span><small>Indicative per-group / vehicle fare</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary">View details</Link><Link to="/book-a-ride" className="btn btn-accent">Book now</Link><Link to="/custom-trip" className="btn btn-quiet">Customize trip</Link><a className="btn btn-quiet" href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">Get a quote</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? 'Hide itinerary' : 'View full itinerary'}<ChevronDown size={16} /></button>
-                {expandedPackage === pkg.slug && <div className="itinerary-detail"><ol>{pkg.itinerary.map((day, dayIndex) => <li key={`${pkg.slug}-${dayIndex}`}>{day}</li>)}</ol><div className="inclusion-columns"><div><strong>Included</strong>{pkg.inclusions.map((item) => <span key={item}>✓ {item}</span>)}</div><div><strong>Not included</strong>{pkg.exclusions.map((item) => <span key={item}>× {item}</span>)}</div></div></div>}</div>
+        <div className="container"><SectionTitle kicker={t('packagesSection.kicker')} title={t('packagesSection.title')} action={<div className="carousel-actions package-carousel-actions"><button onClick={() => scrollPackages(-1)} aria-label="Previous packages"><ChevronLeft /></button><button onClick={() => scrollPackages(1)} aria-label="Next packages"><ChevronRight /></button></div>} />
+          <div className="package-tabs" role="tablist">{packageTabs.map((tab) => <button key={tab} type="button" role="tab" aria-selected={pkgTab === tab} className={pkgTab === tab ? 'active' : ''} onClick={() => { setPkgTab(tab); setExpandedPackage(null); packagesRef.current?.scrollTo({ left: 0, behavior: 'auto' }); }}>{t(`packagesSection.tabs.${tab}`, tab)}</button>)}</div>
+          <div className="package-grid" ref={packagesRef}><aside className="custom-promo"><span className="promo-icon"><Compass /></span><div className="section-kicker">{t('packagesSection.promoKicker')}</div><h3>{t('packagesSection.promoTitle')}</h3><p>{t('packagesSection.promoDesc')}</p><ul>{(Array.isArray(promoBullets) ? promoBullets : []).map((bullet) => <li key={bullet}><Check size={15} /> {bullet}</li>)}</ul><Link to="/custom-trip" className="btn btn-accent">{t('packagesSection.promoCta')} <ArrowRight size={15} /></Link></aside>
+            {visiblePackages.map((pkg) => <article className="package-card" key={pkg.slug}><div className="package-image"><img src={packageImages[pkg.slug] || homeImages.tajMahal} alt={pkg.title} loading="lazy" /><span className="package-category">{t(`packagesSection.tabs.${pkg.category}`, pkg.category)}</span><span className="duration-chip">{pkg.duration.split(' / ')[0]}</span><button className={`wishlist-toggle ${savedTrips.includes(pkg.slug) ? 'is-saved' : ''}`} aria-label={savedTrips.includes(pkg.slug) ? `Remove ${pkg.title} from saved trips` : `Save ${pkg.title}`} onClick={() => toggleSavedTrip(pkg.slug)}><Heart size={18} fill={savedTrips.includes(pkg.slug) ? 'currentColor' : 'none'} /></button></div>
+              <div className="package-body"><h3>{pkg.title}</h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo.startsWith('No hotel') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><div className="package-price"><span>{t('packagesSection.startingAt')} <strong>{formatPrice(pkg.priceINR)}</strong></span><small>{t('packagesSection.indicativeFare')}</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary">{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent">{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet">{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
+                {expandedPackage === pkg.slug && (
+                  <PackageItineraryDetails
+                    pkg={pkg}
+                    variant="compact"
+                    includedLabel={t('packagesSection.included')}
+                    excludedLabel={t('packagesSection.notIncluded')}
+                  />
+                )}</div>
             </article>)}
           </div>
         </div>
       </section>
 
-      <section className="section city-section"><div className="container"><SectionTitle kicker="— POPULAR CITIES" title="Explore top cities" action={<Link to="/explore" className="text-link">Explore all India <ArrowRight size={15} /></Link>} /></div><div className="city-marquee"><div className="city-track">{[...cityCards, ...cityCards].map((city, index) => <Link key={`${city.name}-${index}`} to={city.to} className="city-tile" style={{ backgroundImage: `linear-gradient(0deg, rgba(8,15,25,.75), transparent 78%), url("${city.image}")` }}><span className="city-tile-label"><strong>{city.name}</strong><small>{city.subtitle}</small></span><span className="city-arrow"><ArrowRight size={18} /></span></Link>)}</div></div></section>
+      <section className="section city-section"><div className="container"><SectionTitle kicker={t('citiesSection.kicker')} title={t('citiesSection.title')} action={<Link to="/explore" className="text-link">{t('citiesSection.action')} <ArrowRight size={15} /></Link>} /></div><div className="city-marquee"><div className="city-track">{[...cityCards, ...cityCards].map((city, index) => <Link key={`${city.name}-${index}`} to={city.to} className="city-tile" style={{ backgroundImage: `linear-gradient(0deg, rgba(8,15,25,.75), transparent 78%), url("${city.image}")` }}><span className="city-tile-label"><strong>{city.name}</strong><small>{city.subtitle}</small></span><span className="city-arrow"><ArrowRight size={18} /></span></Link>)}</div></div></section>
 
-      <section className="section section-alt mood-section"><div className="container"><SectionTitle kicker="— INSPIRED BY HOW YOU FEEL" title="Travel by mood" action={<Link to="/travel-by-mood" className="text-link">See all travel styles <ArrowRight size={15} /></Link>} /></div><div className="mood-marquee"><div className="mood-track">{[...MOODS, ...MOODS].map((mood, index) => <Link key={`${mood}-${index}`} to="/travel-by-mood" className="mood-card"><img src={photos[(index + 3) % photos.length]} alt="" /><span>{mood}<ArrowRight size={14} /></span></Link>)}</div></div></section>
+      <section className="section section-alt mood-section"><div className="container"><SectionTitle kicker={t('moodsSection.kicker')} title={t('moodsSection.title')} action={<Link to="/travel-by-mood" className="text-link">{t('moodsSection.action')} <ArrowRight size={15} /></Link>} /></div><div className="mood-marquee"><div className="mood-track">{[...MOODS, ...MOODS].map((mood, index) => <Link key={`${mood}-${index}`} to="/travel-by-mood" className="mood-card"><img src={moodImages[mood] || homeImages.udaipur} alt={`${mood} in India`} loading="lazy" /><span>{t(`moodsSection.items.${mood}`, mood)}<ArrowRight size={14} /></span></Link>)}</div></div></section>
 
-      <section className="section"><div className="container"><SectionTitle kicker="OUR VERIFIED FLEET" title="Compare our fleet" action={<Link to="/fleet" className="text-link">View full fleet <ArrowRight size={15} /></Link>} />
-        <div className="fleet-grid">{INITIAL_FLEET.map((vehicle, index) => <article className="fleet-card reveal" key={vehicle.id}><div className="fleet-photo"><img src={vehiclePhotos[index % vehiclePhotos.length]} alt={`${vehicle.name} representative vehicle`} loading="lazy" /><span className="availability">{vehicle.status}</span><span className="representative-tag">Representative image</span></div><h3>{vehicle.name}</h3><p>{vehicle.idealFor}</p><div className="fleet-specs"><span>{vehicle.passengers}</span><span>{vehicle.luggage}</span><span>{vehicle.ac}</span></div><div className="fleet-prices"><span>{formatPrice(vehicle.ratePerKmINR)}<small> / km</small></span><span>{formatPrice(vehicle.perDayMinINR)}<small> / day</small></span></div><Link to="/book-a-ride" className="btn btn-primary">Book a car <ArrowRight size={15} /></Link></article>)}</div>
-        <div className="fleet-guide"><div><div className="section-kicker">A QUICK GUIDE</div><h3>Which car should I pick?</h3></div><div className="guide-mapping"><span><strong>Small family / couple</strong> → Sedan</span><span><strong>Family trip</strong> → Ertiga / Innova</span><span><strong>Larger family / group</strong> → Innova Crysta</span><span><strong>Large group</strong> → Urbania / minibus / coach — coming soon</span></div></div>
-        <div className="coming-soon"><strong>Coming to our fleet</strong>{['Tempo Traveller', 'Force Urbania', 'Cruiser & larger vans', 'Minibus', 'Luxury coach', 'Large travel bus', 'Luxury / premium cars'].map((item) => <span key={item}>{item}</span>)}</div>
+      <section className="section"><div className="container"><SectionTitle kicker={t('fleetSection.kicker')} title={t('fleetSection.title')} action={<Link to="/fleet" className="text-link">{t('fleetSection.viewFullFleet')} <ArrowRight size={15} /></Link>} />
+        <div className="fleet-grid">{INITIAL_FLEET.map((vehicle) => <FleetCard key={vehicle.id} vehicle={vehicle} image={FLEET_IMAGES[vehicle.id]} variant="home" />)}</div>
+        <div className="fleet-guide">
+          <div className="fleet-guide-intro">
+            <span className="fleet-guide-badge" aria-hidden="true">
+              <Compass size={20} />
+            </span>
+            <div>
+              <div className="section-kicker">{t('fleetSection.guideKicker')}</div>
+              <h3>{t('fleetSection.guideTitle')}</h3>
+            </div>
+            <Link to="/book-a-ride" className="fleet-guide-cta">
+              {t('fleetSection.bookCar')} <ArrowRight size={15} />
+            </Link>
+          </div>
+          <div className="guide-mapping">
+            {(Array.isArray(guideItems) ? guideItems : []).map((g, idx) => (
+              <Link to="/book-a-ride" className="guide-mapping-card" key={g.group}>
+                <span className="guide-step-num" aria-hidden="true">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div className="guide-item-copy">
+                  <strong>{g.group}</strong>
+                  <span>{g.car}</span>
+                </div>
+                <ArrowRight size={15} className="guide-item-arrow" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="coming-soon">
+          <div className="coming-soon-head">
+            <div className="coming-soon-title">
+              <span className="coming-soon-pulse" aria-hidden="true" />
+              <strong>{t('fleetSection.comingTitle')}</strong>
+            </div>
+            <Link to="/custom-trip" className="coming-soon-cta">
+              {t('hero.getFareQuote')} <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="coming-soon-grid">
+            {(Array.isArray(comingItems) ? comingItems : []).map((item) => (
+              <div className="coming-soon-pill" key={item}>
+                <Sparkles size={13} aria-hidden="true" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div style={{ marginTop: '1.6rem' }}>
+          <BookRideForm sourcePage="/" showHeading />
+        </div>
       </div></section>
 
-      <section className="tariff-section"><div className="container"><SectionTitle kicker="— NO HIDDEN FEES" title="Transparent tariff rules" /><div className="tariff-grid">{[['Fuel', 'Fuel charges are shown clearly in your final quote.'], ['Chauffeur allowance (bata)', 'Daily driver bata is itemized before you confirm.'], ['Toll taxes', 'Actual toll charges are shared transparently.'], ['State border permits', 'Applicable state permits are disclosed in advance.'], ['Parking', 'Parking charges depend on your stops and destination.'], ['Minimum km / day', 'Outstation plans use a 250 km per day minimum.']].map(([title, copy]) => <article key={title}><span><ShieldCheck /></span><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
+      <section className="tariff-section"><div className="container"><SectionTitle kicker={t('tariffs.kicker')} title={t('tariffs.title')} /><div className="tariff-grid">{(Array.isArray(tariffItems) ? tariffItems : []).map((item) => <article key={item.title}><span><ShieldCheck /></span><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div></div></section>
 
-      <section className="section section-alt"><div className="container"><SectionTitle kicker="— SIMPLE & HONEST" title="How booking works" /><div className="booking-steps">{[['01', 'Share your plan', 'Tell us your dates, route and group size.'], ['02', 'Get a clear quote', 'Review the vehicle, inclusions and fare details.'], ['03', 'Confirm your booking', 'Our team confirms availability and pickup details.'], ['04', 'Meet your chauffeur', 'Enjoy the journey with support along the way.']].map(([number, title, copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div><div className="trust-grid">{[['Owner-driven service', 'Direct communication with our Jaipur-based team.'], ['Transparent tariffs', 'Clear estimates and itemized trip details.'], ['Private vehicles only', 'Your own car and chauffeur for your group.'], ['Direct contact', 'Real people to help plan and confirm your trip.']].map(([title, copy]) => <article key={title}><ShieldCheck size={21} /><strong>{title}</strong><span>{copy}</span></article>)}</div></div></section>
+      <section className="section section-alt"><div className="container"><SectionTitle kicker={t('booking.kicker')} title={t('booking.title')} /><div className="booking-steps">{(Array.isArray(bookingSteps) ? bookingSteps : []).map((step, index) => <article key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.copy}</p></article>)}</div><div className="trust-grid">{(Array.isArray(trustItems) ? trustItems : []).map((item) => <article key={item.title}><ShieldCheck size={21} /><strong>{item.title}</strong><span>{item.copy}</span></article>)}</div></div></section>
 
-      <section className="section"><div className="container"><SectionTitle kicker="— GENUINE GUEST REVIEWS" title="What our guests say" action={<button className="btn btn-primary" onClick={() => setReviewModal(true)}>Write a review <Plus size={16} /></button>} />
-        {reviews.length ? <div className="review-panel"><button className="review-arrow" aria-label="Previous review" onClick={() => setReviewIndex((index) => (index - 1 + reviews.length) % reviews.length)}><ChevronLeft /></button><article><div className="review-stars">{Array.from({ length: reviews[reviewIndex].rating }, (_, index) => <Star key={index} size={16} fill="currentColor" />)}</div><blockquote>“{reviews[reviewIndex].message}”</blockquote><strong>{reviews[reviewIndex].name}</strong><span>{[reviews[reviewIndex].location, reviews[reviewIndex].trip].filter(Boolean).join(' · ')}</span></article><button className="review-arrow" aria-label="Next review" onClick={() => setReviewIndex((index) => (index + 1) % reviews.length)}><ChevronRight /></button></div> : <div className="review-empty"><Star size={26} /><h3>Be the first to share your journey</h3></div>}
-      </div></section>
+      <GuestReviewsSection reviews={GUEST_REVIEWS} />
 
-      <section className="section section-alt"><div className="container"><SectionTitle kicker="— HELP" title="Frequently asked questions" /><div className="faq-grid">{FAQS.slice(0, 8).map((item, index) => <article className="faq-item" key={item.q}><button className="faq-trigger" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? -1 : index)}><span>{item.q}</span>{openFaq === index ? <Minus size={17} /> : <Plus size={17} />}</button><div className={`faq-body-wrap ${openFaq === index ? 'faq-open' : ''}`}><div className="faq-body">{item.a}</div></div></article>)}</div></div></section>
-
-      {reviewModal && <div className="modal-backdrop" role="presentation" onClick={() => setReviewModal(false)}><section className="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" aria-label="Close review form" onClick={() => setReviewModal(false)}><X /></button><div className="section-kicker">YOUR EXPERIENCE MATTERS</div><h2 id="review-title">Write a review</h2><p>Share an honest note about a trip or service.</p><form onSubmit={postReview}><label className="label">Your rating*</label><div className="rating-picker">{Array.from({ length: 5 }, (_, index) => <button key={index} type="button" aria-label={`Rate ${index + 1} out of 5`} aria-pressed={reviewRating > index} onClick={() => setReviewRating(index + 1)}><Star fill={reviewRating > index ? 'currentColor' : 'none'} /></button>)}</div><input className="input" name="name" placeholder="Full name*" required maxLength={80} /><input className="input" name="location" placeholder="City / country" maxLength={100} /><select className="select" name="trip" defaultValue="" required><option value="" disabled>Trip taken*</option>{reviewTrips.map((trip) => <option key={trip}>{trip}</option>)}</select><textarea className="textarea" name="review" placeholder="Your review*" required minLength={10} maxLength={1200} rows="4" /><button className="btn btn-primary" type="submit" disabled={!reviewRating}>Post review <ArrowRight size={15} /></button></form></section></div>}
+      <section className="section section-alt"><div className="container"><SectionTitle kicker={t('faq.kicker')} title={t('faq.title')} /><div className="faq-grid">{(Array.isArray(faqItems) ? faqItems : FAQS).map((item, index) => <article className="faq-item" key={item.q}><button className="faq-trigger" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? -1 : index)}><span>{item.q}</span>{openFaq === index ? <Minus size={17} /> : <Plus size={17} />}</button><div className={`faq-body-wrap ${openFaq === index ? 'faq-open' : ''}`}><div className="faq-body">{item.a}</div></div></article>)}</div></div></section>
     </div>
   );
 }

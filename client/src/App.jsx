@@ -5,11 +5,13 @@ import { LanguageProvider } from './context/LanguageContext';
 import TopUtilityBar from './components/layout/TopUtilityBar';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import ScrollToTop from './components/layout/ScrollToTop';
 import AppRoutes from './routes/AppRoutes';
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <ThemeProvider>
         <CurrencyProvider>
           <LanguageProvider>

@@ -1,37 +1,172 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Award, Briefcase, Calendar, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { FOUNDER_PROFILE } from '../data/brand';
+import { useCurrency } from '../context/CurrencyContext';
+import { useLanguage } from '../context/LanguageContext';
 import { submitInquiry } from '../services/api';
+import { updatePageMeta } from '../utils/seo';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function AboutContact() {
+  const { currency } = useCurrency();
+  const { language } = useLanguage();
   const [status, setStatus] = useState('');
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
+
+  useEffect(() => {
+    updatePageMeta({
+      title: `About Us & Founder ${FOUNDER_PROFILE.name} | Sawariya Tour and Travels`,
+      description: `Founded in ${FOUNDER_PROFILE.foundedYear} by ${FOUNDER_PROFILE.name} (${FOUNDER_PROFILE.experienceYears} years experience), Sawariya Tour and Travels provides private chauffeur tours across India.`,
+      canonicalPath: '/about'
+    });
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       await submitInquiry({ ...form, serviceCategory: 'General Contact', sourcePage: '/contact' });
-      setStatus('Thank you! Your inquiry has been saved.');
+      setStatus('Thank you! Your inquiry has been received. We will reach out shortly.');
+      setForm({ name: '', phone: '', email: '', message: '' });
     } catch {
-      setStatus('Backend not reachable yet — please call 7374817474 / 8561997438.');
+      setStatus(`Backend not reachable right now — please call ${FOUNDER_PROFILE.phones.join(' / ')} or email ${FOUNDER_PROFILE.email}.`);
     }
   };
 
+  const whatsappUrl = buildWhatsAppUrl({
+    page: '/about',
+    item: 'General Tour & Chauffeur Inquiry',
+    currency,
+    language
+  });
+
   return (
-    <section className="section">
-      <div className="container grid-2">
-        <div>
-          <h1>About Sawariya Tours and Travels</h1>
-          <p>Founded by <strong>Rohit Savariya</strong> in Jaipur, Rajasthan, Sawariya Tours and Travels (Legal Name: Sawariya Tour &amp; Travel) provides transparent, private chauffeur-driven tours, airport transfers, and customized domestic India itineraries.</p>
-          <p><strong>Phone / WhatsApp:</strong> 7374817474, 8561997438</p>
-          <p><strong>Service Hubs:</strong> Jaipur (Home Base), Delhi / NCR, Agra, Varanasi, Ayodhya &amp; Pan-India.</p>
+    <section className="section about-page-section">
+      <div className="container">
+        <div className="about-page-head">
+          <span className="section-kicker">— &nbsp; SINCE {FOUNDER_PROFILE.foundedYear} · {FOUNDER_PROFILE.baseCity.toUpperCase()}</span>
+          <h1>About Sawariya Tour and Travels</h1>
+          <p className="muted">
+            Established in {FOUNDER_PROFILE.foundedYear}, delivering private AC chauffeur tours, curated multi-city journeys, and transparent car rentals across India.
+          </p>
         </div>
-        <form className="card" onSubmit={handleSubmit}><div className="card-body">
-          <h3>Send an Inquiry</h3>
-          <div className="form-group"><label className="label">Name</label><input required className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
-          <div className="form-group"><label className="label">Phone</label><input required className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
-          <div className="form-group"><label className="label">Message</label><textarea required className="textarea" rows="4" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></div>
-          <button type="submit" className="btn btn-primary">Send Inquiry</button>
-          {status && <p style={{ marginTop: 10 }}>{status}</p>}
-        </div></form>
+
+        <div className="about-layout-grid">
+          <div className="about-info-col">
+            <article className="founder-bio-card">
+              <div className="founder-bio-top">
+                <span className="founder-monogram" aria-hidden="true">RS</span>
+                <div>
+                  <span className="founder-role">{FOUNDER_PROFILE.role}</span>
+                  <h2>{FOUNDER_PROFILE.name}</h2>
+                </div>
+              </div>
+
+              <div className="founder-stat-pills">
+                <span><Calendar size={13} /> Since {FOUNDER_PROFILE.foundedYear}</span>
+                <span><Award size={13} /> {FOUNDER_PROFILE.experienceYears} Years Experience</span>
+                <span><Briefcase size={13} /> Multi-Business Owner</span>
+              </div>
+
+              <p>
+                <strong>{FOUNDER_PROFILE.name}</strong> is a Jaipur-based entrepreneur who owns and operates multiple business ventures, with <strong>Sawariya Tour and Travels</strong> serving as one of his flagship hospitality and travel enterprises.
+              </p>
+              <p>
+                Backed by <strong>{FOUNDER_PROFILE.experienceYears} years of hands-on industry experience</strong>, he founded <strong>Sawariya Tour and Travels in {FOUNDER_PROFILE.foundedYear} (since {FOUNDER_PROFILE.foundedYear})</strong> with a clear mission: transparent pricing, well-maintained private AC vehicles, courteous highway chauffeurs, and personal support for both domestic families and international travellers.
+              </p>
+
+              <div className="founder-contact-list">
+                <a href={`mailto:${FOUNDER_PROFILE.email}`}>
+                  <Mail size={15} />
+                  <span><strong>Founder Email:</strong> {FOUNDER_PROFILE.email}</span>
+                </a>
+                <a href={`tel:${FOUNDER_PROFILE.phones[0]}`}>
+                  <Phone size={15} />
+                  <span><strong>Phone / WhatsApp:</strong> +91 {FOUNDER_PROFILE.phones[0]}, +91 {FOUNDER_PROFILE.phones[1]}</span>
+                </a>
+                <div>
+                  <MapPin size={15} />
+                  <span><strong>Service Hubs:</strong> Jaipur (Home Base), Delhi / NCR, Agra, Varanasi, Ayodhya, Udaipur &amp; Pan-India</span>
+                </div>
+              </div>
+
+              <div style={{ marginTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
+                  <MessageCircle size={15} /> Chat on WhatsApp
+                </a>
+                <a href={`mailto:${FOUNDER_PROFILE.email}`} className="btn btn-outline">
+                  <Mail size={15} /> Email {FOUNDER_PROFILE.name}
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <form className="card about-inquiry-card" onSubmit={handleSubmit}>
+            <div className="card-body">
+              <span className="section-kicker">— &nbsp; DIRECT CONTACT</span>
+              <h2>Send an Inquiry</h2>
+              <p className="muted" style={{ fontSize: '0.86rem', marginBottom: '1rem' }}>
+                Share your contact details and travel question — our Jaipur desk responds promptly.
+              </p>
+
+              <div className="form-group">
+                <label className="label" htmlFor="contact-name">Name *</label>
+                <input
+                  id="contact-name"
+                  required
+                  className="input"
+                  placeholder="Your full name"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                />
+              </div>
+
+              <div className="grid-2">
+                <div className="form-group">
+                  <label className="label" htmlFor="contact-phone">Phone Number *</label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    required
+                    className="input"
+                    placeholder="+91 98XXXXXXXX"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="label" htmlFor="contact-email">Email ID *</label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    className="input"
+                    placeholder="you@example.com"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label className="label" htmlFor="contact-message">Message *</label>
+                <textarea
+                  id="contact-message"
+                  required
+                  className="textarea"
+                  rows="4"
+                  placeholder="Tell us about your route, dates, vehicle preference, or question..."
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                />
+              </div>
+
+              <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
+                Send Inquiry
+              </button>
+              {status && <p style={{ marginTop: 12, fontWeight: 600 }}>{status}</p>}
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   );

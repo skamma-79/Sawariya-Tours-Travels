@@ -22,7 +22,7 @@ function calculateEstimatedFare({
     driverAllowance,
     gstINR,
     estimatedTotalINR: taxable + gstINR,
-    note: 'Indicative estimate based on backend defaults; final quotation confirmed by Sawariya Tours and Travels.'
+    note: 'Indicative estimate based on backend defaults; final quotation confirmed by Sawariya Tour and Travels.'
   };
 }
 
