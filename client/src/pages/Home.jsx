@@ -43,35 +43,112 @@ const homeImages = {
   northGoa: '/images/cities/north-goa-aguada.jpg',
   munnar: '/images/cities/munnar-tea-gardens.jpg',
   gulmarg: '/images/cities/gulmarg-snow-valley.jpg',
-  jalMahal: 'https://upload.wikimedia.org/wikipedia/commons/7/77/Jaipur%2C_Jal_Mahal.jpg',
+  jalMahal: '/images/cities/jaipur-jal-mahal.jpg',
   cityPalaceJaipur: 'https://upload.wikimedia.org/wikipedia/commons/6/69/City_Palace%2C_Jaipur.jpg',
-  cityPalaceUdaipur: 'https://upload.wikimedia.org/wikipedia/commons/6/69/Udaipur_City_Palace.jpg',
-  agraFort: 'https://upload.wikimedia.org/wikipedia/commons/8/8d/Agra_03-2016_16_Agra_Fort.jpg',
-  fatehpurSikri: 'https://upload.wikimedia.org/wikipedia/commons/4/47/Fatehpur_Sikri_042.JPG',
-  bikanerFort: 'https://upload.wikimedia.org/wikipedia/commons/6/66/Junagarh_Fort_%28inside_area%29.jpg',
-  shimlaRidge: 'https://commons.wikimedia.org/wiki/Special:FilePath/Christ_Church_Shimla.jpg?width=1200'
+  cityPalaceUdaipur: '/images/cities/udaipur-city-palace.jpg',
+  agraFort: '/images/cities/agra-fort.jpg',
+  fatehpurSikri: '/images/cities/fatehpur-sikri.jpg',
+  oldGoaHeritage: '/images/cities/old-goa-heritage.jpg',
+  kashmirMughalGarden: '/images/cities/kashmir-mughal-garden.jpg',
+  bikanerFort: '/images/cities/bikaner-junagarh.jpg',
+  shimlaRidge: '/images/cities/shimla-ridge.jpg',
+  solangValley: '/images/cities/solang-valley.jpg',
+  fortKochi: '/images/cities/fort-kochi.jpg',
+  prayagrajSangam: '/images/cities/prayagraj-sangam.jpg'
 };
-const circuitImages = {
-  'Golden Triangle Classic': homeImages.agraFort,
-  'Royal Forts of Rajasthan': homeImages.bikanerFort,
-  'Spiritual UP Trail': homeImages.mathura,
-  'Desert & Lakes Circuit': homeImages.cityPalaceUdaipur,
-  'Himalayan Escape': homeImages.shimlaRidge,
-  'South India Backwaters': homeImages.kerala
+const circuitGalleries = {
+  'Golden Triangle Classic': [
+    { label: 'Delhi', src: homeImages.indiaGate },
+    { label: 'Agra', src: homeImages.tajMahal },
+    { label: 'Jaipur', src: homeImages.hawaMahal }
+  ],
+  'Royal Forts of Rajasthan': [
+    { label: 'Jaipur Fort', src: homeImages.amberFort },
+    { label: 'Jodhpur Fort', src: homeImages.jodhpur },
+    { label: 'Jaisalmer Fort', src: homeImages.jaisalmer }
+  ],
+  'Spiritual UP Trail': [
+    { label: 'Varanasi Ghats', src: homeImages.varanasi },
+    { label: 'Ayodhya', src: homeImages.ayodhya },
+    { label: 'Prayagraj', src: homeImages.prayagrajSangam }
+  ],
+  'Desert & Lakes Circuit': [
+    { label: 'Bikaner', src: homeImages.bikanerFort },
+    { label: 'Jaisalmer Dunes', src: homeImages.jaisalmer },
+    { label: 'Udaipur Lakes', src: homeImages.udaipur }
+  ],
+  'Himalayan Escape': [
+    { label: 'Shimla', src: homeImages.shimlaRidge },
+    { label: 'Manali', src: homeImages.himachal },
+    { label: 'Solang Valley', src: homeImages.solangValley }
+  ],
+  'South India Backwaters': [
+    { label: 'Kochi', src: homeImages.fortKochi },
+    { label: 'Munnar Hills', src: homeImages.munnar },
+    { label: 'Alleppey', src: homeImages.kerala }
+  ]
 };
-const packageImages = {
-  'golden-triangle-classic': homeImages.fatehpurSikri,
-  'jaipur-same-day-sightseeing': homeImages.jalMahal,
-  'varanasi-ayodhya-spiritual-tour': homeImages.varanasi,
-  'royal-rajasthan-heritage': homeImages.cityPalaceJaipur,
-  'delhi-heritage-day-tour': homeImages.southDelhi,
-  'agra-taj-same-day': homeImages.agraFort,
-  'udaipur-lakes-escape': homeImages.cityPalaceUdaipur,
-  'desert-lakes-rajasthan': homeImages.jaisalmer,
-  'himalayan-escape': homeImages.himachal,
-  'kerala-backwaters': homeImages.kerala,
-  'goa-coastal-escape': homeImages.goa,
-  'kashmir-paradise-tour': homeImages.kashmir
+const packageGalleries = {
+  'golden-triangle-classic': [
+    { label: 'Old Delhi', src: homeImages.oldDelhi },
+    { label: 'Agra · Taj', src: homeImages.tajMahal },
+    { label: 'Jaipur', src: homeImages.hawaMahal }
+  ],
+  'jaipur-same-day-sightseeing': [
+    { label: 'Jal Mahal', src: homeImages.jalMahal },
+    { label: 'Amber Fort', src: homeImages.amberFort },
+    { label: 'Hawa Mahal', src: homeImages.hawaMahal }
+  ],
+  'varanasi-ayodhya-spiritual-tour': [
+    { label: 'Varanasi', src: homeImages.varanasi },
+    { label: 'Ayodhya', src: homeImages.ayodhya },
+    { label: 'Prayagraj', src: homeImages.prayagrajSangam }
+  ],
+  'royal-rajasthan-heritage': [
+    { label: 'Jaipur', src: homeImages.amberFort },
+    { label: 'Jodhpur', src: homeImages.jodhpur },
+    { label: 'Jaisalmer', src: homeImages.jaisalmer }
+  ],
+  'delhi-heritage-day-tour': [
+    { label: 'Qutub Minar', src: homeImages.southDelhi },
+    { label: 'India Gate', src: homeImages.indiaGate },
+    { label: 'Red Fort', src: homeImages.oldDelhi }
+  ],
+  'agra-taj-same-day': [
+    { label: 'Agra Fort', src: homeImages.agraFort },
+    { label: 'Taj Mahal', src: homeImages.tajMahal },
+    { label: 'Fatehpur Sikri', src: homeImages.fatehpurSikri }
+  ],
+  'udaipur-lakes-escape': [
+    { label: 'City Palace', src: homeImages.cityPalaceUdaipur },
+    { label: 'Lake Pichola', src: homeImages.udaipur },
+    { label: 'Jaipur Link', src: homeImages.hawaMahal }
+  ],
+  'desert-lakes-rajasthan': [
+    { label: 'Bikaner', src: homeImages.bikanerFort },
+    { label: 'Jaisalmer', src: homeImages.jaisalmer },
+    { label: 'Udaipur', src: homeImages.udaipur }
+  ],
+  'himalayan-escape': [
+    { label: 'Shimla', src: homeImages.shimlaRidge },
+    { label: 'Manali', src: homeImages.himachal },
+    { label: 'Solang Valley', src: homeImages.solangValley }
+  ],
+  'kerala-backwaters': [
+    { label: 'Kochi', src: homeImages.fortKochi },
+    { label: 'Munnar Hills', src: homeImages.munnar },
+    { label: 'Alleppey', src: homeImages.kerala }
+  ],
+  'goa-coastal-escape': [
+    { label: 'South Goa', src: homeImages.goa },
+    { label: 'Fort Aguada', src: homeImages.northGoa },
+    { label: 'Old Goa', src: homeImages.oldGoaHeritage }
+  ],
+  'kashmir-paradise-tour': [
+    { label: 'Dal Lake', src: homeImages.kashmir },
+    { label: 'Gulmarg', src: homeImages.gulmarg },
+    { label: 'Mughal Gardens', src: homeImages.kashmirMughalGarden }
+  ]
 };
 const moodImages = {
   'Family Holiday': homeImages.ajmer,
@@ -119,27 +196,59 @@ const regionHeroTitles = {
 const heroSlides = {
   'all-india': [
     { image: homeImages.tajMahal, caption: 'Taj Mahal — Agra, Uttar Pradesh' },
-    { image: homeImages.amberFort, caption: 'Amber Fort — Jaipur, Rajasthan' },
-    { image: homeImages.varanasi, caption: 'The Ganges ghats — Varanasi, Uttar Pradesh' }
+    { image: homeImages.hawaMahal, caption: 'Hawa Mahal — Jaipur, Rajasthan' },
+    { image: homeImages.amberFort, caption: 'Amber Fort — Royal Rajasthan' },
+    { image: homeImages.indiaGate, caption: 'India Gate — New Delhi' },
+    { image: homeImages.varanasi, caption: 'The Ganges Ghats — Varanasi, Uttar Pradesh' },
+    { image: homeImages.udaipur, caption: 'Lake Pichola & Palace — Udaipur, Rajasthan' },
+    { image: homeImages.goa, caption: 'Palolem Beach — Goa Coast' },
+    { image: homeImages.kerala, caption: 'Alleppey Backwaters — Kerala' },
+    { image: homeImages.kashmir, caption: 'Dal Lake — Srinagar, Kashmir' },
+    { image: homeImages.himachal, caption: 'Manali Valley — Himachal Pradesh' }
   ],
   rajasthan: [
-    { image: homeImages.amberFort, caption: 'Amber Fort — Jaipur' },
+    { image: homeImages.amberFort, caption: 'Amber Fort — Jaipur, Rajasthan' },
+    { image: homeImages.udaipur, caption: 'Lake Pichola & Palace — Udaipur' },
     { image: homeImages.jodhpur, caption: 'Mehrangarh Fort — Jodhpur' },
-    { image: homeImages.jaisalmer, caption: 'The Thar dunes — Jaisalmer' }
+    { image: homeImages.jaisalmer, caption: 'The Thar Dunes — Jaisalmer' },
+    { image: homeImages.ranthambore, caption: 'Ranthambore Heritage & Safari — Rajasthan' }
   ],
   jaipur: [
     { image: homeImages.hawaMahal, caption: 'Hawa Mahal — Jaipur' },
-    { image: homeImages.amberFort, caption: 'Amber Fort — Jaipur' }
+    { image: homeImages.amberFort, caption: 'Amber Fort — Jaipur' },
+    { image: homeImages.pushkar, caption: 'Pushkar Lake — Heritage Getaway' }
   ],
-  delhi: [{ image: homeImages.indiaGate, caption: 'India Gate — New Delhi' }],
+  delhi: [
+    { image: homeImages.indiaGate, caption: 'India Gate — New Delhi' },
+    { image: homeImages.oldDelhi, caption: 'Red Fort — Old Delhi' },
+    { image: homeImages.southDelhi, caption: 'Qutub Minar — South Delhi' }
+  ],
   'uttar-pradesh': [
-    { image: homeImages.varanasi, caption: 'The Ganges ghats — Varanasi' },
-    { image: homeImages.tajMahal, caption: 'Taj Mahal — Agra' }
+    { image: homeImages.tajMahal, caption: 'Taj Mahal — Agra' },
+    { image: homeImages.varanasi, caption: 'The Ganges Ghats — Varanasi' },
+    { image: homeImages.ayodhya, caption: 'Ram Janmabhoomi — Ayodhya' },
+    { image: homeImages.mathura, caption: 'Prem Mandir — Vrindavan' }
   ],
-  goa: [{ image: homeImages.goa, caption: 'Palolem Beach — Goa' }],
-  kerala: [{ image: homeImages.kerala, caption: 'Alleppey Backwaters — Kerala' }],
-  kashmir: [{ image: homeImages.kashmir, caption: 'Dal Lake — Srinagar, Kashmir' }],
-  'himachal-pradesh': [{ image: homeImages.himachal, caption: 'Manali valley — Himachal Pradesh' }]
+  goa: [
+    { image: homeImages.goa, caption: 'Palolem Beach — South Goa' },
+    { image: homeImages.northGoa, caption: 'Fort Aguada — North Goa' },
+    { image: homeImages.kerala, caption: 'Lush Palm Coastline' }
+  ],
+  kerala: [
+    { image: homeImages.kerala, caption: 'Alleppey Backwaters — Kerala' },
+    { image: homeImages.munnar, caption: 'Munnar Tea Estates — Kerala' },
+    { image: homeImages.goa, caption: 'Tropical Coastal Retreat' }
+  ],
+  kashmir: [
+    { image: homeImages.kashmir, caption: 'Dal Lake — Srinagar, Kashmir' },
+    { image: homeImages.gulmarg, caption: 'Snow Meadows — Gulmarg' },
+    { image: homeImages.himachal, caption: 'Himalayan Pine Valleys' }
+  ],
+  'himachal-pradesh': [
+    { image: homeImages.himachal, caption: 'Manali Valley — Himachal Pradesh' },
+    { image: homeImages.gulmarg, caption: 'Snow Peaks & Mountain Passes' },
+    { image: homeImages.kashmir, caption: 'Serene Alpine Waters' }
+  ]
 };
 
 const normalizeCategory = (value = '') => value.trim().toLowerCase().replace(/&/g, 'and');
@@ -170,9 +279,12 @@ export default function Home() {
   const { language, t } = useLanguage();
   const [pkgTab, setPkgTab] = useState('All');
   const [openFaq, setOpenFaq] = useState(0);
-  const [slideIndex, setSlideIndex] = useState(0);
+  const [heroSlideState, setHeroSlideState] = useState({ index: 0, prev: null });
+  const slideIndex = heroSlideState.index;
+  const prevSlideIndex = heroSlideState.prev;
   const [tripType, setTripType] = useState('One-way');
   const [circuitProgress, setCircuitProgress] = useState(0);
+  const [circuitPhotoTick, setCircuitPhotoTick] = useState(0);
   const [savedTrips, setSavedTrips] = useLocalList('stt_wishlist', []);
   const [selectedRentalVehicleId, setSelectedRentalVehicleId] = useState(INITIAL_FLEET[0].id);
   const [expandedPackage, setExpandedPackage] = useState(null);
@@ -215,13 +327,26 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setSlideIndex((index) => (index + 1) % slideCount), 6500);
-    return () => window.clearInterval(timer);
-  }, [slideCount]);
+    if (slideCount <= 1) return undefined;
+    const timer = window.setTimeout(() => {
+      setHeroSlideState((state) => ({
+        index: (state.index + 1) % slideCount,
+        prev: state.index
+      }));
+    }, 4000);
+    return () => window.clearTimeout(timer);
+  }, [slideCount, activeState, slideIndex]);
 
   useEffect(() => {
-    setSlideIndex(0);
+    setHeroSlideState({ index: 0, prev: null });
   }, [activeState]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCircuitPhotoTick((tick) => tick + 1);
+    }, 2500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -236,7 +361,18 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  const changeSlide = (direction) => setSlideIndex((index) => (index + direction + slideCount) % slideCount);
+  const changeSlide = (direction) => {
+    setHeroSlideState((state) => {
+      const next = (state.index + direction + slideCount) % slideCount;
+      return { index: next, prev: next !== state.index ? state.index : state.prev };
+    });
+  };
+  const selectSlide = (targetIndex) => {
+    setHeroSlideState((state) => {
+      const next = ((targetIndex % slideCount) + slideCount) % slideCount;
+      return { index: next, prev: next !== state.index ? state.index : state.prev };
+    });
+  };
   const toggleSavedTrip = (slug) => {
     const next = savedTrips.includes(slug) ? savedTrips.filter((saved) => saved !== slug) : [...savedTrips, slug];
     setSavedTrips(next);
@@ -249,9 +385,22 @@ export default function Home() {
   return (
     <div>
       <section className="hero-banner hero-showcase" aria-label="Featured India journeys">
-        {activeSlides.map((slide, index) => (
-          <div key={`${slide.image}-${index}`} className={`hero-slide ${slideIndex === index ? 'hero-slide-active' : ''}`} style={{ backgroundImage: `linear-gradient(90deg, rgba(10,16,27,.82), rgba(10,16,27,.20)), linear-gradient(0deg, rgba(10,16,27,.64), transparent 55%), url("${slide.image}")` }} />
-        ))}
+        {activeSlides.map((slide, index) => {
+          const isActive = slideIndex === index;
+          const isPrev = prevSlideIndex === index;
+          const slideClass = isActive
+            ? `hero-slide hero-slide-active${prevSlideIndex === null ? ' is-initial' : ''}`
+            : isPrev
+              ? 'hero-slide hero-slide-prev'
+              : 'hero-slide';
+          return (
+            <div
+              key={`${activeState}-${slide.image}-${index}`}
+              className={slideClass}
+              style={{ backgroundImage: `linear-gradient(90deg, rgba(10,16,27,.82), rgba(10,16,27,.20)), linear-gradient(0deg, rgba(10,16,27,.64), transparent 55%), url("${slide.image}")` }}
+            />
+          );
+        })}
         <div className="container hero-content">
           <div className="hero-primary-copy">
             <span className="hero-eyebrow"><Sparkles size={14} /> {t('hero.eyebrow')}</span>
@@ -263,7 +412,6 @@ export default function Home() {
               <div className="theme-pills">
                 {Object.values(allThemes).map((region) => (
                   <button key={region.id} className={`theme-pill ${activeState === region.id ? 'theme-pill-active' : ''}`} onClick={() => setActiveState(region.id)} aria-pressed={activeState === region.id}>
-                    <span className="theme-swatches"><i style={{ background: region.colors.primary }} /><i style={{ background: region.colors.accent }} /><i style={{ background: region.colors.secondary }} /></span>
                     {region.name}
                   </button>
                 ))}
@@ -271,7 +419,7 @@ export default function Home() {
             </div>
             <div className="hero-controls">
               <div className="hero-slide-copy"><strong>{regionHeroTitles[activeState] || 'DISCOVER INDIA — YOUR WAY'}</strong><span>{String(slideIndex + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')} · {activeSlides[slideIndex]?.caption}</span></div>
-              <div className="hero-segments">{activeSlides.map((_, index) => <button key={index} aria-label={`Go to slide ${index + 1}`} className={`hero-segment ${index === slideIndex ? 'hero-segment-active' : ''}`} onClick={() => setSlideIndex(index)}><i /></button>)}</div>
+              <div className="hero-segments">{activeSlides.map((_, index) => <button key={index} aria-label={`Go to slide ${index + 1}`} className={`hero-segment ${index === slideIndex ? 'hero-segment-active' : ''}`} onClick={() => selectSlide(index)}><i /></button>)}</div>
               <div className="hero-arrows"><button onClick={() => changeSlide(-1)} aria-label="Previous slide"><ChevronLeft size={18} /></button><button onClick={() => changeSlide(1)} aria-label="Next slide"><ChevronRight size={18} /></button></div>
             </div>
           </div>
@@ -334,7 +482,40 @@ export default function Home() {
 
       <section className="section">
         <div className="container"><SectionTitle kicker={t('circuitsSection.kicker')} title={t('circuitsSection.title')} action={<div className="carousel-actions"><button onClick={() => scrollCircuits(-1)} aria-label="Previous circuits"><ChevronLeft /></button><button onClick={() => scrollCircuits(1)} aria-label="Next circuits"><ChevronRight /></button></div>} />
-          <div className="circuit-track" ref={circuitsRef} onScroll={(event) => { const el = event.currentTarget; setCircuitProgress(el.scrollWidth > el.clientWidth ? el.scrollLeft / (el.scrollWidth - el.clientWidth) : 0); }}>{CIRCUITS.map((circuit, index) => <article className="circuit-card" key={circuit.title}><img src={circuitImages[circuit.title] || homeImages.tajMahal} alt={circuit.title} loading="lazy" /><span className="circuit-number">{String(index + 1).padStart(2, '0')}</span><span className="duration-chip">{circuit.days}</span><div className="circuit-content"><h3>{circuit.title}</h3><p>{circuit.desc}</p><strong>{t('circuitsSection.from')} {formatPrice(circuit.priceINR)}</strong><Link to="/custom-trip" aria-label={`Plan ${circuit.title}`}><ArrowRight size={17} /></Link></div></article>)}</div>
+          <div className="circuit-track" ref={circuitsRef} onScroll={(event) => { const el = event.currentTarget; setCircuitProgress(el.scrollWidth > el.clientWidth ? el.scrollLeft / (el.scrollWidth - el.clientWidth) : 0); }}>{CIRCUITS.map((circuit, index) => {
+            const gallery = circuitGalleries[circuit.title] || [{ label: circuit.title, src: homeImages.tajMahal }];
+            const activePhotoIndex = circuitPhotoTick % gallery.length;
+            const activePhoto = gallery[activePhotoIndex];
+            return (
+              <article className="circuit-card" key={circuit.title}>
+                {gallery.map((photo, photoIdx) => (
+                  <img
+                    key={`${circuit.title}-${photo.label}`}
+                    src={photo.src}
+                    alt={`${circuit.title} — ${photo.label}`}
+                    className={`circuit-slide-img ${photoIdx === activePhotoIndex ? 'is-active' : ''}`}
+                    decoding="async"
+                  />
+                ))}
+                <span className="circuit-number">{String(index + 1).padStart(2, '0')}</span>
+                <span className="duration-chip">{circuit.days}</span>
+                <div className="circuit-content">
+                  <div className="circuit-slide-meta">
+                    <span className="circuit-place-tag">{activePhoto.label}</span>
+                    <span className="circuit-dots" aria-hidden="true">
+                      {gallery.map((photo, dotIdx) => (
+                        <i key={photo.label} className={dotIdx === activePhotoIndex ? 'is-active' : ''} />
+                      ))}
+                    </span>
+                  </div>
+                  <h3>{circuit.title}</h3>
+                  <p>{circuit.desc}</p>
+                  <strong>{t('circuitsSection.from')} {formatPrice(circuit.priceINR)}</strong>
+                  <Link to="/custom-trip" aria-label={`Plan ${circuit.title}`}><ArrowRight size={17} /></Link>
+                </div>
+              </article>
+            );
+          })}</div>
           <div className="carousel-progress"><i style={{ transform: `scaleX(${Math.max(0.08, circuitProgress)})` }} /></div>
         </div>
       </section>
@@ -343,17 +524,46 @@ export default function Home() {
         <div className="container"><SectionTitle kicker={t('packagesSection.kicker')} title={t('packagesSection.title')} action={<div className="carousel-actions package-carousel-actions"><button onClick={() => scrollPackages(-1)} aria-label="Previous packages"><ChevronLeft /></button><button onClick={() => scrollPackages(1)} aria-label="Next packages"><ChevronRight /></button></div>} />
           <div className="package-tabs" role="tablist">{packageTabs.map((tab) => <button key={tab} type="button" role="tab" aria-selected={pkgTab === tab} className={pkgTab === tab ? 'active' : ''} onClick={() => { setPkgTab(tab); setExpandedPackage(null); packagesRef.current?.scrollTo({ left: 0, behavior: 'auto' }); }}>{t(`packagesSection.tabs.${tab}`, tab)}</button>)}</div>
           <div className="package-grid" ref={packagesRef}><aside className="custom-promo"><span className="promo-icon"><Compass /></span><div className="section-kicker">{t('packagesSection.promoKicker')}</div><h3>{t('packagesSection.promoTitle')}</h3><p>{t('packagesSection.promoDesc')}</p><ul>{(Array.isArray(promoBullets) ? promoBullets : []).map((bullet) => <li key={bullet}><Check size={15} /> {bullet}</li>)}</ul><Link to="/custom-trip" className="btn btn-accent">{t('packagesSection.promoCta')} <ArrowRight size={15} /></Link></aside>
-            {visiblePackages.map((pkg) => <article className="package-card" key={pkg.slug}><div className="package-image"><img src={packageImages[pkg.slug] || homeImages.tajMahal} alt={pkg.title} loading="lazy" /><span className="package-category">{t(`packagesSection.tabs.${pkg.category}`, pkg.category)}</span><span className="duration-chip">{pkg.duration.split(' / ')[0]}</span><button className={`wishlist-toggle ${savedTrips.includes(pkg.slug) ? 'is-saved' : ''}`} aria-label={savedTrips.includes(pkg.slug) ? `Remove ${pkg.title} from saved trips` : `Save ${pkg.title}`} onClick={() => toggleSavedTrip(pkg.slug)}><Heart size={18} fill={savedTrips.includes(pkg.slug) ? 'currentColor' : 'none'} /></button></div>
-              <div className="package-body"><h3>{pkg.title}</h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo.startsWith('No hotel') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><div className="package-price"><span>{t('packagesSection.startingAt')} <strong>{formatPrice(pkg.priceINR)}</strong></span><small>{t('packagesSection.indicativeFare')}</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary">{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent">{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet">{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
-                {expandedPackage === pkg.slug && (
-                  <PackageItineraryDetails
-                    pkg={pkg}
-                    variant="compact"
-                    includedLabel={t('packagesSection.included')}
-                    excludedLabel={t('packagesSection.notIncluded')}
-                  />
-                )}</div>
-            </article>)}
+            {visiblePackages.map((pkg) => {
+              const pkgGallery = packageGalleries[pkg.slug] || [{ label: pkg.title, src: homeImages.tajMahal }];
+              const activePkgPhotoIdx = circuitPhotoTick % pkgGallery.length;
+              const activePkgPhoto = pkgGallery[activePkgPhotoIdx];
+              return (
+                <article className="package-card" key={pkg.slug}>
+                  <div className="package-image">
+                    {pkgGallery.map((photo, photoIdx) => (
+                      <img
+                        key={`${pkg.slug}-${photo.label}`}
+                        src={photo.src}
+                        alt={`${pkg.title} — ${photo.label}`}
+                        className={`package-slide-img ${photoIdx === activePkgPhotoIdx ? 'is-active' : ''}`}
+                        decoding="async"
+                      />
+                    ))}
+                    <span className="package-category">{t(`packagesSection.tabs.${pkg.category}`, pkg.category)}</span>
+                    <span className="duration-chip">{pkg.duration.split(' / ')[0]}</span>
+                    <div className="package-slide-meta">
+                      <span className="circuit-place-tag">{activePkgPhoto.label}</span>
+                      <span className="circuit-dots" aria-hidden="true">
+                        {pkgGallery.map((photo, dotIdx) => (
+                          <i key={photo.label} className={dotIdx === activePkgPhotoIdx ? 'is-active' : ''} />
+                        ))}
+                      </span>
+                    </div>
+                    <button className={`wishlist-toggle ${savedTrips.includes(pkg.slug) ? 'is-saved' : ''}`} aria-label={savedTrips.includes(pkg.slug) ? `Remove ${pkg.title} from saved trips` : `Save ${pkg.title}`} onClick={() => toggleSavedTrip(pkg.slug)}><Heart size={18} fill={savedTrips.includes(pkg.slug) ? 'currentColor' : 'none'} /></button>
+                  </div>
+                  <div className="package-body"><h3>{pkg.title}</h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo.startsWith('No hotel') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><div className="package-price"><span>{t('packagesSection.startingAt')} <strong>{formatPrice(pkg.priceINR)}</strong></span><small>{t('packagesSection.indicativeFare')}</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary">{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent">{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet">{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
+                    {expandedPackage === pkg.slug && (
+                      <PackageItineraryDetails
+                        pkg={pkg}
+                        variant="compact"
+                        includedLabel={t('packagesSection.included')}
+                        excludedLabel={t('packagesSection.notIncluded')}
+                      />
+                    )}</div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

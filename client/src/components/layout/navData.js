@@ -63,7 +63,6 @@ export const buildNavItems = (formatPrice, t = (key) => key) => {
       detail: st.themeName,
       to: `/explore/${st.id}`,
       image: STATE_DROPDOWN_IMAGES[st.id],
-      swatch: st.colors.primary,
       stateId: st.id
     }));
 
@@ -101,6 +100,7 @@ export const buildNavItems = (formatPrice, t = (key) => key) => {
 
   return [
     { id: 'home', label: t('nav.home'), to: '/' },
+    { id: 'about', label: t('nav.about'), to: '/about', matchPaths: ['/about', '/contact'] },
     {
       id: 'explore',
       label: t('nav.explore'),
@@ -129,7 +129,7 @@ export const buildNavItems = (formatPrice, t = (key) => key) => {
       to: '/packages',
       matchPaths: ['/packages'],
       wide: true,
-      align: 'left',
+      align: 'center',
       columns: [
         {
           heading: t('nav.byCategory'),
@@ -214,22 +214,22 @@ export const buildNavItems = (formatPrice, t = (key) => key) => {
       ]
     },
     {
-      id: 'about',
-      label: t('nav.about'),
-      to: '/about',
-      matchPaths: ['/about', '/contact', '/policies'],
+      id: 'policies',
+      label: t('nav.policies', 'Privacy and Policy'),
+      to: '/policies/privacy',
+      matchPaths: ['/policies'],
       wide: false,
       align: 'right',
       columns: [
         {
-          heading: t('nav.companyPolicies'),
+          heading: t('nav.legalPolicies', 'Privacy & Policies'),
           items: [
-            { label: 'About Sawariya Travels', detail: 'Jaipur-based chauffeur team', to: '/about' },
-            { label: 'Contact & Inquiry', detail: 'Call, WhatsApp or message us', to: '/contact' },
             { label: 'Booking Policy', detail: 'Confirmation & quote terms', to: '/policies/booking' },
-            { label: 'Cancellation & Refund', detail: 'Terms & eligible refunds', to: '/policies/cancellation' },
+            { label: 'Cancellation Policy', detail: 'Slab-based cancellation rules', to: '/policies/cancellation' },
+            { label: 'Refund Policy', detail: '5–7 working days timeline', to: '/policies/refund' },
             { label: 'Payment Policy', detail: 'Accepted payment methods', to: '/policies/payment' },
-            { label: 'Terms & Privacy', detail: 'Terms & conditions', to: '/policies/terms' }
+            { label: 'Privacy Policy', detail: 'Data protection & usage', to: '/policies/privacy' },
+            { label: 'Terms & Conditions', detail: 'Service scope & terms', to: '/policies/terms' }
           ]
         }
       ]

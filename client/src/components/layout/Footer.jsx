@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { Phone, MessageCircle, ArrowUp } from 'lucide-react';
+import { Phone, MessageCircle, ArrowUp, ArrowUpRight, Github } from 'lucide-react';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { FOUNDER_PROFILE } from '../../data/brand';
@@ -67,8 +67,22 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="container" style={{ borderTop: '1px solid #2b2b2b', marginTop: '2rem', paddingTop: '1rem', fontSize: '0.8rem', textAlign: 'center' }}>
-          © {new Date().getFullYear()} {t('footer.rights')}
+        <div className="container footer-bottom-bar">
+          <span className="footer-rights">© {new Date().getFullYear()} {t('footer.rights')}</span>
+          <div className="footer-dev-credit">
+            <span>Designed by <strong>Sandeep Kamma</strong></span>
+            <a
+              href="https://github.com/skamma-79"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Sandeep Kamma on GitHub"
+              title="https://github.com/skamma-79"
+            >
+              <Github size={12} aria-hidden="true" />
+              <span>GitHub</span>
+              <ArrowUpRight size={11} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </footer>
 

@@ -5,6 +5,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import TopUtilityBar from './components/layout/TopUtilityBar';
 import HeaderUspMarquee from './components/layout/HeaderUspMarquee';
 import Navbar from './components/layout/Navbar';
+import CustomTripPopup from './components/layout/CustomTripPopup';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/layout/ScrollToTop';
 import AppRoutes from './routes/AppRoutes';
@@ -23,6 +24,7 @@ export default function App() {
             </div>
             <main><AppRoutes /></main>
             <Footer />
+            <CustomTripPopup />
           </LanguageProvider>
         </CurrencyProvider>
       </ThemeProvider>

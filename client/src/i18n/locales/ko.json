@@ -58,7 +58,9 @@
     "allRideCategories": "모든 이용 형태",
     "requestOneWayQuote": "편도 견적 요청",
     "removeTrip": "삭제",
-    "clearAll": "전체 삭제"
+    "clearAll": "전체 삭제",
+    "policies": "개인정보 및 정책",
+    "legalPolicies": "정책 및 약관"
   },
   "hero": {
     "eyebrow": "자이푸르 출발 전용 운전기사 프라이빗 투어",

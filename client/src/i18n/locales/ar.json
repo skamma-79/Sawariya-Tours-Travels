@@ -58,7 +58,9 @@
     "allRideCategories": "جميع فئات الرحلات",
     "requestOneWayQuote": "طلب عرض ذهاب فقط",
     "removeTrip": "إزالة",
-    "clearAll": "مسح الكل"
+    "clearAll": "مسح الكل",
+    "policies": "الخصوصية والسياسات",
+    "legalPolicies": "السياسات والأحكام"
   },
   "hero": {
     "eyebrow": "جولات خاصة مع سائق من جايبور",

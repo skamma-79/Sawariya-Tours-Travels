@@ -1,0 +1,463 @@
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { ArrowRight, CalendarDays, Check, Hotel, MapPin, Sparkles, X } from 'lucide-react';
+import { buildCustomTripUrl } from '../../data/stateContent';
+import { useCurrency } from '../../context/CurrencyContext';
+
+const POPUP_TRIPS = [
+  {
+    id: 'golden-triangle',
+    label: 'Golden Triangle',
+    stateValue: 'Multi-State / Pan-India',
+    eyebrow: 'ICONIC INDIA CIRCUIT',
+    citiesList: ['Delhi', 'Agra', 'Jaipur', 'Fatehpur Sikri'],
+    defaultCities: ['Delhi', 'Agra', 'Jaipur'],
+    days: 5,
+    nights: 4,
+    vehicle: 'Toyota Innova Crysta',
+    heroImage: '/images/home/agra-taj-mahal.jpg',
+    gallery: [
+      { label: 'Delhi', src: '/images/home/delhi-india-gate.jpg' },
+      { label: 'Agra', src: '/images/home/agra-taj-mahal.jpg' },
+      { label: 'Jaipur', src: '/images/home/jaipur-hawa-mahal.jpg' }
+    ]
+  },
+  {
+    id: 'rajasthan',
+    label: 'Rajasthan',
+    stateValue: 'Rajasthan',
+    eyebrow: 'ROYAL FORTS & LAKES',
+    citiesList: ['Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer'],
+    defaultCities: ['Jaipur', 'Udaipur', 'Jodhpur'],
+    days: 7,
+    nights: 6,
+    vehicle: 'Toyota Innova Crysta',
+    heroImage: '/images/home/rajasthan-amber-fort.jpg',
+    gallery: [
+      { label: 'Jaipur', src: '/images/home/jaipur-hawa-mahal.jpg' },
+      { label: 'Udaipur', src: '/images/home/udaipur-lake-palace.jpg' },
+      { label: 'Jaisalmer', src: '/images/home/jaisalmer-desert.jpg' }
+    ]
+  },
+  {
+    id: 'uttar-pradesh',
+    label: 'Uttar Pradesh',
+    stateValue: 'Uttar Pradesh',
+    eyebrow: 'TAJ & SACRED GHATS',
+    citiesList: ['Agra', 'Varanasi', 'Ayodhya', 'Mathura'],
+    defaultCities: ['Agra', 'Varanasi', 'Ayodhya'],
+    days: 5,
+    nights: 4,
+    vehicle: 'Maruti Suzuki Ertiga',
+    heroImage: '/images/home/varanasi-ghats.jpg',
+    gallery: [
+      { label: 'Varanasi', src: '/images/home/varanasi-ghats.jpg' },
+      { label: 'Ayodhya', src: '/images/cities/ayodhya-ram-mandir.jpg' },
+      { label: 'Agra', src: '/images/home/agra-taj-mahal.jpg' }
+    ]
+  },
+  {
+    id: 'delhi',
+    label: 'Delhi / NCR',
+    stateValue: 'Delhi / NCR',
+    eyebrow: 'CAPITAL HERITAGE',
+    citiesList: ['New Delhi', 'Old Delhi', 'South Delhi'],
+    defaultCities: ['New Delhi', 'Old Delhi', 'South Delhi'],
+    days: 3,
+    nights: 2,
+    vehicle: 'Maruti Suzuki Swift Dzire',
+    heroImage: '/images/home/delhi-india-gate.jpg',
+    gallery: [
+      { label: 'New Delhi', src: '/images/home/delhi-india-gate.jpg' },
+      { label: 'Old Delhi', src: '/images/cities/old-delhi-red-fort.jpg' },
+      { label: 'South Delhi', src: '/images/cities/south-delhi-qutub.jpg' }
+    ]
+  },
+  {
+    id: 'goa',
+    label: 'Goa',
+    stateValue: 'Goa',
+    eyebrow: 'COASTAL RETREAT',
+    citiesList: ['North Goa', 'South Goa', 'Old Goa Heritage'],
+    defaultCities: ['North Goa', 'South Goa'],
+    days: 4,
+    nights: 3,
+    vehicle: 'Maruti Suzuki Ertiga',
+    heroImage: '/images/home/goa-beach.jpg',
+    gallery: [
+      { label: 'South Goa', src: '/images/home/goa-beach.jpg' },
+      { label: 'Aguada', src: '/images/cities/north-goa-aguada.jpg' },
+      { label: 'Backwaters', src: '/images/home/kerala-backwaters.jpg' }
+    ]
+  },
+  {
+    id: 'kerala',
+    label: 'Kerala',
+    stateValue: 'Kerala',
+    eyebrow: 'TEA HILLS & BACKWATERS',
+    citiesList: ['Munnar', 'Alleppey', 'Kochi'],
+    defaultCities: ['Munnar', 'Alleppey'],
+    days: 5,
+    nights: 4,
+    vehicle: 'Toyota Innova Crysta',
+    heroImage: '/images/home/kerala-backwaters.jpg',
+    gallery: [
+      { label: 'Alleppey', src: '/images/home/kerala-backwaters.jpg' },
+      { label: 'Munnar', src: '/images/cities/munnar-tea-gardens.jpg' },
+      { label: 'Coastline', src: '/images/home/goa-beach.jpg' }
+    ]
+  }
+];
+
+const DURATION_OPTIONS = [
+  { label: '3 Days / 2N', days: 3, nights: 2 },
+  { label: '5 Days / 4N', days: 5, nights: 4 },
+  { label: '7 Days / 6N', days: 7, nights: 6 },
+  { label: '10 Days / 9N', days: 10, nights: 9 }
+];
+
+const STAY_OPTIONS = [
+  { label: 'Standard Stay', value: 'Standard Stay' },
+  { label: 'Premium Hotel', value: 'Premium hotel' },
+  { label: 'Luxury Hotel', value: 'Luxury hotel' },
+  { label: 'Car-Only (No Hotel)', value: 'No hotel required' }
+];
+
+export default function CustomTripPopup() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { formatPrice } = useCurrency();
+  const dialogRef = useRef(null);
+  const pathnameRef = useRef(pathname);
+  const handledVisitRef = useRef(false);
+  pathnameRef.current = pathname;
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState('golden-triangle');
+  const [selectedCities, setSelectedCities] = useState(POPUP_TRIPS[0].defaultCities);
+  const [previewSrc, setPreviewSrc] = useState('');
+  const [days, setDays] = useState(POPUP_TRIPS[0].days);
+  const [nights, setNights] = useState(POPUP_TRIPS[0].nights);
+  const [accommodation, setAccommodation] = useState('Standard Stay');
+
+  const activeTrip = POPUP_TRIPS.find((item) => item.id === selectedId) || POPUP_TRIPS[0];
+
+  useEffect(() => {
+    if (handledVisitRef.current || pathname.startsWith('/custom-trip')) return undefined;
+
+    let timerId = null;
+    let loadCapId = null;
+    let started = false;
+    const mountedAt = Date.now();
+
+    const startCountdown = () => {
+      if (started || handledVisitRef.current) return;
+      started = true;
+      if (loadCapId) window.clearTimeout(loadCapId);
+      const elapsed = Date.now() - mountedAt;
+      // Show consistently ~5s after full load (never drifting past ~5s from mount on cold/slow loads)
+      const remainingDelay = elapsed > 350 ? Math.max(3600, 5000 - elapsed) : 5000;
+      timerId = window.setTimeout(() => {
+        if (!handledVisitRef.current && !pathnameRef.current.startsWith('/custom-trip')) {
+          handledVisitRef.current = true;
+          setIsOpen(true);
+        }
+      }, remainingDelay);
+    };
+
+    if (document.readyState === 'complete') {
+      startCountdown();
+    } else {
+      window.addEventListener('load', startCountdown, { once: true });
+      loadCapId = window.setTimeout(startCountdown, 800);
+    }
+
+    return () => {
+      window.removeEventListener('load', startCountdown);
+      if (loadCapId) window.clearTimeout(loadCapId);
+      if (timerId) window.clearTimeout(timerId);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return undefined;
+
+    const handleNativeClose = () => {
+      dialog.returnValue = '';
+      handledVisitRef.current = true;
+      setIsOpen(false);
+    };
+
+    dialog.addEventListener('close', handleNativeClose);
+
+    // Fallback for browsers without native <dialog closedby="any"> support (e.g., Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOutside = (e) => {
+        const rect = dialog.getBoundingClientRect();
+        return (
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom
+        );
+      };
+      const onPointerDown = (e) => {
+        if (dialog.open && e.target === dialog) {
+          pressedOutside = isOutside(e);
+        } else {
+          pressedOutside = false;
+        }
+      };
+      const onPointerUp = (e) => {
+        if (dialog.open && pressedOutside && e.target === dialog && isOutside(e)) {
+          dialog.close();
+        }
+        pressedOutside = false;
+      };
+      dialog.addEventListener('pointerdown', onPointerDown);
+      dialog.addEventListener('pointerup', onPointerUp);
+      return () => {
+        dialog.removeEventListener('close', handleNativeClose);
+        dialog.removeEventListener('pointerdown', onPointerDown);
+        dialog.removeEventListener('pointerup', onPointerUp);
+      };
+    }
+
+    return () => {
+      dialog.removeEventListener('close', handleNativeClose);
+    };
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen && !pathname.startsWith('/custom-trip')) {
+      if (!dialog.open) {
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      }
+    } else if (dialog.open) {
+      if (typeof dialog.close === 'function') {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+    }
+  }, [isOpen, pathname]);
+
+  const handleDismiss = () => {
+    handledVisitRef.current = true;
+    setIsOpen(false);
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      if (typeof dialog.close === 'function') {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+    }
+  };
+
+  const handlePickRegion = (trip) => {
+    setSelectedId(trip.id);
+    setSelectedCities(trip.defaultCities);
+    setDays(trip.days);
+    setNights(trip.nights);
+    setPreviewSrc('');
+  };
+
+  const toggleCity = (cityName) => {
+    setSelectedCities((prev) => {
+      if (prev.includes(cityName)) {
+        return prev.length > 1 ? prev.filter((c) => c !== cityName) : prev;
+      }
+      return [...prev, cityName];
+    });
+  };
+
+  const estimateINR =
+    (Number(days) || 1) * 3800 +
+    (accommodation === 'No hotel required' ? 0 : (Number(nights) || 0) * 2800);
+
+  const handleConvert = () => {
+    handleDismiss();
+    const targetUrl = buildCustomTripUrl({
+      state: activeTrip.stateValue,
+      cities: selectedCities.join(', '),
+      days,
+      nights,
+      accommodation,
+      vehicle: activeTrip.vehicle,
+      preferences: `Converted from Custom Trip planner popup (${activeTrip.label}: ${selectedCities.join(' -> ')}, ${days}D/${nights}N, ${accommodation}).`
+    });
+    navigate(targetUrl);
+  };
+
+  const displayImage = previewSrc || activeTrip.heroImage;
+
+  return (
+    <dialog
+      ref={dialogRef}
+      id="custom-trip-popup"
+      className="ctp-dialog"
+      closedby="any"
+      aria-labelledby="ctp-heading"
+    >
+      <button
+        type="button"
+        className="ctp-close"
+        aria-label="Close custom trip planner popup"
+        onClick={handleDismiss}
+      >
+        <X size={16} />
+      </button>
+
+      <div className="ctp-media-col">
+        <img
+          src={displayImage}
+          alt={`${activeTrip.label} custom tour view`}
+          className="ctp-hero-img"
+        />
+        <div className="ctp-media-overlay">
+          <div className="ctp-media-copy">
+            <span className="ctp-eyebrow">
+              <Sparkles size={11} /> {activeTrip.eyebrow}
+            </span>
+            <h3>{activeTrip.label}</h3>
+            <div className="ctp-selected-route">
+              <MapPin size={12} />
+              <span>{selectedCities.join(' → ')}</span>
+            </div>
+          </div>
+
+          <div className="ctp-thumb-strip" aria-label="Preview highlights">
+            {activeTrip.gallery.map((pic) => (
+              <button
+                key={`${activeTrip.id}-${pic.label}`}
+                type="button"
+                className={`ctp-thumb-btn ${(displayImage === pic.src) ? 'is-active' : ''}`}
+                onClick={() => setPreviewSrc(pic.src)}
+                aria-label={`Preview ${pic.label}`}
+              >
+                <img src={pic.src} alt={pic.label} />
+                <span>{pic.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="ctp-form-col">
+        <div className="ctp-head">
+          <span className="section-kicker">— &nbsp; CUSTOM INDIA PLANNER</span>
+          <h1 id="ctp-heading">Plan &amp; Convert to Custom Trip</h1>
+        </div>
+
+        <div className="ctp-section">
+          <label className="ctp-label">1. Choose Destination</label>
+          <div className="ctp-region-grid">
+            {POPUP_TRIPS.map((trip, index) => {
+              const isSelected = trip.id === activeTrip.id;
+              return (
+                <button
+                  key={trip.id}
+                  type="button"
+                  autoFocus={index === 0}
+                  className={`ctp-region-chip ${isSelected ? 'is-active' : ''}`}
+                  aria-pressed={isSelected}
+                  onClick={() => handlePickRegion(trip)}
+                >
+                  <img src={trip.heroImage} alt="" aria-hidden="true" />
+                  <span>{trip.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="ctp-section">
+          <label className="ctp-label">2. Pick Cities</label>
+          <div className="ctp-city-pills">
+            {activeTrip.citiesList.map((city) => {
+              const active = selectedCities.includes(city);
+              return (
+                <button
+                  key={city}
+                  type="button"
+                  className={`ctp-city-pill ${active ? 'is-active' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => toggleCity(city)}
+                >
+                  {active && <Check size={11} />} {city}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="ctp-options-row">
+          <div className="ctp-field">
+            <label className="ctp-label" htmlFor="ctp-duration-select">
+              <CalendarDays size={12} /> Duration
+            </label>
+            <select
+              id="ctp-duration-select"
+              className="select"
+              value={`${days}-${nights}`}
+              onChange={(e) => {
+                const [d, n] = e.target.value.split('-').map(Number);
+                setDays(d);
+                setNights(n);
+              }}
+            >
+              {DURATION_OPTIONS.map((opt) => (
+                <option key={opt.label} value={`${opt.days}-${opt.nights}`}>
+                  {opt.label}
+                </option>
+              ))}
+              {!DURATION_OPTIONS.some((o) => o.days === days && o.nights === nights) && (
+                <option value={`${days}-${nights}`}>
+                  {days} Days / {nights} Nights
+                </option>
+              )}
+            </select>
+          </div>
+
+          <div className="ctp-field">
+            <label className="ctp-label" htmlFor="ctp-stay-select">
+              <Hotel size={12} /> Hotel Stay
+            </label>
+            <select
+              id="ctp-stay-select"
+              className="select"
+              value={accommodation}
+              onChange={(e) => setAccommodation(e.target.value)}
+            >
+              {STAY_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="ctp-footer-bar">
+          <div className="ctp-price-box">
+            <small>Indicative ({days}D/{nights}N)</small>
+            <strong>{formatPrice(estimateINR)}</strong>
+          </div>
+          <button type="button" className="btn btn-primary ctp-convert-btn" onClick={handleConvert}>
+            Convert to Custom Trip <ArrowRight size={14} />
+          </button>
+        </div>
+      </div>
+    </dialog>
+  );
+}

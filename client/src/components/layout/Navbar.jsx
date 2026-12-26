@@ -11,7 +11,7 @@ import { buildNavItems } from './navData';
 export default function Navbar() {
   const { pathname, search } = useLocation();
   const { formatPrice } = useCurrency();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const { setActiveState } = useTheme();
   const [drawer, setDrawer] = useState('');
   const [openMenu, setOpenMenu] = useState('');
@@ -30,7 +30,7 @@ export default function Navbar() {
   });
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  const navItems = useMemo(() => buildNavItems(formatPrice, t), [formatPrice, t]);
+  const navItems = useMemo(() => buildNavItems(formatPrice, t), [formatPrice, language, t]);
 
   useEffect(() => {
     const updateSavedTrips = (event) => {
@@ -190,21 +190,13 @@ export default function Navbar() {
                                     className="nav-dropdown-link"
                                     onClick={() => handleNavLinkClick(subItem)}
                                   >
-                                    {subItem.image ? (
+                                    {subItem.image && (
                                       <img
                                         src={subItem.image}
                                         alt=""
                                         className="nav-dropdown-thumb"
                                         aria-hidden="true"
                                       />
-                                    ) : (
-                                      subItem.swatch && (
-                                        <span
-                                          className="nav-dropdown-swatch"
-                                          style={{ backgroundColor: subItem.swatch }}
-                                          aria-hidden="true"
-                                        />
-                                      )
                                     )}
                                     <span className="nav-dropdown-copy">
                                       <strong>{subItem.label}</strong>
