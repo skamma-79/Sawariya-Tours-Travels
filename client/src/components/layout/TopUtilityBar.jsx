@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Phone, MessageCircle, Globe, Coins, Mail, Headphones, CarFront } from 'lucide-react';
+import { Phone, Globe, Coins, Mail, Headphones, CarFront } from 'lucide-react';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import UtilityDropdown from './UtilityDropdown';
 
 const currencyMeta = {
@@ -46,21 +45,21 @@ export default function TopUtilityBar() {
         <div className="utility-options">
           <UtilityDropdown label={t('utility.chooseCurrency')} value={currency} options={currencyOptions} onChange={setCurrency} Icon={Coins} />
           <UtilityDropdown label={t('utility.chooseLanguage')} value={language} options={languageOptions} onChange={setLanguage} Icon={Globe} />
-          <a
-            href={buildWhatsAppUrl({ page: window.location.pathname, currency, language })}
-            target="_blank"
-            rel="noreferrer"
-            className="utility-whatsapp"
-            aria-label={t('utility.whatsapp')}
-          >
-            <MessageCircle size={13} aria-hidden="true" /><span>{t('utility.whatsapp')}</span>
-          </a>
-          <Link to="/fleet#car-rental-builder" className="utility-book-car">
-            <CarFront size={13} aria-hidden="true" /><span>{t('fleetSection.bookCar')}</span>
-          </Link>
           <span className={`rate-indicator rate-${rateStatus}`} title={rateStatus === 'live' ? 'Exchange rates refreshed from the live rate service' : 'Live exchange rates are unavailable; indicative rates are shown'}>
             {rateStatus === 'live' ? t('utility.liveRates') : rateStatus === 'loading' ? t('utility.ratesLoading') : t('utility.indicativeRates')}
           </span>
+          <span
+            className="utility-live-price"
+            role="status"
+            aria-live="polite"
+            title="Live pricing automatically reflects active currency and tariffs"
+          >
+            <span className="live-price-dot" aria-hidden="true" />
+            <span>{t('utility.livePrice', 'Live Price')}</span>
+          </span>
+          <Link to="/fleet#car-rental-builder" className="utility-book-car">
+            <CarFront size={13} aria-hidden="true" /><span>{t('fleetSection.bookCar')}</span>
+          </Link>
         </div>
       </div>
     </div>

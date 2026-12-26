@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, CarFront, Clock, Hotel, MapPin, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, CarFront, Clock, Hotel, MapPin, Sparkles } from 'lucide-react';
+import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { useTheme } from '../context/ThemeContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -100,7 +101,7 @@ export default function CityDetails() {
               <CarFront size={16} /> Book {city.name} Taxi
             </Link>
             <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
-              <MessageCircle size={16} /> WhatsApp Quote
+              <WhatsAppIcon size={17} /> WhatsApp Quote
             </a>
           </div>
         </div>

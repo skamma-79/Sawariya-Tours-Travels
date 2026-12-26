@@ -21,7 +21,8 @@
     "chooseLanguage": "言語を選択",
     "liveRates": "最新レート",
     "ratesLoading": "読込中...",
-    "indicativeRates": "参考レート"
+    "indicativeRates": "参考レート",
+    "livePrice": "リアルタイム料金"
   },
   "nav": {
     "home": "ホーム",
@@ -417,5 +418,10 @@
     "notFoundTitle": "ページが見つかりません",
     "notFoundDesc": "お探しのページは移動または削除された可能性があります。",
     "backHome": "ホームに戻る"
+  },
+  "mobileBar": {
+    "tours": "ツアー",
+    "bookRide": "配車予約",
+    "sendInquiry": "お問い合わせ"
   }
 }

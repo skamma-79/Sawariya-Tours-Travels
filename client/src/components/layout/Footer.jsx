@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { Phone, MessageCircle, ArrowUp, ArrowUpRight, Github } from 'lucide-react';
+import { Phone, ArrowUp, ArrowUpRight, Github } from 'lucide-react';
+import WhatsAppIcon from './WhatsAppIcon';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { FOUNDER_PROFILE } from '../../data/brand';
@@ -86,6 +87,10 @@ export default function Footer() {
         </div>
       </footer>
 
+      <a href="tel:7374817474" className="float-call" aria-label="Call Sawariya Tour and Travels">
+        <Phone size={19} />
+      </a>
+
       <div className="floating-cta-stack" aria-label="Quick contact actions">
         <button
           type="button"
@@ -96,9 +101,6 @@ export default function Footer() {
         >
           <ArrowUp size={18} />
         </button>
-        <a href="tel:7374817474" className="float-call" aria-label="Call Sawariya Tour and Travels">
-          <Phone size={19} />
-        </a>
         <a
           href={buildWhatsAppUrl({ page: window.location.pathname, currency, language })}
           target="_blank"
@@ -106,7 +108,7 @@ export default function Footer() {
           className="float-wa"
           aria-label="Chat on WhatsApp"
         >
-          <MessageCircle size={20} />
+          <WhatsAppIcon size={22} />
         </a>
       </div>
     </>

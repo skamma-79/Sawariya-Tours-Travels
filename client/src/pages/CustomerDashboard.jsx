@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Heart, MessageCircle, Phone, Search } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Heart, Phone, Search } from 'lucide-react';
+import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { PACKAGES } from '../data/catalog';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -94,7 +95,7 @@ export default function CustomerDashboard() {
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     <a href={statusResult.whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
-                      <MessageCircle size={15} /> Check on WhatsApp
+                      <WhatsAppIcon size={16} /> Check on WhatsApp
                     </a>
                     <a href="tel:7374817474" className="btn btn-outline">
                       <Phone size={15} /> Call +91 7374817474

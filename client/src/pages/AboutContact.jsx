@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Award, Briefcase, Calendar, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Award, Briefcase, Calendar, Mail, MapPin, Phone } from 'lucide-react';
+import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { FOUNDER_PROFILE } from '../data/brand';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -91,7 +92,7 @@ export default function AboutContact() {
 
               <div style={{ marginTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                 <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
-                  <MessageCircle size={15} /> Chat on WhatsApp
+                  <WhatsAppIcon size={16} /> Chat on WhatsApp
                 </a>
                 <a href={`mailto:${FOUNDER_PROFILE.email}`} className="btn btn-outline">
                   <Mail size={15} /> Email {FOUNDER_PROFILE.name}
@@ -100,7 +101,7 @@ export default function AboutContact() {
             </article>
           </div>
 
-          <form className="card about-inquiry-card" onSubmit={handleSubmit}>
+          <form id="send-inquiry" className="card about-inquiry-card" onSubmit={handleSubmit}>
             <div className="card-body">
               <span className="section-kicker">— &nbsp; DIRECT CONTACT</span>
               <h2>Send an Inquiry</h2>

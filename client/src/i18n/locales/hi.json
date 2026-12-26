@@ -21,7 +21,8 @@
     "chooseLanguage": "भाषा चुनें",
     "liveRates": "लाइव दरें",
     "ratesLoading": "दरें लोड हो रही हैं",
-    "indicativeRates": "अनुमानित दरें"
+    "indicativeRates": "अनुमानित दरें",
+    "livePrice": "लाइव प्राइस"
   },
   "nav": {
     "home": "होम",
@@ -417,5 +418,10 @@
     "notFoundTitle": "यह पृष्ठ उपलब्ध नहीं है",
     "notFoundDesc": "आपने जो लिंक खोला है वह बदल गया है या मौजूद नहीं है। नीचे हमारे भारत गंतव्य, टूर पैकेज या कार रेंटल देखें।",
     "backHome": "होम पर लौटें"
+  },
+  "mobileBar": {
+    "tours": "पैकेज",
+    "bookRide": "राइड बुक करें",
+    "sendInquiry": "पूछताछ करें"
   }
 }

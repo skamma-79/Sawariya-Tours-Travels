@@ -21,7 +21,8 @@
     "chooseLanguage": "Choisir la langue",
     "liveRates": "Taux en direct",
     "ratesLoading": "Chargement...",
-    "indicativeRates": "Taux indicatifs"
+    "indicativeRates": "Taux indicatifs",
+    "livePrice": "Prix en direct"
   },
   "nav": {
     "home": "Accueil",
@@ -417,5 +418,10 @@
     "notFoundTitle": "Page introuvable",
     "notFoundDesc": "L’adresse demandée n’existe pas ou a été déplacée.",
     "backHome": "Retour à l’accueil"
+  },
+  "mobileBar": {
+    "tours": "Circuits",
+    "bookRide": "Réserver",
+    "sendInquiry": "Demande"
   }
 }

@@ -21,7 +21,8 @@
     "chooseLanguage": "اختر اللغة",
     "liveRates": "أسعار مباشرة",
     "ratesLoading": "جار التحميل...",
-    "indicativeRates": "أسعار تقريبية"
+    "indicativeRates": "أسعار تقريبية",
+    "livePrice": "سعر مباشر"
   },
   "nav": {
     "home": "الرئيسية",
@@ -417,5 +418,10 @@
     "notFoundTitle": "تعذر العثور على الصفحة",
     "notFoundDesc": "قد يكون الرابط قد نُقل أو غير موجود.",
     "backHome": "العودة للرئيسية"
+  },
+  "mobileBar": {
+    "tours": "الجولات",
+    "bookRide": "احجز سيارة",
+    "sendInquiry": "إرسال طلب"
   }
 }

@@ -8,7 +8,7 @@ import {
 import { useTheme } from '../context/ThemeContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
-import { PACKAGES, CIRCUITS, FLEET_IMAGES, INITIAL_FLEET, OUTSTATION_ROUTES, MOODS, FAQS } from '../data/catalog';
+import { PACKAGES, CIRCUITS, FLEET_IMAGES, INITIAL_FLEET, OUTSTATION_ROUTES, MOODS, FAQS, calculateRouteFareINR } from '../data/catalog';
 import { FOUNDER_PROFILE } from '../data/brand';
 import { GUEST_REVIEWS } from '../data/reviews';
 import { findRideCity } from '../data/rideDestinations';
@@ -182,6 +182,8 @@ const cityCards = [
   { name: 'Jaisalmer', subtitle: 'Golden desert city', to: '/explore/rajasthan/jaisalmer', image: homeImages.jaisalmer },
   { name: 'Jodhpur', subtitle: 'The Blue City', to: '/explore/rajasthan/jodhpur', image: homeImages.jodhpur }
 ];
+const cityCardsRowTop = cityCards.slice(0, 4);
+const cityCardsRowBottom = [...cityCards.slice(4), cityCards[0]];
 const packageTabs = ['All', 'Golden Triangle', 'Rajasthan', 'Delhi & UP', 'Same-Day Tours', 'Multi-Day Heritage', 'Pan-India'];
 const regionHeroTitles = {
   rajasthan: 'RAJASTHAN — ROYAL HERITAGE',
@@ -197,55 +199,74 @@ const heroSlides = {
   'all-india': [
     { image: homeImages.tajMahal, caption: 'Taj Mahal — Agra, Uttar Pradesh' },
     { image: homeImages.hawaMahal, caption: 'Hawa Mahal — Jaipur, Rajasthan' },
+    { image: homeImages.goa, caption: 'Palolem Beach — Goa Coast' },
+    { image: homeImages.kerala, caption: 'Alleppey Backwaters — Kerala' },
+    { image: homeImages.kashmir, caption: 'Dal Lake — Srinagar, Kashmir' },
+    { image: homeImages.himachal, caption: 'Manali Valley — Himachal Pradesh' },
     { image: homeImages.amberFort, caption: 'Amber Fort — Royal Rajasthan' },
     { image: homeImages.indiaGate, caption: 'India Gate — New Delhi' },
     { image: homeImages.varanasi, caption: 'The Ganges Ghats — Varanasi, Uttar Pradesh' },
     { image: homeImages.udaipur, caption: 'Lake Pichola & Palace — Udaipur, Rajasthan' },
-    { image: homeImages.goa, caption: 'Palolem Beach — Goa Coast' },
-    { image: homeImages.kerala, caption: 'Alleppey Backwaters — Kerala' },
-    { image: homeImages.kashmir, caption: 'Dal Lake — Srinagar, Kashmir' },
-    { image: homeImages.himachal, caption: 'Manali Valley — Himachal Pradesh' }
+    { image: homeImages.munnar, caption: 'Munnar Tea Estates — Kerala' },
+    { image: homeImages.northGoa, caption: 'Fort Aguada — North Goa' }
   ],
   rajasthan: [
     { image: homeImages.amberFort, caption: 'Amber Fort — Jaipur, Rajasthan' },
     { image: homeImages.udaipur, caption: 'Lake Pichola & Palace — Udaipur' },
     { image: homeImages.jodhpur, caption: 'Mehrangarh Fort — Jodhpur' },
     { image: homeImages.jaisalmer, caption: 'The Thar Dunes — Jaisalmer' },
+    { image: homeImages.bikanerFort, caption: 'Junagarh Fort — Bikaner, Rajasthan' },
+    { image: homeImages.cityPalaceUdaipur, caption: 'City Palace — Udaipur' },
     { image: homeImages.ranthambore, caption: 'Ranthambore Heritage & Safari — Rajasthan' }
   ],
   jaipur: [
     { image: homeImages.hawaMahal, caption: 'Hawa Mahal — Jaipur' },
     { image: homeImages.amberFort, caption: 'Amber Fort — Jaipur' },
-    { image: homeImages.pushkar, caption: 'Pushkar Lake — Heritage Getaway' }
+    { image: homeImages.jalMahal, caption: 'Jal Mahal — Jaipur' },
+    { image: homeImages.pushkar, caption: 'Pushkar Lake — Heritage Getaway' },
+    { image: homeImages.ajmer, caption: 'Ana Sagar Lake — Ajmer & Jaipur Route' }
   ],
   delhi: [
     { image: homeImages.indiaGate, caption: 'India Gate — New Delhi' },
     { image: homeImages.oldDelhi, caption: 'Red Fort — Old Delhi' },
-    { image: homeImages.southDelhi, caption: 'Qutub Minar — South Delhi' }
+    { image: homeImages.southDelhi, caption: 'Qutub Minar — South Delhi' },
+    { image: homeImages.tajMahal, caption: 'Golden Triangle Express — Delhi to Agra' },
+    { image: homeImages.agraFort, caption: 'Mughal Heritage Trail — NCR Corridor' }
   ],
   'uttar-pradesh': [
     { image: homeImages.tajMahal, caption: 'Taj Mahal — Agra' },
     { image: homeImages.varanasi, caption: 'The Ganges Ghats — Varanasi' },
     { image: homeImages.ayodhya, caption: 'Ram Janmabhoomi — Ayodhya' },
-    { image: homeImages.mathura, caption: 'Prem Mandir — Vrindavan' }
+    { image: homeImages.mathura, caption: 'Prem Mandir — Vrindavan' },
+    { image: homeImages.agraFort, caption: 'Agra Fort — Royal Heritage' },
+    { image: homeImages.fatehpurSikri, caption: 'Fatehpur Sikri — Buland Darwaza' },
+    { image: homeImages.prayagrajSangam, caption: 'Triveni Sangam — Prayagraj' }
   ],
   goa: [
     { image: homeImages.goa, caption: 'Palolem Beach — South Goa' },
     { image: homeImages.northGoa, caption: 'Fort Aguada — North Goa' },
-    { image: homeImages.kerala, caption: 'Lush Palm Coastline' }
+    { image: homeImages.oldGoaHeritage, caption: 'Old Goa Heritage Churches' },
+    { image: homeImages.kerala, caption: 'Arabian Sea Coastal Trail' },
+    { image: homeImages.fortKochi, caption: 'Konkan & Malabar Shoreline' }
   ],
   kerala: [
     { image: homeImages.kerala, caption: 'Alleppey Backwaters — Kerala' },
     { image: homeImages.munnar, caption: 'Munnar Tea Estates — Kerala' },
-    { image: homeImages.goa, caption: 'Tropical Coastal Retreat' }
+    { image: homeImages.fortKochi, caption: 'Fort Kochi — Heritage & Coast' },
+    { image: homeImages.goa, caption: 'Tropical Coastal Retreat' },
+    { image: homeImages.udaipur, caption: 'Serene Waterfront Pavilions' }
   ],
   kashmir: [
     { image: homeImages.kashmir, caption: 'Dal Lake — Srinagar, Kashmir' },
     { image: homeImages.gulmarg, caption: 'Snow Meadows — Gulmarg' },
-    { image: homeImages.himachal, caption: 'Himalayan Pine Valleys' }
+    { image: homeImages.kashmirMughalGarden, caption: 'Shalimar & Nishat Mughal Gardens — Srinagar' },
+    { image: homeImages.himachal, caption: 'Himalayan Pine Valleys' },
+    { image: homeImages.solangValley, caption: 'High-Altitude Alpine Meadows' }
   ],
   'himachal-pradesh': [
     { image: homeImages.himachal, caption: 'Manali Valley — Himachal Pradesh' },
+    { image: homeImages.shimlaRidge, caption: 'The Ridge — Shimla, Himachal Pradesh' },
+    { image: homeImages.solangValley, caption: 'Solang Valley — Manali' },
     { image: homeImages.gulmarg, caption: 'Snow Peaks & Mountain Passes' },
     { image: homeImages.kashmir, caption: 'Serene Alpine Waters' }
   ]
@@ -307,6 +328,10 @@ export default function Home() {
   const bookingSteps = t('booking.steps', { returnObjects: true });
   const trustItems = t('booking.trust', { returnObjects: true });
   const faqItems = t('faq.items', { returnObjects: true });
+
+  useEffect(() => {
+    setActiveState('all-india');
+  }, [setActiveState]);
 
   useEffect(() => {
     updatePageMeta({
@@ -423,16 +448,6 @@ export default function Home() {
               <div className="hero-arrows"><button onClick={() => changeSlide(-1)} aria-label="Previous slide"><ChevronLeft size={18} /></button><button onClick={() => changeSlide(1)} aria-label="Next slide"><ChevronRight size={18} /></button></div>
             </div>
           </div>
-          <div className="hero-floating-cards" aria-label="Popular travel services">
-            <article className="hero-floating-card">
-              <span className="hero-card-icon"><MapPin size={20} /></span>
-              <div><h2>{t('hero.cardToursTitle')}</h2><div className="hero-card-actions"><Link className="hero-card-primary" to="/packages">{t('hero.exploreTours')} <ArrowRight size={14} /></Link><Link className="hero-card-outline" to="/custom-trip">{t('hero.buildCustomTrip')}</Link></div></div>
-            </article>
-            <article className="hero-floating-card">
-              <span className="hero-card-icon"><CarFront size={20} /></span>
-              <div><h2>{t('hero.cardRideTitle')}</h2><div className="hero-card-actions"><Link className="hero-card-primary" to="/fleet#car-rental-builder">{t('hero.bookCar')} <ArrowRight size={14} /></Link><Link className="hero-card-outline" to="/book-a-ride">{t('hero.getFareQuote')}</Link></div></div>
-            </article>
-          </div>
         </div>
       </section>
 
@@ -460,9 +475,12 @@ export default function Home() {
 
       <section className="section section-alt">
         <div className="container"><SectionTitle kicker={t('routesSection.kicker')} title={t('routesSection.title')} action={<div className="segmented-control" aria-label="Choose trip type"><button type="button" aria-pressed={tripType === 'One-way'} className={tripType === 'One-way' ? 'selected' : ''} onClick={() => setTripType('One-way')}>{t('routesSection.oneWay')}</button><button type="button" aria-pressed={tripType === 'Round trip'} className={tripType === 'Round trip' ? 'selected' : ''} onClick={() => setTripType('Round trip')}>{t('routesSection.roundTrip')}</button></div>} />
-          <div className="route-grid">{OUTSTATION_ROUTES.map((route, index) => {
-            const fares = [3660,3096,3180,5040,4320,7020,10140,2460,4320,2460];
-            const fare = fares[index] || route.fareINR;
+          <div className="route-grid">{OUTSTATION_ROUTES.map((route) => {
+            const displayFareINR = calculateRouteFareINR({
+              distanceKm: route.distanceKm,
+              ratePerKmINR: 12,
+              isRoundTrip: tripType === 'Round trip'
+            });
             const [pickupCity = '', destinationCity = ''] = route.route.split('→').map((part) => part.trim());
             const destMatch = findRideCity(destinationCity);
             const routeParams = new URLSearchParams();
@@ -470,11 +488,12 @@ export default function Home() {
             if (destMatch?.name || destinationCity) routeParams.set('tripCategory', destMatch?.name || destinationCity);
             if (pickupCity) routeParams.set('pickup', pickupCity);
             if (destinationCity) routeParams.set('destination', destinationCity);
+            if (tripType === 'Round trip') routeParams.set('tripType', 'Round trip');
             return <article className="route-card reveal" key={route.route}>
               <div className="route-card-top"><span className="route-card-icon"><MapPin size={17} /></span><span className="route-card-type">{t('routesSection.badge')}</span></div>
               <h3>{route.route}</h3>
               <div className="route-card-meta"><span><CarFront size={14} /> {t('units.distanceKm', { km: route.distanceKm })}</span><span><span className="route-clock" aria-hidden="true">◷</span> {t('units.approxHrs', { hours: route.durationHours })}</span></div>
-              <div className="route-card-bottom"><div><small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : t('routesSection.oneWayFareFrom')}</small><strong>{formatPrice(Math.round(fare * (tripType === 'Round trip' ? 1.8 : 1)))}</strong></div><Link to={`/book-a-ride?${routeParams.toString()}`} className="route-card-quote">{t('routesSection.getQuote')} <ArrowRight size={14} /></Link></div>
+              <div className="route-card-bottom"><div><small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : t('routesSection.oneWayFareFrom')}</small><strong>{formatPrice(displayFareINR)}</strong></div><Link to={`/book-a-ride?${routeParams.toString()}`} className="route-card-quote">{t('routesSection.getQuote')} <ArrowRight size={14} /></Link></div>
             </article>;
           })}</div><p className="tariff-footnote">{t('routesSection.footnote')}</p>
         </div>
@@ -568,7 +587,52 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section city-section"><div className="container"><SectionTitle kicker={t('citiesSection.kicker')} title={t('citiesSection.title')} action={<Link to="/explore" className="text-link">{t('citiesSection.action')} <ArrowRight size={15} /></Link>} /></div><div className="city-marquee"><div className="city-track">{[...cityCards, ...cityCards].map((city, index) => <Link key={`${city.name}-${index}`} to={city.to} className="city-tile" style={{ backgroundImage: `linear-gradient(0deg, rgba(8,15,25,.75), transparent 78%), url("${city.image}")` }}><span className="city-tile-label"><strong>{city.name}</strong><small>{city.subtitle}</small></span><span className="city-arrow"><ArrowRight size={18} /></span></Link>)}</div></div></section>
+      <section className="section city-section">
+        <div className="container">
+          <SectionTitle
+            kicker={t('citiesSection.kicker')}
+            title={t('citiesSection.title')}
+            action={<Link to="/explore" className="text-link">{t('citiesSection.action')} <ArrowRight size={15} /></Link>}
+          />
+        </div>
+        {(() => {
+          const renderCityTile = (city, keyPrefix, index, arrowSize = 18) => (
+            <Link
+              key={`${keyPrefix}-${city.name}-${index}`}
+              to={city.to}
+              className="city-tile"
+              style={{ backgroundImage: `linear-gradient(0deg, rgba(8,15,25,.8) 0%, rgba(8,15,25,.24) 55%, transparent 85%), url("${city.image}")` }}
+            >
+              <span className="city-tile-label">
+                <strong>{city.name}</strong>
+                <small>{city.subtitle}</small>
+              </span>
+              <span className="city-arrow"><ArrowRight size={arrowSize} /></span>
+            </Link>
+          );
+          return (
+            <>
+              <div className="city-marquee city-marquee-desktop">
+                <div className="city-track">
+                  {[...cityCards, ...cityCards].map((city, idx) => renderCityTile(city, 'desk', idx, 18))}
+                </div>
+              </div>
+              <div className="city-marquee-mobile">
+                <div className="city-marquee">
+                  <div className="city-track city-track-row1">
+                    {[...cityCardsRowTop, ...cityCardsRowTop].map((city, idx) => renderCityTile(city, 'top', idx, 14))}
+                  </div>
+                </div>
+                <div className="city-marquee">
+                  <div className="city-track city-track-row2">
+                    {[...cityCardsRowBottom, ...cityCardsRowBottom].map((city, idx) => renderCityTile(city, 'bot', idx, 14))}
+                  </div>
+                </div>
+              </div>
+            </>
+          );
+        })()}
+      </section>
 
       <section className="section section-alt mood-section"><div className="container"><SectionTitle kicker={t('moodsSection.kicker')} title={t('moodsSection.title')} action={<Link to="/travel-by-mood" className="text-link">{t('moodsSection.action')} <ArrowRight size={15} /></Link>} /></div><div className="mood-marquee"><div className="mood-track">{[...MOODS, ...MOODS].map((mood, index) => <Link key={`${mood}-${index}`} to={`/travel-by-mood?mood=${encodeURIComponent(mood)}`} className="mood-card"><img src={moodImages[mood] || homeImages.udaipur} alt={`${mood} in India`} loading="lazy" /><span>{t(`moodsSection.items.${mood}`, mood)}<ArrowRight size={14} /></span></Link>)}</div></div></section>
 

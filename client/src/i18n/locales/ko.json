@@ -21,7 +21,8 @@
     "chooseLanguage": "언어 선택",
     "liveRates": "실시간 환율",
     "ratesLoading": "로딩 중...",
-    "indicativeRates": "참고 환율"
+    "indicativeRates": "참고 환율",
+    "livePrice": "실시간 요금"
   },
   "nav": {
     "home": "홈",
@@ -417,5 +418,10 @@
     "notFoundTitle": "페이지를 찾을 수 없습니다",
     "notFoundDesc": "요청하신 주소가 이동되었거나 존재하지 않습니다.",
     "backHome": "홈으로 돌아가기"
+  },
+  "mobileBar": {
+    "tours": "투어",
+    "bookRide": "차량 예약",
+    "sendInquiry": "문의하기"
   }
 }

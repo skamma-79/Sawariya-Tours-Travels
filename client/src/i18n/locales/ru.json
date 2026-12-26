@@ -21,7 +21,8 @@
     "chooseLanguage": "Выбрать язык",
     "liveRates": "Курсы live",
     "ratesLoading": "Загрузка...",
-    "indicativeRates": "Ориентир. курсы"
+    "indicativeRates": "Ориентир. курсы",
+    "livePrice": "Актуальная цена"
   },
   "nav": {
     "home": "Главная",
@@ -417,5 +418,10 @@
     "notFoundTitle": "Страница не найдена",
     "notFoundDesc": "Возможно, страница перемещена или не существует.",
     "backHome": "На главную"
+  },
+  "mobileBar": {
+    "tours": "Туры",
+    "bookRide": "Поездка",
+    "sendInquiry": "Запрос"
   }
 }

@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight, CalendarDays, CarFront, CheckCircle2, Clock, Compass,
-  Hotel, MapPin, MessageCircle, ShieldCheck, Sparkles
+  Hotel, MapPin, ShieldCheck, Sparkles
 } from 'lucide-react';
+import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { useTheme } from '../context/ThemeContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -113,7 +114,7 @@ export default function StateDetails() {
               View {state.name} Packages
             </a>
             <a className="btn btn-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">
-              <MessageCircle size={16} /> WhatsApp Quote
+              <WhatsAppIcon size={17} /> WhatsApp Quote
             </a>
           </div>
         </div>
@@ -279,7 +280,7 @@ export default function StateDetails() {
                   Start {state.name} Custom Trip <ArrowRight size={16} />
                 </Link>
                 <a className="btn btn-ghost-light" href={whatsappUrl} target="_blank" rel="noreferrer">
-                  <MessageCircle size={16} /> Ask on WhatsApp
+                  <WhatsAppIcon size={17} /> Ask on WhatsApp
                 </a>
               </div>
             </div>

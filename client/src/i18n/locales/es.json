@@ -21,7 +21,8 @@
     "chooseLanguage": "Elegir idioma",
     "liveRates": "Tarifas en vivo",
     "ratesLoading": "Cargando...",
-    "indicativeRates": "Tarifas indicativas"
+    "indicativeRates": "Tarifas indicativas",
+    "livePrice": "Precio en vivo"
   },
   "nav": {
     "home": "Inicio",
@@ -417,5 +418,10 @@
     "notFoundTitle": "No encontramos esta página",
     "notFoundDesc": "La ruta puede haberse movido o no existe.",
     "backHome": "Volver al inicio"
+  },
+  "mobileBar": {
+    "tours": "Tours",
+    "bookRide": "Reservar",
+    "sendInquiry": "Consulta"
   }
 }

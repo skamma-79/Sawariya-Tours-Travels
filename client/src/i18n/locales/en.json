@@ -21,7 +21,8 @@
     "chooseLanguage": "Choose language",
     "liveRates": "Live rates",
     "ratesLoading": "Rates loading",
-    "indicativeRates": "Indicative rates"
+    "indicativeRates": "Indicative rates",
+    "livePrice": "Live Price"
   },
   "nav": {
     "home": "Home",
@@ -417,5 +418,10 @@
     "notFoundTitle": "We couldn’t find that page",
     "notFoundDesc": "The route you opened may have moved or does not exist. Explore our India destinations, tour packages, or private chauffeur fleet below.",
     "backHome": "Back to Home"
+  },
+  "mobileBar": {
+    "tours": "Tours",
+    "bookRide": "Book a Ride",
+    "sendInquiry": "Send Inquiry"
   }
 }

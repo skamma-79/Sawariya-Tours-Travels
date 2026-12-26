@@ -21,7 +21,8 @@
     "chooseLanguage": "Sprache wählen",
     "liveRates": "Live-Kurse",
     "ratesLoading": "Kurse laden...",
-    "indicativeRates": "Richtkurse"
+    "indicativeRates": "Richtkurse",
+    "livePrice": "Live-Preis"
   },
   "nav": {
     "home": "Start",
@@ -417,5 +418,10 @@
     "notFoundTitle": "Seite nicht gefunden",
     "notFoundDesc": "Diese Seite existiert nicht oder wurde verschoben.",
     "backHome": "Zur Startseite"
+  },
+  "mobileBar": {
+    "tours": "Touren",
+    "bookRide": "Fahrt buchen",
+    "sendInquiry": "Anfrage"
   }
 }

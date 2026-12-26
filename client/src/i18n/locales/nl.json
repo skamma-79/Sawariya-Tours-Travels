@@ -21,7 +21,8 @@
     "chooseLanguage": "Kies taal",
     "liveRates": "Live koersen",
     "ratesLoading": "Laden...",
-    "indicativeRates": "Richtkoersen"
+    "indicativeRates": "Richtkoersen",
+    "livePrice": "Live prijs"
   },
   "nav": {
     "home": "Home",
@@ -417,5 +418,10 @@
     "notFoundTitle": "Pagina niet gevonden",
     "notFoundDesc": "Deze pagina bestaat niet of is verplaatst.",
     "backHome": "Terug naar Home"
+  },
+  "mobileBar": {
+    "tours": "Tours",
+    "bookRide": "Rit boeken",
+    "sendInquiry": "Aanvraag"
   }
 }

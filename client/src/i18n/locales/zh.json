@@ -21,7 +21,8 @@
     "chooseLanguage": "选择语言",
     "liveRates": "实时汇率",
     "ratesLoading": "加载中...",
-    "indicativeRates": "参考汇率"
+    "indicativeRates": "参考汇率",
+    "livePrice": "实时价格"
   },
   "nav": {
     "home": "首页",
@@ -417,5 +418,10 @@
     "notFoundTitle": "未找到该页面",
     "notFoundDesc": "您访问的链接可能已移动或不存在。",
     "backHome": "返回首页"
+  },
+  "mobileBar": {
+    "tours": "行程",
+    "bookRide": "预订用车",
+    "sendInquiry": "发送咨询"
   }
 }

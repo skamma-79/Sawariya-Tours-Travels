@@ -329,17 +329,133 @@ export const CIRCUITS = [
   { title: 'South India Backwaters', days: '6D / 5N', desc: 'Kochi, Munnar tea hills & Alleppey houseboats.', priceINR: 26000 }
 ];
 
+export const DRIVER_ALLOWANCE_PER_DAY_INR = 300;
+
+export function calculateRouteFareBreakdownINR({
+  distanceKm,
+  ratePerKmINR = 12,
+  isRoundTrip = false,
+  tripDays,
+  extraKm = 0
+}) {
+  const safeKm = Math.max(0, Number(distanceKm) || 0);
+  const oneWayTotal = safeKm * ratePerKmINR + DRIVER_ALLOWANCE_PER_DAY_INR;
+  const basePackageFareINR = isRoundTrip ? Math.round(oneWayTotal * 1.8) : oneWayTotal;
+  const includedDays = isRoundTrip ? 2 : 1;
+  const normalizedDays = Math.max(includedDays, Number(tripDays) || includedDays);
+  const includedAllowanceINR = isRoundTrip ? Math.round(DRIVER_ALLOWANCE_PER_DAY_INR * 1.8) : DRIVER_ALLOWANCE_PER_DAY_INR;
+  const extraDays = Math.max(0, normalizedDays - includedDays);
+  const extraDaysAllowanceINR = extraDays * DRIVER_ALLOWANCE_PER_DAY_INR;
+  const vehicleDistanceFareINR = basePackageFareINR - includedAllowanceINR;
+  const chauffeurAllowanceINR = includedAllowanceINR + extraDaysAllowanceINR;
+  const stopoverCostINR = Math.max(0, Number(extraKm) || 0) * ratePerKmINR;
+  const totalINR = vehicleDistanceFareINR + chauffeurAllowanceINR + stopoverCostINR;
+
+  return {
+    vehicleDistanceFareINR,
+    chauffeurAllowanceINR,
+    stopoverCostINR,
+    normalizedDays,
+    includedDays,
+    totalINR
+  };
+}
+
+export function calculateRouteFareINR(params) {
+  return calculateRouteFareBreakdownINR(params).totalINR;
+}
+
 export const OUTSTATION_ROUTES = [
-  { route: 'Delhi → Jaipur', distance: '280 km', distanceKm: 280, duration: '~5.5 hrs', durationHours: '5.5', fareINR: 3800 },
-  { route: 'Delhi → Agra', distance: '233 km', distanceKm: 233, duration: '~4 hrs', durationHours: '4', fareINR: 3200 },
-  { route: 'Jaipur → Agra', distance: '240 km', distanceKm: 240, duration: '~4.5 hrs', durationHours: '4.5', fareINR: 3400 },
-  { route: 'Jaipur → Udaipur', distance: '395 km', distanceKm: 395, duration: '~6.5 hrs', durationHours: '6.5', fareINR: 5200 },
-  { route: 'Jaipur → Jodhpur', distance: '335 km', distanceKm: 335, duration: '~6 hrs', durationHours: '6', fareINR: 4600 },
-  { route: 'Jaipur → Jaisalmer', distance: '560 km', distanceKm: 560, duration: '~9.5 hrs', durationHours: '9.5', fareINR: 7200 },
-  { route: 'Delhi → Varanasi', distance: '820 km', distanceKm: 820, duration: '~12 hrs', durationHours: '12', fareINR: 11500 },
-  { route: 'Delhi → Mathura / Vrindavan', distance: '180 km', distanceKm: 180, duration: '~3 hrs', durationHours: '3', fareINR: 2600 },
-  { route: 'Agra → Lucknow', distance: '335 km', distanceKm: 335, duration: '~5 hrs', durationHours: '5', fareINR: 4800 },
-  { route: 'Jaipur → Khatu Shyam Ji / Salasar', distance: '180 km', distanceKm: 180, duration: '~3 hrs', durationHours: '3', fareINR: 2200 }
+  {
+    route: 'Delhi → Jaipur',
+    distance: '280 km',
+    distanceKm: 280,
+    duration: '~5.5 hrs',
+    durationHours: '5.5',
+    fareINR: 3660,
+    optionalStop: { label: 'Neemrana Fort & Shahpura Palace stopover', extraKm: 30 }
+  },
+  {
+    route: 'Delhi → Agra',
+    distance: '233 km',
+    distanceKm: 233,
+    duration: '~4 hrs',
+    durationHours: '4',
+    fareINR: 3096,
+    optionalStop: { label: 'Mathura & Vrindavan temple detour', extraKm: 35 }
+  },
+  {
+    route: 'Jaipur → Agra',
+    distance: '240 km',
+    distanceKm: 240,
+    duration: '~4.5 hrs',
+    durationHours: '4.5',
+    fareINR: 3180,
+    optionalStop: { label: 'Chand Baori Stepwell & Fatehpur Sikri en route', extraKm: 40 }
+  },
+  {
+    route: 'Jaipur → Udaipur',
+    distance: '395 km',
+    distanceKm: 395,
+    duration: '~6.5 hrs',
+    durationHours: '6.5',
+    fareINR: 5040,
+    optionalStop: { label: 'Ajmer & Pushkar Lake heritage stopover', extraKm: 45 }
+  },
+  {
+    route: 'Jaipur → Jodhpur',
+    distance: '335 km',
+    distanceKm: 335,
+    duration: '~6 hrs',
+    durationHours: '6',
+    fareINR: 4320,
+    optionalStop: { label: 'Ajmer Sharif & Pushkar highway visit', extraKm: 35 }
+  },
+  {
+    route: 'Jaipur → Jaisalmer',
+    distance: '560 km',
+    distanceKm: 560,
+    duration: '~9.5 hrs',
+    durationHours: '9.5',
+    fareINR: 7020,
+    optionalStop: { label: 'Jodhpur Fort or Bikaner Rat Temple detour', extraKm: 60 }
+  },
+  {
+    route: 'Delhi → Varanasi',
+    distance: '820 km',
+    distanceKm: 820,
+    duration: '~12 hrs',
+    durationHours: '12',
+    fareINR: 10140,
+    optionalStop: { label: 'Prayagraj Triveni Sangam / Ayodhya loop', extraKm: 75 }
+  },
+  {
+    route: 'Delhi → Mathura / Vrindavan',
+    distance: '180 km',
+    distanceKm: 180,
+    duration: '~3 hrs',
+    durationHours: '3',
+    fareINR: 2460,
+    optionalStop: { label: 'Gokul & Govardhan Parikrama cover', extraKm: 35 }
+  },
+  {
+    route: 'Agra → Lucknow',
+    distance: '335 km',
+    distanceKm: 335,
+    duration: '~5 hrs',
+    durationHours: '5',
+    fareINR: 4320,
+    optionalStop: { label: 'Kannauj heritage & Bara Imambara drop', extraKm: 30 }
+  },
+  {
+    route: 'Jaipur → Khatu Shyam Ji / Salasar',
+    distance: '180 km',
+    distanceKm: 180,
+    duration: '~3 hrs',
+    durationHours: '3',
+    fareINR: 2460,
+    optionalStop: { label: 'Rani Sati Dadi / Jeen Mata temple darshan', extraKm: 40 }
+  }
 ];
 
 export const MOODS = [

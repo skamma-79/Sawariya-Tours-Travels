@@ -21,7 +21,8 @@
     "chooseLanguage": "Scegli lingua",
     "liveRates": "Tassi live",
     "ratesLoading": "Caricamento...",
-    "indicativeRates": "Tassi indicativi"
+    "indicativeRates": "Tassi indicativi",
+    "livePrice": "Prezzo live"
   },
   "nav": {
     "home": "Home",
@@ -417,5 +418,10 @@
     "notFoundTitle": "Pagina non trovata",
     "notFoundDesc": "La pagina richiesta potrebbe essere stata spostata.",
     "backHome": "Torna alla Home"
+  },
+  "mobileBar": {
+    "tours": "Tour",
+    "bookRide": "Prenota",
+    "sendInquiry": "Richiesta"
   }
 }
