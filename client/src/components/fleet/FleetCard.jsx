@@ -1,18 +1,19 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, Users, Wind } from 'lucide-react';
+import { ArrowRight, Briefcase, Check, Clock, Gauge, UserCheck, Users, Wind } from 'lucide-react';
 import { FLEET_IMAGES } from '../../data/catalog';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 
-export default function FleetCard({ vehicle, image, variant = 'catalog' }) {
+export default function FleetCard({ vehicle, image, variant = 'catalog', isSelected = false, onSelectVehicle }) {
   const { formatPrice } = useCurrency();
   const { t } = useLanguage();
   const cardImage = image || FLEET_IMAGES[vehicle.id];
-  const bookHref = `/book-a-ride?vehicle=${encodeURIComponent(vehicle.id)}`;
+  const rentHref = `/fleet?vehicle=${encodeURIComponent(vehicle.id)}#car-rental-builder`;
+  const defaultPackINR = vehicle.rental12h80kmINR + vehicle.chauffeurFee12hINR;
 
   if (variant === 'home') {
     return (
-      <article className="fleet-card reveal" id={vehicle.id}>
+      <article className={`fleet-card ${isSelected ? 'is-selected-car' : ''}`} id={vehicle.id}>
         <div className="fleet-photo">
           <img src={cardImage} alt={`${vehicle.name} representative vehicle`} loading="lazy" />
           <span className="availability">{t('fleetSection.available')}</span>
@@ -23,21 +24,38 @@ export default function FleetCard({ vehicle, image, variant = 'catalog' }) {
         <div className="fleet-specs">
           <span>{vehicle.passengers}</span>
           <span>{vehicle.luggage}</span>
-          <span>{vehicle.ac}</span>
+          <span>Chauffeur Optional</span>
         </div>
-        <div className="fleet-prices">
-          <span>{formatPrice(vehicle.ratePerKmINR)}<small> {t('units.perKm')}</small></span>
-          <span>{formatPrice(vehicle.perDayMinINR)}<small> {t('units.perDay')}</small></span>
+        <div className="fleet-rental-rules">
+          <div className="fleet-rule-head">
+            <span><strong>12 Hrs / 80 km</strong> Base</span>
+            <strong>{formatPrice(defaultPackINR)}</strong>
+          </div>
+          <div className="fleet-rule-extras">
+            <span>Extra hr (&gt;12h): <strong>+{formatPrice(vehicle.extraHourINR)}/hr</strong></span>
+            <span>Extra km (&gt;80km): <strong>+{formatPrice(vehicle.ratePerKmINR)}/km</strong></span>
+          </div>
+          <small className="fleet-rule-sub">Car-only from {formatPrice(vehicle.rental12h80kmINR)} if chauffeur unchecked</small>
         </div>
-        <Link to={bookHref} className="btn btn-primary">
-          {t('fleetSection.bookCar')} <ArrowRight size={15} />
-        </Link>
+        {onSelectVehicle ? (
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => onSelectVehicle(vehicle)}
+          >
+            {isSelected ? <><Check size={15} /> Selected for Rental</> : <>{t('fleetSection.bookCar')} <ArrowRight size={15} /></>}
+          </button>
+        ) : (
+          <Link to={rentHref} className="btn btn-primary">
+            {t('fleetSection.bookCar')} <ArrowRight size={15} />
+          </Link>
+        )}
       </article>
     );
   }
 
   return (
-    <article className="card fleet-catalog-card" id={vehicle.id}>
+    <article className={`card fleet-catalog-card ${isSelected ? 'is-selected-car' : ''}`} id={vehicle.id}>
       {cardImage && (
         <div className="fleet-catalog-media">
           <img src={cardImage} alt={`${vehicle.name} representative vehicle`} loading="lazy" />
@@ -48,24 +66,44 @@ export default function FleetCard({ vehicle, image, variant = 'catalog' }) {
       )}
       <div className="card-body fleet-catalog-body">
         <h3>{vehicle.name}</h3>
-        <p className="muted" style={{ fontSize: '0.84rem', margin: '0.25rem 0 0.65rem' }}>
-          {vehicle.cabinNote || vehicle.idealFor}
+        <p className="muted" style={{ fontSize: '0.78rem', margin: '0.2rem 0 0.55rem' }}>
+          {vehicle.idealFor}
         </p>
-        <div className="fleet-specs" style={{ marginBottom: '0.75rem' }}>
-          <span><Users size={12} /> {vehicle.passengers}</span>
-          <span><Briefcase size={12} /> {vehicle.luggage}</span>
-          <span><Wind size={12} /> {vehicle.ac}</span>
+        <div className="fleet-specs" style={{ marginBottom: '0.65rem' }}>
+          <span><Users size={11} /> {vehicle.passengers}</span>
+          <span><Briefcase size={11} /> {vehicle.luggage}</span>
+          <span><Wind size={11} /> {vehicle.ac}</span>
+          <span><UserCheck size={11} /> Chauffeur</span>
         </div>
-        <p style={{ fontSize: '0.82rem', margin: '0 0 0.75rem' }}>
-          <strong>{t('fleetSection.idealForLabel')}:</strong> {vehicle.idealFor}
-        </p>
-        <div className="fleet-prices" style={{ marginTop: 'auto' }}>
-          <span>{formatPrice(vehicle.ratePerKmINR)}<small> {t('units.perKm')}</small></span>
-          <span>{formatPrice(vehicle.perDayMinINR)}<small> {t('units.perDay')} ({t('units.minDay')})</small></span>
+
+        <div className="fleet-rental-rules is-catalog">
+          <div className="fleet-rule-head">
+            <span><Clock size={12} /> 12h / 80 km</span>
+            <strong>{formatPrice(defaultPackINR)}</strong>
+          </div>
+          <div className="fleet-rule-extras">
+            <span>&gt;12h: <strong>+{formatPrice(vehicle.extraHourINR)}/hr</strong></span>
+            <span><Gauge size={11} /> &gt;80km: <strong>+{formatPrice(vehicle.ratePerKmINR)}/km</strong></span>
+          </div>
+          <small className="fleet-rule-sub">
+            Car-only (no driver): <strong>{formatPrice(vehicle.rental12h80kmINR)}</strong>
+          </small>
         </div>
-        <Link to={bookHref} className="btn btn-primary" style={{ width: '100%' }}>
-          {t('fleetSection.bookThisVehicle')} <ArrowRight size={15} />
-        </Link>
+
+        {onSelectVehicle ? (
+          <button
+            type="button"
+            className="btn btn-primary"
+            style={{ width: '100%', marginTop: 'auto' }}
+            onClick={() => onSelectVehicle(vehicle)}
+          >
+            {isSelected ? <><Check size={15} /> Selected in Builder</> : <>{t('fleetSection.bookThisVehicle')} <ArrowRight size={15} /></>}
+          </button>
+        ) : (
+          <Link to={rentHref} className="btn btn-primary" style={{ width: '100%', marginTop: 'auto' }}>
+            {t('fleetSection.bookThisVehicle')} <ArrowRight size={15} />
+          </Link>
+        )}
       </div>
     </article>
   );

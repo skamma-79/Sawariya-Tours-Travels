@@ -1,105 +1,278 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { MOODS } from '../data/catalog';
+import { useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import {
+  ArrowRight, Calendar, CarFront, Clock, Compass, Hotel, MapPin, Mountain, Sparkles, Users
+} from 'lucide-react';
+import { MOOD_PROFILES } from '../data/moodData';
+import { buildCustomTripUrl } from '../data/stateContent';
 import { useLanguage } from '../context/LanguageContext';
+import { updatePageMeta } from '../utils/seo';
 
-const MOOD_DETAILS = {
-  'Family Holiday': {
-    copy: 'Spacious SUVs, relaxed sightseeing hours, and kid-friendly hotel stays across Rajasthan and North India.',
-    image: '/images/cities/ajmer-ana-sagar.jpg',
-    state: 'Rajasthan',
-    cities: 'Jaipur, Udaipur'
-  },
-  'Romantic Escape': {
-    copy: 'Sunset lake palaces, boutique heritage stays, and quiet scenic drives tailored for couples and honeymoons.',
-    image: '/images/home/udaipur-lake-palace.jpg',
-    state: 'Rajasthan',
-    cities: 'Udaipur, Jaipur'
-  },
-  Adventure: {
-    copy: 'Thar desert dune safaris, mountain valley drives, and high-altitude passes with seasoned local chauffeurs.',
-    image: '/images/cities/gulmarg-snow-valley.jpg',
-    state: 'Kashmir',
-    cities: 'Srinagar, Gulmarg'
-  },
-  'Spiritual Travel': {
-    copy: 'Sacred Ganga Aarti ghats, temple circuits, and senior-friendly darshan pacing across Varanasi, Ayodhya, and Pushkar.',
-    image: '/images/cities/pushkar-lake-ghats.jpg',
-    state: 'Uttar Pradesh',
-    cities: 'Varanasi, Ayodhya, Prayagraj'
-  },
-  Wildlife: {
-    copy: 'Comfortable private transfers to Ranthambore tiger country paired with jungle lodge stays and fort visits.',
-    image: '/images/home/ranthambore-tiger.jpg',
-    state: 'Rajasthan',
-    cities: 'Jaipur, Ranthambore'
-  },
-  'Luxury Travel': {
-    copy: 'Handpicked heritage palaces, 5-star resorts, and chauffeur-driven Innova Crysta journeys with concierge care.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/6/69/City_Palace%2C_Jaipur.jpg',
-    state: 'Rajasthan',
-    cities: 'Jaipur, Udaipur, Jodhpur'
-  },
-  'Weekend Getaway': {
-    copy: 'Easy 2-to-4-day coastal, heritage, or hill escapes from Delhi and Jaipur with zero transit stress.',
-    image: '/images/home/goa-beach.jpg',
-    state: 'Goa',
-    cities: 'North Goa, South Goa'
-  },
-  'Nature Retreat': {
-    copy: 'Misty tea plantations, tranquil backwater houseboats, and pine-covered mountain valleys at an unhurried pace.',
-    image: '/images/cities/munnar-tea-gardens.jpg',
-    state: 'Kerala',
-    cities: 'Kochi, Munnar, Alleppey'
-  },
-  'Heritage Experience': {
-    copy: 'UNESCO forts, Mughal monuments, and royal havelis explored with route-expert chauffeurs and curated stops.',
-    image: '/images/cities/old-delhi-red-fort.jpg',
-    state: 'Delhi / NCR',
-    cities: 'New Delhi, Old Delhi, Agra'
-  },
-  'Group Trip': {
-    copy: 'Multi-car convoys, Ertiga/Innova fleets, and coordinated hotel stays for extended families and friend groups.',
-    image: '/images/cities/ayodhya-ram-mandir.jpg',
-    state: 'Rajasthan',
-    cities: 'Jaipur, Jodhpur, Jaisalmer'
+function MoodActionRow({ profile }) {
+  const customUrl = buildCustomTripUrl({
+    state: profile.state,
+    cities: profile.cities,
+    days: profile.days,
+    nights: profile.nights,
+    accommodation: profile.accommodation,
+    vehicle: profile.vehicle,
+    preferences: `Mood style: ${profile.mood} (${profile.cities}).`
+  });
+
+  const rideUrl = `/book-a-ride?state=${encodeURIComponent(profile.stateId)}&tripCategory=${encodeURIComponent(profile.primaryCity)}&vehicle=${encodeURIComponent(profile.vehicle)}`;
+
+  return (
+    <div className="mood-card-actions">
+      <Link to={customUrl} className="btn btn-primary">
+        Plan {profile.mood} <ArrowRight size={15} />
+      </Link>
+      {profile.packageSlug && (
+        <Link to={`/packages/${profile.packageSlug}`} className="btn btn-outline">
+          Sample Itinerary
+        </Link>
+      )}
+      <Link to={rideUrl} className="btn btn-quiet">
+        Book Car
+      </Link>
+    </div>
+  );
+}
+
+function MoodUniqueBody({ profile }) {
+  switch (profile.layout) {
+    case 'wide-checklist':
+      return (
+        <>
+          <div className="mood-subpanel-grid">
+            {profile.highlights.map((item) => (
+              <div className="mood-mini-box" key={item.label}>
+                <strong>{item.label}</strong>
+                <span>{item.value}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mood-route-pills">
+            {profile.routePreview.map((stop) => (
+              <span key={stop}><MapPin size={12} /> {stop}</span>
+            ))}
+          </div>
+        </>
+      );
+
+    case 'editorial-couple':
+      return (
+        <>
+          <div className="mood-moments-list">
+            {profile.moments.map((m) => (
+              <div className="mood-moment-row" key={m.time}>
+                <span className="mood-time-tag">{m.time}</span>
+                <span>{m.detail}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mood-note-line"><Calendar size={13} /> {profile.seasonNote}</p>
+        </>
+      );
+
+    case 'terrain-split':
+      return (
+        <div className="mood-terrain-grid">
+          {profile.terrains.map((tItem) => (
+            <div className="mood-terrain-box" key={tItem.title}>
+              <div className="mood-terrain-top">
+                <Mountain size={14} />
+                <strong>{tItem.title}</strong>
+              </div>
+              <small>{tItem.region}</small>
+              <p>{tItem.detail}</p>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'darshan-schedule':
+      return (
+        <ol className="mood-schedule-list">
+          {profile.schedule.map((item) => (
+            <li key={item.slot}>
+              <span className="mood-slot-badge">{item.slot}</span>
+              <div>
+                <strong>{item.title}</strong>
+                <p>{item.note}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
+
+    case 'safari-card':
+      return (
+        <dl className="mood-safari-specs">
+          {profile.safariFacts.map((fact) => (
+            <div key={fact.k}>
+              <dt>{fact.k}</dt>
+              <dd>{fact.v}</dd>
+            </div>
+          ))}
+        </dl>
+      );
+
+    case 'luxury-banner':
+      return (
+        <ul className="mood-concierge-list">
+          {profile.conciergePoints.map((pt) => (
+            <li key={pt}><Sparkles size={13} /> <span>{pt}</span></li>
+          ))}
+        </ul>
+      );
+
+    case 'weekend-matrix':
+      return (
+        <div className="mood-escapes-stack">
+          {profile.escapes.map((esc) => (
+            <div className="mood-escape-row" key={esc.route}>
+              <strong>{esc.route}</strong>
+              <span><Clock size={12} /> {esc.drive}</span>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'scenic-wellness':
+      return (
+        <div className="mood-landscapes-grid">
+          {profile.landscapes.map((land) => (
+            <div className="mood-landscape-tile" key={land.name}>
+              <span className="mood-landscape-tag">{land.tag}</span>
+              <strong>{land.name}</strong>
+              <p>{land.note}</p>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'era-timeline':
+      return (
+        <div className="mood-era-strip">
+          {profile.eras.map((era) => (
+            <div className="mood-era-node" key={era.century}>
+              <strong>{era.century}</strong>
+              <span>{era.sites}</span>
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'convoy-capacity':
+      return (
+        <div className="mood-convoy-tiers">
+          {profile.tiers.map((tier) => (
+            <div className="mood-tier-row" key={tier.size}>
+              <span className="mood-tier-size"><Users size={12} /> {tier.size}</span>
+              <span>{tier.setup}</span>
+            </div>
+          ))}
+        </div>
+      );
+
+    default:
+      return null;
   }
-};
+}
 
 export default function TravelByMood() {
   const { t } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeMood = searchParams.get('mood') || 'all';
+
+  useEffect(() => {
+    updatePageMeta({
+      title: 'Travel by Mood — Curated India Journeys | Sawariya Tour and Travels',
+      description: 'Explore private chauffeur journeys across India tailored by travel mood — family holidays, romantic lakes, spiritual circuits, wildlife safaris, desert adventure, and group convoys.',
+      canonicalPath: '/travel-by-mood'
+    });
+  }, []);
+
+  const visibleProfiles = activeMood === 'all'
+    ? MOOD_PROFILES
+    : MOOD_PROFILES.filter((p) => p.mood.toLowerCase() === activeMood.toLowerCase());
+
+  const profilesToRender = visibleProfiles.length ? visibleProfiles : MOOD_PROFILES;
+
+  const selectMood = (mood) => {
+    const next = new URLSearchParams(searchParams);
+    if (mood === 'all') next.delete('mood');
+    else next.set('mood', mood);
+    setSearchParams(next, { replace: true });
+  };
 
   return (
     <section className="section">
       <div className="container">
-        <span className="section-kicker">{t('moodsSection.kicker')}</span>
-        <h1>{t('moodsSection.title')}</h1>
-        <p className="muted">Choose your travel style and build a private chauffeur itinerary around what matters most to you.</p>
-        <div className="grid-3" style={{ marginTop: '1.5rem' }}>
-          {MOODS.map((mood) => {
-            const info = MOOD_DETAILS[mood] || {};
-            const params = new URLSearchParams({
-              state: info.state || 'Rajasthan',
-              cities: info.cities || 'Jaipur, Udaipur',
-              preferences: `Mood preference: ${mood}`
-            });
+        <div className="mood-page-head">
+          <span className="section-kicker">{t('moodsSection.kicker')}</span>
+          <h1>{t('moodsSection.title')}</h1>
+          <p className="muted">
+            Every travel style calls for a different rhythm, vehicle cabin, hotel category, and route plan. Pick a mood below to explore its tailored format.
+          </p>
+        </div>
+
+        <div className="mood-filter-bar" role="tablist" aria-label="Filter by travel mood">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeMood === 'all'}
+            className={`mood-filter-pill ${activeMood === 'all' ? 'is-active' : ''}`}
+            onClick={() => selectMood('all')}
+          >
+            All Moods ({MOOD_PROFILES.length})
+          </button>
+          {MOOD_PROFILES.map((item) => {
+            const isSelected = activeMood.toLowerCase() === item.mood.toLowerCase();
             return (
-              <article className="card pkg-catalog-card" key={mood}>
-                {info.image && (
-                  <div className="pkg-catalog-media" style={{ height: 170 }}>
-                    <img src={info.image} alt={mood} loading="lazy" />
-                  </div>
-                )}
-                <div className="card-body" style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-                  <h3>{t(`moodsSection.items.${mood}`, mood)}</h3>
-                  <p className="muted" style={{ flex: 1 }}>{info.copy}</p>
-                  <Link to={`/custom-trip?${params.toString()}`} className="btn btn-outline" style={{ marginTop: '.75rem', alignSelf: 'flex-start' }}>
-                    Plan This Mood <ArrowRight size={15} />
-                  </Link>
-                </div>
-              </article>
+              <button
+                key={item.mood}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                className={`mood-filter-pill ${isSelected ? 'is-active' : ''}`}
+                onClick={() => selectMood(item.mood)}
+              >
+                {t(`moodsSection.items.${item.mood}`, item.mood)}
+              </button>
             );
           })}
+        </div>
+
+        <div className="mood-showcase-board">
+          {profilesToRender.map((profile) => (
+            <article
+              key={profile.mood}
+              className={`mood-feature-card layout-${profile.layout}`}
+            >
+              <div className="mood-feature-media">
+                <img src={profile.image} alt={profile.mood} loading="lazy" />
+                <span className="mood-media-badge">{profile.badge}</span>
+                <div className="mood-media-meta">
+                  <span><Compass size={12} /> {profile.state}</span>
+                  <span><Clock size={12} /> {profile.days}D / {profile.nights}N</span>
+                  <span><CarFront size={12} /> {profile.vehicle}</span>
+                  <span><Hotel size={12} /> {profile.accommodation}</span>
+                </div>
+              </div>
+
+              <div className="mood-feature-body">
+                <div className="mood-feature-header">
+                  <span className="section-kicker">{profile.eyebrow}</span>
+                  <h2>{t(`moodsSection.items.${profile.mood}`, profile.mood)}</h2>
+                  <p className="mood-tagline">{profile.tagline}</p>
+                </div>
+
+                <MoodUniqueBody profile={profile} />
+                <MoodActionRow profile={profile} />
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

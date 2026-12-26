@@ -1,23 +1,419 @@
 {
-  "brand": { "name": "Sawariya Tour and Travels", "legal": "Rechtlicher Name: Sawariya Tour and Travels", "base": "Standort: Jaipur, Rajasthan, Indien" },
-  "units": { "km": "km", "hrs": "Std.", "perKm": "/ km", "perDay": "/ Tag", "minDay": "Min./Tag", "approxHrs": "~{{hours}} Std.", "distanceKm": "{{km}} km", "daysNights": "{{days}}T / {{nights}}N" },
-  "utility": { "support": "24/7 Chauffeur", "whatsapp": "WhatsApp", "chooseCurrency": "Währung wählen", "chooseLanguage": "Sprache wählen", "liveRates": "Live-Kurse", "ratesLoading": "Kurse laden...", "indicativeRates": "Richtkurse" },
-  "nav": { "home": "Start", "explore": "Indien", "packages": "Pakete", "fleet": "Mietwagen", "routes": "Routen", "customTrip": "Wunschreise", "about": "Über uns", "planTrip": "Reise planen", "savedTrips": "Gespeicherte Reisen", "yourShortlist": "IHRE MERKLISTE", "brandKicker": "SAWARIYA REISEN", "exploreHeading": "Entdecken", "emptyWishlist": "Tippen Sie auf das Herz eines Reisepakets, um es hier zu speichern.", "explorePackages": "Reisepakete entdecken", "needHelp": "Hilfe bei der Planung?", "exploreByState": "Nach Bundesstaat", "topCities": "Top-Städte & Erlebnisse", "byCategory": "Nach Kategorie", "popularPackages": "Beliebte Pakete", "ourFleet": "Unsere Chauffeur-Flotte", "rentalOptions": "Mietoptionen", "popularNorthRoutes": "Beliebte Routen (Nordindien)", "moreIntercityRoutes": "Weitere Überlandrouten", "planYourJourney": "Reise planen", "companyPolicies": "Unternehmen & Richtlinien", "viewAllDestinations": "Alle Reiseziele", "travelByMood": "Nach Reisestil", "browseAllPackages": "Alle Pakete", "customizeYourTrip": "Reise anpassen", "compareFullFleet": "Flotte & Tarife vergleichen", "bookVehicle": "Fahrzeug buchen", "allRideCategories": "Alle Fahrtkategorien", "requestOneWayQuote": "Einfache Fahrt anfragen", "removeTrip": "Entfernen", "clearAll": "Alle löschen" },
-  "hero": { "eyebrow": "PRIVATE CHAUFFEUR-REISEN AB JAIPUR", "title": "Entdecken Sie das königliche Indien in Ihrem Tempo", "subtitle": "Maßgeschneiderte Touren durch Rajasthan, Delhi, Uttar Pradesh und darüber hinaus — im klimatisierten Privatwagen mit erfahrenem Chauffeur und transparenten Preisen.", "planTrip": "Reise planen", "pickerLabel": "REGIONSTHEMA WÄHLEN · GANZ INDIEN", "cardToursTitle": "Maßgeschneiderte Pakete", "exploreTours": "Touren entdecken", "buildCustomTrip": "Wunschreise bauen", "cardRideTitle": "Privatwagen & Chauffeur", "bookCar": "Auto buchen", "getFareQuote": "Preis anfragen", "quickMade": "FÜR IHRE REISE GEMACHT", "quickMadeDesc": "Entdecken Sie kuratierte Touren oder erstellen Sie Ihre eigene Indien-Route.", "quickRide": "IHRE FAHRT, IHR WEG", "quickRideDesc": "Überlandfahrten und Stadtrundfahrten." },
-  "destinations": { "kicker": "WOHIN MÖCHTEN SIE REISEN?", "title": "Indien entdecken", "items": { "delhi": { "title": "Delhi", "subtitle": "Hauptstadt & Wahrzeichen" }, "rajasthan": { "title": "Rajasthan", "subtitle": "Jaipur · Udaipur · Jaisalmer" }, "uttar-pradesh": { "title": "Uttar Pradesh", "subtitle": "Agra · Varanasi · Ayodhya" }, "goa": { "title": "Goa", "subtitle": "Strände & Küstenurlaub" }, "kerala": { "title": "Kerala", "subtitle": "Backwaters & Teehügel" }, "kashmir": { "title": "Kaschmir", "subtitle": "Dal-See & Bergtäler" }, "himachal-pradesh": { "title": "Himachal Pradesh", "subtitle": "Manali & Himalaya-Täler" }, "golden-triangle": { "title": "Goldenes Dreieck", "subtitle": "Delhi – Agra – Jaipur" } } },
-  "marquee": ["Team aus Jaipur", "Private Klimawagen", "Erfahrene Chauffeure", "Transparente Tarife", "Flexible Routen"],
-  "flagship": { "kicker": "FLAGGSCHIFF-REISE", "title": "Goldenes Dreieck: Delhi – Agra – Jaipur", "desc": "Erkunden Sie drei der berühmtesten Städte Indiens in Ihrem Tempo mit einem privaten Chauffeur und flexiblem Tagesplan.", "badge": "5T / 4N · ein Chauffeur", "badgeRoute": "Delhi → Agra → Jaipur", "startingFrom": "AB", "meta": "pro Fahrzeug · 5T / 4N · ≈ 760 km", "viewItinerary": "Vollständigen Reiseplan ansehen", "enquireWhatsapp": "Per WhatsApp anfragen" },
-  "stats": { "states": "Bundesstaaten mit Touren", "cities": "Städte & Ziele", "packages": "Fertige Reisepakete", "languages": "Website-Sprachen", "support": "Chauffeur-Support" },
-  "routesSection": { "kicker": "— ÜBERLAND-TARIFMATRIX", "title": "Beliebte Überlandrouten", "oneWay": "Einfache Fahrt", "roundTrip": "Hin & Rückfahrt", "badge": "Privatchauffeur", "oneWayFareFrom": "Limousine einfache Fahrt ab", "roundTripFareFrom": "Limousine Hin & Zurück ab", "getQuote": "Angebot anfordern", "footnote": "Limousinenpreise beinhalten Kraftstoff und Chauffeurspesen. Maut, Parken und Landesgenehmigungen werden nach Aufwand berechnet." },
-  "circuitsSection": { "kicker": "— ERLEBNISSE · WISCHEN", "title": "Kuratierte Reiserouten", "from": "Ab" },
-  "packagesSection": { "kicker": "FESTE REISEPAKETE", "title": "Reisepakete", "tabs": { "All": "Alle", "Golden Triangle": "Goldenes Dreieck", "Rajasthan": "Rajasthan", "Delhi & UP": "Delhi & UP", "Same-Day Tours": "Tagestouren", "Multi-Day Heritage": "Mehrtägiges Erbe", "Pan-India": "Ganz Indien" }, "promoKicker": "FÜR SIE GESTALTET", "promoTitle": "Eigene Indien-Route gewünscht?", "promoDesc": "Wählen Sie Daten, Ziele, Tempo und Fahrzeug. Wir planen Ihre Reise.", "promoBullets": ["Individuelle Ziele", "Flexibles Reisetempo", "Klare Privatwagenpreise"], "promoCta": "Wunschreise planen", "hotelOptional": "Hotel optional", "sameDayReturn": "Rückkehr am selben Tag", "startingAt": "Ab", "indicativeFare": "Richtpreis pro Gruppe / Fahrzeug", "viewDetails": "Details", "bookNow": "Jetzt buchen", "customizeTrip": "Anpassen", "getQuote": "Angebot", "viewFullItinerary": "Reiseplan zeigen", "hideItinerary": "Reiseplan ausblenden", "included": "Inklusive", "notIncluded": "Nicht inklusive" },
-  "citiesSection": { "kicker": "— BELIEBTE STÄDTE", "title": "Top-Städte entdecken", "action": "Ganz Indien entdecken" },
-  "moodsSection": { "kicker": "— NACH IHREM GEFÜHL", "title": "Nach Reisestil", "action": "Alle Reisestile ansehen", "items": { "Family Holiday": "Familienurlaub", "Romantic Escape": "Romantikreise", "Adventure": "Abenteuer", "Spiritual Travel": "Spirituelle Reise", "Wildlife": "Wildtier-Safari", "Luxury Travel": "Luxusreise", "Weekend Getaway": "Wochenendausflug", "Nature Retreat": "Naturauszeit", "Heritage Experience": "Kulturerbe", "Group Trip": "Gruppenreise" } },
-  "fleetSection": { "kicker": "UNSERE GEPRÜFTE FLOTTE", "title": "Flotte vergleichen", "viewFullFleet": "Ganze Flotte ansehen", "available": "Verfügbar", "representativeImage": "Beispielbild", "bookCar": "Auto buchen", "bookThisVehicle": "Fahrzeug buchen", "idealForLabel": "Ideal für", "indicativeTariff": "Richttarif", "guideKicker": "KURZER RATGEBER", "guideTitle": "Welches Auto passt zu mir?", "guideItems": [{ "group": "Kleinfamilie / Paar", "car": "Limousine" }, { "group": "Familienreise", "car": "Ertiga / Innova" }, { "group": "Größere Familie / Gruppe", "car": "Innova Crysta" }, { "group": "Großgruppe", "car": "Urbania / Minibus / Bus — bald verfügbar" }], "comingTitle": "Bald in unserer Flotte", "comingItems": ["Tempo Traveller", "Force Urbania", "Große Vans", "Minibus", "Luxus-Reisebus", "Großer Reisebus", "Luxusautos"] },
-  "tariffs": { "kicker": "— KEINE VERSTECKTEN GEBÜHREN", "title": "Transparente Tarifregeln", "items": [{ "title": "Kraftstoff", "copy": "Kraftstoffkosten werden in Ihrem Endangebot klar ausgewiesen." }, { "title": "Fahrerspesen (Bata)", "copy": "Das tägliche Fahrertagegeld wird vor Bestätigung aufgeschlüsselt." }, { "title": "Mautgebühren", "copy": "Tatsächliche Mautkosten werden transparent abgerechnet." }, { "title": "Landesgenehmigungen", "copy": "Erforderliche Grenzgenehmigungen werden vorab mitgeteilt." }, { "title": "Parkgebühren", "copy": "Parkkosten richten sich nach Ihren Stopps und Zielen." }, { "title": "Mindest-km / Tag", "copy": "Bei Überlandfahrten gelten mindestens 250 km pro Tag." }] },
-  "booking": { "kicker": "— EINFACH & EHRLICH", "title": "So funktioniert die Buchung", "steps": [{ "title": "Reiseplan teilen", "copy": "Nennen Sie uns Daten, Route und Gruppengröße." }, { "title": "Klares Angebot erhalten", "copy": "Prüfen Sie Fahrzeug, Leistungen und Preisdetails." }, { "title": "Buchung bestätigen", "copy": "Unser Team bestätigt Verfügbarkeit und Abholdetails." }, { "title": "Chauffeur treffen", "copy": "Genießen Sie Ihre Fahrt mit persönlicher Betreuung." }], "trust": [{ "title": "Inhabergeführter Service", "copy": "Direkter Kontakt mit unserem Team in Jaipur." }, { "title": "Transparente Tarife", "copy": "Klare Schätzungen und detaillierte Posten." }, { "title": "Nur Privatfahrzeuge", "copy": "Ihr eigenes Fahrzeug samt Chauffeur." }, { "title": "Direkter Kontakt", "copy": "Echte Ansprechpartner für Planung und Bestätigung." }] },
-  "reviews": { "kicker": "— ECHTE GÄSTEBEWERTUNGEN", "title": "Was unsere Gäste sagen" },
-  "faq": { "kicker": "— HILFE", "title": "Häufig gestellte Fragen", "items": [{ "q": "Werden internationale Währungen und Datumsformate unterstützt?", "a": "Ja. Wählen Sie oben Ihre Währung (USD, EUR, GBP, AUD, NZD usw.) und Sprache." }, { "q": "Sind Maut, Genehmigungen, Parken und Fahrerspesen im Startpreis enthalten?", "a": "Startpreise sind Richtwerte. Endangebote schlüsseln Grundpreis, Fahrerspesen, Maut, Parken und Genehmigungen einzeln auf." }, { "q": "Kann ich meine Route im Wunschreise-Planer anpassen?", "a": "Ja. Der 8-Schritte-Planer sendet eine Angebotsanfrage zur persönlichen Prüfung." }, { "q": "Welche Fahrzeuge sind in Phase 1 verfügbar?", "a": "Maruti Suzuki Swift Dzire, Toyota Etios, Maruti Suzuki Ertiga und Toyota Innova Crysta." }, { "q": "Kann ich eine einfache Überlandfahrt buchen?", "a": "Ja. Fragen Sie einfache oder Hin- und Rückfahrten für alle genannten Routen an." }, { "q": "Kann ich ein Hotel zu meinem Paket hinzufügen?", "a": "Ja. Hoteloptionen können angefragt werden und werden separat bestätigt." }, { "q": "Wie bestätige ich eine Chauffeur-Buchung?", "a": "Teilen Sie Ihre Reisedaten mit; unser Team bestätigt Verfügbarkeit und Konditionen direkt." }] },
-  "footer": { "intro": "Private Chauffeur-Touren, Mietwagen und Überlandfahrten ab Jaipur, Rajasthan.", "phoneLabel": "Telefon / WhatsApp", "currencyDisclaimer": "Fremdwährungspreise sind Richtwerte. Endabrechnung erfolgt nach Prüfung in INR.", "topDestinations": "Top-Reiseziele", "rajasthanTours": "Rajasthan Touren", "jaipurSightseeing": "Jaipur Stadtrundfahrt", "delhiGateway": "Delhi / NCR", "upHeritage": "Uttar Pradesh", "keralaBackwaters": "Kerala Backwaters", "coreServices": "Kernleistungen", "fixedPackages": "Feste Reisepakete", "customTripBuilder": "Wunschreise-Planer", "vehicleRental": "Mietwagen / Flotte", "outstationRides": "Überlandfahrten", "myBookings": "Meine Buchungen", "policiesSupport": "Richtlinien & Support", "terms": "AGB", "privacy": "Datenschutz", "cancellation": "Stornierung", "refund": "Rückerstattung", "payment": "Zahlung", "bookingPolicy": "Buchungsrichtlinie", "rights": "Sawariya Tour and Travels (SawariyaToursTravels.in). Alle Rechte vorbehalten." },
-  "pages": { "packagesTitle": "Reisepakete", "packagesSubtitle": "Filtern Sie feste Pakete nach Kategorie, Bundesstaat und Richtbudget.", "allCategories": "Alle Kategorien", "allStates": "Alle Bundesstaaten", "maxBudget": "Max. Budget ({{currency}}): {{amount}}", "noPackages": "Keine passenden Pakete", "noPackagesHint": "Erhöhen Sie Ihr Budget oder ändern Sie die Filter.", "resetFilters": "Filter zurücksetzen", "fleetTitle": "Mietwagen & Chauffeur-Flotte", "fleetSubtitle": "Bestätigte Flotte der Phase 1. Größere Busse auf Anfrage verfügbar.", "bookRideTitle": "Fahrt buchen", "tripCategory": "Fahrtkategorie", "preferredVehicle": "Wunschfahrzeug", "pickupLocation": "Abholort", "destination": "Zielort", "pickupDate": "Abholdatum", "pickupTime": "Abholzeit", "name": "Name", "phone": "Telefon", "submitRideRequest": "Fahrt anfragen", "notFoundKicker": "404 · SEITE NICHT GEFUNDEN", "notFoundTitle": "Seite nicht gefunden", "notFoundDesc": "Diese Seite existiert nicht oder wurde verschoben.", "backHome": "Zur Startseite" }
+  "brand": {
+    "name": "Sawariya Tour and Travels",
+    "legal": "Rechtlicher Name: Sawariya Tour and Travels",
+    "base": "Standort: Jaipur, Rajasthan, Indien"
+  },
+  "units": {
+    "km": "km",
+    "hrs": "Std.",
+    "perKm": "/ km",
+    "perDay": "/ Tag",
+    "minDay": "Min./Tag",
+    "approxHrs": "~{{hours}} Std.",
+    "distanceKm": "{{km}} km",
+    "daysNights": "{{days}}T / {{nights}}N"
+  },
+  "utility": {
+    "support": "24/7 Chauffeur",
+    "whatsapp": "WhatsApp",
+    "chooseCurrency": "Währung wählen",
+    "chooseLanguage": "Sprache wählen",
+    "liveRates": "Live-Kurse",
+    "ratesLoading": "Kurse laden...",
+    "indicativeRates": "Richtkurse"
+  },
+  "nav": {
+    "home": "Start",
+    "explore": "Indien",
+    "packages": "Pakete",
+    "fleet": "Mietwagen",
+    "routes": "Routen",
+    "customTrip": "Wunschreise",
+    "about": "Über uns",
+    "planTrip": "Reise planen",
+    "savedTrips": "Gespeicherte Reisen",
+    "yourShortlist": "IHRE MERKLISTE",
+    "brandKicker": "SAWARIYA REISEN",
+    "exploreHeading": "Entdecken",
+    "emptyWishlist": "Tippen Sie auf das Herz eines Reisepakets, um es hier zu speichern.",
+    "explorePackages": "Reisepakete entdecken",
+    "needHelp": "Hilfe bei der Planung?",
+    "exploreByState": "Nach Bundesstaat",
+    "topCities": "Top-Städte & Erlebnisse",
+    "byCategory": "Nach Kategorie",
+    "popularPackages": "Beliebte Pakete",
+    "ourFleet": "Unsere Chauffeur-Flotte",
+    "rentalOptions": "Mietoptionen",
+    "popularNorthRoutes": "Beliebte Routen (Nordindien)",
+    "moreIntercityRoutes": "Weitere Überlandrouten",
+    "planYourJourney": "Reise planen",
+    "companyPolicies": "Unternehmen & Richtlinien",
+    "viewAllDestinations": "Alle Reiseziele",
+    "travelByMood": "Nach Reisestil",
+    "browseAllPackages": "Alle Pakete",
+    "customizeYourTrip": "Reise anpassen",
+    "compareFullFleet": "Flotte & Tarife vergleichen",
+    "bookVehicle": "Fahrzeug buchen",
+    "allRideCategories": "Alle Fahrtkategorien",
+    "requestOneWayQuote": "Einfache Fahrt anfragen",
+    "removeTrip": "Entfernen",
+    "clearAll": "Alle löschen"
+  },
+  "hero": {
+    "eyebrow": "PRIVATE CHAUFFEUR-REISEN AB JAIPUR",
+    "title": "Entdecken Sie das königliche Indien in Ihrem Tempo",
+    "subtitle": "Maßgeschneiderte Touren durch Rajasthan, Delhi, Uttar Pradesh und darüber hinaus — im klimatisierten Privatwagen mit erfahrenem Chauffeur und transparenten Preisen.",
+    "planTrip": "Reise planen",
+    "pickerLabel": "REGIONSTHEMA WÄHLEN · GANZ INDIEN",
+    "cardToursTitle": "Maßgeschneiderte Pakete",
+    "exploreTours": "Touren entdecken",
+    "buildCustomTrip": "Wunschreise bauen",
+    "cardRideTitle": "Privatwagen & Chauffeur",
+    "bookCar": "Auto buchen",
+    "getFareQuote": "Preis anfragen",
+    "quickMade": "FÜR IHRE REISE GEMACHT",
+    "quickMadeDesc": "Entdecken Sie kuratierte Touren oder erstellen Sie Ihre eigene Indien-Route.",
+    "quickRide": "IHRE FAHRT, IHR WEG",
+    "quickRideDesc": "Überlandfahrten und Stadtrundfahrten."
+  },
+  "destinations": {
+    "kicker": "WOHIN MÖCHTEN SIE REISEN?",
+    "title": "Indien entdecken",
+    "items": {
+      "delhi": {
+        "title": "Delhi",
+        "subtitle": "Hauptstadt & Wahrzeichen"
+      },
+      "rajasthan": {
+        "title": "Rajasthan",
+        "subtitle": "Jaipur · Udaipur · Jaisalmer"
+      },
+      "uttar-pradesh": {
+        "title": "Uttar Pradesh",
+        "subtitle": "Agra · Varanasi · Ayodhya"
+      },
+      "goa": {
+        "title": "Goa",
+        "subtitle": "Strände & Küstenurlaub"
+      },
+      "kerala": {
+        "title": "Kerala",
+        "subtitle": "Backwaters & Teehügel"
+      },
+      "kashmir": {
+        "title": "Kaschmir",
+        "subtitle": "Dal-See & Bergtäler"
+      },
+      "himachal-pradesh": {
+        "title": "Himachal Pradesh",
+        "subtitle": "Manali & Himalaya-Täler"
+      },
+      "golden-triangle": {
+        "title": "Goldenes Dreieck",
+        "subtitle": "Delhi – Agra – Jaipur"
+      }
+    }
+  },
+  "marquee": [
+    "Team aus Jaipur",
+    "Private Klimawagen",
+    "Erfahrene Chauffeure",
+    "Transparente Tarife",
+    "Flexible Routen"
+  ],
+  "flagship": {
+    "kicker": "FLAGGSCHIFF-REISE",
+    "title": "Goldenes Dreieck: Delhi – Agra – Jaipur",
+    "desc": "Erkunden Sie drei der berühmtesten Städte Indiens in Ihrem Tempo mit einem privaten Chauffeur und flexiblem Tagesplan.",
+    "badge": "5T / 4N · ein Chauffeur",
+    "badgeRoute": "Delhi → Agra → Jaipur",
+    "startingFrom": "AB",
+    "meta": "pro Fahrzeug · 5T / 4N · ≈ 760 km",
+    "viewItinerary": "Vollständigen Reiseplan ansehen",
+    "enquireWhatsapp": "Per WhatsApp anfragen"
+  },
+  "stats": {
+    "states": "Bundesstaaten mit Touren",
+    "cities": "Städte & Ziele",
+    "packages": "Fertige Reisepakete",
+    "languages": "Website-Sprachen",
+    "support": "Chauffeur-Support"
+  },
+  "routesSection": {
+    "kicker": "— ÜBERLAND-TARIFMATRIX",
+    "title": "Beliebte Überlandrouten",
+    "oneWay": "Einfache Fahrt",
+    "roundTrip": "Hin & Rückfahrt",
+    "badge": "Privatchauffeur",
+    "oneWayFareFrom": "Limousine einfache Fahrt ab",
+    "roundTripFareFrom": "Limousine Hin & Zurück ab",
+    "getQuote": "Angebot anfordern",
+    "footnote": "Limousinenpreise beinhalten Kraftstoff und Chauffeurspesen. Maut, Parken und Landesgenehmigungen werden nach Aufwand berechnet."
+  },
+  "circuitsSection": {
+    "kicker": "— ERLEBNISSE · WISCHEN",
+    "title": "Kuratierte Reiserouten",
+    "from": "Ab"
+  },
+  "packagesSection": {
+    "kicker": "FESTE REISEPAKETE",
+    "title": "Reisepakete",
+    "tabs": {
+      "All": "Alle",
+      "Golden Triangle": "Goldenes Dreieck",
+      "Rajasthan": "Rajasthan",
+      "Delhi & UP": "Delhi & UP",
+      "Same-Day Tours": "Tagestouren",
+      "Multi-Day Heritage": "Mehrtägiges Erbe",
+      "Pan-India": "Ganz Indien"
+    },
+    "promoKicker": "FÜR SIE GESTALTET",
+    "promoTitle": "Eigene Indien-Route gewünscht?",
+    "promoDesc": "Wählen Sie Daten, Ziele, Tempo und Fahrzeug. Wir planen Ihre Reise.",
+    "promoBullets": [
+      "Individuelle Ziele",
+      "Flexibles Reisetempo",
+      "Klare Privatwagenpreise"
+    ],
+    "promoCta": "Wunschreise planen",
+    "hotelOptional": "Hotel optional",
+    "sameDayReturn": "Rückkehr am selben Tag",
+    "startingAt": "Ab",
+    "indicativeFare": "Richtpreis pro Gruppe / Fahrzeug",
+    "viewDetails": "Details",
+    "bookNow": "Jetzt buchen",
+    "customizeTrip": "Anpassen",
+    "getQuote": "Angebot",
+    "viewFullItinerary": "Reiseplan zeigen",
+    "hideItinerary": "Reiseplan ausblenden",
+    "included": "Inklusive",
+    "notIncluded": "Nicht inklusive"
+  },
+  "citiesSection": {
+    "kicker": "— BELIEBTE STÄDTE",
+    "title": "Top-Städte entdecken",
+    "action": "Ganz Indien entdecken"
+  },
+  "moodsSection": {
+    "kicker": "— NACH IHREM GEFÜHL",
+    "title": "Nach Reisestil",
+    "action": "Alle Reisestile ansehen",
+    "items": {
+      "Family Holiday": "Familienurlaub",
+      "Romantic Escape": "Romantikreise",
+      "Adventure": "Abenteuer",
+      "Spiritual Travel": "Spirituelle Reise",
+      "Wildlife": "Wildtier-Safari",
+      "Luxury Travel": "Luxusreise",
+      "Weekend Getaway": "Wochenendausflug",
+      "Nature Retreat": "Naturauszeit",
+      "Heritage Experience": "Kulturerbe",
+      "Group Trip": "Gruppenreise"
+    }
+  },
+  "fleetSection": {
+    "kicker": "UNSERE GEPRÜFTE FLOTTE",
+    "title": "Flotte vergleichen",
+    "viewFullFleet": "Ganze Flotte ansehen",
+    "available": "Verfügbar",
+    "representativeImage": "Beispielbild",
+    "bookCar": "Auto buchen",
+    "bookThisVehicle": "Fahrzeug buchen",
+    "idealForLabel": "Ideal für",
+    "indicativeTariff": "Richttarif",
+    "guideKicker": "KURZER RATGEBER",
+    "guideTitle": "Welches Auto passt zu mir?",
+    "guideItems": [
+      {
+        "group": "Kleinfamilie / Paar",
+        "car": "Limousine"
+      },
+      {
+        "group": "Familienreise",
+        "car": "Ertiga / Innova"
+      },
+      {
+        "group": "Größere Familie / Gruppe",
+        "car": "Innova Crysta"
+      },
+      {
+        "group": "Großgruppe",
+        "car": "Urbania / Minibus / Bus — bald verfügbar"
+      }
+    ],
+    "comingTitle": "Bald in unserer Flotte",
+    "comingItems": [
+      "Tempo Traveller",
+      "Force Urbania",
+      "Große Vans",
+      "Minibus",
+      "Luxus-Reisebus",
+      "Großer Reisebus",
+      "Luxusautos"
+    ]
+  },
+  "tariffs": {
+    "kicker": "— KEINE VERSTECKTEN GEBÜHREN",
+    "title": "Transparente Tarifregeln",
+    "items": [
+      {
+        "title": "Kraftstoff",
+        "copy": "Kraftstoffkosten werden in Ihrem Endangebot klar ausgewiesen."
+      },
+      {
+        "title": "Fahrerspesen (Bata)",
+        "copy": "Das tägliche Fahrertagegeld wird vor Bestätigung aufgeschlüsselt."
+      },
+      {
+        "title": "Mautgebühren",
+        "copy": "Tatsächliche Mautkosten werden transparent abgerechnet."
+      },
+      {
+        "title": "Landesgenehmigungen",
+        "copy": "Erforderliche Grenzgenehmigungen werden vorab mitgeteilt."
+      },
+      {
+        "title": "Parkgebühren",
+        "copy": "Parkkosten richten sich nach Ihren Stopps und Zielen."
+      },
+      {
+        "title": "Mindest-km / Tag",
+        "copy": "Bei Überlandfahrten gelten mindestens 250 km pro Tag."
+      }
+    ]
+  },
+  "booking": {
+    "kicker": "— EINFACH & EHRLICH",
+    "title": "So funktioniert die Buchung",
+    "steps": [
+      {
+        "title": "Reiseplan teilen",
+        "copy": "Nennen Sie uns Daten, Route und Gruppengröße."
+      },
+      {
+        "title": "Klares Angebot erhalten",
+        "copy": "Prüfen Sie Fahrzeug, Leistungen und Preisdetails."
+      },
+      {
+        "title": "Buchung bestätigen",
+        "copy": "Unser Team bestätigt Verfügbarkeit und Abholdetails."
+      },
+      {
+        "title": "Chauffeur treffen",
+        "copy": "Genießen Sie Ihre Fahrt mit persönlicher Betreuung."
+      }
+    ],
+    "trust": [
+      {
+        "title": "Inhabergeführter Service",
+        "copy": "Direkter Kontakt mit unserem Team in Jaipur."
+      },
+      {
+        "title": "Transparente Tarife",
+        "copy": "Klare Schätzungen und detaillierte Posten."
+      },
+      {
+        "title": "Nur Privatfahrzeuge",
+        "copy": "Ihr eigenes Fahrzeug samt Chauffeur."
+      },
+      {
+        "title": "Direkter Kontakt",
+        "copy": "Echte Ansprechpartner für Planung und Bestätigung."
+      }
+    ]
+  },
+  "reviews": {
+    "kicker": "— ECHTE GÄSTEBEWERTUNGEN",
+    "title": "Was unsere Gäste sagen"
+  },
+  "faq": {
+    "kicker": "— HILFE",
+    "title": "Häufig gestellte Fragen",
+    "items": [
+      {
+        "q": "Welche indischen Bundesstaaten decken Sie ab und lässt sich das Goldene Dreieck anpassen?",
+        "a": "Wir fahren Privattouren in Rajasthan (Jaipur, Udaipur, Jodhpur, Jaisalmer), Delhi / NCR, Uttar Pradesh (Agra, Varanasi, Ayodhya, Mathura), Goa, Kerala, Kaschmir und Himachal Pradesh. Das Goldene Dreieck (Delhi – Agra – Jaipur) ist als 5-Tage-Tour buchbar oder im 8-Schritte-Planer frei anpassbar."
+      },
+      {
+        "q": "Kann ich nur ein Auto mit Chauffeur buchen oder auch Hotels ergänzen?",
+        "a": "Beides ist möglich: Entweder nur unseren klimatisierten Privatwagen mit Chauffeur oder ein individuelles Angebot inklusive ausgewählter 3★-, 4★-, 5★-Hotels, Heritage-Havelis, Wüstencamps oder Hausboote."
+      },
+      {
+        "q": "Sind Kraftstoff, Maut, Ländergenehmigungen, Parkgebühren und Fahrerzulage transparent?",
+        "a": "Ja. Für Überlandfahrten gilt ein Minimum von 250 km pro Kalendertag (sofern kein Pauschalpaket vereinbart wurde). Ihr schriftliches Angebot listet Grundpreis, Fahrer-Tagesgeld, Maut, Grenzgenehmigungen und Parkgebühren offen auf."
+      },
+      {
+        "q": "Welches Fahrzeug passt zu unserem Gepäck und gibt es größere Gruppenfahrzeuge?",
+        "a": "Zur Wahl stehen Dzire & Toyota Etios (bis 4 Pers., 2–3 Koffer), Maruti Ertiga (bis 6 Pers.) und Toyota Innova Crysta (bis 7 Pers., 4 große Koffer). Für größere Gruppen organisieren wir Tempo Traveller, Force Urbania oder Reisebusse."
+      },
+      {
+        "q": "Sind die Fahrten garantiert privat und sprechen die Fahrer Englisch?",
+        "a": "Jedes Fahrzeug ist zu 100 % exklusiv für Ihre Gruppe reserviert. Seit 2014 von Gründer Rohit Savariya in Jaipur geführt, bieten wir englischsprachige, streckenerfahrene Fahrer mit 24/7-Support (+91 7374817474)."
+      },
+      {
+        "q": "Wie funktionieren Währungsumrechnung, Anzahlung und Buchungsbestätigung?",
+        "a": "In der oberen Leiste stehen 13 Sprachen und Währungen (INR, USD, EUR, GBP, AUD usw.) bereit. Angebotsanfragen sind unverbindlich; nach Zustimmung bestätigt eine Anzahlung von 25–30 % das Fahrzeug samt Fahrerdaten vor Abholung."
+      },
+      {
+        "q": "Kann ich nur für eine bestimmte Stadt oder Strecke einen Chauffeur buchen?",
+        "a": "Ja. Wählen Sie unter Book a Ride oben den Bundesstaat und anschließend die gewünschte Stadt unter Trip Category, samt Abholort, Ziel und Reisedatum."
+      },
+      {
+        "q": "Wie sind Ihre Stornierungs- und Erstattungsbedingungen?",
+        "a": "Bei Stornierung 15+ Tage vor Beginn erstatten wir 100 % der Fahrzeug-Anzahlung (7–14 Tage vorher: 75 %; 3–6 Tage vorher: 50 %) innerhalb von 5–7 Werktagen auf die ursprüngliche Zahlungsquelle."
+      }
+    ]
+  },
+  "footer": {
+    "intro": "Private Chauffeur-Touren, Mietwagen und Überlandfahrten ab Jaipur, Rajasthan.",
+    "phoneLabel": "Telefon / WhatsApp",
+    "currencyDisclaimer": "Fremdwährungspreise sind Richtwerte. Endabrechnung erfolgt nach Prüfung in INR.",
+    "topDestinations": "Top-Reiseziele",
+    "rajasthanTours": "Rajasthan Touren",
+    "jaipurSightseeing": "Jaipur Stadtrundfahrt",
+    "delhiGateway": "Delhi / NCR",
+    "upHeritage": "Uttar Pradesh",
+    "keralaBackwaters": "Kerala Backwaters",
+    "coreServices": "Kernleistungen",
+    "fixedPackages": "Feste Reisepakete",
+    "customTripBuilder": "Wunschreise-Planer",
+    "vehicleRental": "Mietwagen / Flotte",
+    "outstationRides": "Überlandfahrten",
+    "myBookings": "Meine Buchungen",
+    "policiesSupport": "Richtlinien & Support",
+    "terms": "AGB",
+    "privacy": "Datenschutz",
+    "cancellation": "Stornierung",
+    "refund": "Rückerstattung",
+    "payment": "Zahlung",
+    "bookingPolicy": "Buchungsrichtlinie",
+    "rights": "Sawariya Tour and Travels (SawariyaToursTravels.in). Alle Rechte vorbehalten."
+  },
+  "pages": {
+    "packagesTitle": "Reisepakete",
+    "packagesSubtitle": "Filtern Sie feste Pakete nach Kategorie, Bundesstaat und Richtbudget.",
+    "allCategories": "Alle Kategorien",
+    "allStates": "Alle Bundesstaaten",
+    "maxBudget": "Max. Budget ({{currency}}): {{amount}}",
+    "noPackages": "Keine passenden Pakete",
+    "noPackagesHint": "Erhöhen Sie Ihr Budget oder ändern Sie die Filter.",
+    "resetFilters": "Filter zurücksetzen",
+    "fleetTitle": "Mietwagen & Chauffeur-Flotte",
+    "fleetSubtitle": "Bestätigte Flotte der Phase 1. Größere Busse auf Anfrage verfügbar.",
+    "bookRideTitle": "Fahrt buchen",
+    "tripCategory": "Fahrtkategorie",
+    "preferredVehicle": "Wunschfahrzeug",
+    "pickupLocation": "Abholort",
+    "destination": "Zielort",
+    "pickupDate": "Abholdatum",
+    "pickupTime": "Abholzeit",
+    "name": "Name",
+    "phone": "Telefon",
+    "submitRideRequest": "Fahrt anfragen",
+    "notFoundKicker": "404 · SEITE NICHT GEFUNDEN",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundDesc": "Diese Seite existiert nicht oder wurde verschoben.",
+    "backHome": "Zur Startseite"
+  }
 }

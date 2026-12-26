@@ -1,23 +1,419 @@
 {
-  "brand": { "name": "Sawariya Tour and Travels", "legal": "Nome legal: Sawariya Tour and Travels", "base": "Base: Jaipur, Rajastão, Índia" },
-  "units": { "km": "km", "hrs": "h", "perKm": "/ km", "perDay": "/ dia", "minDay": "Mín. dia", "approxHrs": "~{{hours}} h", "distanceKm": "{{km}} km", "daysNights": "{{days}}D / {{nights}}N" },
-  "utility": { "support": "Motorista 24/7", "whatsapp": "WhatsApp", "chooseCurrency": "Escolher moeda", "chooseLanguage": "Escolher idioma", "liveRates": "Taxas ao vivo", "ratesLoading": "Carregando...", "indicativeRates": "Taxas indicativas" },
-  "nav": { "home": "Início", "explore": "Explorar Índia", "packages": "Pacotes", "fleet": "Aluguel", "routes": "Rotas", "customTrip": "Sob medida", "about": "Sobre", "planTrip": "Planejar", "savedTrips": "Viagens salvas", "yourShortlist": "SUA LISTA", "brandKicker": "VIAGENS SAWARIYA", "exploreHeading": "Explorar", "emptyWishlist": "Toque no coração de qualquer pacote para salvá-lo aqui.", "explorePackages": "Explorar pacotes", "needHelp": "Precisa de ajuda?", "exploreByState": "Explorar por estado", "topCities": "Cidades e experiências", "byCategory": "Por categoria", "popularPackages": "Pacotes populares", "ourFleet": "Nossa frota privada", "rentalOptions": "Opções de aluguel", "popularNorthRoutes": "Rotas populares (Norte)", "moreIntercityRoutes": "Mais rotas interurbanas", "planYourJourney": "Planeje sua viagem", "companyPolicies": "Empresa e políticas", "viewAllDestinations": "Ver todos os destinos", "travelByMood": "Viajar por estilo", "browseAllPackages": "Ver todos os pacotes", "customizeYourTrip": "Personalizar viagem", "compareFullFleet": "Comparar toda a frota", "bookVehicle": "Reservar veículo", "allRideCategories": "Todas as categorias", "requestOneWayQuote": "Cotar só ida", "removeTrip": "Remover", "clearAll": "Limpar tudo" },
-  "hero": { "eyebrow": "TOURS PRIVADOS COM MOTORISTA DE JAIPUR", "title": "Descubra a Índia real no seu ritmo", "subtitle": "Roteiros sob medida pelo Rajastão, Delhi, Uttar Pradesh e além — em carro privado com ar-condicionado, motorista experiente e preços claros.", "planTrip": "Planejar minha viagem", "pickerLabel": "ESCOLHA UM TEMA REGIONAL · TODA A ÍNDIA", "cardToursTitle": "Pacotes sob medida", "exploreTours": "Explorar tours", "buildCustomTrip": "Criar viagem", "cardRideTitle": "Carro privado e motorista", "bookCar": "Reservar carro", "getFareQuote": "Pedir cotação", "quickMade": "FEITO PARA VOCÊ", "quickMadeDesc": "Explore roteiros ou crie sua viagem personalizada pela Índia.", "quickRide": "SUA VIAGEM, DO SEU JEITO", "quickRideDesc": "Traslados interurbanos e passeios locais." },
-  "destinations": { "kicker": "PARA ONDE VOCÊ QUER IR?", "title": "Descubra a Índia", "items": { "delhi": { "title": "Delhi", "subtitle": "Capital e monumentos" }, "rajasthan": { "title": "Rajastão", "subtitle": "Jaipur · Udaipur · Jaisalmer" }, "uttar-pradesh": { "title": "Uttar Pradesh", "subtitle": "Agra · Varanasi · Ayodhya" }, "goa": { "title": "Goa", "subtitle": "Praias e refúgio costeiro" }, "kerala": { "title": "Kerala", "subtitle": "Canais e colinas de chá" }, "kashmir": { "title": "Caxemira", "subtitle": "Lago Dal e vales nevados" }, "himachal-pradesh": { "title": "Himachal Pradesh", "subtitle": "Manali e vales do Himalaia" }, "golden-triangle": { "title": "Triângulo Dourado", "subtitle": "Delhi – Agra – Jaipur" } } },
-  "marquee": ["Equipe em Jaipur", "Carros privados A/C", "Motoristas experientes", "Tarifas transparentes", "Roteiros flexíveis"],
-  "flagship": { "kicker": "VIAGEM DESTAQUE", "title": "Triângulo Dourado: Delhi – Agra – Jaipur", "desc": "Explore três cidades icônicas da Índia no seu próprio ritmo com motorista privado e roteiro flexível.", "badge": "5D / 4N · um motorista", "badgeRoute": "Delhi → Agra → Jaipur", "startingFrom": "A PARTIR DE", "meta": "por veículo · 5D / 4N · ≈ 760 km", "viewItinerary": "Ver roteiro completo", "enquireWhatsapp": "Consultar no WhatsApp" },
-  "stats": { "states": "Estados com tours", "cities": "Cidades e destinos", "packages": "Pacotes prontos", "languages": "Idiomas do site", "support": "Suporte ao motorista" },
-  "routesSection": { "kicker": "— TABELA DE TARIFAS INTERURBANAS", "title": "Rotas interurbanas populares", "oneWay": "Só ida", "roundTrip": "Ida e volta", "badge": "Motorista privado", "oneWayFareFrom": "Tarifa sedã só ida a partir de", "roundTripFareFrom": "Tarifa sedã ida e volta a partir de", "getQuote": "Obter cotação", "footnote": "Tarifas de sedã incluem combustível e diária do motorista. Pedágios, estacionamento e licenças estaduais são cobrados conforme uso." },
-  "circuitsSection": { "kicker": "— EXPERIÊNCIAS · DESLIZE", "title": "Circuitos selecionados", "from": "A partir de" },
-  "packagesSection": { "kicker": "PACOTES FIXOS", "title": "Pacotes de viagem", "tabs": { "All": "Todos", "Golden Triangle": "Triângulo Dourado", "Rajasthan": "Rajastão", "Delhi & UP": "Delhi e UP", "Same-Day Tours": "Passeios de 1 dia", "Multi-Day Heritage": "Patrimônio multi-dias", "Pan-India": "Toda a Índia" }, "promoKicker": "FEITO PARA VOCÊ", "promoTitle": "Quer um roteiro exclusivo?", "promoDesc": "Escolha datas, destinos, ritmo e veículo. Planejamos sua jornada.", "promoBullets": ["Destinos sob medida", "Ritmo flexível", "Preços claros"], "promoCta": "Criar viagem sob medida", "hotelOptional": "Hotel opcional", "sameDayReturn": "Retorno no mesmo dia", "startingAt": "A partir de", "indicativeFare": "Tarifa indicativa por grupo / veículo", "viewDetails": "Ver detalhes", "bookNow": "Reservar", "customizeTrip": "Personalizar", "getQuote": "Cotar", "viewFullItinerary": "Ver roteiro", "hideItinerary": "Ocultar roteiro", "included": "Incluído", "notIncluded": "Não incluído" },
-  "citiesSection": { "kicker": "— CIDADES POPULARES", "title": "Explorar principais cidades", "action": "Explorar toda a Índia" },
-  "moodsSection": { "kicker": "— INSPIRADO NO SEU ESTILO", "title": "Viajar por humor", "action": "Ver todos os estilos", "items": { "Family Holiday": "Férias em família", "Romantic Escape": "Viagem romântica", "Adventure": "Aventura", "Spiritual Travel": "Viagem espiritual", "Wildlife": "Vida selvagem", "Luxury Travel": "Viagem de luxo", "Weekend Getaway": "Escapada de fim de semana", "Nature Retreat": "Retiro na natureza", "Heritage Experience": "Patrimônio histórico", "Group Trip": "Viagem em grupo" } },
-  "fleetSection": { "kicker": "FROTA VERIFICADA", "title": "Comparar nossa frota", "viewFullFleet": "Ver frota completa", "available": "Disponível", "representativeImage": "Imagem ilustrativa", "bookCar": "Reservar carro", "bookThisVehicle": "Reservar este veículo", "idealForLabel": "Ideal para", "indicativeTariff": "Tarifa indicativa", "guideKicker": "GUIA RÁPIDO", "guideTitle": "Qual carro escolher?", "guideItems": [{ "group": "Família pequena / casal", "car": "Sedã" }, { "group": "Viagem em família", "car": "Ertiga / Innova" }, { "group": "Família grande / grupo", "car": "Innova Crysta" }, { "group": "Grupo grande", "car": "Urbania / micro-ônibus — em breve" }], "comingTitle": "Em breve na nossa frota", "comingItems": ["Tempo Traveller", "Force Urbania", "Vans grandes", "Micro-ônibus", "Ônibus de luxo", "Ônibus turístico", "Carros de luxo"] },
-  "tariffs": { "kicker": "— SEM TAXAS OCULTAS", "title": "Regras de tarifas transparentes", "items": [{ "title": "Combustível", "copy": "O combustível é detalhado claramente na sua cotação final." }, { "title": "Diária do motorista (bata)", "copy": "A diária do motorista é informada antes da confirmação." }, { "title": "Pedágios", "copy": "Valores reais de pedágios são compartilhados com clareza." }, { "title": "Licenças estaduais", "copy": "Permissões interestaduais são informadas antecipadamente." }, { "title": "Estacionamento", "copy": "Taxas de estacionamento dependem das paradas." }, { "title": "Mínimo km / dia", "copy": "Viagens interurbanas aplicam mínimo de 250 km por dia." }] },
-  "booking": { "kicker": "— SIMPLES E HONESTO", "title": "Como funciona a reserva", "steps": [{ "title": "Compartilhe seu plano", "copy": "Informe datas, rota e tamanho do grupo." }, { "title": "Receba cotação clara", "copy": "Revise veículo, inclusões e valores." }, { "title": "Confirme sua reserva", "copy": "Nossa equipe confirma disponibilidade e embarque." }, { "title": "Encontre seu motorista", "copy": "Aproveite a viagem com suporte contínuo." }], "trust": [{ "title": "Atendimento direto", "copy": "Contato direto com nossa equipe em Jaipur." }, { "title": "Tarifas transparentes", "copy": "Estimativas claras e itens detalhados." }, { "title": "Somente veículos privados", "copy": "Seu próprio carro e motorista." }, { "title": "Contato humano", "copy": "Pessoas reais para planejar e confirmar." }] },
-  "reviews": { "kicker": "— AVALIAÇÕES REAIS", "title": "O que dizem nossos hóspedes" },
-  "faq": { "kicker": "— AJUDA", "title": "Perguntas frequentes", "items": [{ "q": "Há suporte para moedas e formatos internacionais?", "a": "Sim. Selecione moeda e idioma na barra superior." }, { "q": "Pedágios, licenças, estacionamento e motorista estão incluídos?", "a": "Os preços iniciais são estimativas. O orçamento final detalha cada item." }, { "q": "Posso personalizar meu roteiro?", "a": "Sim. O planejador de 8 passos envia uma solicitação revisada por nossa equipe." }, { "q": "Quais veículos estão disponíveis na Fase 1?", "a": "Maruti Suzuki Swift Dzire, Toyota Etios, Maruti Suzuki Ertiga e Toyota Innova Crysta." }, { "q": "Posso reservar só ida interurbana?", "a": "Sim. Solicite cotações só ida ou ida e volta." }, { "q": "Posso adicionar hotel ao pacote?", "a": "Sim. Opções de hotel são confirmadas separadamente na cotação." }, { "q": "Como confirmar a reserva?", "a": "Envie datas e roteiro para confirmação direta." }] },
-  "footer": { "intro": "Tours privados com motorista, aluguel de carros e viagens interurbanas a partir de Jaipur, Rajastão.", "phoneLabel": "Telefone / WhatsApp", "currencyDisclaimer": "Valores em moeda estrangeira são estimativas. A confirmação final pode ser revisada em INR.", "topDestinations": "Principais destinos", "rajasthanTours": "Tours Rajastão", "jaipurSightseeing": "Passeio em Jaipur", "delhiGateway": "Delhi / NCR", "upHeritage": "Uttar Pradesh", "keralaBackwaters": "Kerala Backwaters", "coreServices": "Serviços principais", "fixedPackages": "Pacotes fixos", "customTripBuilder": "Planejador sob medida", "vehicleRental": "Aluguel / Frota", "outstationRides": "Rotas interurbanas", "myBookings": "Minhas reservas", "policiesSupport": "Políticas e suporte", "terms": "Termos e condições", "privacy": "Privacidade", "cancellation": "Cancelamento", "refund": "Reembolso", "payment": "Pagamento", "bookingPolicy": "Política de reserva", "rights": "Sawariya Tour and Travels (SawariyaToursTravels.in). Todos os direitos reservados." },
-  "pages": { "packagesTitle": "Pacotes turísticos", "packagesSubtitle": "Filtre pacotes por categoria, estado e orçamento.", "allCategories": "Todas as categorias", "allStates": "Todos os estados", "maxBudget": "Orçamento máx. ({{currency}}): {{amount}}", "noPackages": "Nenhum pacote encontrado", "noPackagesHint": "Aumente o orçamento ou mude os filtros.", "resetFilters": "Redefinir filtros", "fleetTitle": "Aluguel de veículos e frota", "fleetSubtitle": "Frota confirmada Fase 1. Veículos maiores sob consulta.", "bookRideTitle": "Reservar viagem", "tripCategory": "Tipo de viagem", "preferredVehicle": "Veículo preferido", "pickupLocation": "Local de embarque", "destination": "Destino", "pickupDate": "Data", "pickupTime": "Horário", "name": "Nome", "phone": "Telefone", "submitRideRequest": "Enviar solicitação", "notFoundKicker": "404 · PÁGINA NÃO ENCONTRADA", "notFoundTitle": "Página não encontrada", "notFoundDesc": "O link pode ter mudado ou não existe.", "backHome": "Voltar ao início" }
+  "brand": {
+    "name": "Sawariya Tour and Travels",
+    "legal": "Nome legal: Sawariya Tour and Travels",
+    "base": "Base: Jaipur, Rajastão, Índia"
+  },
+  "units": {
+    "km": "km",
+    "hrs": "h",
+    "perKm": "/ km",
+    "perDay": "/ dia",
+    "minDay": "Mín. dia",
+    "approxHrs": "~{{hours}} h",
+    "distanceKm": "{{km}} km",
+    "daysNights": "{{days}}D / {{nights}}N"
+  },
+  "utility": {
+    "support": "Motorista 24/7",
+    "whatsapp": "WhatsApp",
+    "chooseCurrency": "Escolher moeda",
+    "chooseLanguage": "Escolher idioma",
+    "liveRates": "Taxas ao vivo",
+    "ratesLoading": "Carregando...",
+    "indicativeRates": "Taxas indicativas"
+  },
+  "nav": {
+    "home": "Início",
+    "explore": "Explorar Índia",
+    "packages": "Pacotes",
+    "fleet": "Aluguel",
+    "routes": "Rotas",
+    "customTrip": "Sob medida",
+    "about": "Sobre",
+    "planTrip": "Planejar",
+    "savedTrips": "Viagens salvas",
+    "yourShortlist": "SUA LISTA",
+    "brandKicker": "VIAGENS SAWARIYA",
+    "exploreHeading": "Explorar",
+    "emptyWishlist": "Toque no coração de qualquer pacote para salvá-lo aqui.",
+    "explorePackages": "Explorar pacotes",
+    "needHelp": "Precisa de ajuda?",
+    "exploreByState": "Explorar por estado",
+    "topCities": "Cidades e experiências",
+    "byCategory": "Por categoria",
+    "popularPackages": "Pacotes populares",
+    "ourFleet": "Nossa frota privada",
+    "rentalOptions": "Opções de aluguel",
+    "popularNorthRoutes": "Rotas populares (Norte)",
+    "moreIntercityRoutes": "Mais rotas interurbanas",
+    "planYourJourney": "Planeje sua viagem",
+    "companyPolicies": "Empresa e políticas",
+    "viewAllDestinations": "Ver todos os destinos",
+    "travelByMood": "Viajar por estilo",
+    "browseAllPackages": "Ver todos os pacotes",
+    "customizeYourTrip": "Personalizar viagem",
+    "compareFullFleet": "Comparar toda a frota",
+    "bookVehicle": "Reservar veículo",
+    "allRideCategories": "Todas as categorias",
+    "requestOneWayQuote": "Cotar só ida",
+    "removeTrip": "Remover",
+    "clearAll": "Limpar tudo"
+  },
+  "hero": {
+    "eyebrow": "TOURS PRIVADOS COM MOTORISTA DE JAIPUR",
+    "title": "Descubra a Índia real no seu ritmo",
+    "subtitle": "Roteiros sob medida pelo Rajastão, Delhi, Uttar Pradesh e além — em carro privado com ar-condicionado, motorista experiente e preços claros.",
+    "planTrip": "Planejar minha viagem",
+    "pickerLabel": "ESCOLHA UM TEMA REGIONAL · TODA A ÍNDIA",
+    "cardToursTitle": "Pacotes sob medida",
+    "exploreTours": "Explorar tours",
+    "buildCustomTrip": "Criar viagem",
+    "cardRideTitle": "Carro privado e motorista",
+    "bookCar": "Reservar carro",
+    "getFareQuote": "Pedir cotação",
+    "quickMade": "FEITO PARA VOCÊ",
+    "quickMadeDesc": "Explore roteiros ou crie sua viagem personalizada pela Índia.",
+    "quickRide": "SUA VIAGEM, DO SEU JEITO",
+    "quickRideDesc": "Traslados interurbanos e passeios locais."
+  },
+  "destinations": {
+    "kicker": "PARA ONDE VOCÊ QUER IR?",
+    "title": "Descubra a Índia",
+    "items": {
+      "delhi": {
+        "title": "Delhi",
+        "subtitle": "Capital e monumentos"
+      },
+      "rajasthan": {
+        "title": "Rajastão",
+        "subtitle": "Jaipur · Udaipur · Jaisalmer"
+      },
+      "uttar-pradesh": {
+        "title": "Uttar Pradesh",
+        "subtitle": "Agra · Varanasi · Ayodhya"
+      },
+      "goa": {
+        "title": "Goa",
+        "subtitle": "Praias e refúgio costeiro"
+      },
+      "kerala": {
+        "title": "Kerala",
+        "subtitle": "Canais e colinas de chá"
+      },
+      "kashmir": {
+        "title": "Caxemira",
+        "subtitle": "Lago Dal e vales nevados"
+      },
+      "himachal-pradesh": {
+        "title": "Himachal Pradesh",
+        "subtitle": "Manali e vales do Himalaia"
+      },
+      "golden-triangle": {
+        "title": "Triângulo Dourado",
+        "subtitle": "Delhi – Agra – Jaipur"
+      }
+    }
+  },
+  "marquee": [
+    "Equipe em Jaipur",
+    "Carros privados A/C",
+    "Motoristas experientes",
+    "Tarifas transparentes",
+    "Roteiros flexíveis"
+  ],
+  "flagship": {
+    "kicker": "VIAGEM DESTAQUE",
+    "title": "Triângulo Dourado: Delhi – Agra – Jaipur",
+    "desc": "Explore três cidades icônicas da Índia no seu próprio ritmo com motorista privado e roteiro flexível.",
+    "badge": "5D / 4N · um motorista",
+    "badgeRoute": "Delhi → Agra → Jaipur",
+    "startingFrom": "A PARTIR DE",
+    "meta": "por veículo · 5D / 4N · ≈ 760 km",
+    "viewItinerary": "Ver roteiro completo",
+    "enquireWhatsapp": "Consultar no WhatsApp"
+  },
+  "stats": {
+    "states": "Estados com tours",
+    "cities": "Cidades e destinos",
+    "packages": "Pacotes prontos",
+    "languages": "Idiomas do site",
+    "support": "Suporte ao motorista"
+  },
+  "routesSection": {
+    "kicker": "— TABELA DE TARIFAS INTERURBANAS",
+    "title": "Rotas interurbanas populares",
+    "oneWay": "Só ida",
+    "roundTrip": "Ida e volta",
+    "badge": "Motorista privado",
+    "oneWayFareFrom": "Tarifa sedã só ida a partir de",
+    "roundTripFareFrom": "Tarifa sedã ida e volta a partir de",
+    "getQuote": "Obter cotação",
+    "footnote": "Tarifas de sedã incluem combustível e diária do motorista. Pedágios, estacionamento e licenças estaduais são cobrados conforme uso."
+  },
+  "circuitsSection": {
+    "kicker": "— EXPERIÊNCIAS · DESLIZE",
+    "title": "Circuitos selecionados",
+    "from": "A partir de"
+  },
+  "packagesSection": {
+    "kicker": "PACOTES FIXOS",
+    "title": "Pacotes de viagem",
+    "tabs": {
+      "All": "Todos",
+      "Golden Triangle": "Triângulo Dourado",
+      "Rajasthan": "Rajastão",
+      "Delhi & UP": "Delhi e UP",
+      "Same-Day Tours": "Passeios de 1 dia",
+      "Multi-Day Heritage": "Patrimônio multi-dias",
+      "Pan-India": "Toda a Índia"
+    },
+    "promoKicker": "FEITO PARA VOCÊ",
+    "promoTitle": "Quer um roteiro exclusivo?",
+    "promoDesc": "Escolha datas, destinos, ritmo e veículo. Planejamos sua jornada.",
+    "promoBullets": [
+      "Destinos sob medida",
+      "Ritmo flexível",
+      "Preços claros"
+    ],
+    "promoCta": "Criar viagem sob medida",
+    "hotelOptional": "Hotel opcional",
+    "sameDayReturn": "Retorno no mesmo dia",
+    "startingAt": "A partir de",
+    "indicativeFare": "Tarifa indicativa por grupo / veículo",
+    "viewDetails": "Ver detalhes",
+    "bookNow": "Reservar",
+    "customizeTrip": "Personalizar",
+    "getQuote": "Cotar",
+    "viewFullItinerary": "Ver roteiro",
+    "hideItinerary": "Ocultar roteiro",
+    "included": "Incluído",
+    "notIncluded": "Não incluído"
+  },
+  "citiesSection": {
+    "kicker": "— CIDADES POPULARES",
+    "title": "Explorar principais cidades",
+    "action": "Explorar toda a Índia"
+  },
+  "moodsSection": {
+    "kicker": "— INSPIRADO NO SEU ESTILO",
+    "title": "Viajar por humor",
+    "action": "Ver todos os estilos",
+    "items": {
+      "Family Holiday": "Férias em família",
+      "Romantic Escape": "Viagem romântica",
+      "Adventure": "Aventura",
+      "Spiritual Travel": "Viagem espiritual",
+      "Wildlife": "Vida selvagem",
+      "Luxury Travel": "Viagem de luxo",
+      "Weekend Getaway": "Escapada de fim de semana",
+      "Nature Retreat": "Retiro na natureza",
+      "Heritage Experience": "Patrimônio histórico",
+      "Group Trip": "Viagem em grupo"
+    }
+  },
+  "fleetSection": {
+    "kicker": "FROTA VERIFICADA",
+    "title": "Comparar nossa frota",
+    "viewFullFleet": "Ver frota completa",
+    "available": "Disponível",
+    "representativeImage": "Imagem ilustrativa",
+    "bookCar": "Reservar carro",
+    "bookThisVehicle": "Reservar este veículo",
+    "idealForLabel": "Ideal para",
+    "indicativeTariff": "Tarifa indicativa",
+    "guideKicker": "GUIA RÁPIDO",
+    "guideTitle": "Qual carro escolher?",
+    "guideItems": [
+      {
+        "group": "Família pequena / casal",
+        "car": "Sedã"
+      },
+      {
+        "group": "Viagem em família",
+        "car": "Ertiga / Innova"
+      },
+      {
+        "group": "Família grande / grupo",
+        "car": "Innova Crysta"
+      },
+      {
+        "group": "Grupo grande",
+        "car": "Urbania / micro-ônibus — em breve"
+      }
+    ],
+    "comingTitle": "Em breve na nossa frota",
+    "comingItems": [
+      "Tempo Traveller",
+      "Force Urbania",
+      "Vans grandes",
+      "Micro-ônibus",
+      "Ônibus de luxo",
+      "Ônibus turístico",
+      "Carros de luxo"
+    ]
+  },
+  "tariffs": {
+    "kicker": "— SEM TAXAS OCULTAS",
+    "title": "Regras de tarifas transparentes",
+    "items": [
+      {
+        "title": "Combustível",
+        "copy": "O combustível é detalhado claramente na sua cotação final."
+      },
+      {
+        "title": "Diária do motorista (bata)",
+        "copy": "A diária do motorista é informada antes da confirmação."
+      },
+      {
+        "title": "Pedágios",
+        "copy": "Valores reais de pedágios são compartilhados com clareza."
+      },
+      {
+        "title": "Licenças estaduais",
+        "copy": "Permissões interestaduais são informadas antecipadamente."
+      },
+      {
+        "title": "Estacionamento",
+        "copy": "Taxas de estacionamento dependem das paradas."
+      },
+      {
+        "title": "Mínimo km / dia",
+        "copy": "Viagens interurbanas aplicam mínimo de 250 km por dia."
+      }
+    ]
+  },
+  "booking": {
+    "kicker": "— SIMPLES E HONESTO",
+    "title": "Como funciona a reserva",
+    "steps": [
+      {
+        "title": "Compartilhe seu plano",
+        "copy": "Informe datas, rota e tamanho do grupo."
+      },
+      {
+        "title": "Receba cotação clara",
+        "copy": "Revise veículo, inclusões e valores."
+      },
+      {
+        "title": "Confirme sua reserva",
+        "copy": "Nossa equipe confirma disponibilidade e embarque."
+      },
+      {
+        "title": "Encontre seu motorista",
+        "copy": "Aproveite a viagem com suporte contínuo."
+      }
+    ],
+    "trust": [
+      {
+        "title": "Atendimento direto",
+        "copy": "Contato direto com nossa equipe em Jaipur."
+      },
+      {
+        "title": "Tarifas transparentes",
+        "copy": "Estimativas claras e itens detalhados."
+      },
+      {
+        "title": "Somente veículos privados",
+        "copy": "Seu próprio carro e motorista."
+      },
+      {
+        "title": "Contato humano",
+        "copy": "Pessoas reais para planejar e confirmar."
+      }
+    ]
+  },
+  "reviews": {
+    "kicker": "— AVALIAÇÕES REAIS",
+    "title": "O que dizem nossos hóspedes"
+  },
+  "faq": {
+    "kicker": "— AJUDA",
+    "title": "Perguntas frequentes",
+    "items": [
+      {
+        "q": "Quais estados da Índia vocês atendem e posso personalizar o Triângulo Dourado?",
+        "a": "Realizamos viagens privativas no Rajastão (Jaipur, Udaipur, Jodhpur, Jaisalmer), Delhi / NCR, Uttar Pradesh (Agra, Varanasi, Ayodhya, Mathura), Goa, Kerala, Caxemira e Himachal Pradesh. Você pode reservar o Triângulo Dourado (Delhi – Agra – Jaipur) pronto em 5 dias ou montar tudo no planejador em 8 etapas."
+      },
+      {
+        "q": "Posso contratar apenas o carro com motorista ou incluir hotéis também?",
+        "a": "Ambas as opções estão disponíveis: somente veículo privativo com ar-condicionado e motorista ou pacote com hotéis 3★, 4★, 5★, palácios históricos, acampamentos no deserto ou casas-barco."
+      },
+      {
+        "q": "Combustível, pedágios, taxas estaduais, estacionamento e diária do motorista ficam claros?",
+        "a": "Sim. Viagens rodoviárias seguem o mínimo padrão de 250 km por dia (exceto tarifa fechada combinada). Seu orçamento por escrito detalha valor do carro, diária do motorista, pedágios, permissões interestaduais e estacionamentos."
+      },
+      {
+        "q": "Qual carro atende melhor nossa bagagem e há opções para grupos grandes?",
+        "a": "Temos sedãs Swift Dzire e Toyota Etios (até 4 pessoas, 2–3 malas), Maruti Ertiga (6 lugares) e Toyota Innova Crysta (até 7 lugares, 4 malas grandes). Para grupos maiores, organizamos vans Tempo Traveller, Force Urbania e ônibus executivos."
+      },
+      {
+        "q": "As viagens são 100% privativas e os motoristas falam inglês?",
+        "a": "Cada veículo atende exclusivamente o seu grupo. Fundada em 2014 em Jaipur por Rohit Savariya, nossa equipe oferece motoristas experientes que conversam em inglês e suporte 24/7 pelo +91 7374817474."
+      },
+      {
+        "q": "Como funcionam moedas, sinal de reserva e confirmação final?",
+        "a": "Use a barra superior para ver estimativas em 13 idiomas e moedas (INR, USD, EUR, GBP, AUD etc.). Pedir orçamento é grátis; após aprovação, um sinal de 25%–30% confirma o veículo e os dados do motorista são enviados antes do embarque."
+      },
+      {
+        "q": "Posso alugar carro com motorista para uma cidade específica sem pacote fechado?",
+        "a": "Sim. Acesse Book a Ride, selecione o Estado no topo, escolha a cidade desejada em Trip Category e informe local de embarque, destino e datas."
+      },
+      {
+        "q": "Qual é a política de cancelamento e reembolso?",
+        "a": "Cancelamentos com 15+ dias de antecedência têm reembolso de 100% do sinal do veículo (75% de 7 a 14 dias; 50% de 3 a 6 dias), estornados em 5 a 7 dias úteis."
+      }
+    ]
+  },
+  "footer": {
+    "intro": "Tours privados com motorista, aluguel de carros e viagens interurbanas a partir de Jaipur, Rajastão.",
+    "phoneLabel": "Telefone / WhatsApp",
+    "currencyDisclaimer": "Valores em moeda estrangeira são estimativas. A confirmação final pode ser revisada em INR.",
+    "topDestinations": "Principais destinos",
+    "rajasthanTours": "Tours Rajastão",
+    "jaipurSightseeing": "Passeio em Jaipur",
+    "delhiGateway": "Delhi / NCR",
+    "upHeritage": "Uttar Pradesh",
+    "keralaBackwaters": "Kerala Backwaters",
+    "coreServices": "Serviços principais",
+    "fixedPackages": "Pacotes fixos",
+    "customTripBuilder": "Planejador sob medida",
+    "vehicleRental": "Aluguel / Frota",
+    "outstationRides": "Rotas interurbanas",
+    "myBookings": "Minhas reservas",
+    "policiesSupport": "Políticas e suporte",
+    "terms": "Termos e condições",
+    "privacy": "Privacidade",
+    "cancellation": "Cancelamento",
+    "refund": "Reembolso",
+    "payment": "Pagamento",
+    "bookingPolicy": "Política de reserva",
+    "rights": "Sawariya Tour and Travels (SawariyaToursTravels.in). Todos os direitos reservados."
+  },
+  "pages": {
+    "packagesTitle": "Pacotes turísticos",
+    "packagesSubtitle": "Filtre pacotes por categoria, estado e orçamento.",
+    "allCategories": "Todas as categorias",
+    "allStates": "Todos os estados",
+    "maxBudget": "Orçamento máx. ({{currency}}): {{amount}}",
+    "noPackages": "Nenhum pacote encontrado",
+    "noPackagesHint": "Aumente o orçamento ou mude os filtros.",
+    "resetFilters": "Redefinir filtros",
+    "fleetTitle": "Aluguel de veículos e frota",
+    "fleetSubtitle": "Frota confirmada Fase 1. Veículos maiores sob consulta.",
+    "bookRideTitle": "Reservar viagem",
+    "tripCategory": "Tipo de viagem",
+    "preferredVehicle": "Veículo preferido",
+    "pickupLocation": "Local de embarque",
+    "destination": "Destino",
+    "pickupDate": "Data",
+    "pickupTime": "Horário",
+    "name": "Nome",
+    "phone": "Telefone",
+    "submitRideRequest": "Enviar solicitação",
+    "notFoundKicker": "404 · PÁGINA NÃO ENCONTRADA",
+    "notFoundTitle": "Página não encontrada",
+    "notFoundDesc": "O link pode ter mudado ou não existe.",
+    "backHome": "Voltar ao início"
+  }
 }

@@ -14,7 +14,7 @@ import { GUEST_REVIEWS } from '../data/reviews';
 import { findRideCity } from '../data/rideDestinations';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { updatePageMeta } from '../utils/seo';
-import BookRideForm from '../components/fleet/BookRideForm';
+import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
 import FleetCard from '../components/fleet/FleetCard';
 import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
 import PackageItineraryDetails from '../components/packages/PackageItineraryDetails';
@@ -174,7 +174,9 @@ export default function Home() {
   const [tripType, setTripType] = useState('One-way');
   const [circuitProgress, setCircuitProgress] = useState(0);
   const [savedTrips, setSavedTrips] = useLocalList('stt_wishlist', []);
+  const [selectedRentalVehicleId, setSelectedRentalVehicleId] = useState(INITIAL_FLEET[0].id);
   const [expandedPackage, setExpandedPackage] = useState(null);
+  const homeRentalBuilderRef = useRef(null);
   const circuitsRef = useRef(null);
   const packagesRef = useRef(null);
   const visiblePackages = useMemo(() => {
@@ -186,7 +188,6 @@ export default function Home() {
   const activeSlides = heroSlides[activeState] || heroSlides['all-india'];
   const slideCount = activeSlides.length;
 
-  const marqueeBenefits = t('marquee', { returnObjects: true });
   const promoBullets = t('packagesSection.promoBullets', { returnObjects: true });
   const guideItems = t('fleetSection.guideItems', { returnObjects: true });
   const comingItems = t('fleetSection.comingItems', { returnObjects: true });
@@ -281,7 +282,7 @@ export default function Home() {
             </article>
             <article className="hero-floating-card">
               <span className="hero-card-icon"><CarFront size={20} /></span>
-              <div><h2>{t('hero.cardRideTitle')}</h2><div className="hero-card-actions"><Link className="hero-card-primary" to="/book-a-ride">{t('hero.bookCar')} <ArrowRight size={14} /></Link><Link className="hero-card-outline" to="/book-a-ride">{t('hero.getFareQuote')}</Link></div></div>
+              <div><h2>{t('hero.cardRideTitle')}</h2><div className="hero-card-actions"><Link className="hero-card-primary" to="/fleet#car-rental-builder">{t('hero.bookCar')} <ArrowRight size={14} /></Link><Link className="hero-card-outline" to="/book-a-ride">{t('hero.getFareQuote')}</Link></div></div>
             </article>
           </div>
         </div>
@@ -289,7 +290,7 @@ export default function Home() {
 
       <section className="quick-actions container reveal">
         <article className="quick-card"><span className="quick-icon"><Compass /></span><div><div className="section-kicker">{t('hero.quickMade')}</div><h2>{t('hero.cardToursTitle')}</h2><p>{t('hero.quickMadeDesc')}</p><div className="quick-links"><Link to="/packages">{t('hero.exploreTours')} <ArrowRight size={15} /></Link><Link to="/custom-trip">{t('hero.buildCustomTrip')} <ArrowRight size={15} /></Link></div></div></article>
-        <article className="quick-card"><span className="quick-icon"><MapPin /></span><div><div className="section-kicker">{t('hero.quickRide')}</div><h2>{t('hero.cardRideTitle')}</h2><p>{t('hero.quickRideDesc')}</p><div className="quick-links"><Link to="/book-a-ride">{t('hero.bookCar')} <ArrowRight size={15} /></Link><Link to="/book-a-ride">{t('hero.getFareQuote')} <ArrowRight size={15} /></Link></div></div></article>
+        <article className="quick-card"><span className="quick-icon"><MapPin /></span><div><div className="section-kicker">{t('hero.quickRide')}</div><h2>{t('hero.cardRideTitle')}</h2><p>{t('hero.quickRideDesc')}</p><div className="quick-links"><Link to="/fleet#car-rental-builder">{t('hero.bookCar')} <ArrowRight size={15} /></Link><Link to="/book-a-ride">{t('hero.getFareQuote')} <ArrowRight size={15} /></Link></div></div></article>
       </section>
 
       <section className="section destination-section">
@@ -300,8 +301,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <div className="usp-marquee" aria-label="Our service highlights"><div className="marquee-track">{[...(Array.isArray(marqueeBenefits) ? marqueeBenefits : []), ...(Array.isArray(marqueeBenefits) ? marqueeBenefits : [])].map((item, index) => <span key={`${item}-${index}`}><Sparkles size={13} />{item}</span>)}</div></div>
 
       <section className="section section-alt">
         <div className="container reveal">
@@ -361,10 +360,22 @@ export default function Home() {
 
       <section className="section city-section"><div className="container"><SectionTitle kicker={t('citiesSection.kicker')} title={t('citiesSection.title')} action={<Link to="/explore" className="text-link">{t('citiesSection.action')} <ArrowRight size={15} /></Link>} /></div><div className="city-marquee"><div className="city-track">{[...cityCards, ...cityCards].map((city, index) => <Link key={`${city.name}-${index}`} to={city.to} className="city-tile" style={{ backgroundImage: `linear-gradient(0deg, rgba(8,15,25,.75), transparent 78%), url("${city.image}")` }}><span className="city-tile-label"><strong>{city.name}</strong><small>{city.subtitle}</small></span><span className="city-arrow"><ArrowRight size={18} /></span></Link>)}</div></div></section>
 
-      <section className="section section-alt mood-section"><div className="container"><SectionTitle kicker={t('moodsSection.kicker')} title={t('moodsSection.title')} action={<Link to="/travel-by-mood" className="text-link">{t('moodsSection.action')} <ArrowRight size={15} /></Link>} /></div><div className="mood-marquee"><div className="mood-track">{[...MOODS, ...MOODS].map((mood, index) => <Link key={`${mood}-${index}`} to="/travel-by-mood" className="mood-card"><img src={moodImages[mood] || homeImages.udaipur} alt={`${mood} in India`} loading="lazy" /><span>{t(`moodsSection.items.${mood}`, mood)}<ArrowRight size={14} /></span></Link>)}</div></div></section>
+      <section className="section section-alt mood-section"><div className="container"><SectionTitle kicker={t('moodsSection.kicker')} title={t('moodsSection.title')} action={<Link to="/travel-by-mood" className="text-link">{t('moodsSection.action')} <ArrowRight size={15} /></Link>} /></div><div className="mood-marquee"><div className="mood-track">{[...MOODS, ...MOODS].map((mood, index) => <Link key={`${mood}-${index}`} to={`/travel-by-mood?mood=${encodeURIComponent(mood)}`} className="mood-card"><img src={moodImages[mood] || homeImages.udaipur} alt={`${mood} in India`} loading="lazy" /><span>{t(`moodsSection.items.${mood}`, mood)}<ArrowRight size={14} /></span></Link>)}</div></div></section>
 
       <section className="section"><div className="container"><SectionTitle kicker={t('fleetSection.kicker')} title={t('fleetSection.title')} action={<Link to="/fleet" className="text-link">{t('fleetSection.viewFullFleet')} <ArrowRight size={15} /></Link>} />
-        <div className="fleet-grid">{INITIAL_FLEET.map((vehicle) => <FleetCard key={vehicle.id} vehicle={vehicle} image={FLEET_IMAGES[vehicle.id]} variant="home" />)}</div>
+        <div className="fleet-grid">{INITIAL_FLEET.map((vehicle) => (
+          <FleetCard
+            key={vehicle.id}
+            vehicle={vehicle}
+            image={FLEET_IMAGES[vehicle.id]}
+            variant="home"
+            isSelected={selectedRentalVehicleId === vehicle.id}
+            onSelectVehicle={(car) => {
+              setSelectedRentalVehicleId(car.id);
+              homeRentalBuilderRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+          />
+        ))}</div>
         <div className="fleet-guide">
           <div className="fleet-guide-intro">
             <span className="fleet-guide-badge" aria-hidden="true">
@@ -374,23 +385,27 @@ export default function Home() {
               <div className="section-kicker">{t('fleetSection.guideKicker')}</div>
               <h3>{t('fleetSection.guideTitle')}</h3>
             </div>
-            <Link to="/book-a-ride" className="fleet-guide-cta">
+            <Link to="/fleet#car-rental-builder" className="fleet-guide-cta">
               {t('fleetSection.bookCar')} <ArrowRight size={15} />
             </Link>
           </div>
           <div className="guide-mapping">
-            {(Array.isArray(guideItems) ? guideItems : []).map((g, idx) => (
-              <Link to="/book-a-ride" className="guide-mapping-card" key={g.group}>
-                <span className="guide-step-num" aria-hidden="true">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <div className="guide-item-copy">
-                  <strong>{g.group}</strong>
-                  <span>{g.car}</span>
-                </div>
-                <ArrowRight size={15} className="guide-item-arrow" aria-hidden="true" />
-              </Link>
-            ))}
+            {(Array.isArray(guideItems) ? guideItems : []).map((g, idx) => {
+              const targetVehicles = ['swift-dzire', 'maruti-ertiga', 'innova-crysta', ''];
+              const vParam = targetVehicles[idx] ? `?vehicle=${targetVehicles[idx]}` : '';
+              return (
+                <Link to={`/fleet${vParam}#car-rental-builder`} className="guide-mapping-card" key={g.group}>
+                  <span className="guide-step-num" aria-hidden="true">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="guide-item-copy">
+                    <strong>{g.group}</strong>
+                    <span>{g.car}</span>
+                  </div>
+                  <ArrowRight size={15} className="guide-item-arrow" aria-hidden="true" />
+                </Link>
+              );
+            })}
           </div>
         </div>
 
@@ -400,7 +415,7 @@ export default function Home() {
               <span className="coming-soon-pulse" aria-hidden="true" />
               <strong>{t('fleetSection.comingTitle')}</strong>
             </div>
-            <Link to="/custom-trip" className="coming-soon-cta">
+            <Link to="/fleet#car-rental-builder" className="coming-soon-cta">
               {t('hero.getFareQuote')} <ArrowRight size={14} />
             </Link>
           </div>
@@ -413,8 +428,12 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div style={{ marginTop: '1.6rem' }}>
-          <BookRideForm sourcePage="/" showHeading />
+        <div ref={homeRentalBuilderRef} style={{ marginTop: '1.6rem', scrollMarginTop: '90px' }}>
+          <CarRentalBuilder
+            sourcePage="/"
+            selectedVehicleId={selectedRentalVehicleId}
+            onSelectVehicleId={setSelectedRentalVehicleId}
+          />
         </div>
       </div></section>
 

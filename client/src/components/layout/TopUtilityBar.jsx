@@ -1,4 +1,5 @@
-import { Phone, MessageCircle, Globe, Coins, Instagram, Facebook, Youtube, Mail, Headphones } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Phone, MessageCircle, Globe, Coins, Mail, Headphones, CarFront } from 'lucide-react';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
@@ -50,14 +51,13 @@ export default function TopUtilityBar() {
             target="_blank"
             rel="noreferrer"
             className="utility-whatsapp"
+            aria-label={t('utility.whatsapp')}
           >
             <MessageCircle size={13} aria-hidden="true" /><span>{t('utility.whatsapp')}</span>
           </a>
-          <span className="utility-socials" aria-label="Social media">
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={15} /></a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={15} /></a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={16} /></a>
-          </span>
+          <Link to="/fleet#car-rental-builder" className="utility-book-car">
+            <CarFront size={13} aria-hidden="true" /><span>{t('fleetSection.bookCar')}</span>
+          </Link>
           <span className={`rate-indicator rate-${rateStatus}`} title={rateStatus === 'live' ? 'Exchange rates refreshed from the live rate service' : 'Live exchange rates are unavailable; indicative rates are shown'}>
             {rateStatus === 'live' ? t('utility.liveRates') : rateStatus === 'loading' ? t('utility.ratesLoading') : t('utility.indicativeRates')}
           </span>

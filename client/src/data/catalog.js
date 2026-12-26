@@ -5,11 +5,102 @@ export const FLEET_IMAGES = {
   'innova-crysta': '/images/home/fleet-innova-crysta.jpg'
 };
 
+export const FLEET_GALLERIES = {
+  'swift-dzire': [
+    { label: 'Exterior Front', src: '/images/home/fleet-dzire.jpg' },
+    { label: 'Dashboard Cockpit', src: '/images/fleet/dzire-dashboard.jpg' },
+    { label: 'Rear Cabin', src: '/images/fleet/dzire-cabin.jpg' },
+    { label: 'Side & Rear View', src: '/images/fleet/dzire-side.jpg' }
+  ],
+  'toyota-etios': [
+    { label: 'Exterior Front', src: '/images/home/fleet-etios.jpg' },
+    { label: 'Dashboard Cockpit', src: '/images/fleet/etios-dashboard.jpg' },
+    { label: 'Sedan Profile', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Etios_1.5_XLS_Sedan_2019.jpg?width=1200' },
+    { label: 'Saloon View', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Etios_saloon,_Jakarta.jpg?width=1200' }
+  ],
+  'maruti-ertiga': [
+    { label: 'Exterior Front', src: '/images/home/fleet-ertiga.jpg' },
+    { label: 'Dashboard Interior', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/2019_Suzuki_Ertiga_Interior.jpg?width=1200' },
+    { label: 'Passenger Cabin', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/2021_Suzuki_Ertiga_1.5_manual_white_interior_view_in_Brunei.jpg?width=1200' },
+    { label: 'Side & Rear View', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/2020_Suzuki_Ertiga_GX_(Rear).jpg?width=1200' }
+  ],
+  'innova-crysta': [
+    { label: 'Exterior Front', src: '/images/home/fleet-innova-crysta.jpg' },
+    { label: 'Dashboard Interior', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/2021_Toyota_Innova_2.4G_diesel_6AT_grey_interior_view_in_Brunei.jpg?width=1200' },
+    { label: 'Passenger Cabin', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/2019_Toyota_Innova_2.0_G_(74).jpg?width=1200' },
+    { label: 'Side & Rear View', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/2017_Toyota_Kijang_Innova_2.4_V_(rear),_West_Surabaya.jpg?width=1200' }
+  ]
+};
+
 export const INITIAL_FLEET = [
-  { id: 'swift-dzire', name: 'Maruti Suzuki Swift Dzire', category: 'Sedan', passengers: '4 Pax', luggage: '2 Bags', ac: 'AC', ratePerKmINR: 12, perDayMinINR: 2400, idealFor: 'Solo, Couple, Small Family', cabinNote: 'Compact boot fits 2 medium suitcases comfortably for city & expressway drives.', bestFor: 'Same-day Jaipur, Delhi & Agra sightseeing', status: 'Available' },
-  { id: 'toyota-etios', name: 'Toyota Etios', category: 'Sedan', passengers: '4 Pax', luggage: '3 Bags', ac: 'AC', ratePerKmINR: 12, perDayMinINR: 2500, idealFor: 'Comfortable city and highway rides', cabinNote: 'Generous rear legroom and deep boot space suited for international couples.', bestFor: 'Delhi – Agra – Jaipur & intercity transfers', status: 'Available' },
-  { id: 'maruti-ertiga', name: 'Maruti Suzuki Ertiga', category: 'MPV', passengers: '6 Pax', luggage: '3 Bags', ac: 'AC', ratePerKmINR: 15, perDayMinINR: 3000, idealFor: 'Family Holiday Circuits', cabinNote: 'Flexible 3-row seating with rear AC vents for families carrying extra baggage.', bestFor: 'Rajasthan forts, UP circuits & hill highways', status: 'Available' },
-  { id: 'innova-crysta', name: 'Toyota Innova Crysta', category: 'Premium MPV / SUV', passengers: '7 Pax', luggage: '4 Bags', ac: 'AC', ratePerKmINR: 19, perDayMinINR: 4200, idealFor: 'Golden Triangle & Luxury Tours', cabinNote: 'Captain-seat highway cruiser offering quiet suspension for multi-day touring.', bestFor: '5–8 day Golden Triangle & Royal Rajasthan', status: 'Available' }
+  {
+    id: 'swift-dzire',
+    name: 'Maruti Suzuki Swift Dzire',
+    category: 'Sedan',
+    passengers: '4 Pax',
+    luggage: '2 Bags',
+    ac: 'AC',
+    rental12h80kmINR: 1800,
+    chauffeurFee12hINR: 400,
+    extraHourINR: 150,
+    ratePerKmINR: 12,
+    perDayMinINR: 2400,
+    idealFor: 'Solo, Couple, Small Family',
+    cabinNote: 'Compact boot fits 2 medium suitcases comfortably for flexible hourly & local city hire.',
+    bestFor: '12 hr / 80 km flexible rental & city errands',
+    status: 'Available'
+  },
+  {
+    id: 'toyota-etios',
+    name: 'Toyota Etios',
+    category: 'Sedan',
+    passengers: '4 Pax',
+    luggage: '3 Bags',
+    ac: 'AC',
+    rental12h80kmINR: 1900,
+    chauffeurFee12hINR: 400,
+    extraHourINR: 160,
+    ratePerKmINR: 12,
+    perDayMinINR: 2500,
+    idealFor: 'Comfortable all-day city & flexible hire',
+    cabinNote: 'Generous rear legroom and deep boot space suited for guests needing 12h+ flexible car rental.',
+    bestFor: 'Full-day meetings, sightseeing & flexible errands',
+    status: 'Available'
+  },
+  {
+    id: 'maruti-ertiga',
+    name: 'Maruti Suzuki Ertiga',
+    category: 'MPV',
+    passengers: '6 Pax',
+    luggage: '3 Bags',
+    ac: 'AC',
+    rental12h80kmINR: 2400,
+    chauffeurFee12hINR: 400,
+    extraHourINR: 200,
+    ratePerKmINR: 15,
+    perDayMinINR: 3000,
+    idealFor: 'Families & 6-Guest Flexible Car Rental',
+    cabinNote: 'Flexible 3-row seating with rear AC vents for families carrying extra baggage.',
+    bestFor: '12 hr / 80 km+ family rental with or without driver',
+    status: 'Available'
+  },
+  {
+    id: 'innova-crysta',
+    name: 'Toyota Innova Crysta',
+    category: 'Premium MPV / SUV',
+    passengers: '7 Pax',
+    luggage: '4 Bags',
+    ac: 'AC',
+    rental12h80kmINR: 3400,
+    chauffeurFee12hINR: 500,
+    extraHourINR: 250,
+    ratePerKmINR: 19,
+    perDayMinINR: 4200,
+    idealFor: 'Executive, Luxury & Extended-Hour Hire',
+    cabinNote: 'Captain-seat cruiser offering quiet suspension for 12–16 hour flexible schedules.',
+    bestFor: 'VIP delegations, full-day family errands & executive hire',
+    status: 'Available'
+  }
 ];
 
 export const PACKAGES = [
@@ -258,11 +349,36 @@ export const MOODS = [
 ];
 
 export const FAQS = [
-  { q: 'Are foreign tourists (EU, UK, US, AU, NZ) supported with currency & date formats?', a: 'Yes. Select your currency (USD, EUR, GBP, AUD, NZD, etc.) and language in the top utility bar. AU/NZ travellers see DD/MM/YYYY, km distances, and transparent chauffeur notes.' },
-  { q: 'Are tolls, state permits, parking, and driver bata included in starting fares?', a: 'Indicative starting fares are estimates. Final quotations clearly itemize base fare, driver allowance, tolls, parking, state permits, and applicable taxes.' },
-  { q: 'Can I customize my itinerary with the Custom Trip Builder?', a: 'Yes. The 8-step Custom Trip Builder creates a quotation request for manual review and confirmation by Sawariya Tour and Travels.' },
-  { q: 'What vehicles are available in Phase 1?', a: 'Maruti Suzuki Swift Dzire, Toyota Etios, Maruti Suzuki Ertiga, and Toyota Innova Crysta. Larger partner vehicles can be requested for group tours.' },
-  { q: 'Can I book a one-way intercity ride?', a: 'Yes. Request one-way or round-trip quotes for the listed routes. The final fare is confirmed with your pickup date, vehicle, and itinerary.' },
-  { q: 'Can I add a hotel to my tour package?', a: 'Yes. Hotel options can be requested with your enquiry. Hotel availability and pricing are confirmed separately.' },
-  { q: 'How do I confirm a chauffeur booking?', a: 'Share your dates and travel plan for a clear quote. Our team will confirm vehicle availability, pickup details, and booking terms directly.' },
+  {
+    q: 'Which Indian states and popular circuits do you cover, and can I customize the Golden Triangle?',
+    a: 'We operate private tours across Rajasthan (Jaipur, Udaipur, Jodhpur, Jaisalmer), Delhi / NCR, Uttar Pradesh (Agra, Varanasi, Ayodhya, Mathura), Goa, Kerala, Kashmir, and Himachal Pradesh. You can book the Golden Triangle (Delhi – Agra – Jaipur) as a fixed 5-day tour or tailor every city, pace, and hotel tier using our 8-step Custom Trip Builder.'
+  },
+  {
+    q: 'Can I book only a private car with a chauffeur, or also include hotel stays?',
+    a: 'Both options are available. Many guests hire only our private AC vehicle with a chauffeur and book stays on their own, while families and international visitors can request curated 3★, 4★, 5★ hotels, heritage havelis, Thar desert camps, or Kerala houseboats directly in their custom quote.'
+  },
+  {
+    q: 'Are fuel, tolls, state permits, parking, and driver allowance (bata) clearly disclosed?',
+    a: 'Yes — transparency is our core promise. Highway journeys use a standard 250 km per calendar day minimum (or an agreed point-to-point / multi-day package fare). Your written quotation clearly separates base vehicle charges, driver daily allowance, highway tolls, state border permits, and parking with zero surprise bills at trip end.'
+  },
+  {
+    q: 'Which car suits my family size and suitcase count, and can large groups travel together?',
+    a: 'We offer Maruti Suzuki Swift Dzire and Toyota Etios sedans (up to 4 guests, 2–3 bags), Maruti Suzuki Ertiga MPVs (up to 6 guests), and Toyota Innova Crysta (up to 7 guests, 4 large suitcases — our top pick for Golden Triangle and Rajasthan routes). For bigger groups, Tempo Travellers, Force Urbania vans, and luxury coaches are arranged on advance enquiry.'
+  },
+  {
+    q: 'Are rides strictly private, and do chauffeurs speak English and assist foreign tourists?',
+    a: 'Every vehicle is 100% private exclusively for your group — never shared. Operating since 2014 from Jaipur under founder Rohit Savariya, our vetted highway chauffeurs converse comfortably in English, help with sunrise monument timings and clean highway stops, and stay backed 24/7 by our operations desk (+91 7374817474 / +91 8561997438).'
+  },
+  {
+    q: 'How do currency conversion, advance deposits, and final booking confirmation work?',
+    a: 'Use the top bar anytime to view live estimates across 13 languages and currencies (INR, USD, EUR, GBP, AUD, NZD, CAD, JPY, AED, etc.). Submitting a quote request incurs no charge — once you approve your itemized itinerary, a 25%–30% booking advance (via UPI or bank transfer) confirms your vehicle, with driver details shared prior to pickup.'
+  },
+  {
+    q: 'Can I hire a chauffeur car for a specific city tour or intercity drop without a full tour package?',
+    a: 'Yes. Open Book a Ride on our website, choose your State at the top, select any listed city under Trip Category, and send your pickup location, destination, and travel dates — ideal for local city sightseeing or point-to-point drives between Delhi, Agra, Jaipur, and beyond.'
+  },
+  {
+    q: 'What if my travel dates change — what is your cancellation and refund policy?',
+    a: 'Cancellations made 15+ days before trip start receive a 100% refund of the vehicle booking advance (75% refund for 7–14 days prior; 50% for 3–6 days prior), processed back to your original source within 5–7 working days. Third-party hotel or safari permit rules apply at actuals, and date changes 7+ days ahead are accommodated subject to availability.'
+  }
 ];

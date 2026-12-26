@@ -1,23 +1,419 @@
 {
-  "brand": { "name": "Sawariya Tour and Travels", "legal": "法定名称：Sawariya Tour and Travels", "base": "总部：印度拉贾斯坦邦斋浦尔" },
-  "units": { "km": "公里", "hrs": "小时", "perKm": "/ 公里", "perDay": "/ 天", "minDay": "每日最低", "approxHrs": "约 {{hours}} 小时", "distanceKm": "{{km}} 公里", "daysNights": "{{days}}天 / {{nights}}晚" },
-  "utility": { "support": "24/7 司机支持", "whatsapp": "WhatsApp", "chooseCurrency": "选择货币", "chooseLanguage": "选择语言", "liveRates": "实时汇率", "ratesLoading": "加载中...", "indicativeRates": "参考汇率" },
-  "nav": { "home": "首页", "explore": "探索印度", "packages": "套餐", "fleet": "租车", "routes": "路线", "customTrip": "定制行程", "about": "关于我们", "planTrip": "规划行程", "savedTrips": "已保存行程", "yourShortlist": "您的心愿单", "brandKicker": "SAWARIYA 旅程", "exploreHeading": "探索", "emptyWishlist": "点击任意旅游套餐上的心形图标即可保存在此。", "explorePackages": "浏览旅游套餐", "needHelp": "需要规划帮助？", "exploreByState": "按邦探索", "topCities": "热门城市与体验", "byCategory": "按类别", "popularPackages": "热门套餐", "ourFleet": "专车车队", "rentalOptions": "租车选项", "popularNorthRoutes": "北印热门路线", "moreIntercityRoutes": "更多城际路线", "planYourJourney": "规划您的旅程", "companyPolicies": "公司与政策", "viewAllDestinations": "查看所有目的地", "travelByMood": "按主题旅行", "browseAllPackages": "浏览全部套餐", "customizeYourTrip": "定制您的行程", "compareFullFleet": "对比全部车型与资费", "bookVehicle": "预订车辆", "allRideCategories": "全部用车类别", "requestOneWayQuote": "申请单程报价", "removeTrip": "移除", "clearAll": "全部清空" },
-  "hero": { "eyebrow": "斋浦尔出发 · 专车司机私人定制之旅", "title": "按自己的节奏探索皇家印度", "subtitle": "拉贾斯坦邦、德里、北方邦及印度全境定制游 — 整洁空调专车、经验丰富的司机与透明价格。", "planTrip": "规划我的行程", "pickerLabel": "选择地区主题 · 全印度", "cardToursTitle": "定制旅游套餐", "exploreTours": "探索行程", "buildCustomTrip": "定制专属行程", "cardRideTitle": "专车与司机服务", "bookCar": "预订车辆", "getFareQuote": "获取报价", "quickMade": "为您量身打造", "quickMadeDesc": "探索精选路线或定制您的印度私人行程。", "quickRide": "随心出行", "quickRideDesc": "城际接送与本地观光包车。" },
-  "destinations": { "kicker": "您想去哪里？", "title": "发现印度", "items": { "delhi": { "title": "德里", "subtitle": "首都与历史古迹" }, "rajasthan": { "title": "拉贾斯坦", "subtitle": "斋浦尔 · 乌代布尔 · 杰伊瑟尔梅尔" }, "uttar-pradesh": { "title": "北方邦", "subtitle": "阿格拉 · 瓦拉纳西 · 阿约提亚" }, "goa": { "title": "果阿", "subtitle": "海滩与海岸度假" }, "kerala": { "title": "喀拉拉", "subtitle": "回水河道与茶山" }, "kashmir": { "title": "克什米尔", "subtitle": "达尔湖与雪山河谷" }, "himachal-pradesh": { "title": "喜马偕尔", "subtitle": "马纳里与喜马拉雅山谷" }, "golden-triangle": { "title": "金三角", "subtitle": "德里 – 阿格拉 – 斋浦尔" } } },
-  "marquee": ["斋浦尔本地团队", "私人空调专车", "经验丰富司机", "价格透明", "行程灵活"],
-  "flagship": { "kicker": "旗舰线路", "title": "金三角：德里 – 阿格拉 – 斋浦尔", "desc": "由一位专属司机全程陪同，按您自己的节奏灵活游览印度最具代表性的三大城市。", "badge": "5天 / 4晚 · 专属司机", "badgeRoute": "德里 → 阿格拉 → 斋浦尔", "startingFrom": "起价", "meta": "每车 · 5天 / 4晚 · 约 760 公里", "viewItinerary": "查看完整行程", "enquireWhatsapp": "WhatsApp 咨询" },
-  "stats": { "states": "精选路线覆盖邦", "cities": "城市与目的地", "packages": "成熟旅游套餐", "languages": "网站语言", "support": "24/7 司机支持" },
-  "routesSection": { "kicker": "— 城际资费表", "title": "热门城际路线", "oneWay": "单程", "roundTrip": "往返", "badge": "专车司机", "oneWayFareFrom": "轿车单程起价", "roundTripFareFrom": "轿车往返起价", "getQuote": "获取报价", "footnote": "轿车费用含燃油及司机津贴；过路费、停车费与跨邦通行证按实际发生结算。" },
-  "circuitsSection": { "kicker": "— 精选体验 · 滑动浏览", "title": "经典环线推荐", "from": "起价" },
-  "packagesSection": { "kicker": "固定路线套餐", "title": "旅游套餐", "tabs": { "All": "全部", "Golden Triangle": "金三角", "Rajasthan": "拉贾斯坦", "Delhi & UP": "德里与北方邦", "Same-Day Tours": "一日游", "Multi-Day Heritage": "多日遗产游", "Pan-India": "印度全境" }, "promoKicker": "为您定制", "promoTitle": "想要专属印度行程？", "promoDesc": "自选日期、目的地、节奏与车型，我们为您量身规划。", "promoBullets": ["定制目的地", "自由节奏", "专车价格清晰"], "promoCta": "开始定制行程", "hotelOptional": "可选含酒店", "sameDayReturn": "当日往返", "startingAt": "起价", "indicativeFare": "参考价格（每团 / 每车）", "viewDetails": "查看详情", "bookNow": "立即预订", "customizeTrip": "定制行程", "getQuote": "获取报价", "viewFullItinerary": "查看完整行程", "hideItinerary": "收起行程", "included": "费用包含", "notIncluded": "费用不含" },
-  "citiesSection": { "kicker": "— 热门城市", "title": "探索热门城市", "action": "探索全印度" },
-  "moodsSection": { "kicker": "— 随心出发", "title": "按主题旅行", "action": "查看全部旅行方式", "items": { "Family Holiday": "家庭度假", "Romantic Escape": "浪漫之旅", "Adventure": "探险之旅", "Spiritual Travel": "朝圣静修", "Wildlife": "野生动物之旅", "Luxury Travel": "奢华之旅", "Weekend Getaway": "周末短途游", "Nature Retreat": "自然疗愈", "Heritage Experience": "文化遗产体验", "Group Trip": "团体出行" } },
-  "fleetSection": { "kicker": "认证车队", "title": "车型对比", "viewFullFleet": "查看全部车型", "available": "可预订", "representativeImage": "参考车型图", "bookCar": "预订车辆", "bookThisVehicle": "预订此车型", "idealForLabel": "适合人群", "indicativeTariff": "参考价格", "guideKicker": "快速指南", "guideTitle": "如何选择车型？", "guideItems": [{ "group": "小家庭 / 情侣", "car": "轿车" }, { "group": "家庭出游", "car": "Ertiga / Innova" }, { "group": "大家庭 / 小团", "car": "Innova Crysta" }, { "group": "大型团队", "car": "Urbania / 中巴 / 大巴 — 即将上线" }], "comingTitle": "即将加入车队", "comingItems": ["Tempo Traveller", "Force Urbania", "大型商务车", "中巴车", "豪华大巴", "大型旅游巴士", "豪华轿车"] },
-  "tariffs": { "kicker": "— 无隐藏费用", "title": "透明收费标准", "items": [{ "title": "燃油费", "copy": "最终报价中清晰列明燃油费用。" }, { "title": "司机津贴（Bata）", "copy": "确认前会逐项列出每日司机津贴。" }, { "title": "过路费", "copy": "实际高速路桥费完全透明告知。" }, { "title": "跨邦通行证", "copy": "适用的跨邦边境许可费提前说明。" }, { "title": "停车费", "copy": "停车费用根据实际停靠景点计算。" }, { "title": "每日最低里程", "copy": "长途城际包车每日最低按 250 公里计算。" }] },
-  "booking": { "kicker": "— 简单透明", "title": "预订流程", "steps": [{ "title": "分享计划", "copy": "告诉我们出行日期、路线及人数。" }, { "title": "获取清晰报价", "copy": "查看车型、包含项目及费用明细。" }, { "title": "确认预订", "copy": "团队为您确认车辆与接送细节。" }, { "title": "专车出发", "copy": "全程贴心协助，安心享受旅途。" }], "trust": [{ "title": "团队直营服务", "copy": "直接与斋浦尔本地团队沟通。" }, { "title": "价格透明", "copy": "明确估价与逐项费用说明。" }, { "title": "仅限私家专车", "copy": "专属您团队的独立车辆与司机。" }, { "title": "真人对接", "copy": "专人协助规划与确认每个细节。" }] },
-  "reviews": { "kicker": "— 真实旅客评价", "title": "游客评价" },
-  "faq": { "kicker": "— 帮助中心", "title": "常见问题", "items": [{ "q": "是否支持外币及多语言显示？", "a": "是的，您可在顶部栏切换多种货币和语言。" }, { "q": "起始报价是否包含过路费、停车费和司机津贴？", "a": "页面显示为参考起价，最终报价单会逐项列明全部费用。" }, { "q": "可以使用定制行程工具调整路线吗？", "a": "可以。8 步定制向导提交后，我们的团队会为您人工核价确认。" }, { "q": "第一阶段有哪些可用车型？", "a": "Maruti Suzuki Swift Dzire、Toyota Etios、Maruti Suzuki Ertiga 与 Toyota Innova Crysta。" }, { "q": "可以预订城际单程接送吗？", "a": "可以，欢迎申请列表路线的单程或往返报价。" }, { "q": "套餐可以加订酒店吗？", "a": "可以，咨询时提出酒店需求，我们会单独报价确认。" }, { "q": "如何确认专车预订？", "a": "提交日期和行程计划后，团队会直接与您确认车辆与接送信息。" }] },
-  "footer": { "intro": "源自拉贾斯坦邦斋浦尔的印度专车包车游、租车与城际出行服务。", "phoneLabel": "电话 / WhatsApp", "currencyDisclaimer": "外币价格仅供参考，最终确认与结算金额可能以印度卢比（INR）为准。", "topDestinations": "热门目的地", "rajasthanTours": "拉贾斯坦之旅", "jaipurSightseeing": "斋浦尔观光", "delhiGateway": "德里 / NCR 门户", "upHeritage": "北方邦遗产", "keralaBackwaters": "喀拉拉回水", "coreServices": "核心服务", "fixedPackages": "固定旅游套餐", "customTripBuilder": "定制行程向导", "vehicleRental": "租车 / 车队", "outstationRides": "城际包车", "myBookings": "我的预订", "policiesSupport": "政策与支持", "terms": "服务条款", "privacy": "隐私政策", "cancellation": "取消政策", "refund": "退款政策", "payment": "支付政策", "bookingPolicy": "预订政策", "rights": "Sawariya Tour and Travels (SawariyaToursTravels.in). 保留所有权利。" },
-  "pages": { "packagesTitle": "旅游套餐", "packagesSubtitle": "按类别、邦和预算筛选固定线路套餐。", "allCategories": "全部分类", "allStates": "全部邦", "maxBudget": "最高预算 ({{currency}}): {{amount}}", "noPackages": "没有符合条件的套餐", "noPackagesHint": "请尝试提高预算或更改筛选条件。", "resetFilters": "重置筛选", "fleetTitle": "租车与专车司机车队", "fleetSubtitle": "第一阶段确认车队，大型巴士也可按需安排。", "bookRideTitle": "预订用车", "tripCategory": "行程类别", "preferredVehicle": "首选车型", "pickupLocation": "上车地点", "destination": "目的地", "pickupDate": "出发日期", "pickupTime": "出发时间", "name": "姓名", "phone": "电话", "submitRideRequest": "提交用车请求", "notFoundKicker": "404 · 页面未找到", "notFoundTitle": "未找到该页面", "notFoundDesc": "您访问的链接可能已移动或不存在。", "backHome": "返回首页" }
+  "brand": {
+    "name": "Sawariya Tour and Travels",
+    "legal": "法定名称：Sawariya Tour and Travels",
+    "base": "总部：印度拉贾斯坦邦斋浦尔"
+  },
+  "units": {
+    "km": "公里",
+    "hrs": "小时",
+    "perKm": "/ 公里",
+    "perDay": "/ 天",
+    "minDay": "每日最低",
+    "approxHrs": "约 {{hours}} 小时",
+    "distanceKm": "{{km}} 公里",
+    "daysNights": "{{days}}天 / {{nights}}晚"
+  },
+  "utility": {
+    "support": "24/7 司机支持",
+    "whatsapp": "WhatsApp",
+    "chooseCurrency": "选择货币",
+    "chooseLanguage": "选择语言",
+    "liveRates": "实时汇率",
+    "ratesLoading": "加载中...",
+    "indicativeRates": "参考汇率"
+  },
+  "nav": {
+    "home": "首页",
+    "explore": "探索印度",
+    "packages": "套餐",
+    "fleet": "租车",
+    "routes": "路线",
+    "customTrip": "定制行程",
+    "about": "关于我们",
+    "planTrip": "规划行程",
+    "savedTrips": "已保存行程",
+    "yourShortlist": "您的心愿单",
+    "brandKicker": "SAWARIYA 旅程",
+    "exploreHeading": "探索",
+    "emptyWishlist": "点击任意旅游套餐上的心形图标即可保存在此。",
+    "explorePackages": "浏览旅游套餐",
+    "needHelp": "需要规划帮助？",
+    "exploreByState": "按邦探索",
+    "topCities": "热门城市与体验",
+    "byCategory": "按类别",
+    "popularPackages": "热门套餐",
+    "ourFleet": "专车车队",
+    "rentalOptions": "租车选项",
+    "popularNorthRoutes": "北印热门路线",
+    "moreIntercityRoutes": "更多城际路线",
+    "planYourJourney": "规划您的旅程",
+    "companyPolicies": "公司与政策",
+    "viewAllDestinations": "查看所有目的地",
+    "travelByMood": "按主题旅行",
+    "browseAllPackages": "浏览全部套餐",
+    "customizeYourTrip": "定制您的行程",
+    "compareFullFleet": "对比全部车型与资费",
+    "bookVehicle": "预订车辆",
+    "allRideCategories": "全部用车类别",
+    "requestOneWayQuote": "申请单程报价",
+    "removeTrip": "移除",
+    "clearAll": "全部清空"
+  },
+  "hero": {
+    "eyebrow": "斋浦尔出发 · 专车司机私人定制之旅",
+    "title": "按自己的节奏探索皇家印度",
+    "subtitle": "拉贾斯坦邦、德里、北方邦及印度全境定制游 — 整洁空调专车、经验丰富的司机与透明价格。",
+    "planTrip": "规划我的行程",
+    "pickerLabel": "选择地区主题 · 全印度",
+    "cardToursTitle": "定制旅游套餐",
+    "exploreTours": "探索行程",
+    "buildCustomTrip": "定制专属行程",
+    "cardRideTitle": "专车与司机服务",
+    "bookCar": "预订车辆",
+    "getFareQuote": "获取报价",
+    "quickMade": "为您量身打造",
+    "quickMadeDesc": "探索精选路线或定制您的印度私人行程。",
+    "quickRide": "随心出行",
+    "quickRideDesc": "城际接送与本地观光包车。"
+  },
+  "destinations": {
+    "kicker": "您想去哪里？",
+    "title": "发现印度",
+    "items": {
+      "delhi": {
+        "title": "德里",
+        "subtitle": "首都与历史古迹"
+      },
+      "rajasthan": {
+        "title": "拉贾斯坦",
+        "subtitle": "斋浦尔 · 乌代布尔 · 杰伊瑟尔梅尔"
+      },
+      "uttar-pradesh": {
+        "title": "北方邦",
+        "subtitle": "阿格拉 · 瓦拉纳西 · 阿约提亚"
+      },
+      "goa": {
+        "title": "果阿",
+        "subtitle": "海滩与海岸度假"
+      },
+      "kerala": {
+        "title": "喀拉拉",
+        "subtitle": "回水河道与茶山"
+      },
+      "kashmir": {
+        "title": "克什米尔",
+        "subtitle": "达尔湖与雪山河谷"
+      },
+      "himachal-pradesh": {
+        "title": "喜马偕尔",
+        "subtitle": "马纳里与喜马拉雅山谷"
+      },
+      "golden-triangle": {
+        "title": "金三角",
+        "subtitle": "德里 – 阿格拉 – 斋浦尔"
+      }
+    }
+  },
+  "marquee": [
+    "斋浦尔本地团队",
+    "私人空调专车",
+    "经验丰富司机",
+    "价格透明",
+    "行程灵活"
+  ],
+  "flagship": {
+    "kicker": "旗舰线路",
+    "title": "金三角：德里 – 阿格拉 – 斋浦尔",
+    "desc": "由一位专属司机全程陪同，按您自己的节奏灵活游览印度最具代表性的三大城市。",
+    "badge": "5天 / 4晚 · 专属司机",
+    "badgeRoute": "德里 → 阿格拉 → 斋浦尔",
+    "startingFrom": "起价",
+    "meta": "每车 · 5天 / 4晚 · 约 760 公里",
+    "viewItinerary": "查看完整行程",
+    "enquireWhatsapp": "WhatsApp 咨询"
+  },
+  "stats": {
+    "states": "精选路线覆盖邦",
+    "cities": "城市与目的地",
+    "packages": "成熟旅游套餐",
+    "languages": "网站语言",
+    "support": "24/7 司机支持"
+  },
+  "routesSection": {
+    "kicker": "— 城际资费表",
+    "title": "热门城际路线",
+    "oneWay": "单程",
+    "roundTrip": "往返",
+    "badge": "专车司机",
+    "oneWayFareFrom": "轿车单程起价",
+    "roundTripFareFrom": "轿车往返起价",
+    "getQuote": "获取报价",
+    "footnote": "轿车费用含燃油及司机津贴；过路费、停车费与跨邦通行证按实际发生结算。"
+  },
+  "circuitsSection": {
+    "kicker": "— 精选体验 · 滑动浏览",
+    "title": "经典环线推荐",
+    "from": "起价"
+  },
+  "packagesSection": {
+    "kicker": "固定路线套餐",
+    "title": "旅游套餐",
+    "tabs": {
+      "All": "全部",
+      "Golden Triangle": "金三角",
+      "Rajasthan": "拉贾斯坦",
+      "Delhi & UP": "德里与北方邦",
+      "Same-Day Tours": "一日游",
+      "Multi-Day Heritage": "多日遗产游",
+      "Pan-India": "印度全境"
+    },
+    "promoKicker": "为您定制",
+    "promoTitle": "想要专属印度行程？",
+    "promoDesc": "自选日期、目的地、节奏与车型，我们为您量身规划。",
+    "promoBullets": [
+      "定制目的地",
+      "自由节奏",
+      "专车价格清晰"
+    ],
+    "promoCta": "开始定制行程",
+    "hotelOptional": "可选含酒店",
+    "sameDayReturn": "当日往返",
+    "startingAt": "起价",
+    "indicativeFare": "参考价格（每团 / 每车）",
+    "viewDetails": "查看详情",
+    "bookNow": "立即预订",
+    "customizeTrip": "定制行程",
+    "getQuote": "获取报价",
+    "viewFullItinerary": "查看完整行程",
+    "hideItinerary": "收起行程",
+    "included": "费用包含",
+    "notIncluded": "费用不含"
+  },
+  "citiesSection": {
+    "kicker": "— 热门城市",
+    "title": "探索热门城市",
+    "action": "探索全印度"
+  },
+  "moodsSection": {
+    "kicker": "— 随心出发",
+    "title": "按主题旅行",
+    "action": "查看全部旅行方式",
+    "items": {
+      "Family Holiday": "家庭度假",
+      "Romantic Escape": "浪漫之旅",
+      "Adventure": "探险之旅",
+      "Spiritual Travel": "朝圣静修",
+      "Wildlife": "野生动物之旅",
+      "Luxury Travel": "奢华之旅",
+      "Weekend Getaway": "周末短途游",
+      "Nature Retreat": "自然疗愈",
+      "Heritage Experience": "文化遗产体验",
+      "Group Trip": "团体出行"
+    }
+  },
+  "fleetSection": {
+    "kicker": "认证车队",
+    "title": "车型对比",
+    "viewFullFleet": "查看全部车型",
+    "available": "可预订",
+    "representativeImage": "参考车型图",
+    "bookCar": "预订车辆",
+    "bookThisVehicle": "预订此车型",
+    "idealForLabel": "适合人群",
+    "indicativeTariff": "参考价格",
+    "guideKicker": "快速指南",
+    "guideTitle": "如何选择车型？",
+    "guideItems": [
+      {
+        "group": "小家庭 / 情侣",
+        "car": "轿车"
+      },
+      {
+        "group": "家庭出游",
+        "car": "Ertiga / Innova"
+      },
+      {
+        "group": "大家庭 / 小团",
+        "car": "Innova Crysta"
+      },
+      {
+        "group": "大型团队",
+        "car": "Urbania / 中巴 / 大巴 — 即将上线"
+      }
+    ],
+    "comingTitle": "即将加入车队",
+    "comingItems": [
+      "Tempo Traveller",
+      "Force Urbania",
+      "大型商务车",
+      "中巴车",
+      "豪华大巴",
+      "大型旅游巴士",
+      "豪华轿车"
+    ]
+  },
+  "tariffs": {
+    "kicker": "— 无隐藏费用",
+    "title": "透明收费标准",
+    "items": [
+      {
+        "title": "燃油费",
+        "copy": "最终报价中清晰列明燃油费用。"
+      },
+      {
+        "title": "司机津贴（Bata）",
+        "copy": "确认前会逐项列出每日司机津贴。"
+      },
+      {
+        "title": "过路费",
+        "copy": "实际高速路桥费完全透明告知。"
+      },
+      {
+        "title": "跨邦通行证",
+        "copy": "适用的跨邦边境许可费提前说明。"
+      },
+      {
+        "title": "停车费",
+        "copy": "停车费用根据实际停靠景点计算。"
+      },
+      {
+        "title": "每日最低里程",
+        "copy": "长途城际包车每日最低按 250 公里计算。"
+      }
+    ]
+  },
+  "booking": {
+    "kicker": "— 简单透明",
+    "title": "预订流程",
+    "steps": [
+      {
+        "title": "分享计划",
+        "copy": "告诉我们出行日期、路线及人数。"
+      },
+      {
+        "title": "获取清晰报价",
+        "copy": "查看车型、包含项目及费用明细。"
+      },
+      {
+        "title": "确认预订",
+        "copy": "团队为您确认车辆与接送细节。"
+      },
+      {
+        "title": "专车出发",
+        "copy": "全程贴心协助，安心享受旅途。"
+      }
+    ],
+    "trust": [
+      {
+        "title": "团队直营服务",
+        "copy": "直接与斋浦尔本地团队沟通。"
+      },
+      {
+        "title": "价格透明",
+        "copy": "明确估价与逐项费用说明。"
+      },
+      {
+        "title": "仅限私家专车",
+        "copy": "专属您团队的独立车辆与司机。"
+      },
+      {
+        "title": "真人对接",
+        "copy": "专人协助规划与确认每个细节。"
+      }
+    ]
+  },
+  "reviews": {
+    "kicker": "— 真实旅客评价",
+    "title": "游客评价"
+  },
+  "faq": {
+    "kicker": "— 帮助中心",
+    "title": "常见问题",
+    "items": [
+      {
+        "q": "服务覆盖印度哪些邦？金三角经典线路可以按个人节奏定制吗？",
+        "a": "我们提供拉贾斯坦邦（斋浦尔、乌代浦尔、焦特布尔、杰伊瑟尔梅尔）、德里 / NCR、北方邦（阿格拉、瓦拉纳西、阿约提亚、马图拉）、果阿、喀拉拉邦、克什米尔及喜马偕尔邦的专车包车游。5天金三角（德里–阿格拉–斋浦尔）可直接预订，也可通过8步定制向导自由调整城市与酒店档次。"
+      },
+      {
+        "q": "可以只预订专车加司机，还是也可以一并安排沿途酒店？",
+        "a": "两种方式都可以。您可以只预订含空调专车与专职司机的用车服务并自订住宿，也可以由我们在报价单中一并安排 3★、4★、5★ 酒店、遗产哈维利、沙漠营地或喀拉拉船屋。"
+      },
+      {
+        "q": "油费、高速过路费、跨邦通行证、停车费和司机补贴是否透明公开？",
+        "a": "是的，价格透明是我们的核心承诺。长途包车默认按每日最低 250 公里计算（双方另有包段一口价协议除外），书面报价会清晰分列基础车费、司机日补、路桥费、跨邦许可和停车费。"
+      },
+      {
+        "q": "不同人数和行李量适合哪款车型？人多的大团队能安排大型车吗？",
+        "a": "我们提供 Swift Dzire 与 Toyota Etios 轿车（最多4人，2–3件行李）、Maruti Ertiga 商务车（最多6人）和 Toyota Innova Crysta（最多7人，可放4个大箱，金三角与拉贾斯坦长线首选）。大型团队可提前预约 Tempo Traveller、Force Urbania 或大型旅游巴士。"
+      },
+      {
+        "q": "所有行程均为独立专车吗？司机能否用英语沟通并协助外籍旅客？",
+        "a": "每一辆车均 100% 专为您的同行团组服务，绝不拼车。公司由 Rohit Savariya 于 2014 年在斋浦尔创立，经验丰富的长途司机可用英语日常沟通，熟悉景点早晚动线，并配有 24/7 客服支持（+91 7374817474）。"
+      },
+      {
+        "q": "多币种换算、预订定金及最终确认流程是怎样的？",
+        "a": "您可随时在顶部工具栏切换 13 种语言及常用货币（INR、USD、EUR、GBP、AUD 等）查看参考价。提交询价免费；确认分项报价单后支付 25%–30% 车辆定金即可锁车，接车前会发送司机与车牌信息。"
+      },
+      {
+        "q": "不参加完整旅游套餐的话，可以只订某一城市或城际专车吗？",
+        "a": "可以。打开网站 Book a Ride（预订用车）页面，先在顶部选择所在邦，再在 Trip Category 下拉中选择实际城市并填写上车点、目的地与日期即可。"
+      },
+      {
+        "q": "如果行程日期变动，取消和退款政策如何？",
+        "a": "出发前 15 天及以上取消可获车辆定金 100% 退款（7–14 天退 75%，3–6 天退 50%），将在 5–7 个工作日内原路退回；第三方已预订的酒店或保护区门票按实际政策执行。"
+      }
+    ]
+  },
+  "footer": {
+    "intro": "源自拉贾斯坦邦斋浦尔的印度专车包车游、租车与城际出行服务。",
+    "phoneLabel": "电话 / WhatsApp",
+    "currencyDisclaimer": "外币价格仅供参考，最终确认与结算金额可能以印度卢比（INR）为准。",
+    "topDestinations": "热门目的地",
+    "rajasthanTours": "拉贾斯坦之旅",
+    "jaipurSightseeing": "斋浦尔观光",
+    "delhiGateway": "德里 / NCR 门户",
+    "upHeritage": "北方邦遗产",
+    "keralaBackwaters": "喀拉拉回水",
+    "coreServices": "核心服务",
+    "fixedPackages": "固定旅游套餐",
+    "customTripBuilder": "定制行程向导",
+    "vehicleRental": "租车 / 车队",
+    "outstationRides": "城际包车",
+    "myBookings": "我的预订",
+    "policiesSupport": "政策与支持",
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "cancellation": "取消政策",
+    "refund": "退款政策",
+    "payment": "支付政策",
+    "bookingPolicy": "预订政策",
+    "rights": "Sawariya Tour and Travels (SawariyaToursTravels.in). 保留所有权利。"
+  },
+  "pages": {
+    "packagesTitle": "旅游套餐",
+    "packagesSubtitle": "按类别、邦和预算筛选固定线路套餐。",
+    "allCategories": "全部分类",
+    "allStates": "全部邦",
+    "maxBudget": "最高预算 ({{currency}}): {{amount}}",
+    "noPackages": "没有符合条件的套餐",
+    "noPackagesHint": "请尝试提高预算或更改筛选条件。",
+    "resetFilters": "重置筛选",
+    "fleetTitle": "租车与专车司机车队",
+    "fleetSubtitle": "第一阶段确认车队，大型巴士也可按需安排。",
+    "bookRideTitle": "预订用车",
+    "tripCategory": "行程类别",
+    "preferredVehicle": "首选车型",
+    "pickupLocation": "上车地点",
+    "destination": "目的地",
+    "pickupDate": "出发日期",
+    "pickupTime": "出发时间",
+    "name": "姓名",
+    "phone": "电话",
+    "submitRideRequest": "提交用车请求",
+    "notFoundKicker": "404 · 页面未找到",
+    "notFoundTitle": "未找到该页面",
+    "notFoundDesc": "您访问的链接可能已移动或不存在。",
+    "backHome": "返回首页"
+  }
 }

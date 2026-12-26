@@ -70,7 +70,7 @@
     "exploreTours": "Explore tours",
     "buildCustomTrip": "Build a custom trip",
     "cardRideTitle": "Private car & chauffeur",
-    "bookCar": "Book a car",
+    "bookCar": "Book a Car",
     "getFareQuote": "Get fare quote",
     "quickMade": "MADE FOR YOUR JOURNEY",
     "quickMadeDesc": "Explore curated journeys or build a personal India itinerary.",
@@ -81,17 +81,47 @@
     "kicker": "WHERE WOULD YOU LIKE TO GO?",
     "title": "Discover India",
     "items": {
-      "delhi": { "title": "Delhi", "subtitle": "Capital & heritage landmarks" },
-      "rajasthan": { "title": "Rajasthan", "subtitle": "Jaipur · Udaipur · Jaisalmer" },
-      "uttar-pradesh": { "title": "Uttar Pradesh", "subtitle": "Agra · Varanasi · Ayodhya" },
-      "goa": { "title": "Goa", "subtitle": "Beaches & coastal escapes" },
-      "kerala": { "title": "Kerala", "subtitle": "Backwaters & tea hills" },
-      "kashmir": { "title": "Kashmir", "subtitle": "Dal Lake & mountain valleys" },
-      "himachal-pradesh": { "title": "Himachal Pradesh", "subtitle": "Manali & Himalayan valleys" },
-      "golden-triangle": { "title": "Golden Triangle", "subtitle": "Delhi – Agra – Jaipur" }
+      "delhi": {
+        "title": "Delhi",
+        "subtitle": "Capital & heritage landmarks"
+      },
+      "rajasthan": {
+        "title": "Rajasthan",
+        "subtitle": "Jaipur · Udaipur · Jaisalmer"
+      },
+      "uttar-pradesh": {
+        "title": "Uttar Pradesh",
+        "subtitle": "Agra · Varanasi · Ayodhya"
+      },
+      "goa": {
+        "title": "Goa",
+        "subtitle": "Beaches & coastal escapes"
+      },
+      "kerala": {
+        "title": "Kerala",
+        "subtitle": "Backwaters & tea hills"
+      },
+      "kashmir": {
+        "title": "Kashmir",
+        "subtitle": "Dal Lake & mountain valleys"
+      },
+      "himachal-pradesh": {
+        "title": "Himachal Pradesh",
+        "subtitle": "Manali & Himalayan valleys"
+      },
+      "golden-triangle": {
+        "title": "Golden Triangle",
+        "subtitle": "Delhi – Agra – Jaipur"
+      }
     }
   },
-  "marquee": ["Jaipur-based team", "Private AC cars", "Experienced chauffeurs", "Transparent tariffs", "Flexible itineraries"],
+  "marquee": [
+    "Jaipur-based team",
+    "Private AC cars",
+    "Experienced chauffeurs",
+    "Transparent tariffs",
+    "Flexible itineraries"
+  ],
   "flagship": {
     "kicker": "FLAGSHIP JOURNEY",
     "title": "Golden Triangle: Delhi – Agra – Jaipur",
@@ -141,7 +171,11 @@
     "promoKicker": "MADE AROUND YOU",
     "promoTitle": "Want a custom India itinerary?",
     "promoDesc": "Choose your dates, destinations, pace and vehicle. We’ll shape a journey around you.",
-    "promoBullets": ["Tailored destinations", "Flexible travel pace", "Clear private-car pricing"],
+    "promoBullets": [
+      "Tailored destinations",
+      "Flexible travel pace",
+      "Clear private-car pricing"
+    ],
     "promoCta": "Build your custom trip",
     "hotelOptional": "Hotel optional",
     "sameDayReturn": "Same-day return",
@@ -184,47 +218,109 @@
     "viewFullFleet": "View full fleet",
     "available": "Available",
     "representativeImage": "Representative image",
-    "bookCar": "Book a car",
+    "bookCar": "Book a Car",
     "bookThisVehicle": "Book This Vehicle",
     "idealForLabel": "Ideal For",
     "indicativeTariff": "Indicative Tariff",
     "guideKicker": "A QUICK GUIDE",
     "guideTitle": "Which car should I pick?",
     "guideItems": [
-      { "group": "Small family / couple", "car": "Sedan" },
-      { "group": "Family trip", "car": "Ertiga / Innova" },
-      { "group": "Larger family / group", "car": "Innova Crysta" },
-      { "group": "Large group", "car": "Urbania / minibus / coach — coming soon" }
+      {
+        "group": "Small family / couple",
+        "car": "Sedan"
+      },
+      {
+        "group": "Family trip",
+        "car": "Ertiga / Innova"
+      },
+      {
+        "group": "Larger family / group",
+        "car": "Innova Crysta"
+      },
+      {
+        "group": "Large group",
+        "car": "Urbania / minibus / coach — coming soon"
+      }
     ],
     "comingTitle": "Coming to our fleet",
-    "comingItems": ["Tempo Traveller", "Force Urbania", "Cruiser & larger vans", "Minibus", "Luxury coach", "Large travel bus", "Luxury / premium cars"]
+    "comingItems": [
+      "Tempo Traveller",
+      "Force Urbania",
+      "Cruiser & larger vans",
+      "Minibus",
+      "Luxury coach",
+      "Large travel bus",
+      "Luxury / premium cars"
+    ]
   },
   "tariffs": {
     "kicker": "— NO HIDDEN FEES",
     "title": "Transparent tariff rules",
     "items": [
-      { "title": "Fuel", "copy": "Fuel charges are shown clearly in your final quote." },
-      { "title": "Chauffeur allowance (bata)", "copy": "Daily driver bata is itemized before you confirm." },
-      { "title": "Toll taxes", "copy": "Actual toll charges are shared transparently." },
-      { "title": "State border permits", "copy": "Applicable state permits are disclosed in advance." },
-      { "title": "Parking", "copy": "Parking charges depend on your stops and destination." },
-      { "title": "Minimum km / day", "copy": "Outstation plans use a 250 km per day minimum." }
+      {
+        "title": "Fuel",
+        "copy": "Fuel charges are shown clearly in your final quote."
+      },
+      {
+        "title": "Chauffeur allowance (bata)",
+        "copy": "Daily driver bata is itemized before you confirm."
+      },
+      {
+        "title": "Toll taxes",
+        "copy": "Actual toll charges are shared transparently."
+      },
+      {
+        "title": "State border permits",
+        "copy": "Applicable state permits are disclosed in advance."
+      },
+      {
+        "title": "Parking",
+        "copy": "Parking charges depend on your stops and destination."
+      },
+      {
+        "title": "Minimum km / day",
+        "copy": "Outstation plans use a 250 km per day minimum."
+      }
     ]
   },
   "booking": {
     "kicker": "— SIMPLE & HONEST",
     "title": "How booking works",
     "steps": [
-      { "title": "Share your plan", "copy": "Tell us your dates, route and group size." },
-      { "title": "Get a clear quote", "copy": "Review the vehicle, inclusions and fare details." },
-      { "title": "Confirm your booking", "copy": "Our team confirms availability and pickup details." },
-      { "title": "Meet your chauffeur", "copy": "Enjoy the journey with support along the way." }
+      {
+        "title": "Share your plan",
+        "copy": "Tell us your dates, route and group size."
+      },
+      {
+        "title": "Get a clear quote",
+        "copy": "Review the vehicle, inclusions and fare details."
+      },
+      {
+        "title": "Confirm your booking",
+        "copy": "Our team confirms availability and pickup details."
+      },
+      {
+        "title": "Meet your chauffeur",
+        "copy": "Enjoy the journey with support along the way."
+      }
     ],
     "trust": [
-      { "title": "Owner-driven service", "copy": "Direct communication with our Jaipur-based team." },
-      { "title": "Transparent tariffs", "copy": "Clear estimates and itemized trip details." },
-      { "title": "Private vehicles only", "copy": "Your own car and chauffeur for your group." },
-      { "title": "Direct contact", "copy": "Real people to help plan and confirm your trip." }
+      {
+        "title": "Owner-driven service",
+        "copy": "Direct communication with our Jaipur-based team."
+      },
+      {
+        "title": "Transparent tariffs",
+        "copy": "Clear estimates and itemized trip details."
+      },
+      {
+        "title": "Private vehicles only",
+        "copy": "Your own car and chauffeur for your group."
+      },
+      {
+        "title": "Direct contact",
+        "copy": "Real people to help plan and confirm your trip."
+      }
     ]
   },
   "reviews": {
@@ -235,13 +331,38 @@
     "kicker": "— HELP",
     "title": "Frequently asked questions",
     "items": [
-      { "q": "Are foreign tourists (EU, UK, US, AU, NZ) supported with currency & date formats?", "a": "Yes. Select your currency (USD, EUR, GBP, AUD, NZD, etc.) and language in the top utility bar. AU/NZ travellers see DD/MM/YYYY, km distances, and transparent chauffeur notes." },
-      { "q": "Are tolls, state permits, parking, and driver bata included in starting fares?", "a": "Indicative starting fares are estimates. Final quotations clearly itemize base fare, driver allowance, tolls, parking, state permits, and applicable taxes." },
-      { "q": "Can I customize my itinerary with the Custom Trip Builder?", "a": "Yes. The 8-step Custom Trip Builder creates a quotation request for manual review and confirmation by Sawariya Tour and Travels." },
-      { "q": "What vehicles are available in Phase 1?", "a": "Maruti Suzuki Swift Dzire, Toyota Etios, Maruti Suzuki Ertiga, and Toyota Innova Crysta. Larger partner vehicles can be requested for group tours." },
-      { "q": "Can I book a one-way intercity ride?", "a": "Yes. Request one-way or round-trip quotes for the listed routes. The final fare is confirmed with your pickup date, vehicle, and itinerary." },
-      { "q": "Can I add a hotel to my tour package?", "a": "Yes. Hotel options can be requested with your enquiry. Hotel availability and pricing are confirmed separately." },
-      { "q": "How do I confirm a chauffeur booking?", "a": "Share your dates and travel plan for a clear quote. Our team will confirm vehicle availability, pickup details, and booking terms directly." }
+      {
+        "q": "Which Indian states and popular circuits do you cover, and can I customize the Golden Triangle?",
+        "a": "We operate private tours across Rajasthan (Jaipur, Udaipur, Jodhpur, Jaisalmer), Delhi / NCR, Uttar Pradesh (Agra, Varanasi, Ayodhya, Mathura), Goa, Kerala, Kashmir, and Himachal Pradesh. You can book the Golden Triangle (Delhi – Agra – Jaipur) as a fixed 5-day tour or tailor every city, pace, and hotel tier using our 8-step Custom Trip Builder."
+      },
+      {
+        "q": "Can I book only a private car with a chauffeur, or also include hotel stays?",
+        "a": "Both options are available. Many guests hire only our private AC vehicle with a chauffeur and book stays on their own, while families and international visitors can request curated 3★, 4★, 5★ hotels, heritage havelis, Thar desert camps, or Kerala houseboats directly in their custom quote."
+      },
+      {
+        "q": "Are fuel, tolls, state permits, parking, and driver allowance (bata) clearly disclosed?",
+        "a": "Yes — transparency is our core promise. Highway journeys use a standard 250 km per calendar day minimum (or an agreed point-to-point / multi-day package fare). Your written quotation clearly separates base vehicle charges, driver daily allowance, highway tolls, state border permits, and parking with zero surprise bills at trip end."
+      },
+      {
+        "q": "Which car suits my family size and suitcase count, and can large groups travel together?",
+        "a": "We offer Maruti Suzuki Swift Dzire and Toyota Etios sedans (up to 4 guests, 2–3 bags), Maruti Suzuki Ertiga MPVs (up to 6 guests), and Toyota Innova Crysta (up to 7 guests, 4 large suitcases — our top pick for Golden Triangle and Rajasthan routes). For bigger groups, Tempo Travellers, Force Urbania vans, and luxury coaches are arranged on advance enquiry."
+      },
+      {
+        "q": "Are rides strictly private, and do chauffeurs speak English and assist foreign tourists?",
+        "a": "Every vehicle is 100% private exclusively for your group — never shared. Operating since 2014 from Jaipur under founder Rohit Savariya, our vetted highway chauffeurs converse comfortably in English, help with sunrise monument timings and clean highway stops, and stay backed 24/7 by our operations desk (+91 7374817474 / +91 8561997438)."
+      },
+      {
+        "q": "How do currency conversion, advance deposits, and final booking confirmation work?",
+        "a": "Use the top bar anytime to view live estimates across 13 languages and currencies (INR, USD, EUR, GBP, AUD, NZD, CAD, JPY, AED, etc.). Submitting a quote request incurs no charge — once you approve your itemized itinerary, a 25%–30% booking advance (via UPI or bank transfer) confirms your vehicle, with driver details shared prior to pickup."
+      },
+      {
+        "q": "Can I hire a chauffeur car for a specific city tour or intercity drop without a full tour package?",
+        "a": "Yes. Open Book a Ride on our website, choose your State at the top, select any listed city under Trip Category, and send your pickup location, destination, and travel dates — ideal for local city sightseeing or point-to-point drives between Delhi, Agra, Jaipur, and beyond."
+      },
+      {
+        "q": "What if my travel dates change — what is your cancellation and refund policy?",
+        "a": "Cancellations made 15+ days before trip start receive a 100% refund of the vehicle booking advance (75% refund for 7–14 days prior; 50% for 3–6 days prior), processed back to your original source within 5–7 working days. Third-party hotel or safari permit rules apply at actuals, and date changes 7+ days ahead are accommodated subject to availability."
+      }
     ]
   },
   "footer": {

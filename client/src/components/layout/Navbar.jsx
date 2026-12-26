@@ -190,12 +190,21 @@ export default function Navbar() {
                                     className="nav-dropdown-link"
                                     onClick={() => handleNavLinkClick(subItem)}
                                   >
-                                    {subItem.swatch && (
-                                      <span
-                                        className="nav-dropdown-swatch"
-                                        style={{ backgroundColor: subItem.swatch }}
+                                    {subItem.image ? (
+                                      <img
+                                        src={subItem.image}
+                                        alt=""
+                                        className="nav-dropdown-thumb"
                                         aria-hidden="true"
                                       />
+                                    ) : (
+                                      subItem.swatch && (
+                                        <span
+                                          className="nav-dropdown-swatch"
+                                          style={{ backgroundColor: subItem.swatch }}
+                                          aria-hidden="true"
+                                        />
+                                      )
                                     )}
                                     <span className="nav-dropdown-copy">
                                       <strong>{subItem.label}</strong>
@@ -329,11 +338,22 @@ export default function Navbar() {
                               <Link
                                 key={`${column.heading}-${subItem.label}`}
                                 to={subItem.to}
-                                className="drawer-submenu-link"
+                                className={`drawer-submenu-link ${subItem.image ? 'has-thumb' : ''}`}
                                 onClick={() => handleNavLinkClick(subItem)}
                               >
-                                <strong>{subItem.label}</strong>
-                                {subItem.detail && <small>{subItem.detail}</small>}
+                                {subItem.image && (
+                                  <img
+                                    src={subItem.image}
+                                    alt=""
+                                    className="drawer-submenu-thumb"
+                                    loading="lazy"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                                <span className="drawer-submenu-copy">
+                                  <strong>{subItem.label}</strong>
+                                  {subItem.detail && <small>{subItem.detail}</small>}
+                                </span>
                               </Link>
                             ))}
                           </div>

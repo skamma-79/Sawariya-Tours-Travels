@@ -3,6 +3,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { LanguageProvider } from './context/LanguageContext';
 import TopUtilityBar from './components/layout/TopUtilityBar';
+import HeaderUspMarquee from './components/layout/HeaderUspMarquee';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/layout/ScrollToTop';
@@ -17,6 +18,7 @@ export default function App() {
           <LanguageProvider>
             <div className="site-header">
               <TopUtilityBar />
+              <HeaderUspMarquee />
               <Navbar />
             </div>
             <main><AppRoutes /></main>

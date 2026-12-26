@@ -1,23 +1,419 @@
 {
-  "brand": { "name": "Sawariya Tour and Travels", "legal": "法人名: Sawariya Tour and Travels", "base": "拠点: インド・ラジャスタン州ジャイプル" },
-  "units": { "km": "km", "hrs": "時間", "perKm": "/ km", "perDay": "/ 日", "minDay": "1日最低", "approxHrs": "約{{hours}}時間", "distanceKm": "{{km}} km", "daysNights": "{{days}}日 / {{nights}}泊" },
-  "utility": { "support": "24時間サポート", "whatsapp": "WhatsApp", "chooseCurrency": "通貨を選択", "chooseLanguage": "言語を選択", "liveRates": "最新レート", "ratesLoading": "読込中...", "indicativeRates": "参考レート" },
-  "nav": { "home": "ホーム", "explore": "インド各地", "packages": "ツアー", "fleet": "レンタカー", "routes": "ルート", "customTrip": "オーダー旅", "about": "会社案内", "planTrip": "旅を計画", "savedTrips": "保存した旅", "yourShortlist": "お気に入り", "brandKicker": "SAWARIYAの旅", "exploreHeading": "探す", "emptyWishlist": "ツアーカードのハートを押すとここに保存されます。", "explorePackages": "ツアーを見る", "needHelp": "ご相談はこちら", "exploreByState": "州から探す", "topCities": "主要都市と体験", "byCategory": "カテゴリー別", "popularPackages": "人気パッケージ", "ourFleet": "専用車両ラインナップ", "rentalOptions": "レンタルプラン", "popularNorthRoutes": "北インド人気ルート", "moreIntercityRoutes": "その他の都市間ルート", "planYourJourney": "旅を計画する", "companyPolicies": "会社情報・規約", "viewAllDestinations": "すべての目的地", "travelByMood": "テーマ別旅行", "browseAllPackages": "すべてのツアー", "customizeYourTrip": "プランをカスタマイズ", "compareFullFleet": "全車両と料金を比較", "bookVehicle": "車両を予約", "allRideCategories": "すべての乗車プラン", "requestOneWayQuote": "片道見積りを依頼", "removeTrip": "削除", "clearAll": "すべて削除" },
-  "hero": { "eyebrow": "ジャイプル発・専属ドライバー付きプライベートツアー", "title": "王国のインドを、あなたのペースで", "subtitle": "ラジャスタン、デリー、ウッタル・プラデーシュなどインド各地を、清潔な専用車・経験豊富なドライバー・明朗会計で巡ります。", "planTrip": "旅を計画する", "pickerLabel": "地域テーマを選ぶ · インド全域", "cardToursTitle": "オーダーメイドツアー", "exploreTours": "ツアーを見る", "buildCustomTrip": "オリジナル旅程を作る", "cardRideTitle": "専用車＆ドライバー", "bookCar": "車を予約する", "getFareQuote": "料金を見積る", "quickMade": "あなただけの旅へ", "quickMadeDesc": "厳選されたツアーを探すか、自由なインド旅程を作成できます。", "quickRide": "自由で快適な移動", "quickRideDesc": "都市間送迎から市内観光まで対応。" },
-  "destinations": { "kicker": "どこへ行きたいですか？", "title": "インドを巡る", "items": { "delhi": { "title": "デリー", "subtitle": "首都と世界遺産" }, "rajasthan": { "title": "ラジャスタン", "subtitle": "ジャイプル・ウダイプル・ジャイサルメール" }, "uttar-pradesh": { "title": "ウッタル・プラデーシュ", "subtitle": "アグラ・バラナシ・アヨーディヤー" }, "goa": { "title": "ゴア", "subtitle": "ビーチ＆リゾート" }, "kerala": { "title": "ケララ", "subtitle": "水郷と茶畑の丘陵" }, "kashmir": { "title": "カシミール", "subtitle": "ダル湖とヒマラヤの渓谷" }, "himachal-pradesh": { "title": "ヒマーチャル", "subtitle": "マナリと山岳リゾート" }, "golden-triangle": { "title": "ゴールデントライアングル", "subtitle": "デリー – アグラ – ジャイプル" } } },
-  "marquee": ["ジャイプル現地チーム", "専用エアコン車", "熟練ドライバー", "明朗な料金体系", "柔軟な旅程"],
-  "flagship": { "kicker": "看板コース", "title": "ゴールデントライアングル：デリー – アグラ – ジャイプル", "desc": "専属ドライバーと柔軟な日程で、インドを代表する3都市を自分のペースで快適に巡ります。", "badge": "5日間 / 4泊 · 専属ドライバー", "badgeRoute": "デリー → アグラ → ジャイプル", "startingFrom": "参考料金", "meta": "1台あたり · 5日間 / 4泊 · 約 760 km", "viewItinerary": "詳細日程を見る", "enquireWhatsapp": "WhatsAppで相談" },
-  "stats": { "states": "周遊対応の州", "cities": "都市・観光地", "packages": "定番パッケージ", "languages": "対応言語", "support": "24時間サポート" },
-  "routesSection": { "kicker": "— 都市間料金表", "title": "人気の都市間ルート", "oneWay": "片道", "roundTrip": "往復", "badge": "専属ドライバー", "oneWayFareFrom": "セダン片道料金", "roundTripFareFrom": "セダン往復料金", "getQuote": "見積り依頼", "footnote": "セダン料金には燃料費とドライバー手当が含まれます。高速料金・駐車場・州境界許可証は実費となります。" },
-  "circuitsSection": { "kicker": "— おすすめ体験 · スワイプ", "title": "厳選周遊ルート", "from": "最安" },
-  "packagesSection": { "kicker": "定額パッケージ", "title": "ツアーパッケージ", "tabs": { "All": "すべて", "Golden Triangle": "ゴールデントライアングル", "Rajasthan": "ラジャスタン", "Delhi & UP": "デリー＆UP", "Same-Day Tours": "日帰りツアー", "Multi-Day Heritage": "周遊・世界遺産", "Pan-India": "インド全域" }, "promoKicker": "完全オーダーメイド", "promoTitle": "オリジナルのインド旅をご希望ですか？", "promoDesc": "日程・目的地・ペース・車種を自由にお選びください。", "promoBullets": ["自由な訪問先", "柔軟なペース配分", "明瞭な専用車料金"], "promoCta": "オリジナル旅を作る", "hotelOptional": "ホテル手配可（任意）", "sameDayReturn": "日帰り", "startingAt": "参考料金", "indicativeFare": "グループ / 1台あたりの目安料金", "viewDetails": "詳細を見る", "bookNow": "予約する", "customizeTrip": "カスタマイズ", "getQuote": "見積り", "viewFullItinerary": "全日程を表示", "hideItinerary": "日程を閉じる", "included": "含まれるもの", "notIncluded": "含まれないもの" },
-  "citiesSection": { "kicker": "— 人気都市", "title": "主要都市を巡る", "action": "インド全域を見る" },
-  "moodsSection": { "kicker": "— 旅の気分で選ぶ", "title": "テーマ別旅行", "action": "すべてのスタイルを見る", "items": { "Family Holiday": "家族旅行", "Romantic Escape": "ロマンチック旅", "Adventure": "アドベンチャー", "Spiritual Travel": "スピリチュアル旅", "Wildlife": "野生動物サファリ", "Luxury Travel": "ラグジュアリー旅", "Weekend Getaway": "週末トリップ", "Nature Retreat": "自然リトリート", "Heritage Experience": "歴史・文化遺産", "Group Trip": "グループ旅行" } },
-  "fleetSection": { "kicker": "厳選車両ラインナップ", "title": "車両を比較する", "viewFullFleet": "全車両を見る", "available": "手配可能", "representativeImage": "参考車両画像", "bookCar": "車を予約", "bookThisVehicle": "この車両を予約", "idealForLabel": "おすすめ用途", "indicativeTariff": "参考料金", "guideKicker": "簡単ガイド", "guideTitle": "どの車を選ぶべき？", "guideItems": [{ "group": "少人数・カップル", "car": "セダン" }, { "group": "ご家族旅行", "car": "Ertiga / Innova" }, { "group": "大人数・ご家族", "car": "Innova Crysta" }, { "group": "団体グループ", "car": "Urbania / ミニバス — 準備中" }], "comingTitle": "今後追加予定の車両", "comingItems": ["テンポトラベラー", "Force Urbania", "大型バン", "ミニバス", "ラグジュアリーコーチ", "大型観光バス", "高級車"] },
-  "tariffs": { "kicker": "— 隠れた費用なし", "title": "明朗な料金ルール", "items": [{ "title": "燃料費", "copy": "最終見積書に燃料費を明確に記載します。" }, { "title": "ドライバー手当（バタ）", "copy": "1日あたりの手当を確定前に明記します。" }, { "title": "高速・通行料金", "copy": "実際の通行料金を透明にご案内します。" }, { "title": "州境通行許可証", "copy": "必要な州間許可費用を事前にご説明します。" }, { "title": "駐車料金", "copy": "訪問先や停車場所に応じた実費となります。" }, { "title": "1日最低走行距離", "copy": "都市間プランは1日最低250km基準となります。" }] },
-  "booking": { "kicker": "— シンプル＆誠実", "title": "ご予約の流れ", "steps": [{ "title": "ご希望を共有", "copy": "日程・ルート・人数をお知らせください。" }, { "title": "明確なお見積り", "copy": "車種・含まれる内容・料金内訳をご確認。" }, { "title": "ご予約確定", "copy": "空き状況とお迎え詳細を確定します。" }, { "title": "ドライバーと合流", "copy": "旅中も安心のサポートでお楽しみください。" }], "trust": [{ "title": "直営サービス", "copy": "ジャイプル拠点のチームと直接連絡。" }, { "title": "明朗な料金", "copy": "項目ごとに分かりやすいお見積り。" }, { "title": "完全貸切車両", "copy": "お客様グループ専用の車とドライバー。" }, { "title": "安心の直接対応", "copy": "専任スタッフが計画から手配までサポート。" }] },
-  "reviews": { "kicker": "— お客様の声", "title": "ゲストのレビュー" },
-  "faq": { "kicker": "— ヘルプ", "title": "よくあるご質問", "items": [{ "q": "海外通貨や国際対応はしていますか？", "a": "はい。上部バーからご希望の通貨と言語をお選びいただけます。" }, { "q": "通行料・許可証・駐車場・ドライバー手当は含まれますか？", "a": "表示の開始料金は目安です。最終見積書にて各項目を明記します。" }, { "q": "カスタムトリップビルダーで旅程変更できますか？", "a": "はい。8ステップで送信いただくと担当者が個別にお見積りします。" }, { "q": "フェーズ1で利用できる車種は何ですか？", "a": "Swift Dzire、Toyota Etios、Maruti Ertiga、Toyota Innova Crystaです。" }, { "q": "都市間の片道送迎も予約できますか？", "a": "はい。片道・往復どちらのお見積りも可能です。" }, { "q": "ツアーにホテルを追加できますか？", "a": "はい。ご希望に応じてホテル手配も別途お見積り可能です。" }, { "q": "予約はどうすれば確定できますか？", "a": "日程と希望ルートをお知らせいただければ、空き状況を確認し直接ご案内します。" }] },
-  "footer": { "intro": "インド・ラジャスタン州ジャイプル発の専用車ツアー・レンタカー・都市間送迎。", "phoneLabel": "電話 / WhatsApp", "currencyDisclaimer": "外貨表示は概算です。最終確認・精算はINR基準でご案内する場合があります。", "topDestinations": "人気の目的地", "rajasthanTours": "ラジャスタンツアー", "jaipurSightseeing": "ジャイプル観光", "delhiGateway": "デリー / NCR", "upHeritage": "ウッタル・プラデーシュ", "keralaBackwaters": "ケララ水郷", "coreServices": "主要サービス", "fixedPackages": "定額ツアーパッケージ", "customTripBuilder": "カスタム旅程作成", "vehicleRental": "レンタカー・車両", "outstationRides": "都市間送迎", "myBookings": "予約確認", "policiesSupport": "規約・サポート", "terms": "利用規約", "privacy": "プライバシーポリシー", "cancellation": "キャンセル規定", "refund": "返金規定", "payment": "お支払い規定", "bookingPolicy": "予約規定", "rights": "Sawariya Tour and Travels (SawariyaToursTravels.in). All rights reserved." },
-  "pages": { "packagesTitle": "ツアーパッケージ", "packagesSubtitle": "カテゴリー・州・目安予算で絞り込めます。", "allCategories": "すべてのカテゴリー", "allStates": "すべての州", "maxBudget": "最大予算 ({{currency}}): {{amount}}", "noPackages": "該当するパッケージがありません", "noPackagesHint": "予算の上限やフィルター条件を変更してください。", "resetFilters": "フィルターをリセット", "fleetTitle": "車両レンタル＆専属ドライバー", "fleetSubtitle": "フェーズ1確定車両。大型車両も手配可能です。", "bookRideTitle": "車を予約する", "tripCategory": "利用タイプ", "preferredVehicle": "希望車種", "pickupLocation": "乗車場所", "destination": "目的地", "pickupDate": "乗車日", "pickupTime": "乗車時刻", "name": "お名前", "phone": "電話番号", "submitRideRequest": "予約リクエストを送信", "notFoundKicker": "404 · ページが見つかりません", "notFoundTitle": "ページが見つかりません", "notFoundDesc": "お探しのページは移動または削除された可能性があります。", "backHome": "ホームに戻る" }
+  "brand": {
+    "name": "Sawariya Tour and Travels",
+    "legal": "法人名: Sawariya Tour and Travels",
+    "base": "拠点: インド・ラジャスタン州ジャイプル"
+  },
+  "units": {
+    "km": "km",
+    "hrs": "時間",
+    "perKm": "/ km",
+    "perDay": "/ 日",
+    "minDay": "1日最低",
+    "approxHrs": "約{{hours}}時間",
+    "distanceKm": "{{km}} km",
+    "daysNights": "{{days}}日 / {{nights}}泊"
+  },
+  "utility": {
+    "support": "24時間サポート",
+    "whatsapp": "WhatsApp",
+    "chooseCurrency": "通貨を選択",
+    "chooseLanguage": "言語を選択",
+    "liveRates": "最新レート",
+    "ratesLoading": "読込中...",
+    "indicativeRates": "参考レート"
+  },
+  "nav": {
+    "home": "ホーム",
+    "explore": "インド各地",
+    "packages": "ツアー",
+    "fleet": "レンタカー",
+    "routes": "ルート",
+    "customTrip": "オーダー旅",
+    "about": "会社案内",
+    "planTrip": "旅を計画",
+    "savedTrips": "保存した旅",
+    "yourShortlist": "お気に入り",
+    "brandKicker": "SAWARIYAの旅",
+    "exploreHeading": "探す",
+    "emptyWishlist": "ツアーカードのハートを押すとここに保存されます。",
+    "explorePackages": "ツアーを見る",
+    "needHelp": "ご相談はこちら",
+    "exploreByState": "州から探す",
+    "topCities": "主要都市と体験",
+    "byCategory": "カテゴリー別",
+    "popularPackages": "人気パッケージ",
+    "ourFleet": "専用車両ラインナップ",
+    "rentalOptions": "レンタルプラン",
+    "popularNorthRoutes": "北インド人気ルート",
+    "moreIntercityRoutes": "その他の都市間ルート",
+    "planYourJourney": "旅を計画する",
+    "companyPolicies": "会社情報・規約",
+    "viewAllDestinations": "すべての目的地",
+    "travelByMood": "テーマ別旅行",
+    "browseAllPackages": "すべてのツアー",
+    "customizeYourTrip": "プランをカスタマイズ",
+    "compareFullFleet": "全車両と料金を比較",
+    "bookVehicle": "車両を予約",
+    "allRideCategories": "すべての乗車プラン",
+    "requestOneWayQuote": "片道見積りを依頼",
+    "removeTrip": "削除",
+    "clearAll": "すべて削除"
+  },
+  "hero": {
+    "eyebrow": "ジャイプル発・専属ドライバー付きプライベートツアー",
+    "title": "王国のインドを、あなたのペースで",
+    "subtitle": "ラジャスタン、デリー、ウッタル・プラデーシュなどインド各地を、清潔な専用車・経験豊富なドライバー・明朗会計で巡ります。",
+    "planTrip": "旅を計画する",
+    "pickerLabel": "地域テーマを選ぶ · インド全域",
+    "cardToursTitle": "オーダーメイドツアー",
+    "exploreTours": "ツアーを見る",
+    "buildCustomTrip": "オリジナル旅程を作る",
+    "cardRideTitle": "専用車＆ドライバー",
+    "bookCar": "車を予約する",
+    "getFareQuote": "料金を見積る",
+    "quickMade": "あなただけの旅へ",
+    "quickMadeDesc": "厳選されたツアーを探すか、自由なインド旅程を作成できます。",
+    "quickRide": "自由で快適な移動",
+    "quickRideDesc": "都市間送迎から市内観光まで対応。"
+  },
+  "destinations": {
+    "kicker": "どこへ行きたいですか？",
+    "title": "インドを巡る",
+    "items": {
+      "delhi": {
+        "title": "デリー",
+        "subtitle": "首都と世界遺産"
+      },
+      "rajasthan": {
+        "title": "ラジャスタン",
+        "subtitle": "ジャイプル・ウダイプル・ジャイサルメール"
+      },
+      "uttar-pradesh": {
+        "title": "ウッタル・プラデーシュ",
+        "subtitle": "アグラ・バラナシ・アヨーディヤー"
+      },
+      "goa": {
+        "title": "ゴア",
+        "subtitle": "ビーチ＆リゾート"
+      },
+      "kerala": {
+        "title": "ケララ",
+        "subtitle": "水郷と茶畑の丘陵"
+      },
+      "kashmir": {
+        "title": "カシミール",
+        "subtitle": "ダル湖とヒマラヤの渓谷"
+      },
+      "himachal-pradesh": {
+        "title": "ヒマーチャル",
+        "subtitle": "マナリと山岳リゾート"
+      },
+      "golden-triangle": {
+        "title": "ゴールデントライアングル",
+        "subtitle": "デリー – アグラ – ジャイプル"
+      }
+    }
+  },
+  "marquee": [
+    "ジャイプル現地チーム",
+    "専用エアコン車",
+    "熟練ドライバー",
+    "明朗な料金体系",
+    "柔軟な旅程"
+  ],
+  "flagship": {
+    "kicker": "看板コース",
+    "title": "ゴールデントライアングル：デリー – アグラ – ジャイプル",
+    "desc": "専属ドライバーと柔軟な日程で、インドを代表する3都市を自分のペースで快適に巡ります。",
+    "badge": "5日間 / 4泊 · 専属ドライバー",
+    "badgeRoute": "デリー → アグラ → ジャイプル",
+    "startingFrom": "参考料金",
+    "meta": "1台あたり · 5日間 / 4泊 · 約 760 km",
+    "viewItinerary": "詳細日程を見る",
+    "enquireWhatsapp": "WhatsAppで相談"
+  },
+  "stats": {
+    "states": "周遊対応の州",
+    "cities": "都市・観光地",
+    "packages": "定番パッケージ",
+    "languages": "対応言語",
+    "support": "24時間サポート"
+  },
+  "routesSection": {
+    "kicker": "— 都市間料金表",
+    "title": "人気の都市間ルート",
+    "oneWay": "片道",
+    "roundTrip": "往復",
+    "badge": "専属ドライバー",
+    "oneWayFareFrom": "セダン片道料金",
+    "roundTripFareFrom": "セダン往復料金",
+    "getQuote": "見積り依頼",
+    "footnote": "セダン料金には燃料費とドライバー手当が含まれます。高速料金・駐車場・州境界許可証は実費となります。"
+  },
+  "circuitsSection": {
+    "kicker": "— おすすめ体験 · スワイプ",
+    "title": "厳選周遊ルート",
+    "from": "最安"
+  },
+  "packagesSection": {
+    "kicker": "定額パッケージ",
+    "title": "ツアーパッケージ",
+    "tabs": {
+      "All": "すべて",
+      "Golden Triangle": "ゴールデントライアングル",
+      "Rajasthan": "ラジャスタン",
+      "Delhi & UP": "デリー＆UP",
+      "Same-Day Tours": "日帰りツアー",
+      "Multi-Day Heritage": "周遊・世界遺産",
+      "Pan-India": "インド全域"
+    },
+    "promoKicker": "完全オーダーメイド",
+    "promoTitle": "オリジナルのインド旅をご希望ですか？",
+    "promoDesc": "日程・目的地・ペース・車種を自由にお選びください。",
+    "promoBullets": [
+      "自由な訪問先",
+      "柔軟なペース配分",
+      "明瞭な専用車料金"
+    ],
+    "promoCta": "オリジナル旅を作る",
+    "hotelOptional": "ホテル手配可（任意）",
+    "sameDayReturn": "日帰り",
+    "startingAt": "参考料金",
+    "indicativeFare": "グループ / 1台あたりの目安料金",
+    "viewDetails": "詳細を見る",
+    "bookNow": "予約する",
+    "customizeTrip": "カスタマイズ",
+    "getQuote": "見積り",
+    "viewFullItinerary": "全日程を表示",
+    "hideItinerary": "日程を閉じる",
+    "included": "含まれるもの",
+    "notIncluded": "含まれないもの"
+  },
+  "citiesSection": {
+    "kicker": "— 人気都市",
+    "title": "主要都市を巡る",
+    "action": "インド全域を見る"
+  },
+  "moodsSection": {
+    "kicker": "— 旅の気分で選ぶ",
+    "title": "テーマ別旅行",
+    "action": "すべてのスタイルを見る",
+    "items": {
+      "Family Holiday": "家族旅行",
+      "Romantic Escape": "ロマンチック旅",
+      "Adventure": "アドベンチャー",
+      "Spiritual Travel": "スピリチュアル旅",
+      "Wildlife": "野生動物サファリ",
+      "Luxury Travel": "ラグジュアリー旅",
+      "Weekend Getaway": "週末トリップ",
+      "Nature Retreat": "自然リトリート",
+      "Heritage Experience": "歴史・文化遺産",
+      "Group Trip": "グループ旅行"
+    }
+  },
+  "fleetSection": {
+    "kicker": "厳選車両ラインナップ",
+    "title": "車両を比較する",
+    "viewFullFleet": "全車両を見る",
+    "available": "手配可能",
+    "representativeImage": "参考車両画像",
+    "bookCar": "車を予約",
+    "bookThisVehicle": "この車両を予約",
+    "idealForLabel": "おすすめ用途",
+    "indicativeTariff": "参考料金",
+    "guideKicker": "簡単ガイド",
+    "guideTitle": "どの車を選ぶべき？",
+    "guideItems": [
+      {
+        "group": "少人数・カップル",
+        "car": "セダン"
+      },
+      {
+        "group": "ご家族旅行",
+        "car": "Ertiga / Innova"
+      },
+      {
+        "group": "大人数・ご家族",
+        "car": "Innova Crysta"
+      },
+      {
+        "group": "団体グループ",
+        "car": "Urbania / ミニバス — 準備中"
+      }
+    ],
+    "comingTitle": "今後追加予定の車両",
+    "comingItems": [
+      "テンポトラベラー",
+      "Force Urbania",
+      "大型バン",
+      "ミニバス",
+      "ラグジュアリーコーチ",
+      "大型観光バス",
+      "高級車"
+    ]
+  },
+  "tariffs": {
+    "kicker": "— 隠れた費用なし",
+    "title": "明朗な料金ルール",
+    "items": [
+      {
+        "title": "燃料費",
+        "copy": "最終見積書に燃料費を明確に記載します。"
+      },
+      {
+        "title": "ドライバー手当（バタ）",
+        "copy": "1日あたりの手当を確定前に明記します。"
+      },
+      {
+        "title": "高速・通行料金",
+        "copy": "実際の通行料金を透明にご案内します。"
+      },
+      {
+        "title": "州境通行許可証",
+        "copy": "必要な州間許可費用を事前にご説明します。"
+      },
+      {
+        "title": "駐車料金",
+        "copy": "訪問先や停車場所に応じた実費となります。"
+      },
+      {
+        "title": "1日最低走行距離",
+        "copy": "都市間プランは1日最低250km基準となります。"
+      }
+    ]
+  },
+  "booking": {
+    "kicker": "— シンプル＆誠実",
+    "title": "ご予約の流れ",
+    "steps": [
+      {
+        "title": "ご希望を共有",
+        "copy": "日程・ルート・人数をお知らせください。"
+      },
+      {
+        "title": "明確なお見積り",
+        "copy": "車種・含まれる内容・料金内訳をご確認。"
+      },
+      {
+        "title": "ご予約確定",
+        "copy": "空き状況とお迎え詳細を確定します。"
+      },
+      {
+        "title": "ドライバーと合流",
+        "copy": "旅中も安心のサポートでお楽しみください。"
+      }
+    ],
+    "trust": [
+      {
+        "title": "直営サービス",
+        "copy": "ジャイプル拠点のチームと直接連絡。"
+      },
+      {
+        "title": "明朗な料金",
+        "copy": "項目ごとに分かりやすいお見積り。"
+      },
+      {
+        "title": "完全貸切車両",
+        "copy": "お客様グループ専用の車とドライバー。"
+      },
+      {
+        "title": "安心の直接対応",
+        "copy": "専任スタッフが計画から手配までサポート。"
+      }
+    ]
+  },
+  "reviews": {
+    "kicker": "— お客様の声",
+    "title": "ゲストのレビュー"
+  },
+  "faq": {
+    "kicker": "— ヘルプ",
+    "title": "よくあるご質問",
+    "items": [
+      {
+        "q": "インドのどの州やルートに対応していますか？ゴールデン・トライアングルの調整も可能ですか？",
+        "a": "ラージャスターン州（ジャイプル、ウダイプル、ジョードプル、ジャイサルメール）、デリー / NCR、ウッタル・プラデーシュ州（アグラ、バラナシ、アヨーディヤー、マトゥラー）、ゴア、ケララ、カシミール、ヒマーチャル・プラデーシュ州に対応しています。5日間のゴールデン・トライアングル（デリー〜アグラ〜ジャイプル）はそのまま予約も、8ステップのカスタムプラン作成も可能です。"
+      },
+      {
+        "q": "専用車とドライバーのみの手配、またはホテル込みのプランのどちらも選べますか？",
+        "a": "はい、両方に対応しています。空調付き専用車＋ドライバーのみのご利用はもちろん、ご希望に応じて3★〜5★ホテル、ヘリテージハヴェリ、砂漠キャンプ、ハウスボートの手配もお見積りに含められます。"
+      },
+      {
+        "q": "燃料費、高速料金、州境通行許可、駐車料金、ドライバー手当は明確ですか？",
+        "a": "はい。長距離移動は1日あたり最低250km基準（または事前合意の定額プラン）を採用し、基本料金、ドライバー日当、高速代、州通行許可証、駐車代を書面見積りで明記します。"
+      },
+      {
+        "q": "人数とスーツケース数に合う車種と、大人数向け車両について教えてください。",
+        "a": "セダンのSwift Dzire / Toyota Etios（最大4名・荷物2〜3個）、6人乗りMaruti Ertiga、7人乗りToyota Innova Crysta（大型スーツケース4個対応）をご用意しています。大人数には事前手配でTempo TravellerやForce Urbania等も手配可能です。"
+      },
+      {
+        "q": "完全プライベート運行ですか？ドライバーは英語対応や外国人旅行者のサポートが可能ですか？",
+        "a": "すべてお客様グループ専用の貸切運行（相乗りなし）です。2014年創業（代表ロヒト・サワリヤ、ジャイプル拠点）以来、英語で意思疎通でき観光名所の朝夕の動線に詳しいドライバーが担当し、24時間対応の英語サポートデスク（+91 7374817474）が支えます。"
+      },
+      {
+        "q": "通貨表示、予約前金、最終確定の流れはどうなっていますか？",
+        "a": "上部バーから13言語・複数通貨（INR, USD, EUR, GBP, JPYなど）の目安を随時切り替えられます。お見積り依頼は無料で、内容合意後に車両代金の25%〜30%の前金で確定し、お迎え前にドライバー連絡先をご案内します。"
+      },
+      {
+        "q": "周遊パッケージなしで特定の都市や都市間移動だけ車を予約できますか？",
+        "a": "はい。「Book a Ride（予約）」ページ上部で州を選び、Trip Categoryから実際の都市名を選択して、お迎え場所・目的地・日程をお送りください。"
+      },
+      {
+        "q": "予定が変わった場合のキャンセルおよび返金規定はどうなっていますか？",
+        "a": "出発15日以上前のキャンセルは車両手配前金を100%返金（7〜14日前は75%、3〜6日前は50%返金）し、5〜7営業日以内に元の決済元へ返金処理いたします。"
+      }
+    ]
+  },
+  "footer": {
+    "intro": "インド・ラジャスタン州ジャイプル発の専用車ツアー・レンタカー・都市間送迎。",
+    "phoneLabel": "電話 / WhatsApp",
+    "currencyDisclaimer": "外貨表示は概算です。最終確認・精算はINR基準でご案内する場合があります。",
+    "topDestinations": "人気の目的地",
+    "rajasthanTours": "ラジャスタンツアー",
+    "jaipurSightseeing": "ジャイプル観光",
+    "delhiGateway": "デリー / NCR",
+    "upHeritage": "ウッタル・プラデーシュ",
+    "keralaBackwaters": "ケララ水郷",
+    "coreServices": "主要サービス",
+    "fixedPackages": "定額ツアーパッケージ",
+    "customTripBuilder": "カスタム旅程作成",
+    "vehicleRental": "レンタカー・車両",
+    "outstationRides": "都市間送迎",
+    "myBookings": "予約確認",
+    "policiesSupport": "規約・サポート",
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "cancellation": "キャンセル規定",
+    "refund": "返金規定",
+    "payment": "お支払い規定",
+    "bookingPolicy": "予約規定",
+    "rights": "Sawariya Tour and Travels (SawariyaToursTravels.in). All rights reserved."
+  },
+  "pages": {
+    "packagesTitle": "ツアーパッケージ",
+    "packagesSubtitle": "カテゴリー・州・目安予算で絞り込めます。",
+    "allCategories": "すべてのカテゴリー",
+    "allStates": "すべての州",
+    "maxBudget": "最大予算 ({{currency}}): {{amount}}",
+    "noPackages": "該当するパッケージがありません",
+    "noPackagesHint": "予算の上限やフィルター条件を変更してください。",
+    "resetFilters": "フィルターをリセット",
+    "fleetTitle": "車両レンタル＆専属ドライバー",
+    "fleetSubtitle": "フェーズ1確定車両。大型車両も手配可能です。",
+    "bookRideTitle": "車を予約する",
+    "tripCategory": "利用タイプ",
+    "preferredVehicle": "希望車種",
+    "pickupLocation": "乗車場所",
+    "destination": "目的地",
+    "pickupDate": "乗車日",
+    "pickupTime": "乗車時刻",
+    "name": "お名前",
+    "phone": "電話番号",
+    "submitRideRequest": "予約リクエストを送信",
+    "notFoundKicker": "404 · ページが見つかりません",
+    "notFoundTitle": "ページが見つかりません",
+    "notFoundDesc": "お探しのページは移動または削除された可能性があります。",
+    "backHome": "ホームに戻る"
+  }
 }
