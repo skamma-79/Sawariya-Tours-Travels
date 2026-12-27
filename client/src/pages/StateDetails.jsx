@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight, CalendarDays, CarFront, CheckCircle2, Clock, Compass,
@@ -6,11 +6,13 @@ import {
 } from 'lucide-react';
 import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { useTheme } from '../context/ThemeContext';
+import { normalizeState, useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
-import { PACKAGES } from '../data/catalog';
-import { STATE_CONTENT, STATE_DISPLAY_NAMES, buildCustomTripUrl } from '../data/stateContent';
+import { fetchStateBySlug } from '../services/api';
+import { buildCustomTripUrl } from '../utils/customTrip';
 import PackageCard from '../components/packages/PackageCard';
+import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { updatePageMeta } from '../utils/seo';
 
@@ -18,23 +20,73 @@ const highlightIcons = [Compass, Hotel, CarFront, ShieldCheck];
 
 export default function StateDetails() {
   const { stateId } = useParams();
-  const { allThemes, setActiveState } = useTheme();
+  const { setActiveState } = useTheme();
+  const { packages: allPackages, packagesLoading, packagesError, reloadPackages } = useCatalog();
   const { currency } = useCurrency();
   const { language } = useLanguage();
-  const state = allThemes[stateId];
-  const content = STATE_CONTENT[stateId];
+
+  const [state, setState] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [notFound, setNotFound] = useState(false);
+
+  const loadState = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    setNotFound(false);
+    try {
+      const res = await fetchStateBySlug(stateId);
+      const raw = res?.data?.data?.state || res?.data?.state;
+      const normalized = normalizeState(raw);
+      if (!normalized) {
+        setNotFound(true);
+        setState(null);
+      } else {
+        setState(normalized);
+      }
+    } catch (err) {
+      setState(null);
+      if (err?.response?.status === 404) {
+        setNotFound(true);
+      } else {
+        setError(err?.response?.data?.message || 'Unable to load destination guide right now.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [stateId]);
+
+  useEffect(() => {
+    loadState();
+  }, [loadState]);
 
   useEffect(() => {
     if (!state) return;
-    setActiveState(state.id);
+    setActiveState(state.slug);
     updatePageMeta({
       title: `${state.name} Tours, Hotel Stays & Custom Trips | Sawariya Tour and Travels`,
-      description: content?.intro || state.tagline,
-      canonicalPath: `/explore/${state.id}`
+      description: state.intro || state.tagline,
+      canonicalPath: `/explore/${state.slug}`
     });
-  }, [stateId, state, content?.intro, setActiveState]);
+  }, [state, setActiveState]);
 
-  if (!state || !content) {
+  if (loading) {
+    return (
+      <div className="container section">
+        <LoadingSkeletonGrid count={3} columns={3} />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container section">
+        <ApiErrorState message={error} onRetry={loadState} />
+      </div>
+    );
+  }
+
+  if (notFound || !state) {
     return (
       <div className="container section">
         <h2>Destination not found</h2>
@@ -44,36 +96,33 @@ export default function StateDetails() {
     );
   }
 
-  const displayName = STATE_DISPLAY_NAMES[state.id] || state.name;
+  const displayName = state.name;
   const stateCustomUrl = buildCustomTripUrl({
     state: displayName,
-    cities: content.suggestedCitiesText,
-    days: content.suggestedDays,
-    nights: content.suggestedNights,
-    accommodation: content.defaultAccommodation,
-    vehicle: content.recommendedVehicle,
+    cities: state.suggestedCitiesText || state.cities.map((c) => c.name).join(', '),
+    days: state.suggestedDays || 4,
+    nights: state.suggestedNights || 3,
+    accommodation: state.defaultAccommodation || 'Standard Stay',
+    vehicle: state.recommendedVehicle || 'Maruti Suzuki Ertiga',
     preferences: `Looking for a private chauffeur ${displayName} tour with multi-place sightseeing and optional hotel stay.`
   });
 
-  const cities = state.cities.map((city) => {
-    const entry = content.cities?.[city.id] || {};
-    return {
-      ...city,
-      subtitle: entry.subtitle || `Private guide to ${city.name}`,
-      description: entry.description || `Explore ${city.name} at your own pace with comfortable AC chauffeur service and optional hotel stay arrangements.`,
-      image: entry.image || content.heroImage,
-      highlights: entry.highlights || city.attractions.slice(0, 3),
-      idealStay: entry.idealStay || '1–2 nights',
-      hotelNote: entry.hotelNote || 'Optional 3★ / 4★ / 5★ hotel stays available on request.'
-    };
-  });
+  const cities = state.cities.map((city) => ({
+    ...city,
+    subtitle: city.subtitle || `Private guide to ${city.name}`,
+    description: city.description || `Explore ${city.name} at your own pace with comfortable AC chauffeur service and optional hotel stay arrangements.`,
+    image: city.image || state.heroImage,
+    highlights: city.highlights?.length ? city.highlights : city.attractions.slice(0, 3),
+    idealStay: city.idealStay || '1–2 nights',
+    hotelNote: city.hotelNote || 'Optional 3★ / 4★ / 5★ hotel stays available on request.'
+  }));
 
-  const packages = content.relatedPackageSlugs?.length
-    ? content.relatedPackageSlugs.map((slug) => PACKAGES.find((item) => item.slug === slug)).filter(Boolean)
-    : PACKAGES.filter((item) => item.state === state.id);
+  const packages = state.relatedPackageSlugs?.length
+    ? state.relatedPackageSlugs.map((slug) => allPackages.find((item) => item.slug === slug)).filter(Boolean)
+    : allPackages.filter((item) => item.state === state.slug);
 
   const whatsappUrl = buildWhatsAppUrl({
-    page: `/explore/${state.id}`,
+    page: `/explore/${state.slug}`,
     item: `${displayName} Custom Tour (Car + Optional Hotel Stay)`,
     currency,
     language
@@ -94,16 +143,16 @@ export default function StateDetails() {
       <section
         className="state-hero"
         style={{
-          backgroundImage: `linear-gradient(90deg, rgba(12,19,31,.9), rgba(12,19,31,.58) 56%, rgba(12,19,31,.24)), linear-gradient(0deg, rgba(12,19,31,.38), transparent 55%), url('${content.heroImage}')`
+          backgroundImage: `linear-gradient(90deg, rgba(12,19,31,.9), rgba(12,19,31,.58) 56%, rgba(12,19,31,.24)), linear-gradient(0deg, rgba(12,19,31,.38), transparent 55%), url('${state.heroImage}')`
         }}
       >
         <div className="container state-hero-content">
-          <span className="state-eyebrow"><Sparkles size={14} />{content.eyebrow}</span>
+          <span className="state-eyebrow"><Sparkles size={14} />{state.eyebrow || `${state.themeName || state.name} · PRIVATE TOURS`}</span>
           <h1>{state.name}</h1>
-          <p>{content.intro}</p>
+          <p>{state.intro || state.tagline}</p>
           <div className="state-hero-meta">
-            <span className="state-season"><CalendarDays size={16} /> Best time: {content.bestTime}</span>
-            <span className="state-season"><Clock size={16} /> Ideal stay: {content.idealDuration}</span>
+            <span className="state-season"><CalendarDays size={16} /> Best time: {state.bestTime}</span>
+            <span className="state-season"><Clock size={16} /> Ideal stay: {state.idealDuration}</span>
             <span className="state-season"><Hotel size={16} /> Car-only or Car + Hotel Stay</span>
           </div>
           <div className="state-hero-actions">
@@ -130,7 +179,7 @@ export default function StateDetails() {
             </div>
           </div>
           <div className="state-highlight-grid">
-            {content.highlights.map((item, index) => {
+            {state.highlights.map((item, index) => {
               const Icon = highlightIcons[index % highlightIcons.length];
               return (
                 <article className="state-highlight-card" key={item.title}>
@@ -163,18 +212,18 @@ export default function StateDetails() {
                 cities: city.name,
                 days: 2,
                 nights: 1,
-                accommodation: content.defaultAccommodation,
-                vehicle: content.recommendedVehicle,
+                accommodation: state.defaultAccommodation,
+                vehicle: state.recommendedVehicle,
                 preferences: `Interested in visiting ${city.name} (${state.name}) with private car sightseeing and optional hotel stay.`
               });
               return (
-                <article className="state-city-card" key={city.id}>
-                  <Link to={`/explore/${state.id}/${city.id}`} className="state-city-media">
+                <article className="state-city-card" key={city.slug}>
+                  <Link to={`/explore/${state.slug}/${city.slug}`} className="state-city-media">
                     <img src={city.image} alt={`${city.name}, ${state.name}`} loading="lazy" />
                     <span className="state-city-stay-pill"><Clock size={12} /> {city.idealStay}</span>
                   </Link>
                   <div className="state-city-body">
-                    <h3><Link to={`/explore/${state.id}/${city.id}`}>{city.name}</Link></h3>
+                    <h3><Link to={`/explore/${state.slug}/${city.slug}`}>{city.name}</Link></h3>
                     <span className="state-city-subtitle">{city.subtitle}</span>
                     <p>{city.description}</p>
                     <div className="state-tags">
@@ -182,7 +231,7 @@ export default function StateDetails() {
                     </div>
                     <p className="state-city-hotel"><Hotel size={14} /> {city.hotelNote}</p>
                     <div className="state-city-actions">
-                      <Link to={`/explore/${state.id}/${city.id}`} className="state-city-link">
+                      <Link to={`/explore/${state.slug}/${city.slug}`} className="state-city-link">
                         Explore guide <ArrowRight size={15} />
                       </Link>
                       <Link to={cityCustomUrl} className="state-city-custom">
@@ -209,7 +258,7 @@ export default function StateDetails() {
                 </div>
               </div>
               <div className="state-hotel-grid">
-                {content.hotelTiers.map((hotel) => (
+                {state.hotelTiers.map((hotel) => (
                   <article className="state-hotel-card" key={hotel.tier}>
                     <div className="state-hotel-top">
                       <span className="badge">{hotel.tag}</span>
@@ -226,7 +275,7 @@ export default function StateDetails() {
               <span className="section-kicker"><Compass size={14} /> SAMPLE MULTI-PLACE ROUTE</span>
               <h3>Suggested {state.name} circuit</h3>
               <ol className="state-route-list">
-                {content.sampleRoute.map((stop) => (
+                {state.sampleRoute.map((stop) => (
                   <li key={`${stop.day}-${stop.title}`}>
                     <span className="state-route-day">{stop.day}</span>
                     <div>
@@ -254,9 +303,17 @@ export default function StateDetails() {
             </div>
             <Link className="text-link" to="/packages">View all packages <ArrowRight size={15} /></Link>
           </div>
-          <div className="grid-3">
-            {packages.map((pkg) => <PackageCard key={pkg.slug} pkg={pkg} />)}
-          </div>
+          {packagesLoading ? (
+            <LoadingSkeletonGrid count={3} columns={3} />
+          ) : packagesError ? (
+            <ApiErrorState message={packagesError} onRetry={reloadPackages} />
+          ) : packages.length ? (
+            <div className="grid-3">
+              {packages.map((pkg) => <PackageCard key={pkg.slug} pkg={pkg} />)}
+            </div>
+          ) : (
+            <EmptyCatalogState title={`No packages listed for ${state.name} yet`} />
+          )}
         </div>
       </section>
 
@@ -267,13 +324,13 @@ export default function StateDetails() {
               <span className="section-kicker"><Sparkles size={14} /> TAILOR-MADE {state.name.toUpperCase()} TRIP</span>
               <h2>Build your custom {state.name} itinerary</h2>
               <p>
-                Pick your exact cities ({content.suggestedCitiesText}), travel dates, hotel stay preference
+                Pick your exact cities ({state.suggestedCitiesText}), travel dates, hotel stay preference
                 (or car-only), and vehicle category. Our Jaipur team reviews every request personally and sends a transparent quote.
               </p>
               <ul className="state-custom-points">
                 <li><CheckCircle2 size={15} /> Multi-city sightseeing across {state.name}</li>
                 <li><CheckCircle2 size={15} /> Optional 3★ / 4★ / 5★ hotel stay included in quote</li>
-                <li><CheckCircle2 size={15} /> Pre-filled for {state.name} ({content.suggestedDays}D / {content.suggestedNights}N suggested)</li>
+                <li><CheckCircle2 size={15} /> Pre-filled for {state.name} ({state.suggestedDays}D / {state.suggestedNights}N suggested)</li>
               </ul>
               <div className="state-hero-actions">
                 <Link className="btn btn-accent" to={stateCustomUrl}>
@@ -287,12 +344,12 @@ export default function StateDetails() {
             <div className="state-facts-card">
               <h3>Quick {state.name} Travel Info</h3>
               <dl>
-                <div><dt><CalendarDays size={14} /> Best Season</dt><dd>{content.bestTime}</dd></div>
-                <div><dt><Clock size={14} /> Ideal Duration</dt><dd>{content.idealDuration}</dd></div>
-                <div><dt><MapPin size={14} /> Tour Starting Hubs</dt><dd>{content.arrivalHubs}</dd></div>
-                <div><dt><CarFront size={14} /> Recommended Car</dt><dd>{content.recommendedVehicle}</dd></div>
+                <div><dt><CalendarDays size={14} /> Best Season</dt><dd>{state.bestTime}</dd></div>
+                <div><dt><Clock size={14} /> Ideal Duration</dt><dd>{state.idealDuration}</dd></div>
+                <div><dt><MapPin size={14} /> Tour Starting Hubs</dt><dd>{state.arrivalHubs}</dd></div>
+                <div><dt><CarFront size={14} /> Recommended Car</dt><dd>{state.recommendedVehicle}</dd></div>
               </dl>
-              <p className="state-tip"><strong>Chauffeur Tip:</strong> {content.travelTip}</p>
+              <p className="state-tip"><strong>Chauffeur Tip:</strong> {state.travelTip}</p>
             </div>
           </div>
         </div>

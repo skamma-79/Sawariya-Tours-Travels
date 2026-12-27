@@ -3,10 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight, Calendar, CarFront, Clock, Compass, Hotel, MapPin, Mountain, Sparkles, Users
 } from 'lucide-react';
-import { MOOD_PROFILES } from '../data/moodData';
-import { buildCustomTripUrl } from '../data/stateContent';
+import { useCatalog } from '../context/CatalogContext';
+import { buildCustomTripUrl } from '../utils/customTrip';
 import { useLanguage } from '../context/LanguageContext';
 import { updatePageMeta } from '../utils/seo';
+import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 
 function MoodActionRow({ profile }) {
   const customUrl = buildCustomTripUrl({
@@ -182,6 +183,7 @@ function MoodUniqueBody({ profile }) {
 
 export default function TravelByMood() {
   const { t } = useLanguage();
+  const { moods, moodsLoading, moodsError, reloadMoods } = useCatalog();
   const [searchParams, setSearchParams] = useSearchParams();
   const activeMood = searchParams.get('mood') || 'all';
 
@@ -194,10 +196,10 @@ export default function TravelByMood() {
   }, []);
 
   const visibleProfiles = activeMood === 'all'
-    ? MOOD_PROFILES
-    : MOOD_PROFILES.filter((p) => p.mood.toLowerCase() === activeMood.toLowerCase());
+    ? moods
+    : moods.filter((p) => (p.mood || p.name || '').toLowerCase() === activeMood.toLowerCase() || (p.slug || '').toLowerCase() === activeMood.toLowerCase());
 
-  const profilesToRender = visibleProfiles.length ? visibleProfiles : MOOD_PROFILES;
+  const profilesToRender = visibleProfiles.length ? visibleProfiles : moods;
 
   const selectMood = (mood) => {
     const next = new URLSearchParams(searchParams);
@@ -225,55 +227,67 @@ export default function TravelByMood() {
             className={`mood-filter-pill ${activeMood === 'all' ? 'is-active' : ''}`}
             onClick={() => selectMood('all')}
           >
-            All Moods ({MOOD_PROFILES.length})
+            All Moods ({moods.length})
           </button>
-          {MOOD_PROFILES.map((item) => {
-            const isSelected = activeMood.toLowerCase() === item.mood.toLowerCase();
+          {moods.map((item) => {
+            const label = item.mood || item.name;
+            const isSelected = activeMood.toLowerCase() === label.toLowerCase() || activeMood.toLowerCase() === (item.slug || '').toLowerCase();
             return (
               <button
-                key={item.mood}
+                key={item.slug || label}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
                 className={`mood-filter-pill ${isSelected ? 'is-active' : ''}`}
-                onClick={() => selectMood(item.mood)}
+                onClick={() => selectMood(label)}
               >
-                {t(`moodsSection.items.${item.mood}`, item.mood)}
+                {t(`moodsSection.items.${label}`, label)}
               </button>
             );
           })}
         </div>
 
-        <div className="mood-showcase-board">
-          {profilesToRender.map((profile) => (
-            <article
-              key={profile.mood}
-              className={`mood-feature-card layout-${profile.layout}`}
-            >
-              <div className="mood-feature-media">
-                <img src={profile.image} alt={profile.mood} loading="lazy" />
-                <span className="mood-media-badge">{profile.badge}</span>
-                <div className="mood-media-meta">
-                  <span><Compass size={12} /> {profile.state}</span>
-                  <span><Clock size={12} /> {profile.days}D / {profile.nights}N</span>
-                  <span><CarFront size={12} /> {profile.vehicle}</span>
-                  <span><Hotel size={12} /> {profile.accommodation}</span>
-                </div>
-              </div>
+        {moodsLoading ? (
+          <LoadingSkeletonGrid count={4} columns={2} />
+        ) : moodsError ? (
+          <ApiErrorState message={moodsError} onRetry={reloadMoods} />
+        ) : !profilesToRender.length ? (
+          <EmptyCatalogState title="No travel moods published yet" />
+        ) : (
+          <div className="mood-showcase-board">
+            {profilesToRender.map((profile) => {
+              const label = profile.mood || profile.name;
+              return (
+                <article
+                  key={profile.slug || label}
+                  className={`mood-feature-card layout-${profile.layout}`}
+                >
+                  <div className="mood-feature-media">
+                    <img src={profile.image} alt={label} loading="lazy" />
+                    <span className="mood-media-badge">{profile.badge}</span>
+                    <div className="mood-media-meta">
+                      <span><Compass size={12} /> {profile.state}</span>
+                      <span><Clock size={12} /> {profile.days}D / {profile.nights}N</span>
+                      <span><CarFront size={12} /> {profile.vehicle}</span>
+                      <span><Hotel size={12} /> {profile.accommodation}</span>
+                    </div>
+                  </div>
 
-              <div className="mood-feature-body">
-                <div className="mood-feature-header">
-                  <span className="section-kicker">{profile.eyebrow}</span>
-                  <h2>{t(`moodsSection.items.${profile.mood}`, profile.mood)}</h2>
-                  <p className="mood-tagline">{profile.tagline}</p>
-                </div>
+                  <div className="mood-feature-body">
+                    <div className="mood-feature-header">
+                      <span className="section-kicker">{profile.eyebrow}</span>
+                      <h2>{t(`moodsSection.items.${label}`, label)}</h2>
+                      <p className="mood-tagline">{profile.tagline}</p>
+                    </div>
 
-                <MoodUniqueBody profile={profile} />
-                <MoodActionRow profile={profile} />
-              </div>
-            </article>
-          ))}
-        </div>
+                    <MoodUniqueBody profile={profile} />
+                    <MoodActionRow profile={profile} />
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

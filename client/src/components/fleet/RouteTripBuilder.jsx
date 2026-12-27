@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react';
 import { CalendarDays, CarFront, Check, Compass, MapPin, Navigation, Route, ShieldCheck } from 'lucide-react';
-import {
-  DRIVER_ALLOWANCE_PER_DAY_INR,
-  INITIAL_FLEET,
-  calculateRouteFareBreakdownINR,
-  calculateRouteFareINR
-} from '../../data/catalog';
+import { useCatalog } from '../../context/CatalogContext';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
 import { submitInquiry } from '../../services/api';
+import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
 
 const DAY_OPTIONS = [1, 2, 3, 4, 5];
 
@@ -20,6 +17,7 @@ export default function RouteTripBuilder({
   customDestinationOverride,
   sourcePage = '/book-a-ride'
 }) {
+  const { vehicles, vehiclesLoading, vehiclesError, reloadVehicles, pricingConfig } = useCatalog();
   const { formatPrice, currency } = useCurrency();
   const { t } = useLanguage();
 
@@ -27,7 +25,7 @@ export default function RouteTripBuilder({
     .split('→')
     .map((part) => part.trim());
 
-  const [vehicleId, setVehicleId] = useState(INITIAL_FLEET[0].id);
+  const [vehicleId, setVehicleId] = useState('');
   const [pickupCity, setPickupCity] = useState(customPickupOverride || defaultPickup);
   const [destinationCity, setDestinationCity] = useState(customDestinationOverride || defaultDestination);
   const [includeOptionalStop, setIncludeOptionalStop] = useState(false);
@@ -63,20 +61,51 @@ export default function RouteTripBuilder({
     });
   }, [tripType]);
 
-  const activeCar = INITIAL_FLEET.find((car) => car.id === vehicleId) || INITIAL_FLEET[0];
+  useEffect(() => {
+    if (vehicles.length && (!vehicleId || !vehicles.some((v) => (v.slug || v.id) === vehicleId))) {
+      setVehicleId(vehicles[0].slug || vehicles[0].id);
+    }
+  }, [vehicles, vehicleId]);
+
+  const activeCar = vehicles.find((car) => (car.slug || car.id) === vehicleId) || vehicles[0] || null;
   const isRoundTrip = tripType === 'Round trip';
   const baseDistanceKm = selectedRoute?.distanceKm || 250;
-  const extraStopKm = includeOptionalStop && selectedRoute?.optionalStop ? selectedRoute.optionalStop.extraKm : 0;
-  const totalBillableKm = (isRoundTrip ? baseDistanceKm * 2 : baseDistanceKm) + extraStopKm;
+  const includedDays = isRoundTrip ? 2 : 1;
+  const normalizedDays = Math.max(includedDays, Number(tripDays) || includedDays);
 
-  const breakdown = calculateRouteFareBreakdownINR({
-    distanceKm: baseDistanceKm,
-    ratePerKmINR: activeCar.ratePerKmINR,
-    isRoundTrip,
-    tripDays,
-    extraKm: extraStopKm
-  });
+  const {
+    estimate,
+    loading: estimateLoading,
+    error: estimateError,
+    reload: reloadEstimate
+  } = useDebouncedEstimate(
+    {
+      mode: 'route',
+      routeSlug: selectedRoute?.slug,
+      distanceKm: baseDistanceKm,
+      vehicle: activeCar?.slug || activeCar?.name,
+      tripType,
+      tripDays: normalizedDays,
+      includeOptionalStop
+    },
+    { enabled: Boolean(activeCar && (selectedRoute?.slug || baseDistanceKm)) }
+  );
 
+  if (vehiclesLoading) {
+    return <LoadingSkeletonGrid count={2} columns={2} compact />;
+  }
+
+  if (vehiclesError) {
+    return <ApiErrorState message={vehiclesError} onRetry={reloadVehicles} />;
+  }
+
+  if (!vehicles.length || !activeCar) {
+    return <EmptyCatalogState title="No fleet vehicles available right now" />;
+  }
+
+  const extraStopKm = estimate?.breakdown?.stopoverKm ?? (includeOptionalStop && selectedRoute?.optionalStop ? selectedRoute.optionalStop.extraKm : 0);
+  const totalBillableKm = estimate?.breakdown?.totalBillableKm ?? ((isRoundTrip ? baseDistanceKm * 2 : baseDistanceKm) + extraStopKm);
+  const driverBataPerDayINR = estimate?.breakdown?.driverAllowancePerDayINR ?? pricingConfig?.driverAllowancePerDayINR ?? 300;
   const availableDays = isRoundTrip ? DAY_OPTIONS.filter((d) => d >= 2) : DAY_OPTIONS;
   const activeRouteLabel = `${pickupCity || defaultPickup} → ${destinationCity || defaultDestination}`;
 
@@ -84,16 +113,17 @@ export default function RouteTripBuilder({
     e.preventDefault();
     try {
       await submitInquiry({
+        routeSlug: selectedRoute?.slug,
         selectedRoute: selectedRoute?.route || activeRouteLabel,
         customRoute: activeRouteLabel,
         tripType,
         distanceKm: baseDistanceKm,
         totalEstimatedKm: totalBillableKm,
-        tripDays: breakdown.normalizedDays,
+        tripDays: normalizedDays,
+        includeOptionalStop,
         enRouteStopover: includeOptionalStop && selectedRoute?.optionalStop ? selectedRoute.optionalStop.label : 'Direct Highway Transfer',
         customStops,
         vehicle: activeCar.name,
-        estimatedAmountINR: breakdown.totalINR,
         preferredCurrency: currency,
         pickup: hotelNote.trim() ? `${pickupCity} — ${hotelNote.trim()}` : pickupCity,
         destination: destinationCity,
@@ -160,27 +190,27 @@ export default function RouteTripBuilder({
           <div className="rental-step-block">
             <span className="label">1. Select Vehicle for {activeRouteLabel}</span>
             <div className="rental-car-pills" role="radiogroup" aria-label="Select route vehicle">
-              {INITIAL_FLEET.map((car) => {
-                const isSelected = car.id === activeCar.id;
-                const carRouteFare = calculateRouteFareINR({
-                  distanceKm: baseDistanceKm,
-                  ratePerKmINR: car.ratePerKmINR,
-                  isRoundTrip
-                });
+              {vehicles.map((car) => {
+                const carSlug = car.slug || car.id;
+                const isSelected = carSlug === (activeCar.slug || activeCar.id);
                 return (
                   <button
-                    key={car.id}
+                    key={carSlug}
                     type="button"
                     role="radio"
                     aria-checked={isSelected}
                     className={`rental-car-pill ${isSelected ? 'is-active' : ''}`}
-                    onClick={() => setVehicleId(car.id)}
+                    onClick={() => setVehicleId(carSlug)}
                   >
                     <strong>
                       {isSelected && <Check size={13} style={{ marginRight: 4, verticalAlign: '-2px' }} />}
                       {car.name.replace('Maruti Suzuki ', '').replace('Toyota ', '')}
                     </strong>
-                    <span>{formatPrice(carRouteFare)} · {isRoundTrip ? 'Return' : 'One-Way'}</span>
+                    <span>
+                      {isSelected && estimate
+                        ? `${formatPrice(estimate.estimatedTotalINR)} · ${isRoundTrip ? 'Return' : 'One-Way'}`
+                        : `${formatPrice(car.ratePerKmINR)}/km · ${isRoundTrip ? 'Return' : 'One-Way'}`}
+                    </span>
                     <small>{formatPrice(car.ratePerKmINR)}/km · {car.passengers}</small>
                   </button>
                 );
@@ -201,7 +231,7 @@ export default function RouteTripBuilder({
                     <strong>Add Sightseeing Stopover: {selectedRoute.optionalStop.label}</strong>
                     <span className="chauffeur-status-pill">
                       {includeOptionalStop
-                        ? `Added · +${selectedRoute.optionalStop.extraKm} km (+${formatPrice(selectedRoute.optionalStop.extraKm * activeCar.ratePerKmINR)})`
+                        ? `Added · +${selectedRoute.optionalStop.extraKm} km`
                         : `Optional · +${selectedRoute.optionalStop.extraKm} km`}
                     </span>
                   </div>
@@ -218,14 +248,14 @@ export default function RouteTripBuilder({
           <div className="route-days-box">
             <div className="rental-meter-head">
               <label className="label"><CalendarDays size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />2. Journey Duration (For Sightseeing / Overnight Halts)</label>
-              <strong>{breakdown.normalizedDays} {breakdown.normalizedDays === 1 ? 'Day (Highway Drop)' : 'Days Itinerary'}</strong>
+              <strong>{normalizedDays} {normalizedDays === 1 ? 'Day (Highway Drop)' : 'Days Itinerary'}</strong>
             </div>
             <div className="rental-preset-row">
               {availableDays.map((d) => (
                 <button
                   key={d}
                   type="button"
-                  className={`rental-preset-btn ${breakdown.normalizedDays === d ? 'is-active' : ''}`}
+                  className={`rental-preset-btn ${normalizedDays === d ? 'is-active' : ''}`}
                   onClick={() => setTripDays(d)}
                 >
                   {d} {d === 1 ? 'Day' : 'Days'}
@@ -233,7 +263,7 @@ export default function RouteTripBuilder({
               ))}
             </div>
             <small className="rental-rate-note">
-              Includes highway chauffeur allowance ({formatPrice(DRIVER_ALLOWANCE_PER_DAY_INR)}/day extra beyond {breakdown.includedDays} {breakdown.includedDays === 1 ? 'day' : 'days'}).
+              Includes highway chauffeur allowance ({formatPrice(driverBataPerDayINR)}/day extra beyond {includedDays} {includedDays === 1 ? 'day' : 'days'}).
             </small>
           </div>
 
@@ -338,39 +368,53 @@ export default function RouteTripBuilder({
             <p><CarFront size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />{activeCar.name} · {activeCar.passengers} · {tripType}</p>
           </div>
 
-          <dl className="rental-breakdown-list">
-            <div>
-              <dt>
-                Route Highway Distance Fare
-                <small>
-                  {isRoundTrip
-                    ? `${baseDistanceKm} km return package (${formatPrice(activeCar.ratePerKmINR)}/km)`
-                    : `${baseDistanceKm} km × ${formatPrice(activeCar.ratePerKmINR)}/km`}
-                </small>
-              </dt>
-              <dd>{formatPrice(breakdown.vehicleDistanceFareINR)}</dd>
-            </div>
-            <div>
-              <dt>
-                Chauffeur Highway Allowance
-                <small>{breakdown.normalizedDays} {breakdown.normalizedDays === 1 ? 'day' : 'days'} highway bata</small>
-              </dt>
-              <dd>{formatPrice(breakdown.chauffeurAllowanceINR)}</dd>
-            </div>
-            <div>
-              <dt>
-                En-Route Sightseeing Add-on
-                <small>{extraStopKm > 0 ? `${selectedRoute.optionalStop.label} (+${extraStopKm} km)` : 'Direct highway transfer'}</small>
-              </dt>
-              <dd>{formatPrice(breakdown.stopoverCostINR)}</dd>
-            </div>
-          </dl>
+          {estimateError ? (
+            <ApiErrorState message={estimateError} onRetry={reloadEstimate} />
+          ) : (
+            <>
+              <dl className="rental-breakdown-list">
+                <div>
+                  <dt>
+                    Route Highway Distance Fare
+                    <small>
+                      {isRoundTrip
+                        ? `${baseDistanceKm} km return package (${formatPrice(activeCar.ratePerKmINR)}/km)`
+                        : `${baseDistanceKm} km × ${formatPrice(activeCar.ratePerKmINR)}/km`}
+                    </small>
+                  </dt>
+                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.baseINR)}</dd>
+                </div>
+                <div>
+                  <dt>
+                    Chauffeur Highway Allowance
+                    <small>{normalizedDays} {normalizedDays === 1 ? 'day' : 'days'} highway bata</small>
+                  </dt>
+                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.driverAllowanceINR)}</dd>
+                </div>
+                <div>
+                  <dt>
+                    En-Route Sightseeing Add-on
+                    <small>{extraStopKm > 0 && selectedRoute?.optionalStop ? `${selectedRoute.optionalStop.label} (+${extraStopKm} km)` : 'Direct highway transfer'}</small>
+                  </dt>
+                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.extrasINR)}</dd>
+                </div>
+                {estimate && estimate.gstINR > 0 && (
+                  <div>
+                    <dt>
+                      GST ({estimate.gstRatePercent}%)
+                    </dt>
+                    <dd>{formatPrice(estimate.gstINR)}</dd>
+                  </div>
+                )}
+              </dl>
 
-          <div className="rental-quote-total">
-            <span>Estimated {tripType} Route Fare ({breakdown.normalizedDays}D · ~{totalBillableKm} km)</span>
-            <strong>{formatPrice(breakdown.totalINR)}</strong>
-            <small>Intercity route billing by distance &amp; highway days. State border permits, FASTag tolls &amp; parking billed transparently at actuals.</small>
-          </div>
+              <div className="rental-quote-total">
+                <span>Estimated {tripType} Route Fare ({normalizedDays}D · ~{totalBillableKm} km)</span>
+                <strong>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.estimatedTotalINR)}</strong>
+                <small>Intercity route billing by distance &amp; highway days. State border permits, FASTag tolls &amp; parking billed transparently at actuals.</small>
+              </div>
+            </>
+          )}
 
           <button type="submit" className="btn btn-accent" style={{ width: '100%' }}>
             Confirm {activeRouteLabel} Route

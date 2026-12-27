@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Heart, Menu, X, ArrowRight, ChevronDown, Trash2 } from 'lucide-react';
-import { PACKAGES } from '../../data/catalog';
+import { useCatalog } from '../../context/CatalogContext';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -10,6 +10,7 @@ import { buildNavItems } from './navData';
 
 export default function Navbar() {
   const { pathname, search } = useLocation();
+  const { vehicles, packages, states, featuredCities, allCities, routes } = useCatalog();
   const { formatPrice } = useCurrency();
   const { language, t } = useLanguage();
   const { setActiveState } = useTheme();
@@ -30,7 +31,10 @@ export default function Navbar() {
   });
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  const navItems = useMemo(() => buildNavItems(formatPrice, t), [formatPrice, language, t]);
+  const navItems = useMemo(
+    () => buildNavItems(formatPrice, t, { vehicles, packages, states, featuredCities, allCities, routes }),
+    [formatPrice, language, t, vehicles, packages, states, featuredCities, allCities, routes]
+  );
 
   useEffect(() => {
     const updateSavedTrips = (event) => {
@@ -106,7 +110,7 @@ export default function Navbar() {
     return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   };
 
-  const savedPackages = savedTrips.map((slug) => PACKAGES.find((pkg) => pkg.slug === slug)).filter(Boolean);
+  const savedPackages = savedTrips.map((slug) => packages.find((pkg) => pkg.slug === slug)).filter(Boolean);
 
   const removeSavedTrip = (slug) => {
     const next = savedTrips.filter((saved) => saved !== slug);

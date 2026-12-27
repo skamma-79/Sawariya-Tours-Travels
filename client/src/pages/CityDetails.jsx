@@ -1,37 +1,93 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CarFront, Clock, Hotel, MapPin, Sparkles } from 'lucide-react';
 import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { useTheme } from '../context/ThemeContext';
+import { normalizeCity, normalizeState, useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
-import { PACKAGES } from '../data/catalog';
-import { STATE_CONTENT, STATE_DISPLAY_NAMES, buildCustomTripUrl } from '../data/stateContent';
+import { fetchCityBySlug } from '../services/api';
+import { buildCustomTripUrl } from '../utils/customTrip';
 import PackageCard from '../components/packages/PackageCard';
+import { ApiErrorState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { updatePageMeta } from '../utils/seo';
 
 export default function CityDetails() {
   const { stateId, cityId } = useParams();
-  const { allThemes, setActiveState } = useTheme();
+  const { setActiveState } = useTheme();
+  const { packages: allPackages } = useCatalog();
   const { currency } = useCurrency();
   const { language } = useLanguage();
-  const state = allThemes[stateId];
-  const city = state?.cities.find((c) => c.id === cityId);
-  const stateContent = STATE_CONTENT[stateId];
-  const cityContent = stateContent?.cities?.[cityId];
+
+  const [state, setState] = useState(null);
+  const [city, setCity] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [notFound, setNotFound] = useState(false);
+
+  const loadCity = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    setNotFound(false);
+    try {
+      const res = await fetchCityBySlug(stateId, cityId);
+      const rawState = res?.data?.data?.state || res?.data?.state;
+      const rawCity = res?.data?.data?.city || res?.data?.city;
+      const normalizedState = normalizeState(rawState);
+      const normalizedCity = normalizeCity(rawCity, normalizedState);
+      if (!normalizedState || !normalizedCity) {
+        setNotFound(true);
+        setState(null);
+        setCity(null);
+      } else {
+        setState(normalizedState);
+        setCity(normalizedCity);
+      }
+    } catch (err) {
+      setState(null);
+      setCity(null);
+      if (err?.response?.status === 404) {
+        setNotFound(true);
+      } else {
+        setError(err?.response?.data?.message || 'Unable to load city guide right now.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [stateId, cityId]);
+
+  useEffect(() => {
+    loadCity();
+  }, [loadCity]);
 
   useEffect(() => {
     if (!state || !city) return;
-    setActiveState(state.id);
+    setActiveState(state.slug);
     updatePageMeta({
       title: `${city.name}, ${state.name} Travel Guide & Tours | Sawariya Tour and Travels`,
-      description: cityContent?.description || `Private chauffeur sightseeing and optional hotel stays in ${city.name}, ${state.name}.`,
-      canonicalPath: `/explore/${state.id}/${city.id}`
+      description: city.description || `Private chauffeur sightseeing and optional hotel stays in ${city.name}, ${state.name}.`,
+      canonicalPath: `/explore/${state.slug}/${city.slug}`
     });
-  }, [state, city, cityContent?.description, setActiveState]);
+  }, [state, city, setActiveState]);
 
-  if (!state || !city) {
+  if (loading) {
+    return (
+      <div className="container section">
+        <LoadingSkeletonGrid count={3} columns={3} />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container section">
+        <ApiErrorState message={error} onRetry={loadCity} />
+      </div>
+    );
+  }
+
+  if (notFound || !state || !city) {
     return (
       <div className="container section">
         <h2>City not found</h2>
@@ -40,29 +96,29 @@ export default function CityDetails() {
     );
   }
 
-  const displayName = STATE_DISPLAY_NAMES[state.id] || state.name;
-  const heroImage = cityContent?.image || stateContent?.heroImage;
-  const description = cityContent?.description || `Explore ${city.name} in ${state.name} with a private AC car, flexible sightseeing stops, and optional hotel stay arrangements.`;
-  const idealStay = cityContent?.idealStay || '1–2 nights';
-  const hotelNote = cityContent?.hotelNote || 'Optional 3★ / 4★ / 5★ hotel stays can be added to your itinerary.';
+  const displayName = state.name;
+  const heroImage = city.image || state.heroImage;
+  const description = city.description || `Explore ${city.name} in ${state.name} with a private AC car, flexible sightseeing stops, and optional hotel stay arrangements.`;
+  const idealStay = city.idealStay || '1–2 nights';
+  const hotelNote = city.hotelNote || 'Optional 3★ / 4★ / 5★ hotel stays can be added to your itinerary.';
 
   const customCityUrl = buildCustomTripUrl({
     state: displayName,
     cities: city.name,
     days: 2,
     nights: 1,
-    accommodation: stateContent?.defaultAccommodation || 'Standard Stay',
-    vehicle: stateContent?.recommendedVehicle || 'Maruti Suzuki Ertiga',
+    accommodation: state.defaultAccommodation || 'Standard Stay',
+    vehicle: state.recommendedVehicle || 'Maruti Suzuki Ertiga',
     preferences: `Tailored ${city.name} (${state.name}) sightseeing tour with optional hotel stay.`
   });
 
-  const matchingPackages = PACKAGES.filter((pkg) =>
-    pkg.state === state.id ||
+  const matchingPackages = allPackages.filter((pkg) =>
+    pkg.state === state.slug ||
     pkg.cities.some((pkgCity) => city.name.toLowerCase().includes(pkgCity.toLowerCase()) || pkgCity.toLowerCase().includes(city.name.toLowerCase()))
   ).slice(0, 3);
 
   const whatsappUrl = buildWhatsAppUrl({
-    page: `/explore/${state.id}/${city.id}`,
+    page: `/explore/${state.slug}/${city.slug}`,
     item: `${city.name} (${state.name}) Tour & Taxi`,
     currency,
     language
@@ -74,7 +130,7 @@ export default function CityDetails() {
         <div className="container">
           <Link to="/">Home</Link><span>/</span>
           <Link to="/explore">India</Link><span>/</span>
-          <Link to={`/explore/${state.id}`}>{state.name}</Link><span>/</span>
+          <Link to={`/explore/${state.slug}`}>{state.name}</Link><span>/</span>
           <span>{city.name}</span>
         </div>
       </div>
@@ -86,7 +142,7 @@ export default function CityDetails() {
         }}
       >
         <div className="container state-hero-content">
-          <span className="state-eyebrow"><Sparkles size={14} /> {cityContent?.subtitle?.toUpperCase() || state.themeName.toUpperCase()}</span>
+          <span className="state-eyebrow"><Sparkles size={14} /> {(city.subtitle || state.themeName || state.name).toUpperCase()}</span>
           <h1>{city.name}</h1>
           <p>{description}</p>
           <div className="state-hero-meta">
@@ -97,7 +153,7 @@ export default function CityDetails() {
             <Link to={customCityUrl} className="btn btn-accent">
               Build {city.name} Custom Trip <ArrowRight size={16} />
             </Link>
-            <Link to={`/book-a-ride?state=${encodeURIComponent(state.id)}&tripCategory=${encodeURIComponent(city.name)}&pickup=${encodeURIComponent(city.name)}&destination=${encodeURIComponent(city.name)}`} className="btn btn-ghost-light">
+            <Link to={`/book-a-ride?state=${encodeURIComponent(state.slug)}&tripCategory=${encodeURIComponent(city.name)}&pickup=${encodeURIComponent(city.name)}&destination=${encodeURIComponent(city.name)}`} className="btn btn-ghost-light">
               <CarFront size={16} /> Book {city.name} Taxi
             </Link>
             <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
@@ -147,7 +203,7 @@ export default function CityDetails() {
                 <span className="section-kicker">— &nbsp; PACKAGES INCLUDING {city.name.toUpperCase()}</span>
                 <h2>Recommended tours</h2>
               </div>
-              <Link className="text-link" to={`/explore/${state.id}`}>Back to {state.name} guide <ArrowRight size={15} /></Link>
+              <Link className="text-link" to={`/explore/${state.slug}`}>Back to {state.name} guide <ArrowRight size={15} /></Link>
             </div>
             <div className="grid-3">
               {matchingPackages.map((pkg) => <PackageCard key={pkg.slug} pkg={pkg} />)}

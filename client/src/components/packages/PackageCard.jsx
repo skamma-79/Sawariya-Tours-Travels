@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
-import { PACKAGE_IMAGES, STATE_DISPLAY_NAMES, buildCustomTripUrl } from '../../data/stateContent';
+import { useCatalog } from '../../context/CatalogContext';
+import { buildCustomTripUrl } from '../../utils/customTrip';
 
 const parseDuration = (duration = '') => {
   const daysMatch = duration.match(/(\d+)\s*Day/i);
@@ -16,16 +17,17 @@ const parseDuration = (duration = '') => {
 export default function PackageCard({ pkg }) {
   const { formatPrice, currency } = useCurrency();
   const { language } = useLanguage();
+  const { stateDisplayNames } = useCatalog();
   const { days, nights } = parseDuration(pkg.duration);
   const customUrl = buildCustomTripUrl({
-    state: STATE_DISPLAY_NAMES[pkg.state] || pkg.state,
-    cities: pkg.cities.join(', '),
+    state: stateDisplayNames[pkg.state] || pkg.state,
+    cities: (pkg.cities || []).join(', '),
     days,
     nights,
     accommodation: pkg.hotelInfo?.startsWith('No hotel') ? 'No hotel required' : 'Standard Stay',
     preferences: `Interested in customizing: ${pkg.title}`
   });
-  const image = PACKAGE_IMAGES[pkg.slug];
+  const image = pkg.heroImage || pkg.images?.[0]?.src || '';
 
   return (
     <article className="card pkg-catalog-card">
@@ -33,7 +35,7 @@ export default function PackageCard({ pkg }) {
         <div className="pkg-catalog-media">
           <img src={image} alt={pkg.title} loading="lazy" />
           <span className="pkg-catalog-category">{pkg.category}</span>
-          <span className="pkg-catalog-duration">{pkg.duration.split(' / ')[0]}</span>
+          <span className="pkg-catalog-duration">{(pkg.duration || '').split(' / ')[0]}</span>
         </div>
       )}
       <div className="card-body">
@@ -44,7 +46,7 @@ export default function PackageCard({ pkg }) {
           </div>
         )}
         <h3>{pkg.title}</h3>
-        <p className="muted">Cities: {pkg.cities.join(' • ')}</p>
+        <p className="muted">Cities: {(pkg.cities || []).join(' • ')}</p>
         <p style={{ fontSize: '0.86rem', margin: '0.5rem 0' }}>
           <strong>Vehicle:</strong> {pkg.vehicle}<br />
           <strong>Stay:</strong> {pkg.hotelInfo}

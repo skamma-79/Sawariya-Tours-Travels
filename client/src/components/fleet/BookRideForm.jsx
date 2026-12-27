@@ -1,105 +1,146 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CarFront, MapPin } from 'lucide-react';
-import { INITIAL_FLEET } from '../../data/catalog';
-import { ALL_RIDE_CITIES, RIDE_STATES, findRideCity, findRideState } from '../../data/rideDestinations';
+import { findDestinationCity, findDestinationState } from '../../utils/customTrip';
+import { useCatalog } from '../../context/CatalogContext';
+import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
+import { ApiErrorState } from '../common/AsyncState';
 import { submitInquiry } from '../../services/api';
 
-const resolveVehicleName = (param) => {
+const resolveVehicleName = (param, vehicles) => {
   if (!param) return null;
   const normalized = param.trim().toLowerCase();
-  const match = INITIAL_FLEET.find(
-    (car) => car.id.toLowerCase() === normalized || car.name.toLowerCase() === normalized
+  const match = vehicles.find(
+    (car) =>
+      (car.slug || car.id || '').toLowerCase() === normalized ||
+      car.name.toLowerCase() === normalized
   );
   return match ? match.name : param;
 };
 
 export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading = false }) {
   const [searchParams] = useSearchParams();
+  const { vehicles, rideStates, allCities, routes, statesLoading, statesError, reloadStates } = useCatalog();
+  const { formatPrice, currency } = useCurrency();
   const { t } = useLanguage();
   const [msg, setMsg] = useState('');
 
   const initialCityMatch = useMemo(
-    () => findRideCity(searchParams.get('city') || searchParams.get('tripCategory') || searchParams.get('destination')),
-    [searchParams]
+    () => findDestinationCity(allCities, searchParams.get('city') || searchParams.get('tripCategory') || searchParams.get('destination')),
+    [allCities, searchParams]
   );
   const initialStateMatch = useMemo(
-    () => findRideState(searchParams.get('state')),
-    [searchParams]
+    () => findDestinationState(rideStates, searchParams.get('state')),
+    [rideStates, searchParams]
   );
 
-  const [selectedState, setSelectedState] = useState(() => {
-    if (initialStateMatch) return initialStateMatch.id;
-    if (initialCityMatch) return initialCityMatch.stateId;
-    return 'all';
-  });
+  const [selectedState, setSelectedState] = useState('all');
 
   const [form, setForm] = useState(() => ({
-    tripCategory: initialCityMatch?.name || ALL_RIDE_CITIES[0]?.name || 'Jaipur',
+    tripCategory: searchParams.get('city') || searchParams.get('tripCategory') || '',
     pickup: searchParams.get('pickup') || '',
     destination: searchParams.get('destination') || '',
     pickupDate: '',
     pickupTime: '',
     passengers: 2,
-    vehicle: resolveVehicleName(searchParams.get('vehicle')) || INITIAL_FLEET[0].name,
+    vehicle: searchParams.get('vehicle') || '',
     name: '',
     phone: ''
   }));
 
   const visibleStates = useMemo(() => {
-    if (selectedState === 'all') return RIDE_STATES;
-    const active = RIDE_STATES.find((st) => st.id === selectedState);
-    return active ? [active] : RIDE_STATES;
-  }, [selectedState]);
+    if (selectedState === 'all') return rideStates;
+    const active = rideStates.find((st) => st.slug === selectedState);
+    return active ? [active] : rideStates;
+  }, [rideStates, selectedState]);
 
   const availableCities = useMemo(
-    () => visibleStates.flatMap((st) => st.cities),
+    () => visibleStates.flatMap((st) => st.cities || []),
     [visibleStates]
   );
 
   useEffect(() => {
-    const paramState = findRideState(searchParams.get('state'));
-    const paramCity = findRideCity(searchParams.get('city') || searchParams.get('tripCategory'));
+    const paramState = initialStateMatch;
+    const paramCity = initialCityMatch;
     const paramPickup = searchParams.get('pickup');
     const paramDestination = searchParams.get('destination');
-    const paramVehicle = resolveVehicleName(searchParams.get('vehicle'));
+    const paramVehicle = resolveVehicleName(searchParams.get('vehicle'), vehicles);
 
-    if (paramState || paramCity || paramPickup || paramDestination || paramVehicle) {
-      const nextStateId = paramState?.id || paramCity?.stateId;
-      if (nextStateId) {
-        setSelectedState(nextStateId);
-      }
-      setForm((prev) => ({
+    const nextStateId = paramState?.slug || paramCity?.stateSlug;
+    if (nextStateId) {
+      setSelectedState(nextStateId);
+    }
+
+    setForm((prev) => {
+      const nextCity = paramCity?.name || prev.tripCategory || allCities[0]?.name || '';
+      const nextVehicle = paramVehicle || prev.vehicle || vehicles[0]?.name || '';
+      return {
         ...prev,
-        tripCategory: paramCity ? paramCity.name : prev.tripCategory,
+        tripCategory: nextCity,
         pickup: paramPickup ?? prev.pickup,
         destination: paramDestination ?? prev.destination,
-        vehicle: paramVehicle || prev.vehicle
-      }));
-    }
-  }, [searchParams]);
+        vehicle: nextVehicle
+      };
+    });
+  }, [initialStateMatch, initialCityMatch, searchParams, vehicles, allCities]);
 
-  const handleStateSelect = (stateId) => {
-    setSelectedState(stateId);
-    if (stateId === 'all') return;
-    const targetState = RIDE_STATES.find((st) => st.id === stateId);
-    if (!targetState?.cities.length) return;
+  const handleStateSelect = (stateSlug) => {
+    setSelectedState(stateSlug);
+    if (stateSlug === 'all') return;
+    const targetState = rideStates.find((st) => st.slug === stateSlug);
+    if (!targetState?.cities?.length) return;
     const alreadyInState = targetState.cities.some((city) => city.name === form.tripCategory);
     if (!alreadyInState) {
       setForm((prev) => ({ ...prev, tripCategory: targetState.cities[0].name }));
     }
   };
 
-  const selectedStateObj = RIDE_STATES.find((st) => st.id === selectedState);
+  const selectedStateObj = rideStates.find((st) => st.slug === selectedState);
+
+  const matchedRoute = useMemo(() => {
+    const p = (form.pickup || '').trim().toLowerCase();
+    const d = (form.destination || '').trim().toLowerCase();
+    if (!p || !d || !routes.length) return null;
+    return (
+      routes.find((r) => {
+        const from = (r.from || '').toLowerCase();
+        const to = (r.to || '').toLowerCase();
+        return (from.includes(p) || p.includes(from)) && (to.includes(d) || d.includes(to));
+      }) || null
+    );
+  }, [form.pickup, form.destination, routes]);
+
+  const {
+    estimate: routeEstimate,
+    loading: estimateLoading,
+    error: estimateError,
+    reload: reloadEstimate
+  } = useDebouncedEstimate(
+    {
+      mode: 'route',
+      routeSlug: matchedRoute?.slug,
+      vehicle: form.vehicle,
+      tripType: 'One-way'
+    },
+    { enabled: Boolean(matchedRoute?.slug && form.vehicle) }
+  );
+
+  const selectedVehicleObj = useMemo(() => {
+    const clean = (form.vehicle || '').trim().toLowerCase();
+    return vehicles.find((v) => v.name.toLowerCase() === clean) || vehicles[0] || null;
+  }, [vehicles, form.vehicle]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       await submitInquiry({
         ...form,
-        state: selectedStateObj?.name || findRideCity(form.tripCategory)?.stateName || 'All States',
-        serviceCategory: 'Ride Booking',
+        ...(matchedRoute?.slug ? { routeSlug: matchedRoute.slug, selectedRoute: matchedRoute.route, distanceKm: matchedRoute.distanceKm } : {}),
+        preferredCurrency: currency,
+        state: selectedStateObj?.name || findDestinationCity(allCities, form.tripCategory)?.stateName || 'All States',
+        serviceCategory: matchedRoute ? 'Outstation Route Booking' : 'Ride Booking',
         sourcePage
       });
       setMsg('Ride request received! Our team will confirm availability and final fare.');
@@ -122,6 +163,10 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
         </div>
       )}
 
+      {statesError && rideStates.length === 0 && (
+        <ApiErrorState message={statesError} onRetry={reloadStates} />
+      )}
+
       <div className="book-ride-state-selector" role="group" aria-label={t('nav.exploreByState')}>
         <span className="label">{t('nav.exploreByState')}</span>
         <div className="book-ride-state-pills">
@@ -133,13 +178,13 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
           >
             {t('pages.allStates')}
           </button>
-          {RIDE_STATES.map((state) => (
+          {rideStates.map((state) => (
             <button
-              key={state.id}
+              key={state.slug}
               type="button"
-              className={`book-ride-state-pill ${selectedState === state.id ? 'is-active' : ''}`}
-              aria-pressed={selectedState === state.id}
-              onClick={() => handleStateSelect(state.id)}
+              className={`book-ride-state-pill ${selectedState === state.slug ? 'is-active' : ''}`}
+              aria-pressed={selectedState === state.slug}
+              onClick={() => handleStateSelect(state.slug)}
             >
               {state.name}
             </button>
@@ -154,20 +199,25 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
               <label className="label">{t('pages.tripCategory')}</label>
               <select
                 className="select"
+                disabled={statesLoading && availableCities.length === 0}
                 value={availableCities.some((c) => c.name === form.tripCategory) ? form.tripCategory : (availableCities[0]?.name || '')}
                 onChange={(e) => setForm({ ...form, tripCategory: e.target.value })}
               >
-                {selectedState === 'all'
-                  ? RIDE_STATES.map((state) => (
-                      <optgroup key={state.id} label={state.name}>
-                        {state.cities.map((city) => (
-                          <option key={city.id} value={city.name}>{city.name}</option>
-                        ))}
-                      </optgroup>
-                    ))
-                  : availableCities.map((city) => (
-                      <option key={city.id} value={city.name}>{city.name}</option>
-                    ))}
+                {statesLoading && availableCities.length === 0 ? (
+                  <option value="">Loading destinations…</option>
+                ) : selectedState === 'all' ? (
+                  rideStates.map((state) => (
+                    <optgroup key={state.slug} label={state.name}>
+                      {(state.cities || []).map((city) => (
+                        <option key={city.slug} value={city.name}>{city.name}</option>
+                      ))}
+                    </optgroup>
+                  ))
+                ) : (
+                  availableCities.map((city) => (
+                    <option key={city.slug} value={city.name}>{city.name}</option>
+                  ))
+                )}
               </select>
             </div>
             <div className="form-group">
@@ -177,9 +227,13 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
                 value={form.vehicle}
                 onChange={(e) => setForm({ ...form, vehicle: e.target.value })}
               >
-                {INITIAL_FLEET.map((car) => (
-                  <option key={car.id} value={car.name}>{car.name} ({car.passengers})</option>
-                ))}
+                {vehicles.length ? (
+                  vehicles.map((car) => (
+                    <option key={car.slug || car.id} value={car.name}>{car.name} ({car.passengers})</option>
+                  ))
+                ) : (
+                  <option value={form.vehicle || ''}>{form.vehicle || 'Loading vehicles...'}</option>
+                )}
               </select>
             </div>
           </div>
@@ -248,6 +302,27 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
               />
             </div>
           </div>
+
+          {matchedRoute ? (
+            <div style={{ marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: 10, background: 'var(--theme-secondary)' }}>
+              {estimateError ? (
+                <ApiErrorState message={estimateError} onRetry={reloadEstimate} />
+              ) : (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '0.88rem' }}>
+                    <strong>Matched Corridor:</strong> {matchedRoute.route} ({matchedRoute.distanceKm} km · {matchedRoute.estimatedDuration || matchedRoute.duration})
+                  </span>
+                  <strong style={{ color: 'var(--theme-primary)' }}>
+                    {estimateLoading || !routeEstimate ? 'Calculating fare…' : `Est. ${formatPrice(routeEstimate.estimatedTotalINR)}`}
+                  </strong>
+                </div>
+              )}
+            </div>
+          ) : selectedVehicleObj ? (
+            <p className="muted" style={{ fontSize: '0.85rem', marginBottom: '0.9rem' }}>
+              Active tariff for {selectedVehicleObj.name}: {formatPrice(selectedVehicleObj.rental12h80kmINR)} (12h/80km base) · {formatPrice(selectedVehicleObj.ratePerKmINR)}/km outstation. Final quote confirmed after destination review.
+            </p>
+          ) : null}
 
           <button type="submit" className="btn btn-primary">{t('pages.submitRideRequest')}</button>
           {msg && <p style={{ marginTop: 12, fontWeight: 600 }}>{msg}</p>}

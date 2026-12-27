@@ -1,0 +1,18 @@
+[
+  {
+    "key": "default",
+    "driverAllowancePerDayINR": 300,
+    "gstRatePercent": 0,
+    "minimumDailyKm": 250,
+    "roundTripMultiplier": 1.8,
+    "oneWayIncludedDays": 1,
+    "roundTripIncludedDays": 2,
+    "rentalBaseHours": 12,
+    "rentalBaseKm": 80,
+    "defaultSedanRatePerKmINR": 12,
+    "customTripDailyVehicleINR": 3800,
+    "customTripNightlyHotelINR": 2800,
+    "active": true,
+    "updatedBy": "seed"
+  }
+]

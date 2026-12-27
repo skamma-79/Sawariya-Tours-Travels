@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { submitInquiry } from '../services/api';
+import { useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useDebouncedEstimate } from '../hooks/useDebouncedEstimate';
+import { ApiErrorState } from '../components/common/AsyncState';
 
 const STATE_OPTIONS = [
   'Rajasthan',
@@ -23,19 +26,15 @@ const ACCOMMODATION_OPTIONS = [
   'Luxury hotel'
 ];
 
-const VEHICLE_OPTIONS = [
-  'Maruti Suzuki Swift Dzire',
-  'Toyota Etios',
-  'Maruti Suzuki Ertiga',
-  'Toyota Innova Crysta'
-];
-
 export default function CustomTrip() {
   const [searchParams] = useSearchParams();
+  const { vehicles } = useCatalog();
   const { formatPrice, currency } = useCurrency();
   const { language } = useLanguage();
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState('');
+
+  const vehicleOptions = vehicles.map((car) => car.name);
 
   const buildInitialForm = () => {
     const paramAccommodation = searchParams.get('accommodation');
@@ -48,7 +47,7 @@ export default function CustomTrip() {
       adults: 2,
       children: 0,
       accommodation: ACCOMMODATION_OPTIONS.includes(paramAccommodation) ? paramAccommodation : 'Standard Stay',
-      vehicle: VEHICLE_OPTIONS.includes(paramVehicle) ? paramVehicle : 'Maruti Suzuki Ertiga',
+      vehicle: paramVehicle || '',
       preferences: searchParams.get('preferences') || '',
       name: '',
       phone: '',
@@ -58,6 +57,17 @@ export default function CustomTrip() {
 
   const [form, setForm] = useState(buildInitialForm);
   const prefilledFrom = searchParams.get('state');
+
+  useEffect(() => {
+    if (!vehicles.length) return;
+    setForm((prev) => {
+      if (prev.vehicle && vehicleOptions.includes(prev.vehicle)) return prev;
+      return {
+        ...prev,
+        vehicle: vehicleOptions.find((name) => name.includes('Ertiga')) || vehicleOptions[0] || ''
+      };
+    });
+  }, [vehicles, vehicleOptions]);
 
   useEffect(() => {
     if (
@@ -79,7 +89,7 @@ export default function CustomTrip() {
           days: searchParams.get('days') ? Number(searchParams.get('days')) || prev.days : prev.days,
           nights: searchParams.get('nights') !== null ? Number(searchParams.get('nights')) : prev.nights,
           accommodation: ACCOMMODATION_OPTIONS.includes(paramAccommodation) ? paramAccommodation : prev.accommodation,
-          vehicle: VEHICLE_OPTIONS.includes(paramVehicle) ? paramVehicle : prev.vehicle,
+          vehicle: paramVehicle || prev.vehicle,
           preferences: searchParams.get('preferences') ?? prev.preferences
         };
       });
@@ -87,7 +97,18 @@ export default function CustomTrip() {
     }
   }, [searchParams]);
 
-  const estimateINR = (Number(form.days) || 1) * 3800 + (form.accommodation === 'No hotel required' ? 0 : Number(form.nights) * 2800);
+  const {
+    estimate,
+    loading: estimateLoading,
+    error: estimateError,
+    reload: reloadEstimate
+  } = useDebouncedEstimate({
+    mode: 'custom_trip',
+    days: Number(form.days) || 1,
+    nights: Number(form.nights) || 0,
+    accommodation: form.accommodation,
+    vehicle: form.vehicle || 'Maruti Suzuki Ertiga'
+  });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -98,8 +119,7 @@ export default function CustomTrip() {
         serviceCategory: 'Custom Trip Builder',
         sourcePage: '/custom-trip',
         preferredLanguage: language,
-        preferredCurrency: currency,
-        estimatedAmountINR: estimateINR
+        preferredCurrency: currency
       });
       setStatus('Inquiry saved! Our team will review and share your final quotation shortly.');
     } catch {
@@ -134,9 +154,33 @@ export default function CustomTrip() {
           {step === 2 && <div className="grid-2"><div className="form-group"><label className="label">2. Days</label><input type="number" className="input" min="1" value={form.days} onChange={(e) => setForm({ ...form, days: e.target.value })} /></div><div className="form-group"><label className="label">Nights</label><input type="number" className="input" min="0" value={form.nights} onChange={(e) => setForm({ ...form, nights: e.target.value })} /></div></div>}
           {step === 3 && <div className="grid-2"><div className="form-group"><label className="label">3. Adults</label><input type="number" className="input" min="1" value={form.adults} onChange={(e) => setForm({ ...form, adults: e.target.value })} /></div><div className="form-group"><label className="label">Children</label><input type="number" className="input" min="0" value={form.children} onChange={(e) => setForm({ ...form, children: e.target.value })} /></div></div>}
           {step === 4 && <div className="form-group"><label className="label">4. Accommodation (Optional Hotel Stay)</label><select className="select" value={form.accommodation} onChange={(e) => setForm({ ...form, accommodation: e.target.value })}>{ACCOMMODATION_OPTIONS.map((option) => <option key={option}>{option}</option>)}</select></div>}
-          {step === 5 && <div className="form-group"><label className="label">5. Vehicle Preference</label><select className="select" value={form.vehicle} onChange={(e) => setForm({ ...form, vehicle: e.target.value })}>{VEHICLE_OPTIONS.map((option) => <option key={option}>{option}</option>)}</select></div>}
+          {step === 5 && (
+            <div className="form-group">
+              <label className="label">5. Vehicle Preference</label>
+              <select className="select" value={form.vehicle} onChange={(e) => setForm({ ...form, vehicle: e.target.value })}>
+                {vehicleOptions.length ? (
+                  vehicleOptions.map((option) => <option key={option}>{option}</option>)
+                ) : (
+                  <option value={form.vehicle || ''}>{form.vehicle || 'Loading fleet...'}</option>
+                )}
+              </select>
+            </div>
+          )}
           {step === 6 && <div className="form-group"><label className="label">6. Additional Preferences</label><textarea className="textarea" rows="4" value={form.preferences} onChange={(e) => setForm({ ...form, preferences: e.target.value })} placeholder="Sightseeing, hotel category, food, extra stops, special requests..." /></div>}
-          {step === 7 && <div><h3>7. Trip Summary</h3><p>{form.destinationState} ({form.cities}) • {form.days}D/{form.nights}N • {form.adults} Adults, {form.children} Children • {form.vehicle} • {form.accommodation}</p><h4>Indicative Quotation Estimate: {formatPrice(estimateINR)}</h4></div>}
+          {step === 7 && (
+            <div>
+              <h3>7. Trip Summary</h3>
+              <p>{form.destinationState} ({form.cities}) • {form.days}D/{form.nights}N • {form.adults} Adults, {form.children} Children • {form.vehicle} • {form.accommodation}</p>
+              {estimateError ? (
+                <ApiErrorState message={estimateError} onRetry={reloadEstimate} />
+              ) : (
+                <h4>
+                  Indicative Quotation Estimate:{' '}
+                  {estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.estimatedTotalINR)}
+                </h4>
+              )}
+            </div>
+          )}
           {step === 8 && <div><h3>8. Submit Inquiry</h3><div className="form-group"><label className="label">Full Name</label><input required className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div><div className="form-group"><label className="label">Phone / WhatsApp</label><input required className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div><div className="form-group"><label className="label">Email (optional)</label><input type="email" className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div><button type="submit" className="btn btn-primary">Submit Quotation Request</button></div>}
 
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1.25rem' }}>

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Check, Hotel, MapPin, Sparkles, X } from 'lucide-react';
-import { buildCustomTripUrl } from '../../data/stateContent';
+import { buildCustomTripUrl } from '../../utils/customTrip';
 import { useCurrency } from '../../context/CurrencyContext';
+import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
 
 const POPUP_TRIPS = [
   {
@@ -123,6 +124,8 @@ const STAY_OPTIONS = [
   { label: 'Car-Only (No Hotel)', value: 'No hotel required' }
 ];
 
+const POPUP_DELAY_AFTER_PRELOADER_MS = 7000;
+
 export default function CustomTripPopup() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -146,35 +149,45 @@ export default function CustomTripPopup() {
     if (handledVisitRef.current || pathname.startsWith('/custom-trip')) return undefined;
 
     let timerId = null;
-    let loadCapId = null;
     let started = false;
-    const mountedAt = Date.now();
 
-    const startCountdown = () => {
+    const schedulePopup = (delayMs) => {
       if (started || handledVisitRef.current) return;
       started = true;
-      if (loadCapId) window.clearTimeout(loadCapId);
-      const elapsed = Date.now() - mountedAt;
-      // Show consistently ~5s after full load (never drifting past ~5s from mount on cold/slow loads)
-      const remainingDelay = elapsed > 350 ? Math.max(3600, 5000 - elapsed) : 5000;
       timerId = window.setTimeout(() => {
         if (!handledVisitRef.current && !pathnameRef.current.startsWith('/custom-trip')) {
           handledVisitRef.current = true;
           setIsOpen(true);
         }
-      }, remainingDelay);
+      }, delayMs);
     };
 
-    if (document.readyState === 'complete') {
-      startCountdown();
+    const handlePreloaderComplete = () => {
+      schedulePopup(POPUP_DELAY_AFTER_PRELOADER_MS);
+    };
+
+    const preloaderEl = document.getElementById('site-preloader');
+    const isPreloaderDone = Boolean(
+      window.__SAWARIYA_PRELOADER_DONE__ ||
+      !preloaderEl ||
+      preloaderEl.dataset.state === 'done'
+    );
+
+    if (isPreloaderDone) {
+      const doneAt = window.__SAWARIYA_PRELOADER_DONE_AT__;
+      const elapsedSincePreloader = typeof doneAt === 'number'
+        ? Math.max(0, performance.now() - doneAt)
+        : POPUP_DELAY_AFTER_PRELOADER_MS;
+      const delay = elapsedSincePreloader < POPUP_DELAY_AFTER_PRELOADER_MS
+        ? Math.max(0, POPUP_DELAY_AFTER_PRELOADER_MS - elapsedSincePreloader)
+        : POPUP_DELAY_AFTER_PRELOADER_MS;
+      schedulePopup(delay);
     } else {
-      window.addEventListener('load', startCountdown, { once: true });
-      loadCapId = window.setTimeout(startCountdown, 800);
+      window.addEventListener('sawariya:preloader-complete', handlePreloaderComplete, { once: true });
     }
 
     return () => {
-      window.removeEventListener('load', startCountdown);
-      if (loadCapId) window.clearTimeout(loadCapId);
+      window.removeEventListener('sawariya:preloader-complete', handlePreloaderComplete);
       if (timerId) window.clearTimeout(timerId);
     };
   }, [pathname]);
@@ -281,9 +294,21 @@ export default function CustomTripPopup() {
     });
   };
 
-  const estimateINR =
-    (Number(days) || 1) * 3800 +
-    (accommodation === 'No hotel required' ? 0 : (Number(nights) || 0) * 2800);
+  const {
+    estimate,
+    loading: estimateLoading,
+    error: estimateError,
+    reload: reloadEstimate
+  } = useDebouncedEstimate(
+    {
+      mode: 'custom_trip',
+      days: Number(days) || 1,
+      nights: Number(nights) || 0,
+      accommodation,
+      vehicle: activeTrip.vehicle
+    },
+    { enabled: isOpen }
+  );
 
   const handleConvert = () => {
     handleDismiss();
@@ -451,7 +476,13 @@ export default function CustomTripPopup() {
         <div className="ctp-footer-bar">
           <div className="ctp-price-box">
             <small>Indicative ({days}D/{nights}N)</small>
-            <strong>{formatPrice(estimateINR)}</strong>
+            {estimateError ? (
+              <button type="button" className="btn btn-outline" onClick={reloadEstimate} style={{ padding: '0.2rem 0.6rem', fontSize: '0.78rem' }}>
+                Retry quote
+              </button>
+            ) : (
+              <strong>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.estimatedTotalINR)}</strong>
+            )}
           </div>
           <button type="button" className="btn btn-primary ctp-convert-btn" onClick={handleConvert}>
             Convert to Custom Trip <ArrowRight size={14} />

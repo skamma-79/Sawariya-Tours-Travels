@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, MapPin, Pause, Play, Quote, Star } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
 
 function ReviewerAvatar({ name, avatar }) {
   const [failed, setFailed] = useState(false);
@@ -30,7 +31,7 @@ function ReviewerAvatar({ name, avatar }) {
   );
 }
 
-export default function GuestReviewsSection({ reviews }) {
+export default function GuestReviewsSection({ reviews = [], loading = false, error = '', onRetry }) {
   const { t } = useLanguage();
   const [visibleCount, setVisibleCount] = useState(() => {
     if (typeof window === 'undefined') return 3;
@@ -171,6 +172,13 @@ export default function GuestReviewsSection({ reviews }) {
           </div>
         </div>
 
+        {loading ? (
+          <LoadingSkeletonGrid count={3} columns={3} compact />
+        ) : error ? (
+          <ApiErrorState message={error} onRetry={onRetry} />
+        ) : !total ? (
+          <EmptyCatalogState title="No verified guest reviews yet" />
+        ) : (
         <div
           className="reviews-slider-viewport"
           onMouseEnter={() => setIsPaused(true)}
@@ -229,6 +237,7 @@ export default function GuestReviewsSection({ reviews }) {
             })}
           </div>
         </div>
+        )}
       </div>
     </section>
   );

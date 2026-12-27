@@ -56,16 +56,23 @@ const GOLDEN_TRIANGLE_STOPS = [
   }
 ];
 
-export default function GoldenTriangleShowcase({ pkg, mode = 'home' }) {
+export default function GoldenTriangleShowcase({
+  pkg,
+  mode = 'home',
+  onBookOnline,
+  bookingBusy = false,
+  bookingStatus = ''
+}) {
   const { formatPrice, currency } = useCurrency();
   const { language, t } = useLanguage();
   const [activeStopId, setActiveStopId] = useState('delhi');
 
   const activeStop = GOLDEN_TRIANGLE_STOPS.find((stop) => stop.id === activeStopId) || GOLDEN_TRIANGLE_STOPS[0];
   const isPage = mode === 'page';
-  const priceINR = pkg?.priceINR || 18500;
+  const priceINR = pkg?.priceINR ?? 18500;
+  const durationLabel = pkg?.duration || '5 Days / 4 Nights';
   const whatsappHref = buildWhatsAppUrl({
-    page: isPage ? '/packages/golden-triangle-classic' : '/',
+    page: isPage ? `/packages/${pkg?.slug || 'golden-triangle-classic'}` : '/',
     item: pkg?.title || 'Golden Triangle Classic (Delhi – Agra – Jaipur)',
     currency,
     language
@@ -167,9 +174,9 @@ export default function GoldenTriangleShowcase({ pkg, mode = 'home' }) {
         </div>
 
         <div className="gt-meta-strip">
-          <span><Clock size={14} /> 5 Days / 4 Nights</span>
+          <span><Clock size={14} /> {durationLabel}</span>
           <span><CarFront size={14} /> Private AC Chauffeur (~760 km)</span>
-          <span><Hotel size={14} /> Car-only or 3★ / 4★ / 5★ Stays</span>
+          <span><Hotel size={14} /> {pkg?.hotelInfo || 'Car-only or 3★ / 4★ / 5★ Stays'}</span>
           <span><Compass size={14} /> English-speaking driver support</span>
         </div>
 
@@ -182,8 +189,18 @@ export default function GoldenTriangleShowcase({ pkg, mode = 'home' }) {
         <div className="quick-links">
           {isPage ? (
             <>
+              {onBookOnline && (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={bookingBusy}
+                  onClick={onBookOnline}
+                >
+                  {bookingBusy ? 'Creating Booking…' : 'Book Online'}
+                </button>
+              )}
               <Link
-                className="btn btn-primary"
+                className="btn btn-outline"
                 to="/custom-trip?state=Rajasthan&cities=Delhi%2C%20Agra%2C%20Jaipur&days=5&nights=4&accommodation=Standard%20Stay&vehicle=Toyota%20Innova%20Crysta"
               >
                 Customize Golden Triangle <ArrowRight size={15} />
@@ -204,6 +221,11 @@ export default function GoldenTriangleShowcase({ pkg, mode = 'home' }) {
             {t('flagship.enquireWhatsapp')}
           </a>
         </div>
+        {bookingStatus && (
+          <p style={{ marginTop: 10, fontWeight: 600 }}>
+            {bookingStatus} <Link to="/my-bookings" style={{ textDecoration: 'underline' }}>Go to My Bookings</Link>
+          </p>
+        )}
       </div>
     </div>
   );

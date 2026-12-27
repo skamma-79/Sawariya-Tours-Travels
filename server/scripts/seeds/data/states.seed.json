@@ -1,0 +1,379 @@
+[
+  {
+    "slug": "delhi",
+    "name": "Delhi / NCR",
+    "themeName": "Capital Gateway",
+    "tagline": "Heritage Monuments & Golden Triangle Start",
+    "eyebrow": "CAPITAL GATEWAY · MONUMENTS, OLD CITY & NCR",
+    "heroImage": "/images/home/delhi-india-gate.jpg",
+    "cardImage": "/images/cities/old-delhi-red-fort.jpg",
+    "intro": "Trace Delhi’s layered history from grand imperial boulevards and UNESCO Mughal landmarks to Old Delhi’s bustling lanes and modern NCR districts. Travel across New Delhi, Old Delhi and South Delhi in one comfortable private car — with optional hotel stays and seamless extensions to Agra & Jaipur.",
+    "bestTime": "October – March",
+    "idealDuration": "2 – 4 Days",
+    "suggestedDays": 3,
+    "suggestedNights": 2,
+    "suggestedCitiesText": "New Delhi, Old Delhi, South Delhi",
+    "defaultAccommodation": "Standard Stay",
+    "recommendedVehicle": "Maruti Suzuki Ertiga",
+    "arrivalHubs": "New Delhi · Connaught Place · South Delhi · NCR",
+    "travelTip": "Combine New Delhi monuments in the morning with Old Delhi heritage lanes and Chandni Chowk later in the afternoon for smoother traffic flow.",
+    "highlights": [
+      { "title": "Multi-Zone Delhi Touring", "copy": "Cover New Delhi, Old Delhi and South Delhi seamlessly without juggling multiple cabs or metro transfers." },
+      { "title": "Hotel Stay in Delhi / NCR", "copy": "Optional 3★, 4★ and 5★ hotel arrangements near Connaught Place, Karol Bagh or South Delhi." },
+      { "title": "Agra & Jaipur Extensions", "copy": "Easily extend your Delhi stay into a Taj Mahal same-day trip or the classic 5-day Golden Triangle tour." }
+    ],
+    "hotelTiers": [
+      { "tier": "Comfort / 3★ Hotels", "tag": "Great value", "copy": "Clean, well-connected stays near Karol Bagh, Paharganj or South Delhi with easy highway access." },
+      { "tier": "Premium / 4★ Hotels", "tag": "Business & family", "copy": "Spacious hotels near Connaught Place, South Delhi and Saket for comfortable city sightseeing." },
+      { "tier": "Luxury / 5★ Properties", "tag": "Signature stay", "copy": "Central Lutyens-area and diplomatic-enclave luxury hotels for international travellers and special trips." }
+    ],
+    "sampleRoute": [
+      { "day": "Day 1", "title": "Arrival & New Delhi Landmarks", "detail": "Hotel pickup, India Gate, Rashtrapati Bhavan drive-past & Lodhi Gardens." },
+      { "day": "Day 2", "title": "Old Delhi & South Delhi Heritage", "detail": "Red Fort, Jama Masjid, Chandni Chowk, Raj Ghat, Humayun’s Tomb, Qutub Minar & Lotus Temple." },
+      { "day": "Day 3", "title": "Leisure / Optional Agra Extension", "detail": "Shopping & local dining, departure transfer — or add a private same-day Agra Taj Mahal excursion." }
+    ],
+    "relatedPackageSlugs": ["delhi-heritage-day-tour", "golden-triangle-classic", "agra-taj-same-day"],
+    "heroSlides": [
+      { "image": "/images/home/delhi-india-gate.jpg", "caption": "India Gate — New Delhi" },
+      { "image": "/images/cities/old-delhi-red-fort.jpg", "caption": "Red Fort — Old Delhi" },
+      { "image": "/images/cities/south-delhi-qutub.jpg", "caption": "Qutub Minar — South Delhi" },
+      { "image": "/images/home/agra-taj-mahal.jpg", "caption": "Golden Triangle Express — Delhi to Agra" },
+      { "image": "/images/cities/agra-fort.jpg", "caption": "Mughal Heritage Trail — NCR Corridor" }
+    ],
+    "showInExplore": true,
+    "showInRideBooking": true,
+    "featuredOrder": 1,
+    "active": true
+  },
+  {
+    "slug": "rajasthan",
+    "name": "Rajasthan",
+    "themeName": "Royal Heritage",
+    "tagline": "Forts, Havelis, Desert Landscapes & Chauffeur-Driven Royal Circuits",
+    "eyebrow": "ROYAL HERITAGE · FORTS, HAVELIS & DESERT",
+    "heroImage": "/images/home/rajasthan-amber-fort.jpg",
+    "cardImage": "/images/home/rajasthan-amber-fort.jpg",
+    "intro": "Forts on ridgelines, painted havelis, desert dunes and lake palaces. Rajasthan is where Sawariya Tour and Travels began — we arrange multi-city chauffeur touring across the royal circuit along with comfortable hotel stay options.",
+    "bestTime": "October – March",
+    "idealDuration": "5 – 8 Days",
+    "suggestedDays": 7,
+    "suggestedNights": 6,
+    "suggestedCitiesText": "Jaipur, Jodhpur, Jaisalmer, Udaipur",
+    "defaultAccommodation": "Standard Stay",
+    "recommendedVehicle": "Toyota Innova Crysta",
+    "arrivalHubs": "Jaipur · Udaipur · Jodhpur · Delhi NCR",
+    "travelTip": "Start Amber Fort and Mehrangarh Fort early in the morning to avoid midday heat and enjoy calmer viewpoints.",
+    "highlights": [
+      { "title": "Multi-City Royal Touring", "copy": "Connect Jaipur, Jodhpur, Jaisalmer, Udaipur, Pushkar and Ranthambore seamlessly in one private car." },
+      { "title": "Hotel & Heritage Stays", "copy": "Optional 3★ comfort hotels, 4★ boutique stays, palace heritage hotels and Sam desert camps arranged on request." },
+      { "title": "Private AC Chauffeur", "copy": "Experienced Rajasthan drivers who know scenic halts, fort parking, sunrise points and authentic local stops." },
+      { "title": "Flexible Pacing & Clear Quote", "copy": "Car-only or car-plus-hotel quotes itemized upfront with transparent tolls, permits and night charges." }
+    ],
+    "hotelTiers": [
+      { "tier": "Comfort / 3★ Stay", "tag": "Popular for families", "copy": "Clean, well-located city hotels near central sightseeing areas with breakfast options." },
+      { "tier": "Premium / 4★ Stay", "tag": "Balanced luxury", "copy": "Boutique havelis and modern 4-star hotels in Jaipur, Udaipur and Jodhpur with great hospitality." },
+      { "tier": "Heritage & Desert Camp", "tag": "Royal experience", "copy": "Restored palace properties, lakeside hotels and overnight Thar desert camps in Jaisalmer." }
+    ],
+    "sampleRoute": [
+      { "day": "Day 1–2", "title": "Jaipur — The Pink City", "detail": "Amber Fort, Jal Mahal, Hawa Mahal, City Palace & Nahargarh sunset with hotel stay." },
+      { "day": "Day 3", "title": "Pushkar / Ajmer to Jodhpur", "detail": "Sacred Pushkar Lake & Brahma Temple en route to Jodhpur, overnight stay near the old city." },
+      { "day": "Day 4–5", "title": "Jodhpur & Jaisalmer Dunes", "detail": "Mehrangarh Fort, drive to Golden City, Jaisalmer Fort & evening desert camp stay." },
+      { "day": "Day 6–7", "title": "Udaipur Lakes & Departure", "detail": "Lake Pichola, City Palace, Saheliyon Ki Bari & hotel stay before departure transfer." }
+    ],
+    "relatedPackageSlugs": ["royal-rajasthan-heritage", "desert-lakes-rajasthan", "udaipur-lakes-escape", "jaipur-same-day-sightseeing"],
+    "heroSlides": [
+      { "image": "/images/home/rajasthan-amber-fort.jpg", "caption": "Amber Fort — Jaipur, Rajasthan" },
+      { "image": "/images/home/udaipur-lake-palace.jpg", "caption": "Lake Pichola & Palace — Udaipur" },
+      { "image": "/images/home/jodhpur-blue-city.jpg", "caption": "Mehrangarh Fort — Jodhpur" },
+      { "image": "/images/home/jaisalmer-desert.jpg", "caption": "The Thar Dunes — Jaisalmer" },
+      { "image": "/images/cities/bikaner-junagarh.jpg", "caption": "Junagarh Fort — Bikaner, Rajasthan" },
+      { "image": "/images/cities/udaipur-city-palace.jpg", "caption": "City Palace — Udaipur" },
+      { "image": "/images/home/ranthambore-tiger.jpg", "caption": "Ranthambore Heritage & Safari — Rajasthan" }
+    ],
+    "showInExplore": true,
+    "showInRideBooking": true,
+    "featuredOrder": 2,
+    "active": true
+  },
+  {
+    "slug": "uttar-pradesh",
+    "name": "Uttar Pradesh",
+    "themeName": "Cultural Heritage",
+    "tagline": "Taj Mahal, Sacred Ghats, Temples & Spiritual Circuits",
+    "eyebrow": "LIVING HERITAGE · TAJ MAHAL, TEMPLES & GHATS",
+    "heroImage": "/images/home/agra-taj-mahal.jpg",
+    "cardImage": "/images/cities/ayodhya-ram-mandir.jpg",
+    "intro": "Experience Mughal architectural wonders in Agra alongside India’s most sacred spiritual hubs — Varanasi, Ayodhya and Mathura-Vrindavan. We arrange smooth intercity travel with hotel stays suited for families and pilgrims.",
+    "bestTime": "October – March",
+    "idealDuration": "4 – 6 Days",
+    "suggestedDays": 4,
+    "suggestedNights": 3,
+    "suggestedCitiesText": "Varanasi, Ayodhya, Mathura, Agra",
+    "defaultAccommodation": "Standard Stay",
+    "recommendedVehicle": "Maruti Suzuki Ertiga",
+    "arrivalHubs": "Agra · Varanasi · Ayodhya · Delhi NCR",
+    "travelTip": "Visit the Taj Mahal right at sunrise for golden light and softer crowds, and reach Dashashwamedh Ghat 45 minutes early for the evening Ganga Aarti.",
+    "highlights": [
+      { "title": "Spiritual & Heritage Circuit", "copy": "Combine Agra, Mathura-Vrindavan, Ayodhya, Prayagraj and Varanasi smoothly with one dedicated vehicle." },
+      { "title": "Hotel & Ghat-Side Stays", "copy": "Optional 3★/4★ hotels near temples, river ghats and Tajganj arranged according to family comfort." },
+      { "title": "Senior-Friendly Darshan Pacing", "copy": "Flexible departure times, gentle breaks and experienced drivers familiar with temple drop zones." },
+      { "title": "Clear Intercity Pricing", "copy": "No surprise charges — highway tolls, parking and state border permits are disclosed upfront." }
+    ],
+    "hotelTiers": [
+      { "tier": "Comfort / Pilgrim 3★", "tag": "Family friendly", "copy": "Clean, peaceful hotels close to Kashi Vishwanath corridor, Ram Janmabhoomi or Taj Mahal gates." },
+      { "tier": "Premium / 4★ Hotels", "tag": "Added comfort", "copy": "Modern properties with spacious family rooms and dining in Agra, Varanasi and Lucknow." },
+      { "tier": "Heritage & River-View", "tag": "Memorable stay", "copy": "Boutique ghat-view residences in Varanasi and Taj-view luxury stays in Agra on request." }
+    ],
+    "sampleRoute": [
+      { "day": "Day 1", "title": "Varanasi Arrival & Ganga Aarti", "detail": "Pickup, hotel check-in & evening boat-view or ghat seating for Dashashwamedh Ganga Aarti." },
+      { "day": "Day 2", "title": "Kashi Vishwanath & Sarnath", "detail": "Morning temple darshan, Sarnath Buddhist complex & local silk bazaar with overnight stay." },
+      { "day": "Day 3–4", "title": "Prayagraj & Ayodhya Darshan", "detail": "Triveni Sangam stop, drive to Ayodhya, hotel stay, Ram Janmabhoomi & Saryu Ghat evening visit." }
+    ],
+    "relatedPackageSlugs": ["varanasi-ayodhya-spiritual-tour", "agra-taj-same-day", "golden-triangle-classic"],
+    "heroSlides": [
+      { "image": "/images/home/agra-taj-mahal.jpg", "caption": "Taj Mahal — Agra" },
+      { "image": "/images/home/varanasi-ghats.jpg", "caption": "The Ganges Ghats — Varanasi" },
+      { "image": "/images/cities/ayodhya-ram-mandir.jpg", "caption": "Ram Janmabhoomi — Ayodhya" },
+      { "image": "/images/cities/mathura-prem-mandir.jpg", "caption": "Prem Mandir — Vrindavan" },
+      { "image": "/images/cities/agra-fort.jpg", "caption": "Agra Fort — Royal Heritage" },
+      { "image": "/images/cities/fatehpur-sikri.jpg", "caption": "Fatehpur Sikri — Buland Darwaza" },
+      { "image": "/images/cities/prayagraj-sangam.jpg", "caption": "Triveni Sangam — Prayagraj" }
+    ],
+    "showInExplore": true,
+    "showInRideBooking": true,
+    "featuredOrder": 3,
+    "active": true
+  },
+  {
+    "slug": "goa",
+    "name": "Goa",
+    "themeName": "Tropical Escape",
+    "tagline": "Sun-Kissed Beaches, Coastal Breeze & Relaxed Holidays",
+    "eyebrow": "COASTAL INDIA · BEACHES, FORTS & HERITAGE QUARTERS",
+    "heroImage": "/images/home/goa-beach.jpg",
+    "cardImage": "/images/cities/north-goa-aguada.jpg",
+    "intro": "Slow down by the Arabian Sea with golden beaches, Portuguese-era coastal forts, Old Goa churches and relaxed day drives between North and South Goa — complete with optional beach resort stays and private AC transfers.",
+    "bestTime": "November – March",
+    "idealDuration": "3 – 5 Days",
+    "suggestedDays": 4,
+    "suggestedNights": 3,
+    "suggestedCitiesText": "North Goa, South Goa",
+    "defaultAccommodation": "Premium hotel",
+    "recommendedVehicle": "Maruti Suzuki Swift Dzire",
+    "arrivalHubs": "Panaji · North Goa · South Goa",
+    "travelTip": "Explore North Goa’s lively forts and cafés one day, and save the next full day for Old Goa churches and South Goa’s serene sunset beaches.",
+    "highlights": [
+      { "title": "North & South Goa in One Car", "copy": "Move effortlessly between Fort Aguada, Baga, Old Goa, Colva and Palolem without waiting for local taxis." },
+      { "title": "Beach Resort & Boutique Stays", "copy": "Optional 3★ beach-side hotels, 4★ family resorts and quiet South Goa retreats arranged on request." },
+      { "title": "Custom Pace for Couples & Groups", "copy": "Mix beaches, heritage lanes, spice plantations and sunset cruises on your own schedule." }
+    ],
+    "hotelTiers": [
+      { "tier": "Comfort / 3★ Beach Hotels", "tag": "Relaxed stay", "copy": "Clean hotels close to Calangute, Candolim or Colva with easy beach access." },
+      { "tier": "Premium / 4★ Resorts", "tag": "Family favourite", "copy": "Poolside resorts with spacious rooms in North or South Goa for a laid-back holiday." },
+      { "tier": "Luxury / Boutique Sea-View", "tag": "Special escape", "copy": "Peaceful coastal retreats and villa-style stays ideal for honeymoons and celebrations." }
+    ],
+    "sampleRoute": [
+      { "day": "Day 1", "title": "Hotel Check-In & Coastal Sunset", "detail": "Resort pickup and an easy sunset walk along the beach." },
+      { "day": "Day 2", "title": "North Goa Forts & Beaches", "detail": "Fort Aguada lighthouse, Sinquerim, Calangute, Baga & Anjuna coastline with hotel stay." },
+      { "day": "Day 3–4", "title": "Old Goa & South Goa Escape", "detail": "Basilica of Bom Jesus, Colva & Palolem Beach serenity, followed by departure transfer." }
+    ],
+    "relatedPackageSlugs": ["goa-coastal-escape"],
+    "heroSlides": [
+      { "image": "/images/home/goa-beach.jpg", "caption": "Palolem Beach — South Goa" },
+      { "image": "/images/cities/north-goa-aguada.jpg", "caption": "Fort Aguada — North Goa" },
+      { "image": "/images/cities/old-goa-heritage.jpg", "caption": "Old Goa Heritage Churches" },
+      { "image": "/images/home/kerala-backwaters.jpg", "caption": "Arabian Sea Coastal Trail" },
+      { "image": "/images/cities/fort-kochi.jpg", "caption": "Konkan & Malabar Shoreline" }
+    ],
+    "showInExplore": true,
+    "showInRideBooking": true,
+    "featuredOrder": 4,
+    "active": true
+  },
+  {
+    "slug": "kerala",
+    "name": "Kerala",
+    "themeName": "Nature Retreat",
+    "tagline": "Tranquil Backwaters, Tea Gardens & Lush Greenery",
+    "eyebrow": "SOUTH INDIA · BACKWATERS, TEA HILLS & LAGOONS",
+    "heroImage": "/images/home/kerala-backwaters.jpg",
+    "cardImage": "/images/cities/munnar-tea-gardens.jpg",
+    "intro": "Journey from misty emerald tea plantations in Munnar to Alleppey’s palm-fringed canals and peaceful backwater houseboats — with private AC chauffeur transfers and handpicked hotel or houseboat stay options.",
+    "bestTime": "September – March",
+    "idealDuration": "5 – 7 Days",
+    "suggestedDays": 6,
+    "suggestedNights": 5,
+    "suggestedCitiesText": "Kochi, Munnar, Alleppey",
+    "defaultAccommodation": "Premium hotel",
+    "recommendedVehicle": "Toyota Innova Crysta",
+    "arrivalHubs": "Kochi · Munnar · Alleppey",
+    "travelTip": "Leave Kochi early for Munnar so you can enjoy roadside waterfalls, viewpoints and tea estates in crisp daylight.",
+    "highlights": [
+      { "title": "Hills-to-Backwaters Touring", "copy": "Smooth scenic drives connecting Kochi, Munnar tea estates, and Alleppey’s quiet canals in one private vehicle." },
+      { "title": "Hill Resorts & Houseboat Stays", "copy": "Optional tea-garden resorts in Munnar and traditional Kerala houseboat stays in Alleppey arranged on request." },
+      { "title": "Ghat-Experienced Chauffeurs", "copy": "Steady, courteous drivers comfortable with winding Western Ghats roads and family pacing." },
+      { "title": "Flexible Nature Itineraries", "copy": "Add Thekkady spice gardens, Kovalam or Athirappilly waterfalls anytime through the Custom Trip Builder." }
+    ],
+    "hotelTiers": [
+      { "tier": "Comfort / 3★ Stay", "tag": "Value retreat", "copy": "Clean hill-town hotels and serene homestays close to Munnar viewpoints and Alleppey jetties." },
+      { "tier": "Premium / 4★ Resorts", "tag": "Most chosen", "copy": "Valley-view tea-estate resorts paired with a private deluxe houseboat experience." },
+      { "tier": "Luxury / Boutique Escape", "tag": "Honeymoon pick", "copy": "Infinity-pool hillside stays and premium AC houseboats with freshly cooked local meals." }
+    ],
+    "sampleRoute": [
+      { "day": "Day 1–2", "title": "Kochi to Munnar Tea Hills", "detail": "Kochi hotel pickup, scenic waterfall drive up into Munnar & valley-view stay." },
+      { "day": "Day 3–4", "title": "Munnar Estates & Viewpoints", "detail": "Eravikulam National Park, Mattupetty Dam, tea museum & misty morning hill walks." },
+      { "day": "Day 5–6", "title": "Alleppey Backwaters & Drop", "detail": "Drive to Alleppey canals for an optional houseboat stay before returning to Kochi." }
+    ],
+    "relatedPackageSlugs": ["kerala-backwaters"],
+    "heroSlides": [
+      { "image": "/images/home/kerala-backwaters.jpg", "caption": "Alleppey Backwaters — Kerala" },
+      { "image": "/images/cities/munnar-tea-gardens.jpg", "caption": "Munnar Tea Estates — Kerala" },
+      { "image": "/images/cities/fort-kochi.jpg", "caption": "Fort Kochi — Heritage & Coast" },
+      { "image": "/images/home/goa-beach.jpg", "caption": "Tropical Coastal Retreat" },
+      { "image": "/images/home/udaipur-lake-palace.jpg", "caption": "Serene Waterfront Pavilions" }
+    ],
+    "showInExplore": true,
+    "showInRideBooking": true,
+    "featuredOrder": 5,
+    "active": true
+  },
+  {
+    "slug": "kashmir",
+    "name": "Kashmir",
+    "themeName": "Himalayan Luxury",
+    "tagline": "Alpine Lakes, Snow Peaks & Peaceful Valleys",
+    "eyebrow": "HIMALAYAN SERENITY · DAL LAKE, MEADOWS & SNOW PEAKS",
+    "heroImage": "/images/home/kashmir-dal-lake.jpg",
+    "cardImage": "/images/cities/gulmarg-snow-valley.jpg",
+    "intro": "Discover Srinagar’s Mughal gardens and serene Dal Lake waters alongside Gulmarg’s towering snow-capped slopes and pine forests. Travel comfortably with dedicated private chauffeurs and optional houseboat & valley hotel stays.",
+    "bestTime": "March – October (Snow: Dec – Feb)",
+    "idealDuration": "4 – 6 Days",
+    "suggestedDays": 5,
+    "suggestedNights": 4,
+    "suggestedCitiesText": "Srinagar, Gulmarg",
+    "defaultAccommodation": "Premium hotel",
+    "recommendedVehicle": "Toyota Innova Crysta",
+    "arrivalHubs": "Srinagar · Gulmarg · Jammu",
+    "travelTip": "Pre-plan Gondola cable-car slots in Gulmarg early, and reserve one peaceful evening on Dal Lake for golden hour views.",
+    "highlights": [
+      { "title": "Lakes & Mountain Valleys", "copy": "Pair Srinagar’s Mughal gardens and old city comfortably with scenic day drives or overnight stays in Gulmarg." },
+      { "title": "Houseboat & Valley Hotel Stays", "copy": "Optional traditional Dal Lake houseboat stays plus cozy 3★/4★ heated mountain hotels on request." },
+      { "title": "Dedicated Mountain Chauffeurs", "copy": "Reliable local hill drivers who handle hotel pickups, scenic photo halts and weather-aware scheduling." },
+      { "title": "Transparent Seasonal Quotes", "copy": "Clear breakdown covering vehicle, stay tier options and permit notes before you confirm." }
+    ],
+    "hotelTiers": [
+      { "tier": "Comfort / 3★ Hotels", "tag": "Cozy value", "copy": "Warm, clean hotels in Srinagar Boulevard area and Gulmarg gateway towns." },
+      { "tier": "Houseboat + 4★ Stay", "tag": "Signature combo", "copy": "Experience one night on a classic carved cedarwood Dal Lake houseboat plus valley hotels." },
+      { "tier": "Luxury Mountain Resorts", "tag": "Alpine retreat", "copy": "Scenic 5★ resorts with Himalayan views, ideal for honeymoons and relaxed family holidays." }
+    ],
+    "sampleRoute": [
+      { "day": "Day 1", "title": "Srinagar & Dal Lake", "detail": "Hotel or houseboat check-in & serene evening promenade along Dal Lake." },
+      { "day": "Day 2", "title": "Mughal Gardens & Old Srinagar", "detail": "Shankaracharya Temple, Nishat & Shalimar Gardens, craft bazaars and overnight stay." },
+      { "day": "Day 3–5", "title": "Gulmarg Alpine Meadows & Drop", "detail": "Drive through pine forests to Gulmarg slopes, Gondola viewpoint & Srinagar departure drop." }
+    ],
+    "relatedPackageSlugs": ["kashmir-paradise-tour"],
+    "heroSlides": [
+      { "image": "/images/home/kashmir-dal-lake.jpg", "caption": "Dal Lake — Srinagar, Kashmir" },
+      { "image": "/images/cities/gulmarg-snow-valley.jpg", "caption": "Snow Meadows — Gulmarg" },
+      { "image": "/images/cities/kashmir-mughal-garden.jpg", "caption": "Shalimar & Nishat Mughal Gardens — Srinagar" },
+      { "image": "/images/home/himachal-manali.jpg", "caption": "Himalayan Pine Valleys" },
+      { "image": "/images/cities/solang-valley.jpg", "caption": "High-Altitude Alpine Meadows" }
+    ],
+    "showInExplore": true,
+    "showInRideBooking": true,
+    "featuredOrder": 6,
+    "active": true
+  },
+  {
+    "slug": "himachal-pradesh",
+    "name": "Himachal Pradesh",
+    "themeName": "Mountain Escape",
+    "tagline": "Pine Forests, Valleys & Scenic Hill Stations",
+    "eyebrow": "MOUNTAIN ESCAPE · PINE FORESTS, VALLEYS & RIDGE TOWNS",
+    "heroImage": "/images/home/himachal-manali.jpg",
+    "cardImage": "/images/home/himachal-manali.jpg",
+    "intro": "Take the scenic road through deodar pine forests, heritage ridge towns and snow-framed mountain valleys across Shimla and Manali — with experienced hill chauffeurs and comfortable valley-view hotel stay options.",
+    "bestTime": "March – June & Oct – Jan",
+    "idealDuration": "5 – 7 Days",
+    "suggestedDays": 6,
+    "suggestedNights": 5,
+    "suggestedCitiesText": "Shimla, Manali",
+    "defaultAccommodation": "Standard Stay",
+    "recommendedVehicle": "Toyota Innova Crysta",
+    "arrivalHubs": "Chandigarh · Shimla · Manali · Delhi NCR",
+    "travelTip": "Schedule intercity mountain drives between Shimla and Manali during daylight hours to enjoy river valleys and arrive comfortably before dusk.",
+    "highlights": [
+      { "title": "Shimla & Manali Combined", "copy": "Travel comfortably from Chandigarh or Delhi across both iconic hill stations in one private hill-ready vehicle." },
+      { "title": "Mountain-View Hotel Stays", "copy": "Optional 3★/4★ valley-view hotels, pine cottages and cozy family resorts arranged in Shimla and Manali." },
+      { "title": "Hill-Experienced Chauffeurs", "copy": "Steady mountain drivers familiar with Solang Valley, Kufri, Atal Tunnel routes and safe driving pace." },
+      { "title": "Custom Stops Along the Way", "copy": "Add Kullu, Kasol, Dharamshala or Narkanda easily inside your tailored Himachal itinerary." }
+    ],
+    "hotelTiers": [
+      { "tier": "Comfort / 3★ Hill Hotels", "tag": "Family friendly", "copy": "Warm, accessible hotels near Mall Road, Shimla and peaceful Manali suburbs." },
+      { "tier": "Premium / 4★ Valley Resorts", "tag": "Best views", "copy": "Balcony-view mountain properties overlooking pine ridges and river valleys." },
+      { "tier": "Boutique Pine Cottages", "tag": "Couples & groups", "copy": "Cozy hillside retreats ideal for honeymoons, winter trips and extended stays." }
+    ],
+    "sampleRoute": [
+      { "day": "Day 1–2", "title": "Shimla Ridge & Kufri", "detail": "Pickup from Chandigarh/Delhi, drive into Shimla, Mall Road, The Ridge & Kufri excursion." },
+      { "day": "Day 3", "title": "Scenic Drive to Manali", "detail": "Daytime river-valley journey via Kullu with photo stops & hotel check-in at Manali." },
+      { "day": "Day 4–6", "title": "Manali Valleys & Departure", "detail": "Hadimba Temple, Solang Valley / Rohtang excursion (seasonal) and smooth return transfer." }
+    ],
+    "relatedPackageSlugs": ["himalayan-escape"],
+    "heroSlides": [
+      { "image": "/images/home/himachal-manali.jpg", "caption": "Manali Valley — Himachal Pradesh" },
+      { "image": "/images/cities/shimla-ridge.jpg", "caption": "The Ridge — Shimla, Himachal Pradesh" },
+      { "image": "/images/cities/solang-valley.jpg", "caption": "Solang Valley — Manali" },
+      { "image": "/images/cities/gulmarg-snow-valley.jpg", "caption": "Snow Peaks & Mountain Passes" },
+      { "image": "/images/home/kashmir-dal-lake.jpg", "caption": "Serene Alpine Waters" }
+    ],
+    "showInExplore": true,
+    "showInRideBooking": true,
+    "featuredOrder": 7,
+    "active": true
+  },
+  {
+    "slug": "jaipur",
+    "name": "Jaipur",
+    "themeName": "The Pink City",
+    "tagline": "Discover Jaipur — the Pink City",
+    "eyebrow": "THE PINK CITY · FORTS, PALACES & BAZAARS",
+    "heroImage": "/images/home/jaipur-hawa-mahal.jpg",
+    "cardImage": "/images/home/jaipur-hawa-mahal.jpg",
+    "intro": "Discover Jaipur — our home base — with private chauffeur sightseeing across Amber Fort, Hawa Mahal, City Palace, Jal Mahal and Nahargarh Fort, plus optional heritage hotel stays and easy day trips to Pushkar, Ajmer or Agra.",
+    "bestTime": "October – March",
+    "idealDuration": "1 – 3 Days",
+    "suggestedDays": 2,
+    "suggestedNights": 1,
+    "suggestedCitiesText": "Jaipur",
+    "defaultAccommodation": "Standard Stay",
+    "recommendedVehicle": "Toyota Innova Crysta",
+    "arrivalHubs": "Jaipur · Udaipur · Jodhpur · Delhi NCR",
+    "travelTip": "Start Amber Fort and Mehrangarh Fort early in the morning to avoid midday heat and enjoy calmer viewpoints.",
+    "highlights": [
+      { "title": "Multi-City Royal Touring", "copy": "Connect Jaipur, Jodhpur, Jaisalmer, Udaipur, Pushkar and Ranthambore seamlessly in one private car." },
+      { "title": "Hotel & Heritage Stays", "copy": "Optional 3★ comfort hotels, 4★ boutique stays, palace heritage hotels and Sam desert camps arranged on request." },
+      { "title": "Private AC Chauffeur", "copy": "Experienced Rajasthan drivers who know scenic halts, fort parking, sunrise points and authentic local stops." },
+      { "title": "Flexible Pacing & Clear Quote", "copy": "Car-only or car-plus-hotel quotes itemized upfront with transparent tolls, permits and night charges." }
+    ],
+    "hotelTiers": [
+      { "tier": "Comfort / 3★ Stay", "tag": "Popular for families", "copy": "Clean, well-located city hotels near central sightseeing areas with breakfast options." },
+      { "tier": "Premium / 4★ Stay", "tag": "Balanced luxury", "copy": "Boutique havelis and modern 4-star hotels in Jaipur, Udaipur and Jodhpur with great hospitality." },
+      { "tier": "Heritage & Desert Camp", "tag": "Royal experience", "copy": "Restored palace properties, lakeside hotels and overnight Thar desert camps in Jaisalmer." }
+    ],
+    "sampleRoute": [
+      { "day": "Day 1–2", "title": "Jaipur — The Pink City", "detail": "Amber Fort, Jal Mahal, Hawa Mahal, City Palace & Nahargarh sunset with hotel stay." }
+    ],
+    "relatedPackageSlugs": ["jaipur-same-day-sightseeing", "golden-triangle-classic", "royal-rajasthan-heritage"],
+    "heroSlides": [
+      { "image": "/images/home/jaipur-hawa-mahal.jpg", "caption": "Hawa Mahal — Jaipur" },
+      { "image": "/images/home/rajasthan-amber-fort.jpg", "caption": "Amber Fort — Jaipur" },
+      { "image": "/images/cities/jaipur-jal-mahal.jpg", "caption": "Jal Mahal — Jaipur" },
+      { "image": "/images/cities/pushkar-lake-ghats.jpg", "caption": "Pushkar Lake — Heritage Getaway" },
+      { "image": "/images/cities/ajmer-ana-sagar.jpg", "caption": "Ana Sagar Lake — Ajmer & Jaipur Route" }
+    ],
+    "showInExplore": false,
+    "showInRideBooking": false,
+    "featuredOrder": 8,
+    "active": true
+  }
+]

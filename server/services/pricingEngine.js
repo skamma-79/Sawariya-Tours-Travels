@@ -1,29 +1,444 @@
 const defaults = require('../config/pricingDefaults');
+const { Vehicle, Route, PricingConfig } = require('../models');
+const { AppError } = require('../middleware/errorHandler');
+const { toSlug } = require('../utils/slugify');
 
-function calculateEstimatedFare({
-  distanceKm = 0,
-  days = 1,
-  vehicle = 'Swift Dzire',
-  tollINR = 0,
-  parkingINR = 0,
-  permitsINR = 0,
-  accommodationINR = 0,
-  additionalServicesINR = 0,
-  discountINR = 0
-}) {
-  const ratePerKm = defaults.vehicleRatesPerKmINR[vehicle] || defaults.vehicleRatesPerKmINR['Swift Dzire'];
-  const distanceCharge = Math.max(0, Number(distanceKm)) * ratePerKm;
-  const driverAllowance = Math.max(1, Number(days)) * defaults.driverAllowancePerDayINR;
-  const subtotal = distanceCharge + driverAllowance + Number(tollINR) + Number(parkingINR) + Number(permitsINR) + Number(accommodationINR) + Number(additionalServicesINR) - Number(discountINR);
-  const taxable = Math.max(0, subtotal);
-  const gstINR = Math.round(taxable * (defaults.gstRatePercent / 100));
+const CURRENCY_FALLBACK_RATES = {
+  INR: 1,
+  USD: 0.012,
+  EUR: 0.011,
+  GBP: 0.0094,
+  AUD: 0.018,
+  NZD: 0.02,
+  CAD: 0.016,
+  JPY: 1.82,
+  AED: 0.044
+};
+
+function assertFiniteNumber(value, field, { min = 0, max = 1e8, fallback } = {}) {
+  if (value === undefined || value === null || value === '') {
+    if (fallback !== undefined) return fallback;
+    throw AppError.badRequest(`${field} is required.`);
+  }
+  const num = Number(value);
+  if (!Number.isFinite(num)) {
+    throw AppError.badRequest(`${field} must be a finite number.`);
+  }
+  if (num < min || num > max) {
+    throw AppError.badRequest(`${field} must be between ${min} and ${max}.`);
+  }
+  return num;
+}
+
+function toPlain(doc) {
+  if (!doc) return null;
+  return typeof doc.toJSON === 'function' ? doc.toJSON() : { ...doc };
+}
+
+async function getActivePricingConfig() {
+  try {
+    if (typeof PricingConfig?.findOne === 'function') {
+      const doc = await PricingConfig.findOne({ active: true });
+      const plain = toPlain(doc);
+      if (plain) return { ...defaults, ...plain };
+    }
+  } catch {
+    // Allow isolated pure unit tests where mongoose connection isn't active
+  }
+  return { ...defaults };
+}
+
+async function resolveVehiclePricing(vehicleInput, config) {
+  const clean = String(vehicleInput || '').trim();
+  const cleanSlug = toSlug(clean);
+  const cleanLower = clean.toLowerCase();
+
+  let matched = null;
+  try {
+    if (clean && typeof Vehicle?.find === 'function') {
+      const list = await Vehicle.find({ active: true }).sort({ sortOrder: 1 });
+      const plains = Array.isArray(list) ? list.map(toPlain).filter(Boolean) : [];
+      matched =
+        plains.find((v) => (v.slug || '').toLowerCase() === cleanSlug) ||
+        plains.find((v) => (v.name || '').toLowerCase() === cleanLower) ||
+        plains.find((v) => (v.shortName || '').toLowerCase() === cleanLower) ||
+        plains.find((v) => (v.name || '').toLowerCase().includes(cleanLower)) ||
+        null;
+      if (!matched && plains.length && !clean) {
+        matched = plains[0];
+      }
+    }
+  } catch {
+    matched = null;
+  }
+
+  if (matched) {
+    const p = matched.pricing || {};
+    return {
+      slug: matched.slug || matched.id,
+      name: matched.name,
+      ratePerKmINR: Number(matched.ratePerKmINR ?? p.ratePerKmINR ?? config.defaultSedanRatePerKmINR ?? 12),
+      rental12h80kmINR: Number(matched.rental12h80kmINR ?? p.rental12h80kmINR ?? 1800),
+      chauffeurFee12hINR: Number(matched.chauffeurFee12hINR ?? p.chauffeurFee12hINR ?? 400),
+      extraHourINR: Number(matched.extraHourINR ?? p.extraHourINR ?? 150)
+    };
+  }
+
+  const fallbackRate =
+    config.vehicleRatesPerKmINR?.[clean] ||
+    defaults.vehicleRatesPerKmINR?.[clean] ||
+    config.defaultSedanRatePerKmINR ||
+    12;
+
   return {
-    distanceCharge,
-    driverAllowance,
-    gstINR,
-    estimatedTotalINR: taxable + gstINR,
-    note: 'Indicative estimate based on backend defaults; final quotation confirmed by Sawariya Tour and Travels.'
+    slug: cleanSlug || 'swift-dzire',
+    name: clean || 'Maruti Suzuki Swift Dzire',
+    ratePerKmINR: fallbackRate,
+    rental12h80kmINR: 1800,
+    chauffeurFee12hINR: 400,
+    extraHourINR: 150
   };
 }
 
-module.exports = { calculateEstimatedFare };
+async function resolveRouteDoc(routeSlugOrLabel) {
+  const clean = String(routeSlugOrLabel || '').trim();
+  if (!clean) return null;
+  const slugCandidate = toSlug(clean.replace(/→/g, ' to '));
+
+  if (typeof Route?.findOne !== 'function') return null;
+  const doc = await Route.findOne({
+    active: true,
+    $or: [{ slug: slugCandidate }, { route: clean }]
+  });
+  return toPlain(doc);
+}
+
+function buildCurrencySummary({ baseINR, driverAllowanceINR, extrasINR, discountINR, gstRatePercent, currency = 'INR', exchangeRate }) {
+  const safeBase = Math.max(0, Math.round(baseINR));
+  const safeAllowance = Math.max(0, Math.round(driverAllowanceINR));
+  const safeExtras = Math.max(0, Math.round(extrasINR));
+  const safeDiscount = Math.max(0, Math.round(discountINR));
+  const subtotalINR = Math.max(0, safeBase + safeAllowance + safeExtras - safeDiscount);
+  const gstINR = Math.round(subtotalINR * (gstRatePercent / 100));
+  const estimatedTotalINR = subtotalINR + gstINR;
+
+  const code = String(currency || 'INR').trim().toUpperCase() || 'INR';
+  const rate =
+    code === 'INR'
+      ? 1
+      : Number.isFinite(Number(exchangeRate)) && Number(exchangeRate) > 0
+        ? Number(exchangeRate)
+        : (CURRENCY_FALLBACK_RATES[code] || 1);
+
+  const convert = (val) => {
+    if (code === 'INR') return val;
+    const raw = val * rate;
+    return raw < 10 ? Number(raw.toFixed(2)) : Math.round(raw);
+  };
+
+  return {
+    currency: code,
+    exchangeRate: rate,
+    baseINR: safeBase,
+    driverAllowanceINR: safeAllowance,
+    extrasINR: safeExtras,
+    discountINR: safeDiscount,
+    subtotalINR,
+    gstINR,
+    gstRatePercent,
+    estimatedTotalINR,
+    base: convert(safeBase),
+    driverAllowance: convert(safeAllowance),
+    extras: convert(safeExtras),
+    discount: convert(safeDiscount),
+    subtotal: convert(subtotalINR),
+    gst: convert(gstINR),
+    estimatedTotal: convert(estimatedTotalINR)
+  };
+}
+
+function computeRouteFaresFromConfig(routeDoc, config = defaults, ratePerKmINR = config.defaultSedanRatePerKmINR || 12) {
+  const allowance = Number(config.driverAllowancePerDayINR ?? 300);
+  const multiplier = Number(config.roundTripMultiplier ?? 1.8);
+  const km = Math.max(0, Number(routeDoc?.distanceKm || 0));
+  const oneWayFareINR = km * ratePerKmINR + allowance;
+  const roundTripFareINR = Math.round(oneWayFareINR * multiplier);
+  return {
+    oneWayFareINR,
+    roundTripFareINR
+  };
+}
+
+/**
+ * Pure synchronous estimate computation using resolved DB records + config.
+ */
+function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleInfo, routeDoc = null }) {
+  const inferredMode = payload.mode
+    || (payload.routeSlug || payload.tripType ? 'route'
+      : payload.hours !== undefined || payload.plannedHours !== undefined ? 'rental_12h'
+        : payload.accommodation !== undefined || payload.nights !== undefined ? 'custom_trip'
+          : 'standard');
+
+  const gstRatePercent = assertFiniteNumber(config.gstRatePercent, 'gstRatePercent', { min: 0, max: 50, fallback: 0 });
+  const driverAllowancePerDayINR = assertFiniteNumber(config.driverAllowancePerDayINR, 'driverAllowancePerDayINR', { min: 0, max: 10000, fallback: 300 });
+  const discountINR = assertFiniteNumber(payload.discountINR, 'discountINR', { min: 0, max: 5000000, fallback: 0 });
+
+  if (inferredMode === 'rental_12h') {
+    const baseHours = Number(config.rentalBaseHours ?? 12);
+    const baseKm = Number(config.rentalBaseKm ?? 80);
+    const plannedHours = assertFiniteNumber(payload.hours ?? payload.plannedHours, 'hours', { min: baseHours, max: 72, fallback: baseHours });
+    const plannedKm = assertFiniteNumber(payload.kilometers ?? payload.plannedKilometers, 'kilometers', { min: baseKm, max: 2000, fallback: baseKm });
+    const withChauffeur = payload.withChauffeur === undefined ? true : Boolean(payload.withChauffeur);
+
+    const extraHours = Math.max(0, Math.round(plannedHours) - baseHours);
+    const extraKm = Math.max(0, Math.round(plannedKm) - baseKm);
+    const baseINR = vehicleInfo.rental12h80kmINR;
+    const driverAllowanceINR = withChauffeur ? vehicleInfo.chauffeurFee12hINR : 0;
+    const extraHourCostINR = extraHours * vehicleInfo.extraHourINR;
+    const extraKmCostINR = extraKm * vehicleInfo.ratePerKmINR;
+    const extrasINR = extraHourCostINR + extraKmCostINR;
+
+    const money = buildCurrencySummary({
+      baseINR,
+      driverAllowanceINR,
+      extrasINR,
+      discountINR,
+      gstRatePercent,
+      currency: payload.currency,
+      exchangeRate: payload.exchangeRate
+    });
+
+    return {
+      mode: 'rental_12h',
+      ...money,
+      distanceCharge: baseINR,
+      driverAllowancePerDayINR,
+      breakdown: {
+        vehicleSlug: vehicleInfo.slug,
+        vehicleName: vehicleInfo.name,
+        ratePerKmINR: vehicleInfo.ratePerKmINR,
+        rental12h80kmINR: vehicleInfo.rental12h80kmINR,
+        chauffeurFee12hINR: vehicleInfo.chauffeurFee12hINR,
+        extraHourINR: vehicleInfo.extraHourINR,
+        rentalBaseHours: baseHours,
+        rentalBaseKm: baseKm,
+        normalizedHours: Math.round(plannedHours),
+        normalizedKm: Math.round(plannedKm),
+        extraHours,
+        extraKm,
+        extraHourCostINR,
+        extraKmCostINR,
+        withChauffeur
+      },
+      note: 'Indicative 12h/80km flexible rental estimate; state permits/tolls outside city limits apply at actuals.'
+    };
+  }
+
+  if (inferredMode === 'route') {
+    const isRoundTrip = String(payload.tripType || '').toLowerCase() === 'round trip';
+    const baseDistanceKm = routeDoc
+      ? Number(routeDoc.distanceKm)
+      : assertFiniteNumber(payload.distanceKm, 'distanceKm', { min: 1, max: 10000, fallback: 250 });
+
+    const includedDays = isRoundTrip ? Number(config.roundTripIncludedDays ?? 2) : Number(config.oneWayIncludedDays ?? 1);
+    const requestedDays = assertFiniteNumber(payload.tripDays ?? payload.days, 'tripDays', { min: 1, max: 60, fallback: includedDays });
+    const normalizedDays = Math.max(includedDays, Math.round(requestedDays));
+
+    const multiplier = Number(config.roundTripMultiplier ?? 1.8);
+    const oneWayTotal = baseDistanceKm * vehicleInfo.ratePerKmINR + driverAllowancePerDayINR;
+    const basePackageFareINR = isRoundTrip ? Math.round(oneWayTotal * multiplier) : oneWayTotal;
+    const includedAllowanceINR = isRoundTrip ? Math.round(driverAllowancePerDayINR * multiplier) : driverAllowancePerDayINR;
+    const extraDays = Math.max(0, normalizedDays - includedDays);
+    const extraDaysAllowanceINR = extraDays * driverAllowancePerDayINR;
+
+    const vehicleDistanceFareINR = basePackageFareINR - includedAllowanceINR;
+    const chauffeurAllowanceINR = includedAllowanceINR + extraDaysAllowanceINR;
+
+    const routeStop = routeDoc?.optionalStops?.[0] || routeDoc?.optionalStop || null;
+    const stopoverKm = payload.includeOptionalStop && routeStop
+      ? Number(routeStop.extraKm || 0)
+      : (!routeDoc ? assertFiniteNumber(payload.extraKm, 'extraKm', { min: 0, max: 2000, fallback: 0 }) : 0);
+    const stopoverCostINR = stopoverKm * vehicleInfo.ratePerKmINR;
+    const totalBillableKm = (isRoundTrip ? baseDistanceKm * 2 : baseDistanceKm) + stopoverKm;
+
+    const tollINR = assertFiniteNumber(payload.tollINR, 'tollINR', { min: 0, max: 500000, fallback: 0 });
+    const parkingINR = assertFiniteNumber(payload.parkingINR, 'parkingINR', { min: 0, max: 500000, fallback: 0 });
+    const permitsINR = assertFiniteNumber(payload.permitsINR, 'permitsINR', { min: 0, max: 500000, fallback: 0 });
+    const extrasINR = stopoverCostINR + tollINR + parkingINR + permitsINR;
+
+    const money = buildCurrencySummary({
+      baseINR: vehicleDistanceFareINR,
+      driverAllowanceINR: chauffeurAllowanceINR,
+      extrasINR,
+      discountINR,
+      gstRatePercent,
+      currency: payload.currency,
+      exchangeRate: payload.exchangeRate
+    });
+
+    return {
+      mode: 'route',
+      ...money,
+      distanceCharge: vehicleDistanceFareINR,
+      breakdown: {
+        routeSlug: routeDoc?.slug || null,
+        routeLabel: routeDoc?.route || null,
+        vehicleSlug: vehicleInfo.slug,
+        vehicleName: vehicleInfo.name,
+        ratePerKmINR: vehicleInfo.ratePerKmINR,
+        driverAllowancePerDayINR,
+        tripType: isRoundTrip ? 'Round trip' : 'One-way',
+        baseDistanceKm,
+        totalBillableKm,
+        includedDays,
+        normalizedDays,
+        stopoverKm,
+        stopoverCostINR,
+        vehicleDistanceFareINR,
+        chauffeurAllowanceINR
+      },
+      note: 'Intercity route billing by highway distance and driver days; FASTag tolls, border permits & parking apply at actuals.'
+    };
+  }
+
+  if (inferredMode === 'custom_trip') {
+    const days = Math.round(assertFiniteNumber(payload.days, 'days', { min: 1, max: 90, fallback: 4 }));
+    const nights = Math.round(assertFiniteNumber(payload.nights, 'nights', { min: 0, max: 90, fallback: Math.max(0, days - 1) }));
+    const accommodation = String(payload.accommodation || 'Standard Stay');
+    const dailyVehicleINR = Number(config.customTripDailyVehicleINR ?? 3800);
+    const nightlyHotelINR = Number(config.customTripNightlyHotelINR ?? 2800);
+
+    const baseINR = days * dailyVehicleINR;
+    const hotelCostINR = accommodation === 'No hotel required' ? 0 : nights * nightlyHotelINR;
+
+    const money = buildCurrencySummary({
+      baseINR,
+      driverAllowanceINR: 0,
+      extrasINR: hotelCostINR,
+      discountINR,
+      gstRatePercent,
+      currency: payload.currency,
+      exchangeRate: payload.exchangeRate
+    });
+
+    return {
+      mode: 'custom_trip',
+      ...money,
+      distanceCharge: baseINR,
+      breakdown: {
+        vehicleSlug: vehicleInfo.slug,
+        vehicleName: vehicleInfo.name,
+        days,
+        nights,
+        accommodation,
+        dailyVehicleINR,
+        nightlyHotelINR,
+        hotelCostINR
+      },
+      note: 'Indicative custom itinerary estimate; final quotation confirmed by our Jaipur travel desk.'
+    };
+  }
+
+  // Standard distance/day estimator
+  const safeDistanceKm = assertFiniteNumber(payload.distanceKm, 'distanceKm', { min: 0, max: 25000, fallback: 0 });
+  const safeDays = Math.round(assertFiniteNumber(payload.days, 'days', { min: 1, max: 90, fallback: 1 }));
+  const tollINR = assertFiniteNumber(payload.tollINR, 'tollINR', { min: 0, max: 500000, fallback: 0 });
+  const parkingINR = assertFiniteNumber(payload.parkingINR, 'parkingINR', { min: 0, max: 500000, fallback: 0 });
+  const permitsINR = assertFiniteNumber(payload.permitsINR, 'permitsINR', { min: 0, max: 500000, fallback: 0 });
+  const accommodationINR = assertFiniteNumber(payload.accommodationINR, 'accommodationINR', { min: 0, max: 5000000, fallback: 0 });
+  const additionalServicesINR = assertFiniteNumber(payload.additionalServicesINR, 'additionalServicesINR', { min: 0, max: 5000000, fallback: 0 });
+
+  const minimumDailyKm = Number(config.minimumDailyKm ?? 250);
+  const enforceMinDaily = Boolean(payload.enforceMinimumDailyKm);
+  const billableKm = enforceMinDaily && safeDistanceKm > 0
+    ? Math.max(safeDistanceKm, safeDays * minimumDailyKm)
+    : safeDistanceKm;
+
+  const baseINR = billableKm * vehicleInfo.ratePerKmINR;
+  const driverAllowanceINR = safeDays * driverAllowancePerDayINR;
+  const extrasINR = tollINR + parkingINR + permitsINR + accommodationINR + additionalServicesINR;
+
+  const money = buildCurrencySummary({
+    baseINR,
+    driverAllowanceINR,
+    extrasINR,
+    discountINR,
+    gstRatePercent,
+    currency: payload.currency,
+    exchangeRate: payload.exchangeRate
+  });
+
+  return {
+    mode: 'standard',
+    ...money,
+    distanceCharge: baseINR,
+    breakdown: {
+      vehicleSlug: vehicleInfo.slug,
+      vehicleName: vehicleInfo.name,
+      ratePerKmINR: vehicleInfo.ratePerKmINR,
+      driverAllowancePerDayINR,
+      minimumDailyKm,
+      billableKm,
+      days: safeDays,
+      tollINR,
+      parkingINR,
+      permitsINR,
+      accommodationINR,
+      additionalServicesINR
+    },
+    note: 'Indicative estimate calculated from live fleet rates and pricing configuration.'
+  };
+}
+
+/**
+ * Async MongoDB-backed pricing engine. Reads Vehicle, PricingConfig & Route from DB.
+ */
+async function estimateFareFromDb(payload = {}) {
+  const config = await getActivePricingConfig();
+  const vehicleInfo = await resolveVehiclePricing(payload.vehicle, config);
+
+  let routeDoc = null;
+  if (payload.routeSlug) {
+    routeDoc = await resolveRouteDoc(payload.routeSlug);
+    if (!routeDoc) {
+      throw AppError.notFound('Requested route not found.');
+    }
+  } else if (payload.selectedRoute) {
+    routeDoc = await resolveRouteDoc(payload.selectedRoute);
+  }
+
+  return calculateEstimateFromModels({
+    payload,
+    config,
+    vehicleInfo,
+    routeDoc
+  });
+}
+
+/**
+ * Backward-compatible synchronous helper used in unit tests without async DB calls.
+ */
+function calculateEstimatedFare(params = {}) {
+  const config = { ...defaults };
+  const cleanVehicle = String(params.vehicle || 'Maruti Suzuki Swift Dzire');
+  const ratePerKmINR = config.vehicleRatesPerKmINR[cleanVehicle] || config.defaultSedanRatePerKmINR || 12;
+  const vehicleInfo = {
+    slug: toSlug(cleanVehicle),
+    name: cleanVehicle,
+    ratePerKmINR,
+    rental12h80kmINR: 1800,
+    chauffeurFee12hINR: 400,
+    extraHourINR: 150
+  };
+  return calculateEstimateFromModels({ payload: params, config, vehicleInfo });
+}
+
+module.exports = {
+  getActivePricingConfig,
+  resolveVehiclePricing,
+  resolveRouteDoc,
+  computeRouteFaresFromConfig,
+  calculateEstimateFromModels,
+  estimateFareFromDb,
+  calculateEstimatedFare
+};

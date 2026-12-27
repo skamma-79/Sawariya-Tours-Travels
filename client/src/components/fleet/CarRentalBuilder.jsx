@@ -1,21 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CarFront, Check, Clock, Gauge, ShieldCheck, UserCheck } from 'lucide-react';
-import { INITIAL_FLEET } from '../../data/catalog';
-import { ALL_RIDE_CITIES, RIDE_STATES, findRideCity, findRideState } from '../../data/rideDestinations';
+import { findDestinationCity, findDestinationState } from '../../utils/customTrip';
+import { useCatalog } from '../../context/CatalogContext';
 import { useCurrency } from '../../context/CurrencyContext';
+import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
 import { submitInquiry } from '../../services/api';
+import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
 
 const HOUR_PRESETS = [12, 14, 15, 18, 24];
 const KM_PRESETS = [80, 100, 120, 160, 220];
 
-const resolveVehicleId = (param) => {
-  if (!param) return null;
+const resolveVehicleId = (param, vehicles) => {
+  if (!param || !vehicles.length) return null;
   const normalized = param.trim().toLowerCase();
-  const match = INITIAL_FLEET.find(
-    (car) => car.id.toLowerCase() === normalized || car.name.toLowerCase() === normalized
+  const match = vehicles.find(
+    (car) =>
+      (car.slug || car.id || '').toLowerCase() === normalized ||
+      car.name.toLowerCase() === normalized
   );
-  return match ? match.id : null;
+  return match ? (match.slug || match.id) : null;
 };
 
 export default function CarRentalBuilder({
@@ -24,40 +28,38 @@ export default function CarRentalBuilder({
   onSelectVehicleId
 }) {
   const [searchParams] = useSearchParams();
+  const {
+    vehicles,
+    vehiclesLoading,
+    vehiclesError,
+    reloadVehicles,
+    rideStates,
+    allCities
+  } = useCatalog();
   const { formatPrice, currency } = useCurrency();
 
   const initialCityMatch = useMemo(
-    () => findRideCity(searchParams.get('city') || searchParams.get('pickup')),
-    [searchParams]
+    () => findDestinationCity(allCities, searchParams.get('city') || searchParams.get('pickup')),
+    [allCities, searchParams]
   );
   const initialStateMatch = useMemo(
-    () => findRideState(searchParams.get('state')),
-    [searchParams]
+    () => findDestinationState(rideStates, searchParams.get('state')),
+    [rideStates, searchParams]
   );
 
-  const [selectedState, setSelectedState] = useState(() => {
-    if (initialStateMatch) return initialStateMatch.id;
-    if (initialCityMatch) return initialCityMatch.stateId;
-    return 'rajasthan';
-  });
+  const [selectedState, setSelectedState] = useState('rajasthan');
 
-  const [vehicleId, setVehicleId] = useState(() => {
-    return (
-      selectedVehicleId ||
-      resolveVehicleId(searchParams.get('vehicle')) ||
-      INITIAL_FLEET[0].id
-    );
-  });
+  const [vehicleId, setVehicleId] = useState(() => selectedVehicleId || '');
 
   const [withChauffeur, setWithChauffeur] = useState(() => {
     const param = searchParams.get('chauffeur');
     if (param === 'false' || param === '0') return false;
-    return true; // Default checked as requested
+    return true;
   });
 
   const [hours, setHours] = useState(12);
   const [kilometers, setKilometers] = useState(80);
-  const [pickupCity, setPickupCity] = useState(() => initialCityMatch?.name || 'Jaipur');
+  const [pickupCity, setPickupCity] = useState(() => searchParams.get('city') || searchParams.get('pickup') || 'Jaipur');
   const [pickupAddress, setPickupAddress] = useState('');
   const [pickupDate, setPickupDate] = useState('');
   const [pickupTime, setPickupTime] = useState('');
@@ -72,32 +74,81 @@ export default function CarRentalBuilder({
   }, [selectedVehicleId, vehicleId]);
 
   useEffect(() => {
-    const paramVehicle = resolveVehicleId(searchParams.get('vehicle'));
-    const paramChauffeur = searchParams.get('chauffeur');
-    const paramState = findRideState(searchParams.get('state'));
-    const paramCity = findRideCity(searchParams.get('city') || searchParams.get('pickup'));
+    if (!vehicles.length) return;
+    const paramVehicle = resolveVehicleId(searchParams.get('vehicle'), vehicles);
+    if (paramVehicle) {
+      setVehicleId(paramVehicle);
+    } else if (!vehicleId || !vehicles.some((v) => (v.slug || v.id) === vehicleId)) {
+      setVehicleId(vehicles[0].slug || vehicles[0].id);
+    }
+  }, [searchParams, vehicles, vehicleId]);
 
-    if (paramVehicle) setVehicleId(paramVehicle);
+  useEffect(() => {
+    const paramChauffeur = searchParams.get('chauffeur');
+    const paramState = initialStateMatch;
+    const paramCity = initialCityMatch;
+
     if (paramChauffeur === 'false' || paramChauffeur === '0') setWithChauffeur(false);
     else if (paramChauffeur === 'true' || paramChauffeur === '1') setWithChauffeur(true);
 
     if (paramState) {
-      setSelectedState(paramState.id);
-      if (paramState.cities[0]) setPickupCity(paramState.cities[0].name);
+      setSelectedState(paramState.slug);
+      if (paramState.cities?.[0]) setPickupCity(paramState.cities[0].name);
     } else if (paramCity) {
-      setSelectedState(paramCity.stateId);
+      setSelectedState(paramCity.stateSlug);
       setPickupCity(paramCity.name);
+    } else if (rideStates.length && !rideStates.some((st) => st.slug === selectedState)) {
+      const firstState = rideStates[0];
+      setSelectedState(firstState.slug);
+      if (firstState.cities?.[0]) setPickupCity(firstState.cities[0].name);
     }
-  }, [searchParams]);
+  }, [searchParams, initialStateMatch, initialCityMatch, rideStates, selectedState]);
 
-  const activeCar = INITIAL_FLEET.find((car) => car.id === vehicleId) || INITIAL_FLEET[0];
-  const activeStateObj = RIDE_STATES.find((st) => st.id === selectedState);
-  const stateCities = activeStateObj ? activeStateObj.cities : ALL_RIDE_CITIES;
+  const normalizedHours = Math.max(12, Number(hours) || 12);
+  const normalizedKm = Math.max(80, Number(kilometers) || 80);
+  const extraHours = Math.max(0, normalizedHours - 12);
+  const extraKm = Math.max(0, normalizedKm - 80);
 
-  const handleStateChange = (stateId) => {
-    setSelectedState(stateId);
-    const nextState = RIDE_STATES.find((st) => st.id === stateId);
-    if (nextState?.cities.length) {
+  const selectedVehicleObj = !vehiclesLoading && !vehiclesError && vehicles.length
+    ? (vehicles.find((car) => (car.slug || car.id) === vehicleId) || vehicles[0])
+    : null;
+
+  const {
+    estimate,
+    loading: estimateLoading,
+    error: estimateError,
+    reload: reloadEstimate
+  } = useDebouncedEstimate(
+    {
+      mode: 'rental_12h',
+      vehicle: selectedVehicleObj?.slug || selectedVehicleObj?.name,
+      withChauffeur,
+      hours: normalizedHours,
+      kilometers: normalizedKm
+    },
+    { enabled: Boolean(selectedVehicleObj) }
+  );
+
+  if (vehiclesLoading) {
+    return <LoadingSkeletonGrid count={2} columns={2} compact />;
+  }
+
+  if (vehiclesError) {
+    return <ApiErrorState message={vehiclesError} onRetry={reloadVehicles} />;
+  }
+
+  if (!vehicles.length || !selectedVehicleObj) {
+    return <EmptyCatalogState title="No rental vehicles available right now" />;
+  }
+
+  const activeCar = selectedVehicleObj;
+  const activeStateObj = rideStates.find((st) => st.slug === selectedState);
+  const stateCities = activeStateObj ? (activeStateObj.cities || []) : allCities;
+
+  const handleStateChange = (stateSlug) => {
+    setSelectedState(stateSlug);
+    const nextState = rideStates.find((st) => st.slug === stateSlug);
+    if (nextState?.cities?.length) {
       const stillValid = nextState.cities.some((c) => c.name === pickupCity);
       if (!stillValid) setPickupCity(nextState.cities[0].name);
     }
@@ -107,17 +158,6 @@ export default function CarRentalBuilder({
     setVehicleId(nextId);
     onSelectVehicleId?.(nextId);
   };
-
-  const normalizedHours = Math.max(12, Number(hours) || 12);
-  const normalizedKm = Math.max(80, Number(kilometers) || 80);
-  const extraHours = Math.max(0, normalizedHours - 12);
-  const extraKm = Math.max(0, normalizedKm - 80);
-
-  const basePackINR = activeCar.rental12h80kmINR;
-  const chauffeurCostINR = withChauffeur ? activeCar.chauffeurFee12hINR : 0;
-  const extraHourCostINR = extraHours * activeCar.extraHourINR;
-  const extraKmCostINR = extraKm * activeCar.ratePerKmINR;
-  const totalEstimateINR = basePackINR + chauffeurCostINR + extraHourCostINR + extraKmCostINR;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -131,7 +171,6 @@ export default function CarRentalBuilder({
         plannedKilometers: normalizedKm,
         extraHours,
         extraKm,
-        estimatedAmountINR: totalEstimateINR,
         preferredCurrency: currency,
         state: activeStateObj?.name || 'India',
         pickup: pickupAddress.trim() ? `${pickupCity} — ${pickupAddress.trim()}` : pickupCity,
@@ -174,16 +213,17 @@ export default function CarRentalBuilder({
           <div className="rental-step-block">
             <span className="label">1. Select Your Rental Car</span>
             <div className="rental-car-pills" role="radiogroup" aria-label="Select rental car">
-              {INITIAL_FLEET.map((car) => {
-                const isSelected = car.id === activeCar.id;
+              {vehicles.map((car) => {
+                const carSlug = car.slug || car.id;
+                const isSelected = carSlug === (activeCar.slug || activeCar.id);
                 return (
                   <button
-                    key={car.id}
+                    key={carSlug}
                     type="button"
                     role="radio"
                     aria-checked={isSelected}
                     className={`rental-car-pill ${isSelected ? 'is-active' : ''}`}
-                    onClick={() => handleVehiclePick(car.id)}
+                    onClick={() => handleVehiclePick(carSlug)}
                   >
                     <strong>
                       {isSelected && <Check size={13} style={{ marginRight: 4, verticalAlign: '-2px' }} />}
@@ -293,8 +333,8 @@ export default function CarRentalBuilder({
                 value={selectedState}
                 onChange={(e) => handleStateChange(e.target.value)}
               >
-                {RIDE_STATES.map((st) => (
-                  <option key={st.id} value={st.id}>{st.name}</option>
+                {rideStates.map((st) => (
+                  <option key={st.slug} value={st.slug}>{st.name}</option>
                 ))}
               </select>
             </div>
@@ -307,7 +347,7 @@ export default function CarRentalBuilder({
                 onChange={(e) => setPickupCity(e.target.value)}
               >
                 {stateCities.map((city) => (
-                  <option key={city.id} value={city.name}>{city.name}</option>
+                  <option key={city.slug} value={city.name}>{city.name}</option>
                 ))}
               </select>
             </div>
@@ -380,36 +420,48 @@ export default function CarRentalBuilder({
             <p>{activeCar.category} · {activeCar.passengers} · {activeCar.luggage}</p>
           </div>
 
-          <dl className="rental-breakdown-list">
-            <div>
-              <dt>12 Hrs / 80 km Base Car Rental</dt>
-              <dd>{formatPrice(basePackINR)}</dd>
-            </div>
-            <div>
-              <dt>Private Chauffeur ({withChauffeur ? 'Included' : 'Unchecked · Car-Only'})</dt>
-              <dd>{withChauffeur ? formatPrice(chauffeurCostINR) : formatPrice(0)}</dd>
-            </div>
-            <div>
-              <dt>
-                Extra Hours Beyond 12 hrs
-                <small>{extraHours} hr × {formatPrice(activeCar.extraHourINR)}/hr</small>
-              </dt>
-              <dd>{formatPrice(extraHourCostINR)}</dd>
-            </div>
-            <div>
-              <dt>
-                Extra Distance Beyond 80 km
-                <small>{extraKm} km × {formatPrice(activeCar.ratePerKmINR)}/km</small>
-              </dt>
-              <dd>{formatPrice(extraKmCostINR)}</dd>
-            </div>
-          </dl>
+          {estimateError ? (
+            <ApiErrorState message={estimateError} onRetry={reloadEstimate} />
+          ) : (
+            <>
+              <dl className="rental-breakdown-list">
+                <div>
+                  <dt>12 Hrs / 80 km Base Car Rental</dt>
+                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.baseINR)}</dd>
+                </div>
+                <div>
+                  <dt>Private Chauffeur ({withChauffeur ? 'Included' : 'Unchecked · Car-Only'})</dt>
+                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.driverAllowanceINR)}</dd>
+                </div>
+                <div>
+                  <dt>
+                    Extra Hours Beyond 12 hrs
+                    <small>{extraHours} hr × {formatPrice(activeCar.extraHourINR)}/hr</small>
+                  </dt>
+                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.breakdown?.extraHourCostINR ?? 0)}</dd>
+                </div>
+                <div>
+                  <dt>
+                    Extra Distance Beyond 80 km
+                    <small>{extraKm} km × {formatPrice(activeCar.ratePerKmINR)}/km</small>
+                  </dt>
+                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.breakdown?.extraKmCostINR ?? 0)}</dd>
+                </div>
+                {estimate && estimate.gstINR > 0 && (
+                  <div>
+                    <dt>GST ({estimate.gstRatePercent}%)</dt>
+                    <dd>{formatPrice(estimate.gstINR)}</dd>
+                  </div>
+                )}
+              </dl>
 
-          <div className="rental-quote-total">
-            <span>Estimated Total ({normalizedHours}h · {normalizedKm}km)</span>
-            <strong>{formatPrice(totalEstimateINR)}</strong>
-            <small>Indicative estimate; state permits/tolls billed at actuals if driven outside city limits.</small>
-          </div>
+              <div className="rental-quote-total">
+                <span>Estimated Total ({normalizedHours}h · {normalizedKm}km)</span>
+                <strong>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.estimatedTotalINR)}</strong>
+                <small>Indicative estimate; state permits/tolls billed at actuals if driven outside city limits.</small>
+              </div>
+            </>
+          )}
 
           <button type="submit" className="btn btn-accent" style={{ width: '100%' }}>
             Request {withChauffeur ? 'Chauffeur' : 'Car-Only'} Rental

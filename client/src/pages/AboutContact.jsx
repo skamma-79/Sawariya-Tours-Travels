@@ -25,8 +25,9 @@ export default function AboutContact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await submitInquiry({ ...form, serviceCategory: 'General Contact', sourcePage: '/contact' });
-      setStatus('Thank you! Your inquiry has been received. We will reach out shortly.');
+      const res = await submitInquiry({ ...form, serviceCategory: 'General Contact', sourcePage: '/contact' });
+      const refId = res?.data?.data?.inquiry?.referenceId || res?.data?.inquiry?.referenceId;
+      setStatus(`Thank you! Your inquiry${refId ? ` (${refId})` : ''} has been received. We will reach out shortly.`);
       setForm({ name: '', phone: '', email: '', message: '' });
     } catch {
       setStatus(`Backend not reachable right now — please call ${FOUNDER_PROFILE.phones.join(' / ')} or email ${FOUNDER_PROFILE.email}.`);

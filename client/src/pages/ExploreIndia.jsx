@@ -2,11 +2,14 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Hotel, MapPin } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import { STATE_CONTENT, STATE_DISPLAY_NAMES, buildCustomTripUrl } from '../data/stateContent';
+import { useCatalog } from '../context/CatalogContext';
+import { buildCustomTripUrl } from '../utils/customTrip';
+import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import { updatePageMeta } from '../utils/seo';
 
 export default function ExploreIndia() {
-  const { allThemes, setActiveState } = useTheme();
+  const { setActiveState } = useTheme();
+  const { exploreStates, statesLoading, statesError, reloadStates } = useCatalog();
 
   useEffect(() => {
     updatePageMeta({
@@ -15,8 +18,6 @@ export default function ExploreIndia() {
       canonicalPath: '/explore'
     });
   }, []);
-
-  const states = Object.values(allThemes).filter((st) => st.id !== 'all-india' && st.id !== 'jaipur');
 
   return (
     <section className="section state-cities-section">
@@ -29,58 +30,68 @@ export default function ExploreIndia() {
           </div>
         </div>
 
-        <div className="explore-state-grid">
-          {states.map((st) => {
-            const content = STATE_CONTENT[st.id] || {};
-            const displayName = STATE_DISPLAY_NAMES[st.id] || st.name;
-            const customUrl = buildCustomTripUrl({
-              state: displayName,
-              cities: content.suggestedCitiesText || st.cities.map((c) => c.name).join(', '),
-              days: content.suggestedDays || 4,
-              nights: content.suggestedNights || 3,
-              accommodation: content.defaultAccommodation || 'Standard Stay',
-              vehicle: content.recommendedVehicle || 'Maruti Suzuki Ertiga'
-            });
+        {statesLoading && exploreStates.length === 0 ? (
+          <LoadingSkeletonGrid count={6} columns={3} />
+        ) : statesError && exploreStates.length === 0 ? (
+          <ApiErrorState message={statesError} onRetry={reloadStates} />
+        ) : exploreStates.length === 0 ? (
+          <EmptyCatalogState
+            title="No destinations available right now"
+            description="Check back shortly or contact our team for tailor-made India itineraries."
+          />
+        ) : (
+          <div className="explore-state-grid">
+            {exploreStates.map((st) => {
+              const stateCities = Array.isArray(st.cities) ? st.cities : [];
+              const customUrl = buildCustomTripUrl({
+                state: st.name,
+                cities: st.suggestedCitiesText || stateCities.map((c) => c.name).join(', '),
+                days: st.suggestedDays || 4,
+                nights: st.suggestedNights || 3,
+                accommodation: st.defaultAccommodation || 'Standard Stay',
+                vehicle: st.recommendedVehicle || 'Maruti Suzuki Ertiga'
+              });
 
-            return (
-              <article className="state-city-card explore-state-card" key={st.id}>
-                <Link
-                  to={`/explore/${st.id}`}
-                  className="state-city-media"
-                  onClick={() => setActiveState(st.id)}
-                >
-                  <img src={content.heroImage} alt={`${st.name} travel guide`} loading="lazy" />
-                  <span className="state-city-stay-pill">{st.themeName}</span>
-                </Link>
-                <div className="state-city-body">
-                  <h3><Link to={`/explore/${st.id}`} onClick={() => setActiveState(st.id)}>{st.name}</Link></h3>
-                  <p>{st.tagline}</p>
-                  <div className="state-tags">
-                    {st.cities.slice(0, 4).map((c) => <span key={c.id}>{c.name}</span>)}
-                    {st.cities.length > 4 && <span>+{st.cities.length - 4} more</span>}
+              return (
+                <article className="state-city-card explore-state-card" key={st.slug}>
+                  <Link
+                    to={`/explore/${st.slug}`}
+                    className="state-city-media"
+                    onClick={() => setActiveState(st.slug)}
+                  >
+                    <img src={st.heroImage || st.cardImage} alt={`${st.name} travel guide`} loading="lazy" />
+                    <span className="state-city-stay-pill">{st.themeName || st.name}</span>
+                  </Link>
+                  <div className="state-city-body">
+                    <h3><Link to={`/explore/${st.slug}`} onClick={() => setActiveState(st.slug)}>{st.name}</Link></h3>
+                    <p>{st.tagline || st.intro}</p>
+                    <div className="state-tags">
+                      {stateCities.slice(0, 4).map((c) => <span key={c.slug || c.id}>{c.name}</span>)}
+                      {stateCities.length > 4 && <span>+{stateCities.length - 4} more</span>}
+                    </div>
+                    <div className="explore-state-meta">
+                      <span><MapPin size={13} /> {stateCities.length} destinations</span>
+                      <span><CalendarDays size={13} /> {st.idealDuration || '4–6 Days'}</span>
+                      <span><Hotel size={13} /> Car + Optional Hotel</span>
+                    </div>
+                    <div className="state-city-actions">
+                      <Link
+                        to={`/explore/${st.slug}`}
+                        onClick={() => setActiveState(st.slug)}
+                        className="btn btn-primary"
+                      >
+                        Explore {st.name} <ArrowRight size={15} />
+                      </Link>
+                      <Link to={customUrl} className="btn btn-outline">
+                        Custom Trip
+                      </Link>
+                    </div>
                   </div>
-                  <div className="explore-state-meta">
-                    <span><MapPin size={13} /> {st.cities.length} destinations</span>
-                    <span><CalendarDays size={13} /> {content.idealDuration || '4–6 Days'}</span>
-                    <span><Hotel size={13} /> Car + Optional Hotel</span>
-                  </div>
-                  <div className="state-city-actions">
-                    <Link
-                      to={`/explore/${st.id}`}
-                      onClick={() => setActiveState(st.id)}
-                      className="btn btn-primary"
-                    >
-                      Explore {st.name} <ArrowRight size={15} />
-                    </Link>
-                    <Link to={customUrl} className="btn btn-outline">
-                      Custom Trip
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

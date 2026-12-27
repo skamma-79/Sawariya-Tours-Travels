@@ -1,27 +1,52 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Briefcase, CarFront, CheckCircle2, Clock, Gauge, UserCheck, Users, Wind } from 'lucide-react';
-import { FLEET_GALLERIES, FLEET_IMAGES, INITIAL_FLEET } from '../../data/catalog';
+import { useCatalog } from '../../context/CatalogContext';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
+import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
 
 export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, onBookVehicle }) {
+  const { vehicles, vehiclesLoading, vehiclesError, reloadVehicles } = useCatalog();
   const { formatPrice, currency } = useCurrency();
   const { language, t } = useLanguage();
-  const [internalId, setInternalId] = useState(INITIAL_FLEET[0].id);
+  const [internalId, setInternalId] = useState('');
   const [activeAngleIdx, setActiveAngleIdx] = useState(0);
 
   const activeId = selectedVehicleId || internalId;
-  const activeVehicle = INITIAL_FLEET.find((v) => v.id === activeId) || INITIAL_FLEET[0];
-  const fallbackImage = FLEET_IMAGES[activeVehicle.id];
-  const gallery = FLEET_GALLERIES[activeVehicle.id] || [{ label: 'Exterior', src: fallbackImage }];
-  const activeAngle = gallery[activeAngleIdx] || gallery[0];
-  const withDriver12hINR = activeVehicle.rental12h80kmINR + activeVehicle.chauffeurFee12hINR;
 
   useEffect(() => {
     setActiveAngleIdx(0);
   }, [activeId]);
+
+  if (vehiclesLoading) {
+    return <LoadingSkeletonGrid count={2} columns={2} />;
+  }
+
+  if (vehiclesError) {
+    return <ApiErrorState message={vehiclesError} onRetry={reloadVehicles} />;
+  }
+
+  if (!vehicles.length) {
+    return (
+      <EmptyCatalogState
+        title="No fleet vehicles available right now"
+        description="Please check back shortly or contact our Jaipur desk directly."
+      />
+    );
+  }
+
+  const activeVehicle = vehicles.find((v) => (v.slug || v.id) === activeId) || vehicles[0];
+  const activeSlug = activeVehicle.slug || activeVehicle.id;
+  const fallbackImage = activeVehicle.heroImage || activeVehicle.gallery?.[0]?.src || '';
+  const gallery = activeVehicle.gallery?.length
+    ? activeVehicle.gallery
+    : fallbackImage
+      ? [{ label: 'Exterior', src: fallbackImage }]
+      : [];
+  const activeAngle = gallery[activeAngleIdx] || gallery[0] || { label: 'Exterior', src: fallbackImage };
+  const withDriver12hINR = activeVehicle.rental12h80kmINR + activeVehicle.chauffeurFee12hINR;
 
   const selectCar = (carId) => {
     setInternalId(carId);
@@ -40,34 +65,39 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
     <div className="fleet-showcase">
       <div className="fleet-visual-col">
         <div className="fleet-switcher-tabs" role="tablist" aria-label="Select vehicle model">
-          {INITIAL_FLEET.map((car, idx) => (
-            <button
-              key={car.id}
-              type="button"
-              role="tab"
-              aria-selected={activeVehicle.id === car.id}
-              className={`fleet-switch-tab ${activeVehicle.id === car.id ? 'is-active' : ''}`}
-              onClick={() => selectCar(car.id)}
-            >
-              <span className="fleet-tab-num">{String(idx + 1).padStart(2, '0')}</span>
-              <span className="fleet-tab-text">
-                <strong>{car.name.replace('Maruti Suzuki ', '').replace('Toyota ', '')}</strong>
-                <small>{car.category} · {car.passengers}</small>
-              </span>
-            </button>
-          ))}
+          {vehicles.map((car, idx) => {
+            const carSlug = car.slug || car.id;
+            return (
+              <button
+                key={carSlug}
+                type="button"
+                role="tab"
+                aria-selected={activeSlug === carSlug}
+                className={`fleet-switch-tab ${activeSlug === carSlug ? 'is-active' : ''}`}
+                onClick={() => selectCar(carSlug)}
+              >
+                <span className="fleet-tab-num">{String(idx + 1).padStart(2, '0')}</span>
+                <span className="fleet-tab-text">
+                  <strong>{car.name.replace('Maruti Suzuki ', '').replace('Toyota ', '')}</strong>
+                  <small>{car.category} · {car.passengers}</small>
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="fleet-stage-frame">
-          <img
-            src={activeAngle.src}
-            alt={`${activeVehicle.name} — ${activeAngle.label}`}
-            onError={(e) => {
-              if (e.currentTarget.src !== window.location.origin + fallbackImage && e.currentTarget.getAttribute('src') !== fallbackImage) {
-                e.currentTarget.src = fallbackImage;
-              }
-            }}
-          />
+          {activeAngle.src && (
+            <img
+              src={activeAngle.src}
+              alt={`${activeVehicle.name} — ${activeAngle.label}`}
+              onError={(e) => {
+                if (fallbackImage && e.currentTarget.getAttribute('src') !== fallbackImage) {
+                  e.currentTarget.src = fallbackImage;
+                }
+              }}
+            />
+          )}
           <div className="fleet-stage-overlay">
             <div className="fleet-stage-badges">
               <span className="fleet-stage-pill">{activeAngle.label}</span>
@@ -87,31 +117,33 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
           </div>
         </div>
 
-        <div className="fleet-thumbs-row" aria-label={`${activeVehicle.name} angles gallery`}>
-          {gallery.map((angle, idx) => (
-            <button
-              key={`${activeVehicle.id}-${angle.label}`}
-              type="button"
-              className={`fleet-thumb-card ${activeAngleIdx === idx ? 'is-active' : ''}`}
-              onClick={() => setActiveAngleIdx(idx)}
-            >
-              <img
-                src={angle.src}
-                alt={`${activeVehicle.name} ${angle.label}`}
-                loading="lazy"
-                onError={(e) => {
-                  if (e.currentTarget.getAttribute('src') !== fallbackImage) {
-                    e.currentTarget.src = fallbackImage;
-                  }
-                }}
-              />
-              <div className="fleet-thumb-caption">
-                <span>{String(idx + 1).padStart(2, '0')} · Angle</span>
-                <strong>{angle.label}</strong>
-              </div>
-            </button>
-          ))}
-        </div>
+        {gallery.length > 0 && (
+          <div className="fleet-thumbs-row" aria-label={`${activeVehicle.name} angles gallery`}>
+            {gallery.map((angle, idx) => (
+              <button
+                key={`${activeSlug}-${angle.label}`}
+                type="button"
+                className={`fleet-thumb-card ${activeAngleIdx === idx ? 'is-active' : ''}`}
+                onClick={() => setActiveAngleIdx(idx)}
+              >
+                <img
+                  src={angle.src}
+                  alt={`${activeVehicle.name} ${angle.label}`}
+                  loading="lazy"
+                  onError={(e) => {
+                    if (fallbackImage && e.currentTarget.getAttribute('src') !== fallbackImage) {
+                      e.currentTarget.src = fallbackImage;
+                    }
+                  }}
+                />
+                <div className="fleet-thumb-caption">
+                  <span>{String(idx + 1).padStart(2, '0')} · Angle</span>
+                  <strong>{angle.label}</strong>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="fleet-copy-col">
@@ -166,7 +198,7 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
             </button>
           ) : (
             <Link
-              to={`/fleet?vehicle=${encodeURIComponent(activeVehicle.id)}#car-rental-builder`}
+              to={`/fleet?vehicle=${encodeURIComponent(activeSlug)}#car-rental-builder`}
               className="btn btn-primary"
             >
               {t('fleetSection.bookThisVehicle')} <ArrowRight size={15} />

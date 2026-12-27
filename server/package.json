@@ -4,7 +4,21 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "migrate": "node scripts/runMigrations.js",
+    "migrate:dry-run": "node scripts/runMigrations.js --dry-run",
+    "seed": "node scripts/runSeeds.js",
+    "seed:dry-run": "node scripts/runSeeds.js --dry-run",
+    "seed:all": "node scripts/runSeeds.js",
+    "seed:vehicles": "node scripts/seeds/seedVehicles.js",
+    "seed:packages": "node scripts/seeds/seedPackages.js",
+    "seed:moods": "node scripts/seeds/seedMoods.js",
+    "seed:destinations": "node scripts/seeds/seedDestinations.js",
+    "seed:routes": "node scripts/seeds/seedRoutesPricing.js",
+    "seed:reviews": "node scripts/seeds/seedReviews.js",
+    "seed:admin": "node scripts/seeds/seedAdmin.js",
+    "seed:admin:dry-run": "node scripts/seeds/seedAdmin.js --dry-run",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

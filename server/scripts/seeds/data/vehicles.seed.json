@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "swift-dzire",
+    "name": "Maruti Suzuki Swift Dzire",
+    "shortName": "Swift Dzire",
+    "category": "Sedan",
+    "specs": {
+      "passengers": "4 Pax",
+      "luggage": "2 Bags",
+      "ac": true,
+      "acLabel": "AC"
+    },
+    "pricing": {
+      "rental12h80kmINR": 1800,
+      "chauffeurFee12hINR": 400,
+      "extraHourINR": 150,
+      "ratePerKmINR": 12,
+      "perDayMinINR": 2400
+    },
+    "heroImage": "/images/home/fleet-dzire.jpg",
+    "gallery": [
+      { "label": "Exterior Front", "src": "/images/home/fleet-dzire.jpg" },
+      { "label": "Dashboard Cockpit", "src": "/images/fleet/dzire-dashboard.jpg" },
+      { "label": "Rear Cabin", "src": "/images/fleet/dzire-cabin.jpg" },
+      { "label": "Side & Rear View", "src": "/images/fleet/dzire-side.jpg" }
+    ],
+    "idealFor": "Solo, Couple, Small Family",
+    "cabinNote": "Compact boot fits 2 medium suitcases comfortably for flexible hourly & local city hire.",
+    "bestFor": "12 hr / 80 km flexible rental & city errands",
+    "tags": ["sedan", "ac", "chauffeur-optional", "city-errands"],
+    "ownershipType": "owned",
+    "status": "Available",
+    "active": true,
+    "sortOrder": 1
+  },
+  {
+    "slug": "toyota-etios",
+    "name": "Toyota Etios",
+    "shortName": "Etios",
+    "category": "Sedan",
+    "specs": {
+      "passengers": "4 Pax",
+      "luggage": "3 Bags",
+      "ac": true,
+      "acLabel": "AC"
+    },
+    "pricing": {
+      "rental12h80kmINR": 1900,
+      "chauffeurFee12hINR": 400,
+      "extraHourINR": 160,
+      "ratePerKmINR": 12,
+      "perDayMinINR": 2500
+    },
+    "heroImage": "/images/home/fleet-etios.jpg",
+    "gallery": [
+      { "label": "Exterior Front", "src": "/images/home/fleet-etios.jpg" },
+      { "label": "Dashboard Cockpit", "src": "/images/fleet/etios-dashboard.jpg" },
+      { "label": "Sedan Profile", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Etios_1.5_XLS_Sedan_2019.jpg?width=1200" },
+      { "label": "Saloon View", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Etios_saloon,_Jakarta.jpg?width=1200" }
+    ],
+    "idealFor": "Comfortable all-day city & flexible hire",
+    "cabinNote": "Generous rear legroom and deep boot space suited for guests needing 12h+ flexible car rental.",
+    "bestFor": "Full-day meetings, sightseeing & flexible errands",
+    "tags": ["sedan", "ac", "chauffeur-optional", "deep-boot"],
+    "ownershipType": "partner",
+    "status": "Available",
+    "active": true,
+    "sortOrder": 2
+  },
+  {
+    "slug": "maruti-ertiga",
+    "name": "Maruti Suzuki Ertiga",
+    "shortName": "Ertiga",
+    "category": "MPV",
+    "specs": {
+      "passengers": "6 Pax",
+      "luggage": "3 Bags",
+      "ac": true,
+      "acLabel": "AC"
+    },
+    "pricing": {
+      "rental12h80kmINR": 2400,
+      "chauffeurFee12hINR": 400,
+      "extraHourINR": 200,
+      "ratePerKmINR": 15,
+      "perDayMinINR": 3000
+    },
+    "heroImage": "/images/home/fleet-ertiga.jpg",
+    "gallery": [
+      { "label": "Exterior Front", "src": "/images/home/fleet-ertiga.jpg" },
+      { "label": "Dashboard Interior", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_Suzuki_Ertiga_Interior.jpg?width=1200" },
+      { "label": "Passenger Cabin", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Suzuki_Ertiga_1.5_manual_white_interior_view_in_Brunei.jpg?width=1200" },
+      { "label": "Side & Rear View", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2020_Suzuki_Ertiga_GX_(Rear).jpg?width=1200" }
+    ],
+    "idealFor": "Families & 6-Guest Flexible Car Rental",
+    "cabinNote": "Flexible 3-row seating with rear AC vents for families carrying extra baggage.",
+    "bestFor": "12 hr / 80 km+ family rental with or without driver",
+    "tags": ["mpv", "family", "ac", "chauffeur-optional"],
+    "ownershipType": "partner",
+    "status": "Available",
+    "active": true,
+    "sortOrder": 3
+  },
+  {
+    "slug": "innova-crysta",
+    "name": "Toyota Innova Crysta",
+    "shortName": "Innova Crysta",
+    "category": "Premium MPV / SUV",
+    "specs": {
+      "passengers": "7 Pax",
+      "luggage": "4 Bags",
+      "ac": true,
+      "acLabel": "AC"
+    },
+    "pricing": {
+      "rental12h80kmINR": 3400,
+      "chauffeurFee12hINR": 500,
+      "extraHourINR": 250,
+      "ratePerKmINR": 19,
+      "perDayMinINR": 4200
+    },
+    "heroImage": "/images/home/fleet-innova-crysta.jpg",
+    "gallery": [
+      { "label": "Exterior Front", "src": "/images/home/fleet-innova-crysta.jpg" },
+      { "label": "Dashboard Interior", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Toyota_Innova_2.4G_diesel_6AT_grey_interior_view_in_Brunei.jpg?width=1200" },
+      { "label": "Passenger Cabin", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_Toyota_Innova_2.0_G_(74).jpg?width=1200" },
+      { "label": "Side & Rear View", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2017_Toyota_Kijang_Innova_2.4_V_(rear),_West_Surabaya.jpg?width=1200" }
+    ],
+    "idealFor": "Executive, Luxury & Extended-Hour Hire",
+    "cabinNote": "Captain-seat cruiser offering quiet suspension for 12–16 hour flexible schedules.",
+    "bestFor": "VIP delegations, full-day family errands & executive hire",
+    "tags": ["premium", "suv", "captain-seats", "ac", "chauffeur-optional"],
+    "ownershipType": "contracted",
+    "status": "Available",
+    "active": true,
+    "sortOrder": 4
+  }
+]

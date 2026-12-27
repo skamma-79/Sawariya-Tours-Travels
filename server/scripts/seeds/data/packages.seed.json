@@ -1,0 +1,599 @@
+[
+  {
+    "slug": "golden-triangle-classic",
+    "title": "Golden Triangle Classic (Delhi – Agra – Jaipur)",
+    "state": "rajasthan",
+    "cities": ["Delhi", "Agra", "Jaipur"],
+    "duration": "5 Days / 4 Nights",
+    "days": 5,
+    "nights": 4,
+    "category": "Golden Triangle",
+    "mood": "Heritage Experience",
+    "moodSlugs": ["heritage-experience", "luxury-travel"],
+    "vehicle": "Toyota Innova Crysta / Dzire",
+    "priceINR": 18500,
+    "priceBasis": "Indicative per-group car starting fare (car-only option)",
+    "hotelInfo": "Optional Hotel Add-on (3★ / 4★ / 5★ Heritage) on request",
+    "inclusions": [
+      "Private AC vehicle with chauffeur",
+      "Flexible pickup and drop within the itinerary",
+      "Sightseeing as per plan"
+    ],
+    "exclusions": [
+      "Monument entry tickets",
+      "Meals not specified",
+      "Actual tolls, parking & border permits unless bundled"
+    ],
+    "itinerary": [
+      "Day 1: Delhi hotel pickup & local sightseeing",
+      "Day 2: Delhi to Agra — Taj Mahal & Agra Fort",
+      "Day 3: Agra to Jaipur via Fatehpur Sikri",
+      "Day 4: Jaipur Forts — Amber, Hawa Mahal, City Palace, Jal Mahal",
+      "Day 5: Jaipur hotel drop / Delhi return"
+    ],
+    "heroImage": "https://upload.wikimedia.org/wikipedia/commons/4/47/Fatehpur_Sikri_042.JPG",
+    "images": [
+      { "label": "Old Delhi", "src": "/images/cities/old-delhi-red-fort.jpg" },
+      { "label": "Agra · Taj", "src": "/images/home/agra-taj-mahal.jpg" },
+      { "label": "Jaipur", "src": "/images/home/jaipur-hawa-mahal.jpg" }
+    ],
+    "isCircuit": true,
+    "circuitMeta": {
+      "title": "Golden Triangle Classic",
+      "daysLabel": "5D / 4N",
+      "desc": "Delhi, Agra & Jaipur private chauffeur heritage circuit.",
+      "sortOrder": 1,
+      "gallery": [
+        { "label": "Delhi", "src": "/images/home/delhi-india-gate.jpg" },
+        { "label": "Agra", "src": "/images/home/agra-taj-mahal.jpg" },
+        { "label": "Jaipur", "src": "/images/home/jaipur-hawa-mahal.jpg" }
+      ]
+    },
+    "popular": true,
+    "featured": true,
+    "published": true,
+    "sortOrder": 1
+  },
+  {
+    "slug": "jaipur-same-day-sightseeing",
+    "title": "Jaipur Royal Heritage Full-Day Sightseeing",
+    "state": "rajasthan",
+    "cities": ["Jaipur"],
+    "duration": "1 Day (8–10 Hours)",
+    "days": 1,
+    "nights": 0,
+    "category": "Same-Day Tours",
+    "mood": "Family Holiday",
+    "moodSlugs": ["family-holiday", "heritage-experience"],
+    "vehicle": "Swift Dzire / Etios / Ertiga",
+    "priceINR": 2800,
+    "priceBasis": "Indicative per-vehicle starting fare",
+    "hotelInfo": "No hotel required (same-day return)",
+    "inclusions": [
+      "Private AC car & chauffeur",
+      "Jaipur pickup & drop",
+      "Flexible photo stops"
+    ],
+    "exclusions": [
+      "Monument entry fees",
+      "Lunch / personal expenses",
+      "Fort parking charges"
+    ],
+    "itinerary": [
+      "Amber Fort",
+      "Jal Mahal",
+      "Hawa Mahal",
+      "City Palace",
+      "Jantar Mantar",
+      "Nahargarh Sunset"
+    ],
+    "heroImage": "https://upload.wikimedia.org/wikipedia/commons/7/77/Jaipur%2C_Jal_Mahal.jpg",
+    "images": [
+      { "label": "Jal Mahal", "src": "/images/cities/jaipur-jal-mahal.jpg" },
+      { "label": "Amber Fort", "src": "/images/home/rajasthan-amber-fort.jpg" },
+      { "label": "Hawa Mahal", "src": "/images/home/jaipur-hawa-mahal.jpg" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": false,
+    "published": true,
+    "sortOrder": 2
+  },
+  {
+    "slug": "varanasi-ayodhya-spiritual-tour",
+    "title": "Spiritual UP: Varanasi – Ayodhya – Prayagraj",
+    "state": "uttar-pradesh",
+    "cities": ["Varanasi", "Ayodhya", "Prayagraj"],
+    "duration": "4 Days / 3 Nights",
+    "days": 4,
+    "nights": 3,
+    "category": "Delhi & UP",
+    "mood": "Spiritual Travel",
+    "moodSlugs": ["spiritual-travel", "family-holiday"],
+    "vehicle": "Maruti Ertiga / Innova Crysta",
+    "priceINR": 16500,
+    "priceBasis": "Indicative per-vehicle starting fare",
+    "hotelInfo": "Partner hotel arrangement available on request",
+    "inclusions": [
+      "Private AC vehicle",
+      "Temple & Ghat transfers",
+      "Flexible darshan schedule"
+    ],
+    "exclusions": [
+      "VIP darshan passes",
+      "Boat ride fees",
+      "Meals & lodging unless upgraded"
+    ],
+    "itinerary": [
+      "Day 1: Varanasi Arrival & Ganga Aarti",
+      "Day 2: Kashi Vishwanath, Sarnath & Local Temples",
+      "Day 3: Drive to Prayagraj Sangam & Ayodhya",
+      "Day 4: Ayodhya Ram Janmabhoomi Darshan & Departure"
+    ],
+    "heroImage": "/images/home/varanasi-ghats.jpg",
+    "images": [
+      { "label": "Varanasi", "src": "/images/home/varanasi-ghats.jpg" },
+      { "label": "Ayodhya", "src": "/images/cities/ayodhya-ram-mandir.jpg" },
+      { "label": "Prayagraj", "src": "/images/cities/prayagraj-sangam.jpg" }
+    ],
+    "isCircuit": true,
+    "circuitMeta": {
+      "title": "Spiritual UP Trail",
+      "daysLabel": "4D / 3N",
+      "desc": "Varanasi ghats, Ayodhya & Prayagraj sacred journey.",
+      "sortOrder": 3,
+      "gallery": [
+        { "label": "Varanasi Ghats", "src": "/images/home/varanasi-ghats.jpg" },
+        { "label": "Ayodhya", "src": "/images/cities/ayodhya-ram-mandir.jpg" },
+        { "label": "Prayagraj", "src": "/images/cities/prayagraj-sangam.jpg" }
+      ]
+    },
+    "popular": true,
+    "featured": true,
+    "published": true,
+    "sortOrder": 3
+  },
+  {
+    "slug": "royal-rajasthan-heritage",
+    "title": "Royal Forts of Rajasthan",
+    "state": "rajasthan",
+    "cities": ["Jaipur", "Jodhpur", "Jaisalmer", "Udaipur"],
+    "duration": "7 Days / 6 Nights",
+    "days": 7,
+    "nights": 6,
+    "category": "Rajasthan",
+    "mood": "Heritage Experience",
+    "moodSlugs": ["heritage-experience", "family-holiday", "wildlife"],
+    "vehicle": "Toyota Innova Crysta / Ertiga",
+    "priceINR": 29500,
+    "priceBasis": "Indicative per-group car starting fare (car-only option)",
+    "hotelInfo": "Optional heritage hotel stays on request",
+    "inclusions": [
+      "Private AC car with chauffeur",
+      "Intercity transfers",
+      "Flexible sightseeing stops"
+    ],
+    "exclusions": [
+      "Monument tickets",
+      "Meals and hotel stays",
+      "Tolls, parking and state permits"
+    ],
+    "itinerary": [
+      "Day 1: Jaipur arrival and local sights",
+      "Day 2: Amber Fort and Jaipur heritage",
+      "Day 3: Drive to Jodhpur",
+      "Day 4: Mehrangarh Fort and old city",
+      "Day 5: Drive to Jaisalmer",
+      "Day 6: Fort and Sam Sand Dunes",
+      "Day 7: Udaipur departure transfer"
+    ],
+    "heroImage": "https://upload.wikimedia.org/wikipedia/commons/6/69/City_Palace%2C_Jaipur.jpg",
+    "images": [
+      { "label": "Jaipur", "src": "/images/home/rajasthan-amber-fort.jpg" },
+      { "label": "Jodhpur", "src": "/images/home/jodhpur-blue-city.jpg" },
+      { "label": "Jaisalmer", "src": "/images/home/jaisalmer-desert.jpg" }
+    ],
+    "isCircuit": true,
+    "circuitMeta": {
+      "title": "Royal Forts of Rajasthan",
+      "daysLabel": "7D / 6N",
+      "desc": "Jaipur, Jodhpur, Jaisalmer & Udaipur royal architecture.",
+      "sortOrder": 2,
+      "gallery": [
+        { "label": "Jaipur Fort", "src": "/images/home/rajasthan-amber-fort.jpg" },
+        { "label": "Jodhpur Fort", "src": "/images/home/jodhpur-blue-city.jpg" },
+        { "label": "Jaisalmer Fort", "src": "/images/home/jaisalmer-desert.jpg" }
+      ]
+    },
+    "popular": true,
+    "featured": true,
+    "published": true,
+    "sortOrder": 4
+  },
+  {
+    "slug": "delhi-heritage-day-tour",
+    "title": "Delhi Heritage & Monuments Day Tour",
+    "state": "delhi",
+    "cities": ["New Delhi", "Old Delhi"],
+    "duration": "1 Day (8–10 Hours)",
+    "days": 1,
+    "nights": 0,
+    "category": "Same-Day Tours",
+    "mood": "Heritage Experience",
+    "moodSlugs": ["heritage-experience"],
+    "vehicle": "Swift Dzire / Etios / Ertiga",
+    "priceINR": 3200,
+    "priceBasis": "Indicative per-vehicle starting fare",
+    "hotelInfo": "No hotel required (same-day return)",
+    "inclusions": [
+      "Private AC vehicle and chauffeur",
+      "Delhi hotel pickup",
+      "Flexible sightseeing"
+    ],
+    "exclusions": [
+      "Monument entry tickets",
+      "Meals and personal expenses",
+      "Parking charges"
+    ],
+    "itinerary": [
+      "Pickup from your Delhi hotel",
+      "India Gate and Humayun’s Tomb",
+      "Qutub Minar and Lotus Temple",
+      "Old Delhi and Red Fort exterior",
+      "Return drop at your preferred location"
+    ],
+    "heroImage": "/images/cities/south-delhi-qutub.jpg",
+    "images": [
+      { "label": "Qutub Minar", "src": "/images/cities/south-delhi-qutub.jpg" },
+      { "label": "India Gate", "src": "/images/home/delhi-india-gate.jpg" },
+      { "label": "Red Fort", "src": "/images/cities/old-delhi-red-fort.jpg" }
+    ],
+    "isCircuit": false,
+    "popular": false,
+    "featured": false,
+    "published": true,
+    "sortOrder": 5
+  },
+  {
+    "slug": "agra-taj-same-day",
+    "title": "Agra Taj Mahal Same-Day Excursion",
+    "state": "uttar-pradesh",
+    "cities": ["Delhi", "Agra"],
+    "duration": "1 Day (12–14 Hours)",
+    "days": 1,
+    "nights": 0,
+    "category": "Same-Day Tours",
+    "mood": "Romantic Escape",
+    "moodSlugs": ["romantic-escape", "weekend-getaway"],
+    "vehicle": "Swift Dzire / Etios / Ertiga",
+    "priceINR": 4200,
+    "priceBasis": "Indicative per-vehicle starting fare",
+    "hotelInfo": "No hotel required (same-day return)",
+    "inclusions": [
+      "Private AC round-trip car",
+      "Experienced chauffeur",
+      "Flexible photo stops"
+    ],
+    "exclusions": [
+      "Monument entry tickets",
+      "Meals and personal expenses",
+      "Tolls and parking"
+    ],
+    "itinerary": [
+      "Early morning Delhi pickup",
+      "Taj Mahal visit",
+      "Lunch break at Agra",
+      "Agra Fort visit",
+      "Evening return to Delhi"
+    ],
+    "heroImage": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Agra_03-2016_16_Agra_Fort.jpg",
+    "images": [
+      { "label": "Agra Fort", "src": "/images/cities/agra-fort.jpg" },
+      { "label": "Taj Mahal", "src": "/images/home/agra-taj-mahal.jpg" },
+      { "label": "Fatehpur Sikri", "src": "/images/cities/fatehpur-sikri.jpg" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": false,
+    "published": true,
+    "sortOrder": 6
+  },
+  {
+    "slug": "udaipur-lakes-escape",
+    "title": "Udaipur Lakes & Palaces Escape",
+    "state": "rajasthan",
+    "cities": ["Jaipur", "Udaipur"],
+    "duration": "4 Days / 3 Nights",
+    "days": 4,
+    "nights": 3,
+    "category": "Multi-Day Heritage",
+    "mood": "Romantic Escape",
+    "moodSlugs": ["romantic-escape"],
+    "vehicle": "Toyota Etios / Ertiga / Innova Crysta",
+    "priceINR": 17800,
+    "priceBasis": "Indicative per-group car starting fare (car-only option)",
+    "hotelInfo": "Optional lakeside hotel add-on on request",
+    "inclusions": [
+      "Private AC intercity car",
+      "Flexible city sightseeing",
+      "Chauffeur allowance"
+    ],
+    "exclusions": [
+      "Hotel and meals",
+      "Boat ride tickets",
+      "Tolls, parking and permits"
+    ],
+    "itinerary": [
+      "Day 1: Jaipur to Udaipur transfer",
+      "Day 2: City Palace and Lake Pichola",
+      "Day 3: Saheliyon Ki Bari and Sajjangarh",
+      "Day 4: Departure transfer"
+    ],
+    "heroImage": "https://upload.wikimedia.org/wikipedia/commons/6/69/Udaipur_City_Palace.jpg",
+    "images": [
+      { "label": "City Palace", "src": "/images/cities/udaipur-city-palace.jpg" },
+      { "label": "Lake Pichola", "src": "/images/home/udaipur-lake-palace.jpg" },
+      { "label": "Jaipur Link", "src": "/images/home/jaipur-hawa-mahal.jpg" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": false,
+    "published": true,
+    "sortOrder": 7
+  },
+  {
+    "slug": "desert-lakes-rajasthan",
+    "title": "Desert & Lakes of Rajasthan",
+    "state": "rajasthan",
+    "cities": ["Bikaner", "Jaisalmer", "Udaipur"],
+    "duration": "6 Days / 5 Nights",
+    "days": 6,
+    "nights": 5,
+    "category": "Rajasthan",
+    "mood": "Adventure",
+    "moodSlugs": ["adventure", "group-trip"],
+    "vehicle": "Toyota Ertiga / Innova Crysta",
+    "priceINR": 24500,
+    "priceBasis": "Indicative per-group car starting fare (car-only option)",
+    "hotelInfo": "Desert camp and hotel options available on request",
+    "inclusions": [
+      "Private AC intercity vehicle",
+      "Chauffeur service",
+      "Flexible photo stops"
+    ],
+    "exclusions": [
+      "Hotel and meals",
+      "Desert activities",
+      "Tolls, parking and permits"
+    ],
+    "itinerary": [
+      "Day 1: Bikaner arrival",
+      "Day 2: Bikaner to Jaisalmer",
+      "Day 3: Jaisalmer Fort and havelis",
+      "Day 4: Desert dunes and camp",
+      "Day 5: Drive towards Udaipur",
+      "Day 6: Udaipur departure"
+    ],
+    "heroImage": "/images/home/jaisalmer-desert.jpg",
+    "images": [
+      { "label": "Bikaner", "src": "/images/cities/bikaner-junagarh.jpg" },
+      { "label": "Jaisalmer", "src": "/images/home/jaisalmer-desert.jpg" },
+      { "label": "Udaipur", "src": "/images/home/udaipur-lake-palace.jpg" }
+    ],
+    "isCircuit": true,
+    "circuitMeta": {
+      "title": "Desert & Lakes Circuit",
+      "daysLabel": "6D / 5N",
+      "desc": "Bikaner, Jaisalmer dunes & Udaipur lakeside stays.",
+      "sortOrder": 4,
+      "gallery": [
+        { "label": "Bikaner", "src": "/images/cities/bikaner-junagarh.jpg" },
+        { "label": "Jaisalmer Dunes", "src": "/images/home/jaisalmer-desert.jpg" },
+        { "label": "Udaipur Lakes", "src": "/images/home/udaipur-lake-palace.jpg" }
+      ]
+    },
+    "popular": false,
+    "featured": false,
+    "published": true,
+    "sortOrder": 8
+  },
+  {
+    "slug": "himalayan-escape",
+    "title": "Himalayan Escape: Shimla & Manali",
+    "state": "himachal-pradesh",
+    "cities": ["Shimla", "Manali"],
+    "duration": "6 Days / 5 Nights",
+    "days": 6,
+    "nights": 5,
+    "category": "Pan-India",
+    "mood": "Nature Retreat",
+    "moodSlugs": ["nature-retreat", "adventure"],
+    "vehicle": "Toyota Ertiga / Innova Crysta",
+    "priceINR": 22000,
+    "priceBasis": "Indicative per-group car starting fare (car-only option)",
+    "hotelInfo": "Mountain-view hotel arrangements available on request",
+    "inclusions": [
+      "Private hill-route vehicle",
+      "Experienced chauffeur",
+      "Flexible sightseeing stops"
+    ],
+    "exclusions": [
+      "Hotels and meals",
+      "Activity and permit fees",
+      "Tolls and parking"
+    ],
+    "itinerary": [
+      "Day 1: Chandigarh to Shimla",
+      "Day 2: Shimla and Kufri",
+      "Day 3: Drive to Manali",
+      "Day 4: Manali local sightseeing",
+      "Day 5: Valley excursion",
+      "Day 6: Departure transfer"
+    ],
+    "heroImage": "/images/home/himachal-manali.jpg",
+    "images": [
+      { "label": "Shimla", "src": "/images/cities/shimla-ridge.jpg" },
+      { "label": "Manali", "src": "/images/home/himachal-manali.jpg" },
+      { "label": "Solang Valley", "src": "/images/cities/solang-valley.jpg" }
+    ],
+    "isCircuit": true,
+    "circuitMeta": {
+      "title": "Himalayan Escape",
+      "daysLabel": "6D / 5N",
+      "desc": "Shimla, Manali & mountain valley transfers.",
+      "sortOrder": 5,
+      "gallery": [
+        { "label": "Shimla", "src": "/images/cities/shimla-ridge.jpg" },
+        { "label": "Manali", "src": "/images/home/himachal-manali.jpg" },
+        { "label": "Solang Valley", "src": "/images/cities/solang-valley.jpg" }
+      ]
+    },
+    "popular": false,
+    "featured": false,
+    "published": true,
+    "sortOrder": 9
+  },
+  {
+    "slug": "kerala-backwaters",
+    "title": "South India Backwaters & Tea Hills",
+    "state": "kerala",
+    "cities": ["Kochi", "Munnar", "Alleppey"],
+    "duration": "6 Days / 5 Nights",
+    "days": 6,
+    "nights": 5,
+    "category": "Pan-India",
+    "mood": "Nature Retreat",
+    "moodSlugs": ["nature-retreat"],
+    "vehicle": "Toyota Ertiga / Innova Crysta",
+    "priceINR": 26000,
+    "priceBasis": "Indicative per-group car starting fare (car-only option)",
+    "hotelInfo": "Houseboat and hotel stays available on request",
+    "inclusions": [
+      "Private AC vehicle",
+      "Intercity transfers",
+      "Chauffeur service"
+    ],
+    "exclusions": [
+      "Hotel and houseboat stays",
+      "Meals and activities",
+      "Tolls and parking"
+    ],
+    "itinerary": [
+      "Day 1: Kochi arrival and local sights",
+      "Day 2: Kochi to Munnar",
+      "Day 3: Munnar tea gardens",
+      "Day 4: Drive to Alleppey",
+      "Day 5: Backwater experience",
+      "Day 6: Kochi departure transfer"
+    ],
+    "heroImage": "/images/home/kerala-backwaters.jpg",
+    "images": [
+      { "label": "Kochi", "src": "/images/cities/fort-kochi.jpg" },
+      { "label": "Munnar Hills", "src": "/images/cities/munnar-tea-gardens.jpg" },
+      { "label": "Alleppey", "src": "/images/home/kerala-backwaters.jpg" }
+    ],
+    "isCircuit": true,
+    "circuitMeta": {
+      "title": "South India Backwaters",
+      "daysLabel": "6D / 5N",
+      "desc": "Kochi, Munnar tea hills & Alleppey houseboats.",
+      "sortOrder": 6,
+      "gallery": [
+        { "label": "Kochi", "src": "/images/cities/fort-kochi.jpg" },
+        { "label": "Munnar Hills", "src": "/images/cities/munnar-tea-gardens.jpg" },
+        { "label": "Alleppey", "src": "/images/home/kerala-backwaters.jpg" }
+      ]
+    },
+    "popular": false,
+    "featured": false,
+    "published": true,
+    "sortOrder": 10
+  },
+  {
+    "slug": "goa-coastal-escape",
+    "title": "Goa Beaches & Old Heritage Escape",
+    "state": "goa",
+    "cities": ["North Goa", "South Goa"],
+    "duration": "4 Days / 3 Nights",
+    "days": 4,
+    "nights": 3,
+    "category": "Pan-India",
+    "mood": "Weekend Getaway",
+    "moodSlugs": ["weekend-getaway"],
+    "vehicle": "Swift Dzire / Toyota Etios / Ertiga",
+    "priceINR": 13500,
+    "priceBasis": "Indicative per-group car starting fare (car-only option)",
+    "hotelInfo": "Optional beach resort & boutique hotel stays (3★ / 4★ / 5★) on request",
+    "inclusions": [
+      "Private AC vehicle with chauffeur",
+      "Flexible hotel pickup & drop across Goa",
+      "North & South Goa sightseeing tours"
+    ],
+    "exclusions": [
+      "Hotels and meals unless added",
+      "Water sports & cruise tickets",
+      "Tolls, parking and entry fees"
+    ],
+    "itinerary": [
+      "Day 1: Goa hotel check-in & sunset beach visit",
+      "Day 2: North Goa — Fort Aguada, Calangute, Baga & Anjuna",
+      "Day 3: Old Goa Churches & South Goa — Colva & Palolem Beach",
+      "Day 4: Leisure morning & hotel / departure drop"
+    ],
+    "heroImage": "/images/home/goa-beach.jpg",
+    "images": [
+      { "label": "South Goa", "src": "/images/home/goa-beach.jpg" },
+      { "label": "Fort Aguada", "src": "/images/cities/north-goa-aguada.jpg" },
+      { "label": "Old Goa", "src": "/images/cities/old-goa-heritage.jpg" }
+    ],
+    "isCircuit": false,
+    "popular": false,
+    "featured": false,
+    "published": true,
+    "sortOrder": 11
+  },
+  {
+    "slug": "kashmir-paradise-tour",
+    "title": "Kashmir Valley: Srinagar & Gulmarg Retreat",
+    "state": "kashmir",
+    "cities": ["Srinagar", "Gulmarg"],
+    "duration": "5 Days / 4 Nights",
+    "days": 5,
+    "nights": 4,
+    "category": "Pan-India",
+    "mood": "Nature Retreat",
+    "moodSlugs": ["nature-retreat", "adventure"],
+    "vehicle": "Toyota Etios / Ertiga / Innova Crysta",
+    "priceINR": 21500,
+    "priceBasis": "Indicative per-group car starting fare (car-only option)",
+    "hotelInfo": "Optional Dal Lake houseboat & valley hotel stays on request",
+    "inclusions": [
+      "Private chauffeur-driven vehicle",
+      "Flexible Srinagar hotel / houseboat pickup & drop",
+      "Local garden, lake & mountain day sightseeing"
+    ],
+    "exclusions": [
+      "Hotels, houseboats & meals unless added",
+      "Shikara & Gondola ride tickets",
+      "Entry permits & personal expenses"
+    ],
+    "itinerary": [
+      "Day 1: Srinagar hotel / houseboat check-in, Dal Lake promenade & evening Shikara option",
+      "Day 2: Srinagar Mughal Gardens, Shankaracharya Temple & Old City",
+      "Day 3: Day excursion to Gulmarg meadows & Gondola point",
+      "Day 4: Scenic valley drive & local craft markets",
+      "Day 5: Local market stop & Srinagar departure drop"
+    ],
+    "heroImage": "/images/home/kashmir-dal-lake.jpg",
+    "images": [
+      { "label": "Dal Lake", "src": "/images/home/kashmir-dal-lake.jpg" },
+      { "label": "Gulmarg", "src": "/images/cities/gulmarg-snow-valley.jpg" },
+      { "label": "Mughal Gardens", "src": "/images/cities/kashmir-mughal-garden.jpg" }
+    ],
+    "isCircuit": false,
+    "popular": false,
+    "featured": false,
+    "published": true,
+    "sortOrder": 12
+  }
+]

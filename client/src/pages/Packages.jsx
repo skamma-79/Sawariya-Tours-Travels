@@ -1,45 +1,89 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { PACKAGES } from '../data/catalog';
-import { STATE_DISPLAY_NAMES } from '../data/stateContent';
+import { fetchPackages } from '../services/api';
+import { normalizePackage, useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import PackageCard from '../components/packages/PackageCard';
+import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 
 const MIN_BUDGET_INR = 2000;
 const MAX_BUDGET_INR = 50000;
 
 export default function Packages() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { packages: allCatalogPackages, stateDisplayNames } = useCatalog();
   const { currency, currencies, formatPrice } = useCurrency();
   const { t } = useLanguage();
 
-  const categoryOptions = useMemo(
-    () => ['All', ...Array.from(new Set(PACKAGES.map((p) => p.category)))],
-    []
-  );
-
-  const stateOptions = useMemo(() => {
-    const uniqueStates = Array.from(new Set(PACKAGES.map((p) => p.state)));
-    return [
-      ['all', t('pages.allStates')],
-      ...uniqueStates.map((id) => [id, STATE_DISPLAY_NAMES[id] || id])
-    ];
-  }, [t]);
-
-  const initialCategory = searchParams.get('category');
-  const initialState = searchParams.get('state');
-  const [category, setCategory] = useState(categoryOptions.includes(initialCategory) ? initialCategory : 'All');
-  const [stateFilter, setStateFilter] = useState(stateOptions.some(([value]) => value === initialState) ? initialState : 'all');
+  const [category, setCategory] = useState(() => searchParams.get('category') || 'All');
+  const [stateFilter, setStateFilter] = useState(() => searchParams.get('state') || 'all');
   const [maxBudgetINR, setMaxBudgetINR] = useState(MAX_BUDGET_INR);
+  const [debouncedBudgetINR, setDebouncedBudgetINR] = useState(MAX_BUDGET_INR);
+
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    const paramCategory = searchParams.get('category');
-    const paramState = searchParams.get('state');
-    setCategory(categoryOptions.includes(paramCategory) ? paramCategory : 'All');
-    setStateFilter(stateOptions.some(([value]) => value === paramState) ? paramState : 'all');
-  }, [searchParams, categoryOptions, stateOptions]);
+    setCategory(searchParams.get('category') || 'All');
+    setStateFilter(searchParams.get('state') || 'all');
+  }, [searchParams]);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setDebouncedBudgetINR(maxBudgetINR), 220);
+    return () => window.clearTimeout(id);
+  }, [maxBudgetINR]);
+
+  const loadFilteredPackages = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const params = {};
+      if (category && category !== 'All') params.category = category;
+      if (stateFilter && stateFilter !== 'all') params.state = stateFilter;
+      if (debouncedBudgetINR < MAX_BUDGET_INR) params.maxBudget = debouncedBudgetINR;
+
+      const moodParam = searchParams.get('mood');
+      if (moodParam && moodParam !== 'all') params.mood = moodParam;
+
+      const res = await fetchPackages(params);
+      const rawItems = res?.data?.data?.items || res?.data?.items || [];
+      setItems(rawItems.map(normalizePackage).filter(Boolean));
+    } catch (err) {
+      setItems([]);
+      setError(
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        (err?.code === 'ECONNABORTED' ? 'Server is waking up — please tap Retry in a moment.' : '') ||
+        'Unable to load tour packages right now.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [category, stateFilter, debouncedBudgetINR, searchParams]);
+
+  useEffect(() => {
+    loadFilteredPackages();
+  }, [loadFilteredPackages]);
+
+  const optionSource = allCatalogPackages.length ? allCatalogPackages : items;
+
+  const categoryOptions = useMemo(() => {
+    const base = Array.from(new Set(optionSource.map((p) => p.category).filter(Boolean)));
+    if (category !== 'All' && !base.includes(category)) base.push(category);
+    return ['All', ...base];
+  }, [optionSource, category]);
+
+  const stateOptions = useMemo(() => {
+    const uniqueStates = Array.from(new Set(optionSource.map((p) => p.state).filter(Boolean)));
+    if (stateFilter !== 'all' && !uniqueStates.includes(stateFilter)) uniqueStates.push(stateFilter);
+    return [
+      ['all', t('pages.allStates')],
+      ...uniqueStates.map((id) => [id, stateDisplayNames[id] || id])
+    ];
+  }, [optionSource, stateFilter, stateDisplayNames, t]);
 
   const currencyInfo = currencies[currency] || currencies.INR;
   const convertedMin = Math.max(1, Math.round(MIN_BUDGET_INR * currencyInfo.rate));
@@ -73,11 +117,12 @@ export default function Packages() {
     setSearchParams(params, { replace: true });
   };
 
-  const filtered = useMemo(() => PACKAGES.filter((p) =>
-    (category === 'All' || p.category === category) &&
-    (stateFilter === 'all' || p.state === stateFilter) &&
-    p.priceINR <= maxBudgetINR
-  ), [category, stateFilter, maxBudgetINR]);
+  const resetFilters = () => {
+    updateCategory('All');
+    updateStateFilter('all');
+    setMaxBudgetINR(MAX_BUDGET_INR);
+    setDebouncedBudgetINR(MAX_BUDGET_INR);
+  };
 
   return (
     <section className="section">
@@ -111,6 +156,7 @@ export default function Packages() {
             </div>
           </div>
         )}
+
         <div className="grid-3" style={{ margin: '1.25rem 0', alignItems: 'end' }}>
           <select className="select" value={category} onChange={(e) => updateCategory(e.target.value)}>
             {categoryOptions.map((option) => (
@@ -144,20 +190,23 @@ export default function Packages() {
             </div>
           </div>
         </div>
-        {filtered.length ? (
-          <div className="grid-3">{filtered.map((p) => <PackageCard key={p.slug} pkg={p} />)}</div>
+
+        {loading ? (
+          <LoadingSkeletonGrid count={6} columns={3} />
+        ) : error ? (
+          <ApiErrorState message={error} onRetry={loadFilteredPackages} />
+        ) : items.length ? (
+          <div className="grid-3">{items.map((p) => <PackageCard key={p.slug} pkg={p} />)}</div>
         ) : (
-          <div className="card"><div className="card-body">
-            <h3>{t('pages.noPackages')}</h3>
-            <p className="muted">{t('pages.noPackagesHint')}</p>
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => { updateCategory('All'); updateStateFilter('all'); setMaxBudgetINR(MAX_BUDGET_INR); }}
-            >
-              {t('pages.resetFilters')}
-            </button>
-          </div></div>
+          <EmptyCatalogState
+            title={t('pages.noPackages')}
+            description={t('pages.noPackagesHint')}
+            action={
+              <button type="button" className="btn btn-primary" onClick={resetFilters}>
+                {t('pages.resetFilters')}
+              </button>
+            }
+          />
         )}
       </div>
     </section>

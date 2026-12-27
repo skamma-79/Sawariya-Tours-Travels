@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "delhi-to-jaipur",
+    "from": "Delhi",
+    "to": "Jaipur",
+    "route": "Delhi → Jaipur",
+    "destinationStateSlug": "rajasthan",
+    "distanceKm": 280,
+    "distance": "280 km",
+    "estimatedDuration": "~5.5 hrs",
+    "durationHours": "5.5",
+    "optionalStops": [
+      { "label": "Neemrana Fort & Shahpura Palace stopover", "extraKm": 30 }
+    ],
+    "sortOrder": 1,
+    "active": true
+  },
+  {
+    "slug": "delhi-to-agra",
+    "from": "Delhi",
+    "to": "Agra",
+    "route": "Delhi → Agra",
+    "destinationStateSlug": "uttar-pradesh",
+    "distanceKm": 233,
+    "distance": "233 km",
+    "estimatedDuration": "~4 hrs",
+    "durationHours": "4",
+    "optionalStops": [
+      { "label": "Mathura & Vrindavan temple detour", "extraKm": 35 }
+    ],
+    "sortOrder": 2,
+    "active": true
+  },
+  {
+    "slug": "jaipur-to-agra",
+    "from": "Jaipur",
+    "to": "Agra",
+    "route": "Jaipur → Agra",
+    "destinationStateSlug": "uttar-pradesh",
+    "distanceKm": 240,
+    "distance": "240 km",
+    "estimatedDuration": "~4.5 hrs",
+    "durationHours": "4.5",
+    "optionalStops": [
+      { "label": "Chand Baori Stepwell & Fatehpur Sikri en route", "extraKm": 40 }
+    ],
+    "sortOrder": 3,
+    "active": true
+  },
+  {
+    "slug": "jaipur-to-udaipur",
+    "from": "Jaipur",
+    "to": "Udaipur",
+    "route": "Jaipur → Udaipur",
+    "destinationStateSlug": "rajasthan",
+    "distanceKm": 395,
+    "distance": "395 km",
+    "estimatedDuration": "~6.5 hrs",
+    "durationHours": "6.5",
+    "optionalStops": [
+      { "label": "Ajmer & Pushkar Lake heritage stopover", "extraKm": 45 }
+    ],
+    "sortOrder": 4,
+    "active": true
+  },
+  {
+    "slug": "jaipur-to-jodhpur",
+    "from": "Jaipur",
+    "to": "Jodhpur",
+    "route": "Jaipur → Jodhpur",
+    "destinationStateSlug": "rajasthan",
+    "distanceKm": 335,
+    "distance": "335 km",
+    "estimatedDuration": "~6 hrs",
+    "durationHours": "6",
+    "optionalStops": [
+      { "label": "Ajmer Sharif & Pushkar highway visit", "extraKm": 35 }
+    ],
+    "sortOrder": 5,
+    "active": true
+  },
+  {
+    "slug": "jaipur-to-jaisalmer",
+    "from": "Jaipur",
+    "to": "Jaisalmer",
+    "route": "Jaipur → Jaisalmer",
+    "destinationStateSlug": "rajasthan",
+    "distanceKm": 560,
+    "distance": "560 km",
+    "estimatedDuration": "~9.5 hrs",
+    "durationHours": "9.5",
+    "optionalStops": [
+      { "label": "Jodhpur Fort or Bikaner Rat Temple detour", "extraKm": 60 }
+    ],
+    "sortOrder": 6,
+    "active": true
+  },
+  {
+    "slug": "delhi-to-varanasi",
+    "from": "Delhi",
+    "to": "Varanasi",
+    "route": "Delhi → Varanasi",
+    "destinationStateSlug": "uttar-pradesh",
+    "distanceKm": 820,
+    "distance": "820 km",
+    "estimatedDuration": "~12 hrs",
+    "durationHours": "12",
+    "optionalStops": [
+      { "label": "Prayagraj Triveni Sangam / Ayodhya loop", "extraKm": 75 }
+    ],
+    "sortOrder": 7,
+    "active": true
+  },
+  {
+    "slug": "delhi-to-mathura-vrindavan",
+    "from": "Delhi",
+    "to": "Mathura / Vrindavan",
+    "route": "Delhi → Mathura / Vrindavan",
+    "destinationStateSlug": "uttar-pradesh",
+    "distanceKm": 180,
+    "distance": "180 km",
+    "estimatedDuration": "~3 hrs",
+    "durationHours": "3",
+    "optionalStops": [
+      { "label": "Gokul & Govardhan Parikrama cover", "extraKm": 35 }
+    ],
+    "sortOrder": 8,
+    "active": true
+  },
+  {
+    "slug": "agra-to-lucknow",
+    "from": "Agra",
+    "to": "Lucknow",
+    "route": "Agra → Lucknow",
+    "destinationStateSlug": "uttar-pradesh",
+    "distanceKm": 335,
+    "distance": "335 km",
+    "estimatedDuration": "~5 hrs",
+    "durationHours": "5",
+    "optionalStops": [
+      { "label": "Kannauj heritage & Bara Imambara drop", "extraKm": 30 }
+    ],
+    "sortOrder": 9,
+    "active": true
+  },
+  {
+    "slug": "jaipur-to-khatu-shyam-ji-salasar",
+    "from": "Jaipur",
+    "to": "Khatu Shyam Ji / Salasar",
+    "route": "Jaipur → Khatu Shyam Ji / Salasar",
+    "destinationStateSlug": "rajasthan",
+    "distanceKm": 180,
+    "distance": "180 km",
+    "estimatedDuration": "~3 hrs",
+    "durationHours": "3",
+    "optionalStops": [
+      { "label": "Rani Sati Dadi / Jeen Mata temple darshan", "extraKm": 40 }
+    ],
+    "sortOrder": 10,
+    "active": true
+  }
+]

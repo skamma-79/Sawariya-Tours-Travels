@@ -1,0 +1,305 @@
+[
+  {
+    "name": "Family Holiday",
+    "slug": "family-holiday",
+    "description": "Unhurried days, spacious cabins & kid-friendly sightseeing pacing",
+    "eyebrow": "MULTI-GENERATION COMFORT",
+    "tagline": "Unhurried days, spacious cabins & kid-friendly sightseeing pacing",
+    "image": "/images/cities/ajmer-ana-sagar.jpg",
+    "icon": "Users",
+    "layout": "wide-checklist",
+    "badge": "Most Popular for Families",
+    "state": "Rajasthan",
+    "stateId": "rajasthan",
+    "primaryCity": "Jaipur",
+    "cities": "Jaipur, Ajmer, Pushkar, Udaipur",
+    "days": 6,
+    "nights": 5,
+    "accommodation": "Standard Stay",
+    "vehicle": "Toyota Innova Crysta",
+    "packageSlug": "royal-rajasthan-heritage",
+    "details": {
+      "highlightsTitle": "Built Around Family Comfort",
+      "highlights": [
+        { "label": "Cabin Space", "value": "6–7 Pax Ertiga / Innova Crysta with generous stroller & bag boot" },
+        { "label": "Daily Rhythm", "value": "8:30 AM calm starts with frequent snack, lunch & rest stops" },
+        { "label": "Hotel Fit", "value": "Verified family-friendly 3★ & 4★ hotels with adjoining rooms on request" },
+        { "label": "Safety First", "value": "Courteous highway chauffeurs vetted for senior & child-friendly driving" }
+      ],
+      "routePreview": ["Jaipur Forts & Bazaars (2N)", "Ajmer & Pushkar Lake (1N)", "Udaipur Lakeside Stays (2N)"]
+    },
+    "sortOrder": 1,
+    "active": true
+  },
+  {
+    "name": "Romantic Escape",
+    "slug": "romantic-escape",
+    "description": "Sunset lake palaces, candlelight heritage havelis & private scenic drives",
+    "eyebrow": "COUPLES & HONEYMOONS",
+    "tagline": "Sunset lake palaces, candlelight heritage havelis & private scenic drives",
+    "image": "/images/home/udaipur-lake-palace.jpg",
+    "icon": "Heart",
+    "layout": "editorial-couple",
+    "badge": "Private Sedan · No Shared Transfers",
+    "state": "Rajasthan",
+    "stateId": "rajasthan",
+    "primaryCity": "Udaipur",
+    "cities": "Udaipur, Jaipur, Agra",
+    "days": 5,
+    "nights": 4,
+    "accommodation": "Premium hotel",
+    "vehicle": "Toyota Etios",
+    "packageSlug": "udaipur-lakes-escape",
+    "details": {
+      "moments": [
+        { "time": "Dawn", "detail": "Sunrise Taj Mahal garden walk or quiet Fateh Sagar lakeside coffee" },
+        { "time": "Dusk", "detail": "Lake Pichola sunset boat point & private rooftop fort-view dining" },
+        { "time": "Stays", "detail": "Restored heritage havelis & lake-facing boutique retreats" }
+      ],
+      "seasonNote": "Best Season: Oct – Mar (cool evenings) · Jul – Sep (Monsoon Udaipur lakes)"
+    },
+    "sortOrder": 2,
+    "active": true
+  },
+  {
+    "name": "Adventure",
+    "slug": "adventure",
+    "description": "From Thar Desert sunset safaris to Kashmir snow meadows and Himachal ridges",
+    "eyebrow": "DUNES, SNOW VALLEYS & PASSES",
+    "tagline": "From Thar Desert sunset safaris to Kashmir snow meadows and Himachal ridges",
+    "image": "/images/cities/gulmarg-snow-valley.jpg",
+    "icon": "Mountain",
+    "layout": "terrain-split",
+    "badge": "Desert + Alpine Specialists",
+    "state": "Kashmir",
+    "stateId": "kashmir",
+    "primaryCity": "Gulmarg",
+    "cities": "Srinagar, Gulmarg, Manali",
+    "days": 6,
+    "nights": 5,
+    "accommodation": "Standard Stay",
+    "vehicle": "Maruti Suzuki Ertiga",
+    "packageSlug": "kashmir-paradise-tour",
+    "details": {
+      "terrains": [
+        {
+          "title": "Thar Desert Track",
+          "region": "Jaisalmer · Bikaner",
+          "detail": "Sam Sand Dunes camel sunset, 4x4 dune bashing coordination & desert camp nights."
+        },
+        {
+          "title": "Alpine & Snow Track",
+          "region": "Gulmarg · Solang · Kufri",
+          "detail": "Gondola ridge transfers, winter-experienced mountain drivers & valley day hikes."
+        }
+      ]
+    },
+    "sortOrder": 3,
+    "active": true
+  },
+  {
+    "name": "Spiritual Travel",
+    "slug": "spiritual-travel",
+    "description": "Varanasi Ganga Aarti, Ayodhya Darshan & Braj heritage at a peaceful pace",
+    "eyebrow": "SACRED GHATS & TEMPLES",
+    "tagline": "Varanasi Ganga Aarti, Ayodhya Darshan & Braj heritage at a peaceful pace",
+    "image": "/images/cities/pushkar-lake-ghats.jpg",
+    "icon": "Sparkles",
+    "layout": "darshan-schedule",
+    "badge": "Senior-Friendly Pacing",
+    "state": "Uttar Pradesh",
+    "stateId": "uttar-pradesh",
+    "primaryCity": "Varanasi",
+    "cities": "Varanasi, Ayodhya, Prayagraj, Mathura & Vrindavan",
+    "days": 4,
+    "nights": 3,
+    "accommodation": "Standard Stay",
+    "vehicle": "Maruti Suzuki Ertiga",
+    "packageSlug": "varanasi-ayodhya-spiritual-tour",
+    "details": {
+      "schedule": [
+        { "slot": "05:30 AM", "title": "Dawn Ghat & Aarti Drop", "note": "Early hotel pickup timed for Subah-e-Banaras, Triveni Sangam & Mangala Darshan." },
+        { "slot": "12:30 PM", "title": "Midday Rest & Clean Dining", "note": "Unhurried afternoon hotel break near temple corridors so elders never feel rushed." },
+        { "slot": "06:00 PM", "title": "Evening Ganga & Saryu Aarti", "note": "Chauffeur familiar with temple drop zones & calm return pickup after Aarti." }
+      ]
+    },
+    "sortOrder": 4,
+    "active": true
+  },
+  {
+    "name": "Wildlife",
+    "slug": "wildlife",
+    "description": "Early-morning tiger reserve transfers paired with ancient hilltop forts",
+    "eyebrow": "JUNGLE & FORT TRAILS",
+    "tagline": "Early-morning tiger reserve transfers paired with ancient hilltop forts",
+    "image": "/images/home/ranthambore-tiger.jpg",
+    "icon": "Compass",
+    "layout": "safari-card",
+    "badge": "Pre-Dawn Gate Punctuality",
+    "state": "Rajasthan",
+    "stateId": "rajasthan",
+    "primaryCity": "Ranthambore",
+    "cities": "Jaipur, Ranthambore",
+    "days": 3,
+    "nights": 2,
+    "accommodation": "Premium hotel",
+    "vehicle": "Toyota Innova Crysta",
+    "packageSlug": "royal-rajasthan-heritage",
+    "details": {
+      "safariFacts": [
+        { "k": "Morning Safari Drop", "v": "05:45 AM gate-ready hotel transfer" },
+        { "k": "Safari Zones", "v": "Zones 1–10 Sawai Madhopur coordination" },
+        { "k": "Prime Season", "v": "Oct – Jun (Apr – Jun highest sighting)" },
+        { "k": "Stay Style", "v": "Forest-edge lodges & heritage wildlife resorts" }
+      ]
+    },
+    "sortOrder": 5,
+    "active": true
+  },
+  {
+    "name": "Luxury Travel",
+    "slug": "luxury-travel",
+    "description": "5★ Palace hotels, captain-seat Innova Crysta & curated private touring",
+    "eyebrow": "WHITE-GLOVE CONCIERGE",
+    "tagline": "5★ Palace hotels, captain-seat Innova Crysta & curated private touring",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/City_Palace%2C_Jaipur.jpg",
+    "icon": "Crown",
+    "layout": "luxury-banner",
+    "badge": "Chauffeur-Concierge Tier",
+    "state": "Rajasthan",
+    "stateId": "rajasthan",
+    "primaryCity": "Jaipur",
+    "cities": "Delhi, Agra, Jaipur, Udaipur",
+    "days": 7,
+    "nights": 6,
+    "accommodation": "Luxury hotel",
+    "vehicle": "Toyota Innova Crysta",
+    "packageSlug": "golden-triangle-classic",
+    "details": {
+      "conciergePoints": [
+        "Captain-seat Toyota Innova Crysta with bottled water & clean cabin upkeep",
+        "Curated 5★ heritage palace & boutique luxury property shortlists",
+        "Senior English-conversant highway chauffeurs with multi-day route expertise",
+        "Single point of contact in Jaipur from arrival pickup through departure drop"
+      ]
+    },
+    "sortOrder": 6,
+    "active": true
+  },
+  {
+    "name": "Weekend Getaway",
+    "slug": "weekend-getaway",
+    "description": "Quick road trips & coastal breaks without taking a full week off work",
+    "eyebrow": "SHORT 2 TO 4 DAY ESCAPES",
+    "tagline": "Quick road trips & coastal breaks without taking a full week off work",
+    "image": "/images/home/goa-beach.jpg",
+    "icon": "Clock",
+    "layout": "weekend-matrix",
+    "badge": "Zero Transit Hassle",
+    "state": "Goa",
+    "stateId": "goa",
+    "primaryCity": "North Goa",
+    "cities": "North Goa, South Goa",
+    "days": 3,
+    "nights": 2,
+    "accommodation": "Standard Stay",
+    "vehicle": "Maruti Suzuki Swift Dzire",
+    "packageSlug": "goa-coastal-escape",
+    "details": {
+      "escapes": [
+        { "route": "Delhi → Agra Same-Day / 1N", "drive": "~4 hrs · Taj Sunrise & Fort" },
+        { "route": "Delhi → Jaipur 2N Heritage", "drive": "~5.5 hrs · Amber & Hawa Mahal" },
+        { "route": "North & South Goa 3N Coastal", "drive": "Beach hopping, forts & sunset cruises" }
+      ]
+    },
+    "sortOrder": 7,
+    "active": true
+  },
+  {
+    "name": "Nature Retreat",
+    "slug": "nature-retreat",
+    "description": "Slow mornings beside misty tea slopes, quiet backwaters & mountain lakes",
+    "eyebrow": "TEA HILLS, BACKWATERS & VALLEYS",
+    "tagline": "Slow mornings beside misty tea slopes, quiet backwaters & mountain lakes",
+    "image": "/images/cities/munnar-tea-gardens.jpg",
+    "icon": "Trees",
+    "layout": "scenic-wellness",
+    "badge": "Slow-Travel Pace",
+    "state": "Kerala",
+    "stateId": "kerala",
+    "primaryCity": "Munnar",
+    "cities": "Munnar, Alleppey",
+    "days": 5,
+    "nights": 4,
+    "accommodation": "Premium hotel",
+    "vehicle": "Maruti Suzuki Ertiga",
+    "packageSlug": "kerala-backwaters",
+    "details": {
+      "landscapes": [
+        { "name": "Munnar Tea Estates", "tag": "1,600m Hills", "note": "Rolling mist, cardamom estates & quiet viewpoints." },
+        { "name": "Alleppey Backwaters", "tag": "Houseboat Stay", "note": "Glide past coconut palms on tranquil canals." },
+        { "name": "Dal Lake & Himachal Pine", "tag": "North Valleys", "note": "Cool alpine air in Srinagar, Shimla & Manali." }
+      ]
+    },
+    "sortOrder": 8,
+    "active": true
+  },
+  {
+    "name": "Heritage Experience",
+    "slug": "heritage-experience",
+    "description": "Walk through centuries of Mughal, Rajput & imperial Indian architecture",
+    "eyebrow": "UNESCO MONUMENTS & FORTS",
+    "tagline": "Walk through centuries of Mughal, Rajput & imperial Indian architecture",
+    "image": "/images/cities/old-delhi-red-fort.jpg",
+    "icon": "Landmark",
+    "layout": "era-timeline",
+    "badge": "6+ UNESCO Landmarks",
+    "state": "Delhi / NCR",
+    "stateId": "delhi",
+    "primaryCity": "New Delhi",
+    "cities": "New Delhi, Old Delhi, Agra, Jaipur",
+    "days": 5,
+    "nights": 4,
+    "accommodation": "Standard Stay",
+    "vehicle": "Toyota Etios",
+    "packageSlug": "golden-triangle-classic",
+    "details": {
+      "eras": [
+        { "century": "12th–16th C", "sites": "Qutub Minar, Amber Fort & Fatehpur Sikri" },
+        { "century": "17th C", "sites": "Taj Mahal, Red Fort, Agra Fort & Jama Masjid" },
+        { "century": "18th C", "sites": "Hawa Mahal, Jantar Mantar & Jaipur City Palace" }
+      ]
+    },
+    "sortOrder": 9,
+    "active": true
+  },
+  {
+    "name": "Group Trip",
+    "slug": "group-trip",
+    "description": "Coordinated multi-car fleets & upcoming Tempo Travellers for bigger groups",
+    "eyebrow": "FRIENDS, REUNIONS & CONVOYS",
+    "tagline": "Coordinated multi-car fleets & upcoming Tempo Travellers for bigger groups",
+    "image": "/images/cities/ayodhya-ram-mandir.jpg",
+    "icon": "UsersRound",
+    "layout": "convoy-capacity",
+    "badge": "4 to 26+ Travellers",
+    "state": "Rajasthan",
+    "stateId": "rajasthan",
+    "primaryCity": "Jaipur",
+    "cities": "Jaipur, Jodhpur, Jaisalmer",
+    "days": 6,
+    "nights": 5,
+    "accommodation": "Standard Stay",
+    "vehicle": "Toyota Innova Crysta",
+    "packageSlug": "desert-lakes-rajasthan",
+    "details": {
+      "tiers": [
+        { "size": "5–7 Guests", "setup": "1× Maruti Ertiga or Innova Crysta + rooftop/boot bags" },
+        { "size": "8–14 Guests", "setup": "Synchronized 2-car Innova Crysta convoy staying together" },
+        { "size": "15+ Guests", "setup": "Tempo Traveller / Force Urbania / Coach arranged on advance quote" }
+      ]
+    },
+    "sortOrder": 10,
+    "active": true
+  }
+]

@@ -1,21 +1,21 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Briefcase, Check, Clock, Gauge, UserCheck, Users, Wind } from 'lucide-react';
-import { FLEET_IMAGES } from '../../data/catalog';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 
 export default function FleetCard({ vehicle, image, variant = 'catalog', isSelected = false, onSelectVehicle }) {
   const { formatPrice } = useCurrency();
   const { t } = useLanguage();
-  const cardImage = image || FLEET_IMAGES[vehicle.id];
-  const rentHref = `/fleet?vehicle=${encodeURIComponent(vehicle.id)}#car-rental-builder`;
-  const defaultPackINR = vehicle.rental12h80kmINR + vehicle.chauffeurFee12hINR;
+  const vehicleSlug = vehicle.slug || vehicle.id;
+  const cardImage = image || vehicle.heroImage || vehicle.gallery?.[0]?.src || '';
+  const rentHref = `/fleet?vehicle=${encodeURIComponent(vehicleSlug)}#car-rental-builder`;
+  const defaultPackINR = (Number(vehicle.rental12h80kmINR) || 0) + (Number(vehicle.chauffeurFee12hINR) || 0);
 
   if (variant === 'home') {
     return (
-      <article className={`fleet-card ${isSelected ? 'is-selected-car' : ''}`} id={vehicle.id}>
+      <article className={`fleet-card ${isSelected ? 'is-selected-car' : ''}`} id={vehicleSlug}>
         <div className="fleet-photo">
-          <img src={cardImage} alt={`${vehicle.name} representative vehicle`} loading="lazy" />
+          {cardImage && <img src={cardImage} alt={`${vehicle.name} representative vehicle`} loading="lazy" />}
           <span className="availability">{t('fleetSection.available')}</span>
           <span className="representative-tag">{t('fleetSection.representativeImage')}</span>
         </div>
@@ -55,7 +55,7 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
   }
 
   return (
-    <article className={`card fleet-catalog-card ${isSelected ? 'is-selected-car' : ''}`} id={vehicle.id}>
+    <article className={`card fleet-catalog-card ${isSelected ? 'is-selected-car' : ''}`} id={vehicleSlug}>
       {cardImage && (
         <div className="fleet-catalog-media">
           <img src={cardImage} alt={`${vehicle.name} representative vehicle`} loading="lazy" />

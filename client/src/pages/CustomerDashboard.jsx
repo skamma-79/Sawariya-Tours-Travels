@@ -1,18 +1,61 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Heart, Phone, Search } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, CalendarDays, CheckCircle2, Heart, LogIn, LogOut, Phone, Search, Star, XCircle } from 'lucide-react';
 import WhatsAppIcon from '../components/layout/WhatsAppIcon';
-import { PACKAGES } from '../data/catalog';
+import { useAuth } from '../context/AuthContext';
+import { useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
+import { cancelBooking, createBooking, fetchMyBookings, submitReview } from '../services/api';
+import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function CustomerDashboard() {
-  const { currency } = useCurrency();
+  const navigate = useNavigate();
+  const { user, isAuthenticated, loading: authLoading, logout } = useAuth();
+  const { packages } = useCatalog();
+  const { currency, formatPrice } = useCurrency();
   const { language } = useLanguage();
+
+  const [bookings, setBookings] = useState([]);
+  const [bookingsLoading, setBookingsLoading] = useState(false);
+  const [bookingsError, setBookingsError] = useState('');
+  const [confirmCancelId, setConfirmCancelId] = useState('');
+  const [actionMsg, setActionMsg] = useState('');
+  const [actionBusyId, setActionBusyId] = useState('');
+
   const [bookingRef, setBookingRef] = useState('');
   const [contact, setContact] = useState('');
   const [statusResult, setStatusResult] = useState(null);
+
+  const [reviewForm, setReviewForm] = useState({ trip: '', location: '', rating: 5, reviewText: '' });
+  const [reviewStatus, setReviewStatus] = useState('');
+
+  const loadBookings = useCallback(async () => {
+    if (!isAuthenticated) {
+      setBookings([]);
+      setBookingsLoading(false);
+      return;
+    }
+    setBookingsLoading(true);
+    setBookingsError('');
+    try {
+      const res = await fetchMyBookings();
+      const items = res?.data?.data?.items || res?.data?.items || [];
+      setBookings(items);
+    } catch (err) {
+      setBookings([]);
+      setBookingsError(err?.response?.data?.message || 'Unable to load your bookings right now.');
+    } finally {
+      setBookingsLoading(false);
+    }
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (!authLoading) {
+      loadBookings();
+    }
+  }, [authLoading, loadBookings]);
 
   const savedSlugs = (() => {
     try {
@@ -22,7 +65,63 @@ export default function CustomerDashboard() {
       return [];
     }
   })();
-  const savedPackages = savedSlugs.map((slug) => PACKAGES.find((p) => p.slug === slug)).filter(Boolean);
+  const savedPackages = savedSlugs.map((slug) => packages.find((p) => p.slug === slug)).filter(Boolean);
+
+  const handleBookPackage = async (pkg) => {
+    if (!isAuthenticated) {
+      navigate(`/login?redirect=/my-bookings`);
+      return;
+    }
+    setActionBusyId(pkg.slug);
+    setActionMsg('');
+    try {
+      const res = await createBooking({
+        bookingType: 'package',
+        packageSlug: pkg.slug,
+        preferredCurrency: currency
+      });
+      const created = res?.data?.data?.booking || res?.data?.booking;
+      setActionMsg(`Booking ${created?.bookingNumber || ''} requested cleanly. Our desk will confirm soon.`);
+      loadBookings();
+    } catch (err) {
+      setActionMsg(err?.response?.data?.message || 'Unable to create booking right now.');
+    } finally {
+      setActionBusyId('');
+    }
+  };
+
+  const handleCancelBooking = async (bookingId) => {
+    setActionBusyId(bookingId);
+    setActionMsg('');
+    try {
+      await cancelBooking(bookingId, { reason: 'Cancelled by guest from My Bookings' });
+      setConfirmCancelId('');
+      setActionMsg('Booking cancelled successfully.');
+      loadBookings();
+    } catch (err) {
+      setActionMsg(err?.response?.data?.message || 'Unable to cancel booking.');
+    } finally {
+      setActionBusyId('');
+    }
+  };
+
+  const handleSubmitReview = async (e) => {
+    e.preventDefault();
+    setReviewStatus('Submitting…');
+    try {
+      await submitReview({
+        customerName: user?.name,
+        location: reviewForm.location || 'India',
+        trip: reviewForm.trip || 'Private Chauffeur Tour',
+        rating: Number(reviewForm.rating),
+        reviewText: reviewForm.reviewText
+      });
+      setReviewStatus('Thank you! Your review has been submitted for moderation before publishing.');
+      setReviewForm({ trip: '', location: '', rating: 5, reviewText: '' });
+    } catch (err) {
+      setReviewStatus(err?.response?.data?.message || 'Unable to submit review right now.');
+    }
+  };
 
   const handleCheckStatus = (event) => {
     event.preventDefault();
@@ -46,18 +145,121 @@ export default function CustomerDashboard() {
   return (
     <section className="section">
       <div className="container">
-        <span className="section-kicker">— BOOKING STATUS &amp; SHORTLIST</span>
-        <h1>My Bookings</h1>
-        <p className="muted" style={{ maxWidth: 680 }}>
-          Check your booking or quotation status directly with our Jaipur dispatch desk. Self-service portal login &amp; downloadable GST invoices will arrive in Phase 3.
-        </p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 12 }}>
+          <div>
+            <span className="section-kicker">— BOOKINGS, STATUS &amp; SHORTLIST</span>
+            <h1>My Bookings</h1>
+            <p className="muted" style={{ maxWidth: 680 }}>
+              {isAuthenticated
+                ? `Signed in as ${user?.name || user?.email}. Track server-verified bookings, status updates, and trip feedback below.`
+                : 'Sign in to track your online bookings and manage trips, or use the quick reference check and shortlist below.'}
+            </p>
+          </div>
+          <div>
+            {isAuthenticated ? (
+              <button type="button" className="btn btn-outline" onClick={logout}>
+                <LogOut size={15} /> Sign Out
+              </button>
+            ) : (
+              <div style={{ display: 'flex', gap: 8 }}>
+                <Link to="/login?redirect=/my-bookings" className="btn btn-primary">
+                  <LogIn size={15} /> Sign In
+                </Link>
+                <Link to="/register?redirect=/my-bookings" className="btn btn-outline">
+                  Register
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {actionMsg && (
+          <div style={{ marginTop: '1rem', padding: '0.85rem 1rem', borderRadius: 10, background: 'var(--theme-secondary)', fontWeight: 600 }}>
+            {actionMsg}
+          </div>
+        )}
+
+        {isAuthenticated && (
+          <div style={{ marginTop: '1.5rem' }}>
+            {bookingsLoading ? (
+              <LoadingSkeletonGrid count={2} columns={2} compact />
+            ) : bookingsError ? (
+              <ApiErrorState message={bookingsError} onRetry={loadBookings} />
+            ) : bookings.length === 0 ? (
+              <EmptyCatalogState
+                title="No bookings yet"
+                description="Explore tour packages or build a custom trip to submit your first booking request."
+                action={<Link to="/packages" className="btn btn-primary">Explore Packages</Link>}
+              />
+            ) : (
+              <div className="grid-2">
+                {bookings.map((b) => {
+                  const canCancel = b.bookingStatus !== 'Cancelled' && b.bookingStatus !== 'Completed';
+                  return (
+                    <article className="card" key={b._id || b.bookingNumber}>
+                      <div className="card-body">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+                          <span className="badge">{b.bookingNumber}</span>
+                          <span className="badge" style={{ background: b.bookingStatus === 'Cancelled' ? '#fee2e2' : 'var(--theme-secondary)', color: b.bookingStatus === 'Cancelled' ? '#991b1b' : 'var(--theme-primary)' }}>
+                            {b.bookingStatus}
+                          </span>
+                        </div>
+                        <h3>{b.packageTitle || b.routeSlug || b.bookingType || 'Private Tour Booking'}</h3>
+                        <p className="muted" style={{ fontSize: '0.86rem' }}>
+                          {b.vehicleName && <span>Vehicle: {b.vehicleName} · </span>}
+                          {b.pickupCity && <span>Pickup: {b.pickupCity} · </span>}
+                          Payment: <strong>{b.paymentStatus}</strong>
+                        </p>
+                        {b.pickupDate && (
+                          <p className="muted" style={{ fontSize: '0.82rem' }}>
+                            <CalendarDays size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+                            Travel Date: {b.pickupDate}
+                          </p>
+                        )}
+                        <div style={{ margin: '0.8rem 0', fontSize: '1.1rem', fontWeight: 700, color: 'var(--theme-primary)' }}>
+                          {formatPrice(b.finalAmountINR)}
+                        </div>
+
+                        {canCancel && (
+                          confirmCancelId === (b._id || b.bookingNumber) ? (
+                            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                              <button
+                                type="button"
+                                className="btn btn-primary"
+                                disabled={actionBusyId === (b._id || b.bookingNumber)}
+                                onClick={() => handleCancelBooking(b._id || b.bookingNumber)}
+                              >
+                                Confirm Cancel
+                              </button>
+                              <button type="button" className="btn btn-outline" onClick={() => setConfirmCancelId('')}>
+                                Keep Booking
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              className="btn btn-outline"
+                              onClick={() => setConfirmCancelId(b._id || b.bookingNumber)}
+                            >
+                              <XCircle size={15} /> Cancel Booking
+                            </button>
+                          )
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="grid-2" style={{ marginTop: '1.75rem', alignItems: 'start' }}>
           <form className="card" onSubmit={handleCheckStatus}>
             <div className="card-body">
-              <h3><Search size={18} style={{ verticalAlign: '-3px', marginRight: 6 }} />Check Booking Status</h3>
+              <h3><Search size={18} style={{ verticalAlign: '-3px', marginRight: 6 }} />Quick Reference Inquiry</h3>
               <p className="muted" style={{ fontSize: '0.86rem' }}>
-                Enter your booking or quote reference ID along with the phone number or email used at enquiry time.
+                Enter your booking or quote reference ID for an instant WhatsApp status check with our Jaipur dispatch desk.
               </p>
               <div className="form-group">
                 <label className="label" htmlFor="booking-ref-input">Booking / Quote Reference ID</label>
@@ -65,7 +267,7 @@ export default function CustomerDashboard() {
                   id="booking-ref-input"
                   className="input"
                   required
-                  placeholder="e.g. STT-2026-1042"
+                  placeholder="e.g. STT-BK-2026-1042"
                   value={bookingRef}
                   onChange={(e) => setBookingRef(e.target.value)}
                 />
@@ -88,12 +290,9 @@ export default function CustomerDashboard() {
               {statusResult && (
                 <div style={{ marginTop: '1.25rem', padding: '1rem', borderRadius: 12, background: 'var(--theme-secondary)', border: '1px solid var(--theme-border)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, color: 'var(--theme-primary)' }}>
-                    <CheckCircle2 size={18} /> Reference {statusResult.reference} ready for instant lookup
+                    <CheckCircle2 size={18} /> Reference {statusResult.reference} ready
                   </div>
-                  <p className="muted" style={{ fontSize: '0.84rem', margin: '0.45rem 0 0.85rem' }}>
-                    Online self-service status lookup is being connected for Phase 3. Verify live chauffeur assignment, pickup time, and confirmation status directly with our desk right now:
-                  </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: '0.75rem' }}>
                     <a href={statusResult.whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
                       <WhatsAppIcon size={16} /> Check on WhatsApp
                     </a>
@@ -112,17 +311,24 @@ export default function CustomerDashboard() {
               {savedPackages.length ? (
                 <div style={{ display: 'grid', gap: '0.75rem', marginTop: '0.85rem' }}>
                   {savedPackages.map((pkg) => (
-                    <Link
+                    <div
                       key={pkg.slug}
-                      to={`/packages/${pkg.slug}`}
-                      style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 0.9rem', borderRadius: 10, border: '1px solid var(--theme-border)' }}
+                      style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, padding: '0.75rem 0.9rem', borderRadius: 10, border: '1px solid var(--theme-border)', flexWrap: 'wrap' }}
                     >
-                      <div>
+                      <Link to={`/packages/${pkg.slug}`}>
                         <strong style={{ display: 'block', fontSize: '0.92rem' }}>{pkg.title}</strong>
                         <small className="muted">{pkg.duration} · {pkg.cities.join(' → ')}</small>
-                      </div>
-                      <ArrowRight size={16} />
-                    </Link>
+                      </Link>
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        disabled={actionBusyId === pkg.slug}
+                        onClick={() => handleBookPackage(pkg)}
+                        style={{ padding: '0.4rem 0.85rem', fontSize: '0.82rem' }}
+                      >
+                        {actionBusyId === pkg.slug ? 'Booking…' : 'Book Online'}
+                      </button>
+                    </div>
                   ))}
                 </div>
               ) : (
@@ -137,6 +343,43 @@ export default function CustomerDashboard() {
             </div>
           </div>
         </div>
+
+        {isAuthenticated && (
+          <form className="card" style={{ marginTop: '1.75rem' }} onSubmit={handleSubmitReview}>
+            <div className="card-body">
+              <h3><Star size={17} style={{ verticalAlign: '-2px', marginRight: 6 }} />Share Guest Feedback</h3>
+              <p className="muted" style={{ fontSize: '0.86rem' }}>
+                Completed a trip with Sawariya Tour and Travels? Share your review (published after admin verification).
+              </p>
+              <div className="grid-3" style={{ gap: '0.75rem' }}>
+                <div className="form-group">
+                  <label className="label" htmlFor="rev-trip">Tour / Route</label>
+                  <input id="rev-trip" className="input" placeholder="e.g. Golden Triangle Classic" value={reviewForm.trip} onChange={(e) => setReviewForm({ ...reviewForm, trip: e.target.value })} />
+                </div>
+                <div className="form-group">
+                  <label className="label" htmlFor="rev-loc">Your City</label>
+                  <input id="rev-loc" className="input" placeholder="e.g. Mumbai, Maharashtra" value={reviewForm.location} onChange={(e) => setReviewForm({ ...reviewForm, location: e.target.value })} />
+                </div>
+                <div className="form-group">
+                  <label className="label" htmlFor="rev-rating">Rating</label>
+                  <select id="rev-rating" className="select" value={reviewForm.rating} onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}>
+                    <option value={5}>5 Stars — Excellent</option>
+                    <option value={4}>4 Stars — Very Good</option>
+                    <option value={3}>3 Stars — Good</option>
+                    <option value={2}>2 Stars — Fair</option>
+                    <option value={1}>1 Star — Poor</option>
+                  </select>
+                </div>
+              </div>
+              <div className="form-group">
+                <label className="label" htmlFor="rev-text">Your Experience *</label>
+                <textarea id="rev-text" required minLength={5} rows={3} className="textarea" placeholder="Tell future travellers about your chauffeur, car comfort & route..." value={reviewForm.reviewText} onChange={(e) => setReviewForm({ ...reviewForm, reviewText: e.target.value })} />
+              </div>
+              <button type="submit" className="btn btn-primary">Submit Review</button>
+              {reviewStatus && <p style={{ marginTop: 10, fontWeight: 600 }}>{reviewStatus}</p>}
+            </div>
+          </form>
+        )}
       </div>
     </section>
   );

@@ -1,37 +1,42 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { INITIAL_FLEET } from '../data/catalog';
+import { useCatalog } from '../context/CatalogContext';
 import { useLanguage } from '../context/LanguageContext';
 import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
 import FleetCard from '../components/fleet/FleetCard';
 import FleetShowcase from '../components/fleet/FleetShowcase';
+import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 
-const resolveFleetId = (param) => {
-  if (!param) return null;
+const resolveFleetId = (param, vehicles) => {
+  if (!param || !vehicles.length) return null;
   const normalized = param.trim().toLowerCase();
-  const match = INITIAL_FLEET.find(
-    (car) => car.id.toLowerCase() === normalized || car.name.toLowerCase() === normalized
+  const match = vehicles.find(
+    (car) =>
+      (car.slug || car.id || '').toLowerCase() === normalized ||
+      car.name.toLowerCase() === normalized
   );
-  return match ? match.id : null;
+  return match ? (match.slug || match.id) : null;
 };
 
 export default function VehicleRental() {
   const { t } = useLanguage();
+  const { vehicles, vehiclesLoading, vehiclesError, reloadVehicles } = useCatalog();
   const [searchParams] = useSearchParams();
-  const [selectedVehicleId, setSelectedVehicleId] = useState(
-    () => resolveFleetId(searchParams.get('vehicle')) || INITIAL_FLEET[0].id
-  );
+  const [selectedVehicleId, setSelectedVehicleId] = useState('');
   const builderSectionRef = useRef(null);
 
   useEffect(() => {
-    const paramVehicle = resolveFleetId(searchParams.get('vehicle'));
+    if (!vehicles.length) return;
+    const paramVehicle = resolveFleetId(searchParams.get('vehicle'), vehicles);
     if (paramVehicle) {
       setSelectedVehicleId(paramVehicle);
+    } else if (!selectedVehicleId || !vehicles.some((v) => (v.slug || v.id) === selectedVehicleId)) {
+      setSelectedVehicleId(vehicles[0].slug || vehicles[0].id);
     }
-  }, [searchParams]);
+  }, [searchParams, vehicles, selectedVehicleId]);
 
   const handleBookVehicle = (vehicle) => {
-    setSelectedVehicleId(vehicle.id);
+    setSelectedVehicleId(vehicle.slug || vehicle.id);
     builderSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -61,16 +66,27 @@ export default function VehicleRental() {
           </div>
         </div>
 
-        <div className="fleet-compare-grid">
-          {INITIAL_FLEET.map((vehicle) => (
-            <FleetCard
-              key={vehicle.id}
-              vehicle={vehicle}
-              isSelected={selectedVehicleId === vehicle.id}
-              onSelectVehicle={handleBookVehicle}
-            />
-          ))}
-        </div>
+        {vehiclesLoading ? (
+          <LoadingSkeletonGrid count={4} columns={4} compact />
+        ) : vehiclesError ? (
+          <ApiErrorState message={vehiclesError} onRetry={reloadVehicles} />
+        ) : vehicles.length ? (
+          <div className="fleet-compare-grid">
+            {vehicles.map((vehicle) => {
+              const vehicleSlug = vehicle.slug || vehicle.id;
+              return (
+                <FleetCard
+                  key={vehicleSlug}
+                  vehicle={vehicle}
+                  isSelected={selectedVehicleId === vehicleSlug}
+                  onSelectVehicle={handleBookVehicle}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <EmptyCatalogState title="No fleet vehicles published yet" />
+        )}
       </div>
     </section>
   );

@@ -1,26 +1,4 @@
-import { FLEET_IMAGES, INITIAL_FLEET, OUTSTATION_ROUTES, PACKAGES } from '../../data/catalog';
-import { findRideCity } from '../../data/rideDestinations';
-import { STATE_THEMES } from '../../themes/stateThemes';
-
-const STATE_DROPDOWN_IMAGES = {
-  rajasthan: '/images/home/rajasthan-amber-fort.jpg',
-  delhi: '/images/home/delhi-india-gate.jpg',
-  'uttar-pradesh': '/images/home/agra-taj-mahal.jpg',
-  goa: '/images/home/goa-beach.jpg',
-  kerala: '/images/home/kerala-backwaters.jpg',
-  kashmir: '/images/home/kashmir-dal-lake.jpg',
-  'himachal-pradesh': '/images/home/himachal-manali.jpg'
-};
-
-const FEATURED_CITIES = [
-  { label: 'Jaipur', detail: 'The Pink City', to: '/explore/rajasthan/jaipur', image: '/images/home/jaipur-hawa-mahal.jpg' },
-  { label: 'Agra', detail: 'Taj Mahal & Fort', to: '/explore/uttar-pradesh/agra', image: '/images/home/agra-taj-mahal.jpg' },
-  { label: 'Varanasi', detail: 'Sacred Ganga Ghats', to: '/explore/uttar-pradesh/varanasi', image: '/images/home/varanasi-ghats.jpg' },
-  { label: 'Ayodhya', detail: 'Ram Janmabhoomi', to: '/explore/uttar-pradesh/ayodhya', image: '/images/cities/ayodhya-ram-mandir.jpg' },
-  { label: 'Udaipur', detail: 'City of Lakes', to: '/explore/rajasthan/udaipur', image: '/images/home/udaipur-lake-palace.jpg' },
-  { label: 'Jodhpur', detail: 'The Blue City', to: '/explore/rajasthan/jodhpur', image: '/images/home/jodhpur-blue-city.jpg' },
-  { label: 'Jaisalmer', detail: 'The Golden City', to: '/explore/rajasthan/jaisalmer', image: '/images/home/jaisalmer-desert.jpg' }
-];
+import { findDestinationCity } from '../../utils/customTrip';
 
 const PACKAGE_CATEGORIES = [
   { label: 'All Tour Packages', detail: 'Full catalog & filters', to: '/packages', image: '/images/home/rajasthan-amber-fort.jpg' },
@@ -32,68 +10,65 @@ const PACKAGE_CATEGORIES = [
   { label: 'Pan-India Escapes', detail: 'Himachal & Kerala', to: '/packages?category=Pan-India', image: '/images/cities/munnar-tea-gardens.jpg' }
 ];
 
-const POPULAR_PACKAGE_SLUGS = [
-  'golden-triangle-classic',
-  'royal-rajasthan-heritage',
-  'jaipur-same-day-sightseeing',
-  'varanasi-ayodhya-spiritual-tour',
-  'agra-taj-same-day',
-  'udaipur-lakes-escape'
-];
-
-const POPULAR_PACKAGE_THUMBNAILS = {
-  'golden-triangle-classic': '/images/home/agra-taj-mahal.jpg',
-  'royal-rajasthan-heritage': '/images/home/jodhpur-blue-city.jpg',
-  'jaipur-same-day-sightseeing': '/images/home/jaipur-hawa-mahal.jpg',
-  'varanasi-ayodhya-spiritual-tour': '/images/home/varanasi-ghats.jpg',
-  'agra-taj-same-day': '/images/cities/mathura-prem-mandir.jpg',
-  'udaipur-lakes-escape': '/images/home/udaipur-lake-palace.jpg'
-};
-
 const parseRoute = (route) => {
   const [pickup, destination] = route.split('→').map((part) => part.trim());
   return { pickup, destination };
 };
 
-export const buildNavItems = (formatPrice, t = (key) => key) => {
-  const stateLinks = Object.values(STATE_THEMES)
-    .filter((st) => st.id !== 'all-india' && st.id !== 'jaipur')
+export const buildNavItems = (
+  formatPrice,
+  t = (key) => key,
+  { vehicles = [], packages = [], states = [], featuredCities = [], allCities = [], routes = [] } = {}
+) => {
+  const stateLinks = states
+    .filter((st) => st.showInExplore !== false)
     .map((st) => ({
       label: st.name,
-      detail: st.themeName,
-      to: `/explore/${st.id}`,
-      image: STATE_DROPDOWN_IMAGES[st.id],
-      stateId: st.id
+      detail: st.themeName || st.name,
+      to: `/explore/${st.slug}`,
+      image: st.cardImage || st.heroImage,
+      stateId: st.slug
     }));
 
-  const popularPackages = POPULAR_PACKAGE_SLUGS.map((slug) => PACKAGES.find((pkg) => pkg.slug === slug))
-    .filter(Boolean)
-    .map((pkg) => ({
-      label: pkg.title,
-      detail: `${pkg.duration} · From ${formatPrice(pkg.priceINR)}`,
-      to: `/packages/${pkg.slug}`,
-      image: POPULAR_PACKAGE_THUMBNAILS[pkg.slug]
-    }));
-
-  const fleetLinks = INITIAL_FLEET.map((vehicle) => ({
-    label: vehicle.name,
-    detail: `${formatPrice(vehicle.rental12h80kmINR)} · 12h/80km · +${formatPrice(vehicle.extraHourINR)}/hr`,
-    to: `/fleet?vehicle=${vehicle.id}#car-rental-builder`,
-    image: FLEET_IMAGES[vehicle.id]
+  const cityLinks = (featuredCities.length ? featuredCities : allCities.slice(0, 7)).map((city) => ({
+    label: city.name,
+    detail: city.subtitle || city.stateName,
+    to: `/explore/${city.stateSlug}/${city.slug}`,
+    image: city.homeCardImage || city.image
   }));
 
-  const routeLinks = OUTSTATION_ROUTES.slice(0, 8).map((item) => {
+  const popularSource = packages.filter((pkg) => pkg.popular);
+  const popularList = (popularSource.length ? popularSource : packages).slice(0, 6);
+  const popularPackages = popularList.map((pkg) => ({
+    label: pkg.title,
+    detail: `${pkg.duration} · From ${formatPrice(pkg.priceINR)}`,
+    to: `/packages/${pkg.slug}`,
+    image: pkg.images?.[0]?.src || pkg.heroImage
+  }));
+
+  const fleetLinks = vehicles.map((vehicle) => {
+    const slug = vehicle.slug || vehicle.id;
+    return {
+      label: vehicle.name,
+      detail: `${formatPrice(vehicle.rental12h80kmINR)} · 12h/80km · +${formatPrice(vehicle.extraHourINR)}/hr`,
+      to: `/fleet?vehicle=${slug}#car-rental-builder`,
+      image: vehicle.heroImage || vehicle.gallery?.[0]?.src
+    };
+  });
+
+  const routeLinks = routes.slice(0, 8).map((item) => {
     const { pickup, destination } = parseRoute(item.route);
-    const destCity = findRideCity(destination);
+    const destCity = findDestinationCity(allCities, destination);
     const params = new URLSearchParams({
-      ...(destCity?.stateId ? { state: destCity.stateId } : {}),
+      ...(item.slug ? { route: item.slug } : {}),
+      ...(destCity?.stateSlug ? { state: destCity.stateSlug } : {}),
       tripCategory: destCity?.name || destination,
       pickup,
       destination
     });
     return {
       label: item.route,
-      detail: `${item.distance} · ${item.duration} · From ${formatPrice(item.fareINR)}`,
+      detail: `${item.distance} · ${item.estimatedDuration || item.duration} · From ${formatPrice(item.oneWayFareINR ?? item.fareINR)}`,
       to: `/book-a-ride?${params.toString()}`
     };
   });
@@ -111,11 +86,15 @@ export const buildNavItems = (formatPrice, t = (key) => key) => {
       columns: [
         {
           heading: t('nav.exploreByState'),
-          items: stateLinks
+          items: stateLinks.length
+            ? stateLinks
+            : [{ label: t('nav.viewAllDestinations'), detail: 'Explore states across India', to: '/explore' }]
         },
         {
           heading: t('nav.topCities'),
-          items: FEATURED_CITIES
+          items: cityLinks.length
+            ? cityLinks
+            : [{ label: t('nav.viewAllDestinations'), detail: 'Explore top heritage cities', to: '/explore' }]
         }
       ],
       footerLinks: [
@@ -137,7 +116,9 @@ export const buildNavItems = (formatPrice, t = (key) => key) => {
         },
         {
           heading: t('nav.popularPackages'),
-          items: popularPackages
+          items: popularPackages.length
+            ? popularPackages
+            : [{ label: t('nav.browseAllPackages'), detail: 'Explore live packages', to: '/packages' }]
         }
       ],
       footerLinks: [
@@ -155,7 +136,9 @@ export const buildNavItems = (formatPrice, t = (key) => key) => {
       columns: [
         {
           heading: t('nav.ourFleet'),
-          items: fleetLinks
+          items: fleetLinks.length
+            ? fleetLinks
+            : [{ label: t('nav.compareFullFleet'), detail: 'View live fleet & pricing', to: '/fleet' }]
         },
         {
           heading: t('nav.rentalOptions'),
