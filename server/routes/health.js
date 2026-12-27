@@ -15,7 +15,9 @@ router.get('/', (_req, res) => {
   const payload = {
     status: 'ok',
     brand: 'Sawariya Tour and Travels',
-    database
+    db: database,
+    database,
+    dbName: mongoose.connection.name || null
   };
   return sendSuccess(res, {
     data: payload,

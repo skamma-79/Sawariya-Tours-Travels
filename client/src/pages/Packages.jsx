@@ -54,6 +54,7 @@ export default function Packages() {
     } catch (err) {
       setItems([]);
       setError(
+        (err?.code === 'HTML_RESPONSE_ERROR' ? err.message : '') ||
         err?.response?.data?.message ||
         err?.response?.data?.error ||
         (err?.code === 'ECONNABORTED' ? 'Server is waking up — please tap Retry in a moment.' : '') ||

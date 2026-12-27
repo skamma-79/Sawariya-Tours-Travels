@@ -41,6 +41,7 @@ export function useDebouncedEstimate(payload, { enabled = true, delayMs = 260 } 
         }
         setEstimate(null);
         setError(
+          (err?.code === 'HTML_RESPONSE_ERROR' ? err.message : '') ||
           err?.response?.data?.message ||
           err?.response?.data?.error ||
           (err?.code === 'ECONNABORTED' ? 'Server is waking up — please tap Retry.' : '') ||

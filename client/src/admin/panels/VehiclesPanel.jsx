@@ -167,6 +167,8 @@ export default function VehiclesPanel({ uploadConfig, onNotify, onRequestConfirm
               <option value="Available">Available</option>
               <option value="Limited">Limited</option>
               <option value="Maintenance">Maintenance</option>
+              <option value="Booked">Booked</option>
+              <option value="Unavailable">Unavailable</option>
             </select>
           </div>
           <button type="button" className="btn btn-outline" onClick={resetForm}>
@@ -284,6 +286,8 @@ export default function VehiclesPanel({ uploadConfig, onNotify, onRequestConfirm
               <option value="Available">Available</option>
               <option value="Limited">Limited</option>
               <option value="Maintenance">Maintenance</option>
+              <option value="Booked">Booked</option>
+              <option value="Unavailable">Unavailable</option>
             </select>
           </div>
           <div className="form-group" style={{ display: 'flex', alignItems: 'center', gap: 8, paddingTop: '1.6rem' }}>

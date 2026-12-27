@@ -6,6 +6,18 @@ const { connectDB, disconnectDB, maskMongoUri } = require('./config/db');
 const apiRoutes = require('./routes');
 const { AppError, notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
+const DEFAULT_PRODUCTION_ORIGINS = [
+  'https://sawariya-tours-travels.vercel.app',
+  'http://localhost:5173'
+];
+
+const LOCAL_DEV_ORIGINS = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:4173',
+  'http://127.0.0.1:4173'
+];
+
 function parseAllowedOrigins(rawOrigin = process.env.CLIENT_ORIGIN, nodeEnv = process.env.NODE_ENV) {
   const entries = String(rawOrigin || '')
     .split(',')
@@ -13,14 +25,17 @@ function parseAllowedOrigins(rawOrigin = process.env.CLIENT_ORIGIN, nodeEnv = pr
     .filter(Boolean);
 
   if (entries.length > 0) {
-    return entries;
+    if (nodeEnv === 'production' || entries.includes('*')) {
+      return entries;
+    }
+    return Array.from(new Set([...entries, ...LOCAL_DEV_ORIGINS]));
   }
 
   if (nodeEnv === 'production') {
-    return [];
+    return [...DEFAULT_PRODUCTION_ORIGINS];
   }
 
-  return ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:4173', 'http://127.0.0.1:4173'];
+  return Array.from(new Set([...LOCAL_DEV_ORIGINS, 'https://sawariya-tours-travels.vercel.app']));
 }
 
 function buildCorsOptions(rawOrigin = process.env.CLIENT_ORIGIN, nodeEnv = process.env.NODE_ENV) {
@@ -38,6 +53,8 @@ function buildCorsOptions(rawOrigin = process.env.CLIENT_ORIGIN, nodeEnv = proce
       }
       return callback(AppError.forbidden(`Origin "${origin}" is not allowed by CORS.`, 'CORS_FORBIDDEN'));
     },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: !allowAll,
     optionsSuccessStatus: 204
   };
@@ -49,6 +66,7 @@ function createApp(options = {}) {
 
   app.set('trust proxy', 1);
   app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
   app.use(express.json({ limit: '1mb' }));
   app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 200, standardHeaders: true, legacyHeaders: false }));
 

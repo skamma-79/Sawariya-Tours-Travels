@@ -2,10 +2,20 @@ import axios from 'axios';
 
 const AUTH_TOKEN_KEY = 'stt_auth_token';
 
-const baseURL = (
-  import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api')
-).replace(/\/+$/, '');
+function normalizeApiBaseUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim().replace(/\/+$/, '');
+  if (!trimmed) {
+    return import.meta.env.DEV ? 'http://localhost:5000/api' : '/api';
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+  }
+  return trimmed;
+}
+
+const baseURL = normalizeApiBaseUrl(
+  import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || ''
+);
 
 export function getAuthToken() {
   try {
@@ -44,6 +54,27 @@ api.interceptors.request.use((config) => {
   }
   return nextConfig;
 });
+
+api.interceptors.response.use(
+  (response) => {
+    const contentType = String(response?.headers?.['content-type'] || '').toLowerCase();
+    const isHtmlPayload =
+      contentType.includes('text/html') ||
+      (typeof response?.data === 'string' && /^\s*<!doctype\s+html|^\s*<html/i.test(response.data));
+
+    if (isHtmlPayload) {
+      const htmlError = new Error(
+        'Backend API returned HTML instead of JSON. Configure VITE_API_URL in Vercel or add a /api proxy rewrite.'
+      );
+      htmlError.code = 'HTML_RESPONSE_ERROR';
+      htmlError.response = response;
+      return Promise.reject(htmlError);
+    }
+
+    return response;
+  },
+  (error) => Promise.reject(error)
+);
 
 export const fetchPackages = (params) => api.get('/packages', { params });
 export const fetchPackageBySlug = (slug) => api.get(`/packages/${slug}`);

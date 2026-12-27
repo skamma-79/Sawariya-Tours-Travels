@@ -34,12 +34,26 @@ function attachConnectionListeners() {
   });
 }
 
+function resolveDbName(uri = '', explicitDbName = process.env.MONGODB_DB_NAME) {
+  const custom = String(explicitDbName || '').trim();
+  if (custom) return custom;
+
+  const match = String(uri || '').match(/^mongodb(?:\+srv)?:\/\/[^/]*(?:\/([^?]*))?/i);
+  const pathDb = match?.[1] ? match[1].trim() : '';
+  if (!pathDb || pathDb.toLowerCase() === 'test') {
+    return 'sawariya_tours';
+  }
+  return pathDb;
+}
+
 async function connectDB(uri = process.env.MONGODB_URI) {
   const validUri = validateMongoUri(uri);
+  const dbName = resolveDbName(validUri);
   attachConnectionListeners();
 
   try {
     await mongoose.connect(validUri, {
+      dbName,
       serverSelectionTimeoutMS: Number(process.env.MONGO_SERVER_SELECTION_TIMEOUT_MS) || 10000
     });
     const { host, name } = mongoose.connection;
@@ -63,5 +77,6 @@ module.exports = {
   connectDB,
   disconnectDB,
   validateMongoUri,
-  maskMongoUri
+  maskMongoUri,
+  resolveDbName
 };

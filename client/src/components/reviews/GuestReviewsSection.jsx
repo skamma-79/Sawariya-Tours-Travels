@@ -114,7 +114,7 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
   };
 
   const averageRating = useMemo(() => {
-    if (!total) return '5.0';
+    if (!total) return null;
     const sum = reviews.reduce((acc, item) => acc + (Number(item.rating) || 5), 0);
     return (sum / total).toFixed(1);
   }, [reviews, total]);
@@ -129,14 +129,21 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
             <div className="section-kicker">{t('reviews.kicker')}</div>
             <h2>{t('reviews.title')}</h2>
             <div className="reviews-summary-pills">
-              <span className="reviews-rating-pill">
-                <Star size={14} fill="currentColor" /> {averageRating} / 5
-              </span>
-              <span>{total}+ Verified Travellers</span>
-              <span>Across India &amp; Worldwide</span>
+              {total > 0 && averageRating ? (
+                <>
+                  <span className="reviews-rating-pill">
+                    <Star size={14} fill="currentColor" /> {averageRating} / 5
+                  </span>
+                  <span>{total}+ Verified Travellers</span>
+                  <span>Across India &amp; Worldwide</span>
+                </>
+              ) : (
+                <span>0 Verified Reviews</span>
+              )}
             </div>
           </div>
 
+          {total > 0 && (
           <div className="reviews-head-controls">
             <div className="reviews-slider-nav">
               <span className="reviews-live-badge" aria-live="polite">
@@ -170,6 +177,7 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
               </button>
             </div>
           </div>
+          )}
         </div>
 
         {loading ? (

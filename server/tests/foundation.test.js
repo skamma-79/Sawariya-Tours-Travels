@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const mongoose = require('mongoose');
 
-const { validateMongoUri, maskMongoUri } = require('../config/db');
+const { validateMongoUri, maskMongoUri, resolveDbName } = require('../config/db');
 const { AppError, normalizeError, errorHandler } = require('../middleware/errorHandler');
 const { validateFields } = require('../middleware/validate');
 const { toSlug } = require('../utils/slugify');
@@ -28,6 +28,9 @@ test('db helpers mask credentials and reject missing/malformed URIs', () => {
     validateMongoUri('  mongodb://127.0.0.1:27017/sawariya  '),
     'mongodb://127.0.0.1:27017/sawariya'
   );
+  assert.equal(resolveDbName('mongodb+srv://user:pass@cluster.net/?retryWrites=true'), 'sawariya_tours');
+  assert.equal(resolveDbName('mongodb+srv://user:pass@cluster.net/test?retryWrites=true'), 'sawariya_tours');
+  assert.equal(resolveDbName('mongodb+srv://user:pass@cluster.net/sawariya_tours'), 'sawariya_tours');
 });
 
 test('toSlug normalizes names cleanly', () => {
@@ -212,6 +215,7 @@ test('HTTP validation, 404, auth, and malformed JSON error responses', async () 
     assert.equal(healthRes.status, 200);
     const health = await healthRes.json();
     assert.equal(health.status, 'ok');
+    assert.equal(typeof health.db, 'string');
     assert.equal(typeof health.database, 'string');
 
     const badInquiryRes = await fetch(`${baseUrl}/api/inquiries`, {
@@ -272,10 +276,16 @@ test('CORS strict allowlist supports comma-separated origins & blocks unlisted o
     parseAllowedOrigins('http://localhost:5173, https://sawariya.vercel.app/', 'production'),
     ['http://localhost:5173', 'https://sawariya.vercel.app']
   );
-  assert.deepEqual(parseAllowedOrigins('', 'production'), []);
+  assert.deepEqual(
+    parseAllowedOrigins('', 'production'),
+    ['https://sawariya-tours-travels.vercel.app', 'http://localhost:5173']
+  );
+  const devMerged = parseAllowedOrigins('https://sawariya-tours-travels.vercel.app/', 'development');
+  assert.ok(devMerged.includes('https://sawariya-tours-travels.vercel.app'));
+  assert.ok(devMerged.includes('http://localhost:5173'));
 
   const app = createApp({
-    clientOrigin: 'http://localhost:5173,https://sawariya-tours.vercel.app',
+    clientOrigin: 'http://localhost:5173,https://sawariya-tours-travels.vercel.app',
     nodeEnv: 'production'
   });
   const server = http.createServer(app);
@@ -284,11 +294,22 @@ test('CORS strict allowlist supports comma-separated origins & blocks unlisted o
   const baseUrl = `http://127.0.0.1:${port}`;
 
   try {
+    const preflightRes = await fetch(`${baseUrl}/api/vehicles`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://sawariya-tours-travels.vercel.app',
+        'Access-Control-Request-Method': 'GET',
+        'Access-Control-Request-Headers': 'Content-Type, Authorization'
+      }
+    });
+    assert.equal(preflightRes.status, 204);
+    assert.equal(preflightRes.headers.get('access-control-allow-origin'), 'https://sawariya-tours-travels.vercel.app');
+
     const allowedRes = await fetch(`${baseUrl}/api/health`, {
-      headers: { Origin: 'https://sawariya-tours.vercel.app' }
+      headers: { Origin: 'https://sawariya-tours-travels.vercel.app' }
     });
     assert.equal(allowedRes.status, 200);
-    assert.equal(allowedRes.headers.get('access-control-allow-origin'), 'https://sawariya-tours.vercel.app');
+    assert.equal(allowedRes.headers.get('access-control-allow-origin'), 'https://sawariya-tours-travels.vercel.app');
     const health = await allowedRes.json();
     assert.equal(health.success, true);
     assert.equal(health.error, null);

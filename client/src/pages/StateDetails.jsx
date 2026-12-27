@@ -49,7 +49,7 @@ export default function StateDetails() {
       if (err?.response?.status === 404) {
         setNotFound(true);
       } else {
-        setError(err?.response?.data?.message || 'Unable to load destination guide right now.');
+        setError((err?.code === 'HTML_RESPONSE_ERROR' ? err.message : '') || err?.response?.data?.message || 'Unable to load destination guide right now.');
       }
     } finally {
       setLoading(false);

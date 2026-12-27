@@ -50,7 +50,7 @@ export default function CityDetails() {
       if (err?.response?.status === 404) {
         setNotFound(true);
       } else {
-        setError(err?.response?.data?.message || 'Unable to load city guide right now.');
+        setError((err?.code === 'HTML_RESPONSE_ERROR' ? err.message : '') || err?.response?.data?.message || 'Unable to load city guide right now.');
       }
     } finally {
       setLoading(false);

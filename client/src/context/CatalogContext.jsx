@@ -139,6 +139,9 @@ function extractItems(response) {
 }
 
 function getFriendlyError(error, fallback) {
+  if (error?.code === 'HTML_RESPONSE_ERROR' && error?.message) {
+    return error.message;
+  }
   return (
     error?.response?.data?.message ||
     error?.response?.data?.error ||
