@@ -17,7 +17,42 @@ Errors return `{ "success": false, "code": "...", "error": "...", "message": "..
 
 ### `GET /api/health`
 - **Auth:** Public
-- **Response (`200`):** `{ "status": "ok", "database": "connected", ... }`
+- **Local URL:** `http://localhost:5000/api/health`
+- **Production URL:** `https://<your-render-service>.onrender.com/api/health` (replace the host with the backend URL shown in Render)
+- **Response (`200`):** service identity, travel product features, database and translation-provider status, uptime, and timestamp.
+
+Example response:
+```json
+{
+  "success": true,
+  "data": {
+    "status": "ok",
+    "availability": "online",
+    "service": "Sawariya Tour and Travels API",
+    "version": "1.0.0",
+    "brand": "Sawariya Tour and Travels",
+    "product": {
+      "category": "Travel and chauffeur services",
+      "features": [
+        "Tour packages and destinations",
+        "Vehicle rentals and outstation routes",
+        "Bookings, inquiries, and pricing"
+      ]
+    },
+    "integrations": {
+      "database": "connected",
+      "translationProvider": "MyMemory"
+    },
+    "uptimeSeconds": 120,
+    "timestamp": "2026-12-28T06:00:00.000Z",
+    "db": "connected",
+    "database": "connected",
+    "dbName": "sawariya_tours"
+  },
+  "message": "Service healthy",
+  "error": null
+}
+```
 
 ### `POST /api/translate`
 - **Auth:** Public (Rate-limited)
