@@ -20,7 +20,7 @@ const POLICIES = {
         points: [
           'Sightseeing stops follow the agreed daily route and local monument/temple opening hours; reasonable custom photo or meal stops are welcomed.',
           'Luggage and passenger counts must stay within the booked vehicle category capacity (4 pax for Sedan, 6 pax for Ertiga, 7 pax for Innova Crysta).',
-          'Any disputes are subject to the jurisdiction of courts in Jaipur, Rajasthan, India.'
+          'Any disputes are subject to the jurisdiction of courts in Delhi, Uttar Pradesh & Rajasthan, India.'
         ]
       }
     ]
@@ -118,7 +118,7 @@ const POLICIES = {
   booking: {
     title: 'Booking Policy',
     updated: 'Effective 2026 · Confirmation Workflow',
-    intro: 'Submitting an enquiry or Custom Trip Builder form sends a quotation request—a booking is confirmed only after availability verification and written confirmation from our Jaipur team.',
+    intro: 'Submitting an enquiry or Custom Trip Builder form sends a quotation request—a booking is confirmed only after availability verification and written confirmation from our Delhi, UP & Rajasthan team.',
     sections: [
       {
         heading: 'How Confirmation Works',

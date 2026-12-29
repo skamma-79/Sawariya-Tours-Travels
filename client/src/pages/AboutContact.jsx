@@ -70,7 +70,7 @@ export default function AboutContact() {
               </div>
 
               <p>
-                <strong>{FOUNDER_PROFILE.name}</strong> is a Jaipur-based entrepreneur who owns and operates multiple business ventures, with <strong>Sawariya Tour and Travels</strong> serving as one of his flagship hospitality and travel enterprises.
+                <strong>{FOUNDER_PROFILE.name}</strong> is a Delhi, UP &amp; Rajasthan-based entrepreneur who owns and operates multiple business ventures, with <strong>Sawariya Tour and Travels</strong> serving as one of his flagship hospitality and travel enterprises.
               </p>
               <p>
                 Backed by <strong>{FOUNDER_PROFILE.experienceYears} years of hands-on industry experience</strong>, he founded <strong>Sawariya Tour and Travels in {FOUNDER_PROFILE.foundedYear} (since {FOUNDER_PROFILE.foundedYear})</strong> with a clear mission: transparent pricing, well-maintained private AC vehicles, courteous highway chauffeurs, and personal support for both domestic families and international travellers.
@@ -87,7 +87,7 @@ export default function AboutContact() {
                 </a>
                 <div>
                   <MapPin size={15} />
-                  <span><strong>Service Hubs:</strong> Jaipur (Home Base), Delhi / NCR, Agra, Varanasi, Ayodhya, Udaipur &amp; Pan-India</span>
+                  <span><strong>Office &amp; Service Hubs:</strong> Delhi / NCR, Uttar Pradesh (Agra, Varanasi, Ayodhya, Mathura), Rajasthan (Jaipur, Udaipur) &amp; Pan-India</span>
                 </div>
               </div>
 
@@ -107,7 +107,7 @@ export default function AboutContact() {
               <span className="section-kicker">— &nbsp; DIRECT CONTACT</span>
               <h2>Send an Inquiry</h2>
               <p className="muted" style={{ fontSize: '0.86rem', marginBottom: '1rem' }}>
-                Share your contact details and travel question — our Jaipur desk responds promptly.
+                Share your contact details and travel question — our Delhi, UP &amp; Rajasthan desk responds promptly.
               </p>
 
               <div className="form-group">

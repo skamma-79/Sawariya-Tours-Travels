@@ -2,7 +2,7 @@
   "brand": {
     "name": "Sawariya Tour and Travels",
     "legal": "Juridische naam: Sawariya Tour and Travels",
-    "base": "Standplaats: Jaipur, Rajasthan, India"
+    "base": "Standplaats: Delhi, UP & Rajasthan, India"
   },
   "units": {
     "km": "km",
@@ -64,7 +64,7 @@
     "legalPolicies": "Beleid en Voorwaarden"
   },
   "hero": {
-    "eyebrow": "PRIVÉRONDREIZEN MET CHAUFFEUR VANUIT JAIPUR",
+    "eyebrow": "PRIVÉRONDREIZEN MET CHAUFFEUR IN DELHI, UP & RAJASTHAN",
     "title": "Ontdek koninklijk India op uw eigen tempo",
     "subtitle": "Maatwerkreizen door Rajasthan, Delhi, Uttar Pradesh en verder — in een nette privéauto met ervaren chauffeur en heldere tarieven.",
     "planTrip": "Plan mijn reis",
@@ -119,7 +119,7 @@
     }
   },
   "marquee": [
-    "Team in Jaipur",
+    "Team in Delhi, UP & Rajasthan",
     "Privé airco-auto’s",
     "Ervaren chauffeurs",
     "Transparante tarieven",
@@ -310,7 +310,7 @@
     "trust": [
       {
         "title": "Persoonlijke service",
-        "copy": "Direct contact met ons team in Jaipur."
+        "copy": "Direct contact met ons team in Delhi, UP & Rajasthan."
       },
       {
         "title": "Transparante tarieven",
@@ -352,7 +352,7 @@
       },
       {
         "q": "Zijn alle ritten strikt privé en spreken de chauffeurs Engels?",
-        "a": "Elk voertuig is 100% exclusief voor uw gezelschap. Sinds 2014 vanuit Jaipur onder leiding van oprichter Rohit Savariya zetten wij ervaren, Engelssprekende chauffeurs in met 24/7 ondersteuning via +91 7374817474."
+        "a": "Elk voertuig is 100% exclusief voor uw gezelschap. Sinds 2014 actief vanuit Delhi, UP & Rajasthan onder leiding van oprichter Rohit Sawariya zetten wij ervaren, Engelssprekende chauffeurs in met 24/7 ondersteuning via +91 7374817474."
       },
       {
         "q": "Hoe werken valutaweergave, aanbetaling en boekingsbevestiging?",
@@ -369,7 +369,7 @@
     ]
   },
   "footer": {
-    "intro": "Privérondreizen met chauffeur, autohuur en intercityritten vanuit Jaipur, Rajasthan.",
+    "intro": "Privérondreizen met chauffeur, autohuur en intercityritten vanuit Delhi, UP & Rajasthan.",
     "phoneLabel": "Telefoon / WhatsApp",
     "currencyDisclaimer": "Prijzen in vreemde valuta zijn schattingen. Definitieve bevestiging kan in INR worden bekeken.",
     "topDestinations": "Topbestemmingen",

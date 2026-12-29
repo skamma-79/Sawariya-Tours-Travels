@@ -16,6 +16,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { updatePageMeta } from '../utils/seo';
 import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
 import FleetCard from '../components/fleet/FleetCard';
+import OutstationRouteFilter, { useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
 import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
 import PackageItineraryDetails from '../components/packages/PackageItineraryDetails';
 import GuestReviewsSection from '../components/reviews/GuestReviewsSection';
@@ -73,6 +74,7 @@ export default function Home() {
     reloadMoods,
     states,
     exploreStates,
+    rideStates,
     allCities,
     featuredCities,
     statesLoading,
@@ -95,6 +97,11 @@ export default function Home() {
   const slideIndex = heroSlideState.index;
   const prevSlideIndex = heroSlideState.prev;
   const [tripType, setTripType] = useState('One-way');
+  const [routePickupFilter, setRoutePickupFilter] = useState('');
+  const {
+    filteredRoutes: filteredOutstationRoutes,
+    pickupCityToken: filteredPickupCity
+  } = useRouteCustomization(routes, routePickupFilter);
   const [circuitProgress, setCircuitProgress] = useState(0);
   const [circuitPhotoTick, setCircuitPhotoTick] = useState(0);
   const [savedTrips, setSavedTrips] = useLocalList('stt_wishlist', []);
@@ -347,32 +354,64 @@ export default function Home() {
       <section className="stats-strip"><div className="container stats-grid">{[[statesLoading ? '…' : String(exploreStates.length || 0), t('stats.states')], [statesLoading ? '…' : `${allCities.length}+`, t('stats.cities')], [packagesLoading ? '…' : String(packages.length), t('stats.packages')], ['13', t('stats.languages')], ['24/7', t('stats.support')]].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></section>
 
       <section className="section section-alt">
-        <div className="container"><SectionTitle kicker={t('routesSection.kicker')} title={t('routesSection.title')} action={<div className="segmented-control" aria-label="Choose trip type"><button type="button" aria-pressed={tripType === 'One-way'} className={tripType === 'One-way' ? 'selected' : ''} onClick={() => setTripType('One-way')}>{t('routesSection.oneWay')}</button><button type="button" aria-pressed={tripType === 'Round trip'} className={tripType === 'Round trip' ? 'selected' : ''} onClick={() => setTripType('Round trip')}>{t('routesSection.roundTrip')}</button></div>} />
+        <div className="container"><SectionTitle kicker={t('routesSection.kicker')} title={t('routesSection.title')} />
           {routesLoading && routes.length === 0 ? (
             <LoadingSkeletonGrid count={3} columns={3} compact />
           ) : routesError && routes.length === 0 ? (
             <ApiErrorState message={routesError} onRetry={reloadRoutes} />
           ) : routes.length ? (
-            <div className="route-grid">{routes.map((route) => {
-              const displayFareINR = tripType === 'Round trip'
-                ? (route.roundTripFareINR ?? route.fareINR)
-                : (route.oneWayFareINR ?? route.fareINR);
-              const [pickupCity = '', destinationCity = ''] = route.route.split('→').map((part) => part.trim());
-              const destMatch = findDestinationCity(allCities, destinationCity);
-              const routeParams = new URLSearchParams();
-              if (route.slug) routeParams.set('route', route.slug);
-              if (destMatch?.stateSlug) routeParams.set('state', destMatch.stateSlug);
-              if (destMatch?.name || destinationCity) routeParams.set('tripCategory', destMatch?.name || destinationCity);
-              if (pickupCity) routeParams.set('pickup', pickupCity);
-              if (destinationCity) routeParams.set('destination', destinationCity);
-              if (tripType === 'Round trip') routeParams.set('tripType', 'Round trip');
-              return <article className="route-card" key={route.slug || route.route}>
-                <div className="route-card-top"><span className="route-card-icon"><MapPin size={17} /></span><span className="route-card-type">{t('routesSection.badge')}</span></div>
-                <h3>{route.route}</h3>
-                <div className="route-card-meta"><span><CarFront size={14} /> {t('units.distanceKm', { km: route.distanceKm })}</span><span><span className="route-clock" aria-hidden="true">◷</span> {t('units.approxHrs', { hours: route.durationHours })}</span></div>
-                <div className="route-card-bottom"><div><small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : t('routesSection.oneWayFareFrom')}</small><strong>{formatPrice(displayFareINR)}</strong></div><Link to={`/book-a-ride?${routeParams.toString()}`} className="route-card-quote">{t('routesSection.getQuote')} <ArrowRight size={14} /></Link></div>
-              </article>;
-            })}</div>
+            <>
+              <OutstationRouteFilter
+                tripType={tripType}
+                onTripTypeChange={setTripType}
+                routes={routes}
+                selectedPickup={routePickupFilter}
+                onPickupChange={setRoutePickupFilter}
+                matchCount={filteredOutstationRoutes.length}
+              />
+              {filteredOutstationRoutes.length ? (
+                <div className="route-grid">{filteredOutstationRoutes.map((route) => {
+                  const displayFareINR = tripType === 'Round trip'
+                    ? (route.roundTripFareINR ?? route.fareINR)
+                    : (route.oneWayFareINR ?? route.fareINR);
+                  const [pickupCity = '', destinationCity = ''] = route.route.split('→').map((part) => part.trim());
+                  const destMatch = findDestinationCity(allCities, destinationCity);
+                  const routeParams = new URLSearchParams();
+                  if (route.slug) routeParams.set('route', route.slug);
+                  if (destMatch?.stateSlug) routeParams.set('state', destMatch.stateSlug);
+                  if (destMatch?.name || destinationCity) routeParams.set('tripCategory', destMatch?.name || destinationCity);
+                  if (pickupCity) routeParams.set('pickup', pickupCity);
+                  if (destinationCity) routeParams.set('destination', destinationCity);
+                  if (tripType === 'Round trip') routeParams.set('tripType', 'Round trip');
+                  return <article className="route-card" key={route.slug || route.route}>
+                    <div className="route-card-top"><span className="route-card-icon"><MapPin size={17} /></span><span className="route-card-type">{t('routesSection.badge')}</span></div>
+                    <h3>{route.route}</h3>
+                    <div className="route-card-meta"><span><CarFront size={14} /> {t('units.distanceKm', { km: route.distanceKm })}</span><span><span className="route-clock" aria-hidden="true">◷</span> {t('units.approxHrs', { hours: route.durationHours })}</span></div>
+                    <div className="route-card-bottom"><div><small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : t('routesSection.oneWayFareFrom')}</small><strong>{formatPrice(displayFareINR)}</strong></div><Link to={`/book-a-ride?${routeParams.toString()}`} className="route-card-quote">{t('routesSection.getQuote')} <ArrowRight size={14} /></Link></div>
+                  </article>;
+                })}</div>
+              ) : (
+                <div className="route-grid">
+                  <article className="route-card">
+                    <div className="route-card-top"><span className="route-card-icon"><MapPin size={17} /></span><span className="route-card-type">CUSTOM PICKUP ROUTE</span></div>
+                    <h3>{filteredPickupCity || routePickupFilter} → Your Chosen Destination</h3>
+                    <div className="route-card-meta"><span><CarFront size={14} /> Custom highway route</span><span>{tripType}</span></div>
+                    <div className="route-card-bottom">
+                      <div><small>Fare basis</small><strong>Confirmed on Quote</strong></div>
+                      <Link
+                        to={`/book-a-ride?${new URLSearchParams({
+                          ...(filteredPickupCity ? { pickup: filteredPickupCity } : {}),
+                          ...(tripType === 'Round trip' ? { tripType: 'Round trip' } : {})
+                        }).toString()}`}
+                        className="route-card-quote"
+                      >
+                        {t('routesSection.getQuote')} <ArrowRight size={14} />
+                      </Link>
+                    </div>
+                  </article>
+                </div>
+              )}
+            </>
           ) : (
             <EmptyCatalogState title="No outstation routes published yet" />
           )}

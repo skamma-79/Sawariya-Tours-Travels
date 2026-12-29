@@ -2,7 +2,7 @@
   "brand": {
     "name": "Sawariya Tour and Travels",
     "legal": "Legal Name: Sawariya Tour and Travels",
-    "base": "Base: Jaipur, Rajasthan, India"
+    "base": "Base: Delhi, UP & Rajasthan, India"
   },
   "units": {
     "km": "km",
@@ -64,7 +64,7 @@
     "legalPolicies": "Privacy & Policies"
   },
   "hero": {
-    "eyebrow": "PRIVATE CHAUFFEUR JOURNEYS FROM JAIPUR",
+    "eyebrow": "PRIVATE CHAUFFEUR JOURNEYS ACROSS DELHI, UP & RAJASTHAN",
     "title": "Discover royal India at your own pace",
     "subtitle": "Tailor-made tours across Rajasthan, Delhi, Uttar Pradesh and beyond — in a clean private car with an experienced chauffeur and transparent pricing.",
     "planTrip": "Plan My Trip",
@@ -119,7 +119,7 @@
     }
   },
   "marquee": [
-    "Jaipur-based team",
+    "Delhi, UP & Rajasthan team",
     "Private AC cars",
     "Experienced chauffeurs",
     "Transparent tariffs",
@@ -310,7 +310,7 @@
     "trust": [
       {
         "title": "Owner-driven service",
-        "copy": "Direct communication with our Jaipur-based team."
+        "copy": "Direct communication with our Delhi, UP & Rajasthan team."
       },
       {
         "title": "Transparent tariffs",
@@ -352,7 +352,7 @@
       },
       {
         "q": "Are rides strictly private, and do chauffeurs speak English and assist foreign tourists?",
-        "a": "Every vehicle is 100% private exclusively for your group — never shared. Operating since 2014 from Jaipur under founder Rohit Savariya, our vetted highway chauffeurs converse comfortably in English, help with sunrise monument timings and clean highway stops, and stay backed 24/7 by our operations desk (+91 7374817474 / +91 8561997438)."
+        "a": "Every vehicle is 100% private exclusively for your group — never shared. Operating since 2014 across Delhi, UP & Rajasthan under founder Rohit Sawariya, our vetted highway chauffeurs converse comfortably in English, help with sunrise monument timings and clean highway stops, and stay backed 24/7 by our operations desk (+91 7374817474 / +91 8561997438)."
       },
       {
         "q": "How do currency conversion, advance deposits, and final booking confirmation work?",
@@ -369,7 +369,7 @@
     ]
   },
   "footer": {
-    "intro": "Private chauffeur tours, car rentals and outstation rides from Jaipur, Rajasthan.",
+    "intro": "Private chauffeur tours, car rentals and outstation rides across Delhi, UP & Rajasthan.",
     "phoneLabel": "Phone / WhatsApp",
     "currencyDisclaimer": "Indicative foreign currency prices are estimates. Final confirmation & settlement can be reviewed in INR.",
     "topDestinations": "Top Destinations",

@@ -2,7 +2,7 @@
   "brand": {
     "name": "Sawariya Tour and Travels",
     "legal": "Rechtlicher Name: Sawariya Tour and Travels",
-    "base": "Standort: Jaipur, Rajasthan, Indien"
+    "base": "Standort: Delhi, UP & Rajasthan, Indien"
   },
   "units": {
     "km": "km",
@@ -64,7 +64,7 @@
     "legalPolicies": "Richtlinien & Rechtliches"
   },
   "hero": {
-    "eyebrow": "PRIVATE CHAUFFEUR-REISEN AB JAIPUR",
+    "eyebrow": "PRIVATE CHAUFFEUR-REISEN IN DELHI, UP & RAJASTHAN",
     "title": "Entdecken Sie das königliche Indien in Ihrem Tempo",
     "subtitle": "Maßgeschneiderte Touren durch Rajasthan, Delhi, Uttar Pradesh und darüber hinaus — im klimatisierten Privatwagen mit erfahrenem Chauffeur und transparenten Preisen.",
     "planTrip": "Reise planen",
@@ -119,7 +119,7 @@
     }
   },
   "marquee": [
-    "Team aus Jaipur",
+    "Team in Delhi, UP & Rajasthan",
     "Private Klimawagen",
     "Erfahrene Chauffeure",
     "Transparente Tarife",
@@ -310,7 +310,7 @@
     "trust": [
       {
         "title": "Inhabergeführter Service",
-        "copy": "Direkter Kontakt mit unserem Team in Jaipur."
+        "copy": "Direkter Kontakt mit unserem Team in Delhi, UP & Rajasthan."
       },
       {
         "title": "Transparente Tarife",
@@ -352,7 +352,7 @@
       },
       {
         "q": "Sind die Fahrten garantiert privat und sprechen die Fahrer Englisch?",
-        "a": "Jedes Fahrzeug ist zu 100 % exklusiv für Ihre Gruppe reserviert. Seit 2014 von Gründer Rohit Savariya in Jaipur geführt, bieten wir englischsprachige, streckenerfahrene Fahrer mit 24/7-Support (+91 7374817474)."
+        "a": "Jedes Fahrzeug ist zu 100 % exklusiv für Ihre Gruppe reserviert. Seit 2014 von Gründer Rohit Sawariya in Delhi, UP & Rajasthan geführt, bieten wir englischsprachige, streckenerfahrene Fahrer mit 24/7-Support (+91 7374817474)."
       },
       {
         "q": "Wie funktionieren Währungsumrechnung, Anzahlung und Buchungsbestätigung?",
@@ -369,7 +369,7 @@
     ]
   },
   "footer": {
-    "intro": "Private Chauffeur-Touren, Mietwagen und Überlandfahrten ab Jaipur, Rajasthan.",
+    "intro": "Private Chauffeur-Touren, Mietwagen und Überlandfahrten ab Delhi, UP & Rajasthan.",
     "phoneLabel": "Telefon / WhatsApp",
     "currencyDisclaimer": "Fremdwährungspreise sind Richtwerte. Endabrechnung erfolgt nach Prüfung in INR.",
     "topDestinations": "Top-Reiseziele",

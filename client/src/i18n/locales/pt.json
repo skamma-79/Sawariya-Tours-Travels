@@ -2,7 +2,7 @@
   "brand": {
     "name": "Sawariya Tour and Travels",
     "legal": "Nome legal: Sawariya Tour and Travels",
-    "base": "Base: Jaipur, Rajastão, Índia"
+    "base": "Base: Delhi, UP e Rajastão, Índia"
   },
   "units": {
     "km": "km",
@@ -64,7 +64,7 @@
     "legalPolicies": "Políticas e Privacidade"
   },
   "hero": {
-    "eyebrow": "TOURS PRIVADOS COM MOTORISTA DE JAIPUR",
+    "eyebrow": "TOURS PRIVADOS COM MOTORISTA EM DELHI, UP E RAJASTÃO",
     "title": "Descubra a Índia real no seu ritmo",
     "subtitle": "Roteiros sob medida pelo Rajastão, Delhi, Uttar Pradesh e além — em carro privado com ar-condicionado, motorista experiente e preços claros.",
     "planTrip": "Planejar minha viagem",
@@ -119,7 +119,7 @@
     }
   },
   "marquee": [
-    "Equipe em Jaipur",
+    "Equipe em Delhi, UP e Rajastão",
     "Carros privados A/C",
     "Motoristas experientes",
     "Tarifas transparentes",
@@ -310,7 +310,7 @@
     "trust": [
       {
         "title": "Atendimento direto",
-        "copy": "Contato direto com nossa equipe em Jaipur."
+        "copy": "Contato direto com nossa equipe em Delhi, UP e Rajastão."
       },
       {
         "title": "Tarifas transparentes",
@@ -352,7 +352,7 @@
       },
       {
         "q": "As viagens são 100% privativas e os motoristas falam inglês?",
-        "a": "Cada veículo atende exclusivamente o seu grupo. Fundada em 2014 em Jaipur por Rohit Savariya, nossa equipe oferece motoristas experientes que conversam em inglês e suporte 24/7 pelo +91 7374817474."
+        "a": "Cada veículo atende exclusivamente o seu grupo. Fundada em 2014 em Delhi, UP e Rajastão por Rohit Sawariya, nossa equipe oferece motoristas experientes que conversam em inglês e suporte 24/7 pelo +91 7374817474."
       },
       {
         "q": "Como funcionam moedas, sinal de reserva e confirmação final?",
@@ -369,7 +369,7 @@
     ]
   },
   "footer": {
-    "intro": "Tours privados com motorista, aluguel de carros e viagens interurbanas a partir de Jaipur, Rajastão.",
+    "intro": "Tours privados com motorista, aluguel de carros e viagens interurbanas a partir de Delhi, UP e Rajastão.",
     "phoneLabel": "Telefone / WhatsApp",
     "currencyDisclaimer": "Valores em moeda estrangeira são estimativas. A confirmação final pode ser revisada em INR.",
     "topDestinations": "Principais destinos",

@@ -91,7 +91,7 @@ test('datasetLoader safely loads ESM datasets from client/src and blocks travers
   assert.ok(Array.isArray(catalog.FAQS) && catalog.FAQS.length >= 8);
 
   const brand = await loadFrontendModule('data/brand.js');
-  assert.equal(brand.FOUNDER_PROFILE.name, 'Rohit Savariya');
+  assert.equal(brand.FOUNDER_PROFILE.name, 'Rohit Sawariya');
 
   await assert.rejects(() => loadFrontendModule('../../server/server.js'), /outside client\/src/i);
 });

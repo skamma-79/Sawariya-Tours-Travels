@@ -235,7 +235,7 @@ test('Routes API, centralized pricing engine (all modes), and Inquiry anti-tampe
     assert.equal(rentalEst.data.extras, 880);
     assert.equal(rentalEst.data.estimatedTotalINR, 4280);
 
-    // 3b. Swift Dzire (6h/60km = ₹1,599 base + ₹266.5/hr + ₹26.65/km) & standard fleet duration tiers (Toyota Etios)
+    // 3b. Swift Dzire (6h/60km = ₹1,599 base + ₹249/hr + ₹12/km) & standard fleet duration tiers (Toyota Etios)
     for (const [h, km, extraHrExpected, extraKmExpected] of [
       [6, 60, 0, 0],
       [6, 80, 0, 20],
@@ -262,7 +262,7 @@ test('Routes API, centralized pricing engine (all modes), and Inquiry anti-tampe
       assert.equal(dzireJson.data.breakdown.rentalBaseKm, 60);
       assert.equal(dzireJson.data.breakdown.extraHours, extraHrExpected);
       assert.equal(dzireJson.data.breakdown.extraKm, extraKmExpected);
-      const expectedTotal = Math.round((1599 + extraHrExpected * 266.5 + extraKmExpected * 26.65) * 100) / 100;
+      const expectedTotal = Math.round((1599 + extraHrExpected * 249 + extraKmExpected * 12) * 100) / 100;
       assert.equal(dzireJson.data.estimatedTotalINR, expectedTotal);
     }
 
@@ -306,7 +306,7 @@ test('Routes API, centralized pricing engine (all modes), and Inquiry anti-tampe
     const roundTripJson = await roundTripRes.json();
     assert.equal(roundTripRes.status, 200);
     assert.equal(roundTripJson.data.breakdown.totalBillableKm, 560);
-    assert.equal(roundTripJson.data.estimatedTotalINR, Math.round((280 * 26.65 + 300) * 1.8));
+    assert.equal(roundTripJson.data.estimatedTotalINR, Math.round((280 * 12 + 300) * 1.8));
 
     // 4. POST /api/pricing/estimate (custom_trip mode)
     const customEstRes = await fetch(`${baseUrl}/pricing/estimate`, {

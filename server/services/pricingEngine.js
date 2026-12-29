@@ -95,7 +95,7 @@ async function resolveVehiclePricing(vehicleInput, config) {
   const fallbackRate =
     config.vehicleRatesPerKmINR?.[clean] ||
     defaults.vehicleRatesPerKmINR?.[clean] ||
-    (isDzire ? 26.65 : (config.defaultSedanRatePerKmINR || 12));
+    (isDzire ? 12 : (config.defaultSedanRatePerKmINR || 12));
 
   return {
     slug: cleanSlug || 'swift-dzire',
@@ -105,7 +105,7 @@ async function resolveVehiclePricing(vehicleInput, config) {
     basePackageHours: isDzire ? 6 : null,
     basePackageKm: isDzire ? 60 : null,
     chauffeurFee12hINR: 0,
-    extraHourINR: isDzire ? 266.5 : 150
+    extraHourINR: isDzire ? 249 : 150
   };
 }
 

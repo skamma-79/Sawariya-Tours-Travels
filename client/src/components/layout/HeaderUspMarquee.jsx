@@ -8,7 +8,7 @@ export default function HeaderUspMarquee() {
   const rawBenefits = t('marquee', { returnObjects: true });
   const items = Array.isArray(rawBenefits) && rawBenefits.length
     ? rawBenefits
-    : ['Jaipur-based team', 'Private AC cars', 'Experienced chauffeurs', 'Transparent tariffs', 'Flexible itineraries'];
+    : ['Delhi, UP & Rajasthan team', 'Private AC cars', 'Experienced chauffeurs', 'Transparent tariffs', 'Flexible itineraries'];
   const halfTrack = [...items, ...items];
   const fullTrack = [...halfTrack, ...halfTrack];
 

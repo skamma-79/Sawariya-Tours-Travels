@@ -52,7 +52,7 @@ export const buildNavItems = (
     const baseKm = Number(vehicle.basePackageKm) || 80;
     return {
       label: vehicle.name,
-      detail: `${formatPrice(vehicle.rental12h80kmINR)} (${baseH}h/${baseKm}km) · Driver Incl. · +${formatPrice(vehicle.ratePerKmINR)}/km`,
+      detail: `${formatPrice(vehicle.rental12h80kmINR)} (${baseH}h/${baseKm}km) · Driver Incl.`,
       to: `/fleet?vehicle=${slug}#car-rental-builder`,
       image: vehicle.heroImage || vehicle.gallery?.[0]?.src
     };

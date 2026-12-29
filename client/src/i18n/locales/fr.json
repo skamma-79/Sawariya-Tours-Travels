@@ -2,7 +2,7 @@
   "brand": {
     "name": "Sawariya Tour and Travels",
     "legal": "Raison sociale : Sawariya Tour and Travels",
-    "base": "Basé à Jaipur, Rajasthan, Inde"
+    "base": "Basé à Delhi, UP et Rajasthan, Inde"
   },
   "units": {
     "km": "km",
@@ -64,7 +64,7 @@
     "legalPolicies": "Politiques et confidentialité"
   },
   "hero": {
-    "eyebrow": "CIRCUITS PRIVÉS AVEC CHAUFFEUR DEPUIS JAIPUR",
+    "eyebrow": "CIRCUITS PRIVÉS AVEC CHAUFFEUR À DELHI, UP ET RAJASTHAN",
     "title": "Découvrez l’Inde royale à votre rythme",
     "subtitle": "Circuits sur mesure au Rajasthan, à Delhi, en Uttar Pradesh et ailleurs — en voiture privée climatisée avec chauffeur expérimenté et tarifs transparents.",
     "planTrip": "Planifier mon voyage",
@@ -119,7 +119,7 @@
     }
   },
   "marquee": [
-    "Équipe basée à Jaipur",
+    "Équipe à Delhi, UP et Rajasthan",
     "Voitures privées climatisées",
     "Chauffeurs expérimentés",
     "Tarifs transparents",
@@ -310,7 +310,7 @@
     "trust": [
       {
         "title": "Service dirigé par le fondateur",
-        "copy": "Échange direct avec notre équipe basée à Jaipur."
+        "copy": "Échange direct avec notre équipe basée à Delhi, UP et Rajasthan."
       },
       {
         "title": "Tarifs transparents",
@@ -352,7 +352,7 @@
       },
       {
         "q": "Les trajets sont-ils strictement privés avec des chauffeurs anglophones ?",
-        "a": "Chaque véhicule est 100 % privé pour votre groupe. Active depuis 2014 à Jaipur sous la direction de Rohit Savariya, notre équipe propose des chauffeurs expérimentés anglophones et un support 24h/24 au +91 7374817474."
+        "a": "Chaque véhicule est 100 % privé pour votre groupe. Active depuis 2014 à Delhi, UP et Rajasthan sous la direction de Rohit Sawariya, notre équipe propose des chauffeurs expérimentés anglophones et un support 24h/24 au +91 7374817474."
       },
       {
         "q": "Comment fonctionnent les devises, l’acompte et la confirmation de réservation ?",
@@ -369,7 +369,7 @@
     ]
   },
   "footer": {
-    "intro": "Circuits privés avec chauffeur, location de voitures et trajets interurbains depuis Jaipur, Rajasthan.",
+    "intro": "Circuits privés avec chauffeur, location de voitures et trajets interurbains depuis Delhi, UP et Rajasthan.",
     "phoneLabel": "Téléphone / WhatsApp",
     "currencyDisclaimer": "Les prix en devises étrangères sont indicatifs. La confirmation finale peut être vérifiée en INR.",
     "topDestinations": "Destinations phares",

@@ -595,5 +595,49 @@
     "featured": false,
     "published": true,
     "sortOrder": 12
+  },
+  {
+    "slug": "delhi-vrindavan-mathura-agra-2d1n",
+    "title": "Delhi – Vrindavan – Mathura – Agra 2D/1N Spiritual & Taj Tour",
+    "state": "uttar-pradesh",
+    "cities": ["Delhi", "Vrindavan", "Mathura", "Agra"],
+    "duration": "2 Days / 1 Night",
+    "days": 2,
+    "nights": 1,
+    "category": "Delhi & UP",
+    "mood": "Spiritual Travel",
+    "moodSlugs": ["spiritual-travel", "weekend-getaway", "family-holiday"],
+    "vehicle": "Swift Dzire / Toyota Etios / Ertiga / Innova Crysta",
+    "priceINR": 7500,
+    "priceBasis": "Indicative per-vehicle starting fare (car-only / optional Agra 1-night hotel add-on)",
+    "hotelInfo": "1-Night Agra hotel stay available on request (3★ / 4★ / 5★) or car-only option",
+    "inclusions": [
+      "Private AC vehicle with chauffeur (custom Delhi pickup & final Delhi night drop)",
+      "Full 8–9 hrs Mathura & Vrindavan darshan covering Janmabhoomi, Prem Mandir, Banke Bihari & Char Dham",
+      "Evening Mathura-to-Agra transfer (~1 hr drive) & Day 2 morning Taj Mahal and Agra Fort sightseeing"
+    ],
+    "exclusions": [
+      "1-night Agra hotel stay & meals (can be arranged on request)",
+      "Monument entry tickets (Taj Mahal, Agra Fort)",
+      "Yamuna Expressway tolls, parking & state entry permits"
+    ],
+    "itinerary": [
+      "Day 1 (7:00–8:00 AM → 10:00 AM): Pickup from your preferred Delhi location; arrive in Vrindavan & Mathura around 10:00 AM.",
+      "Day 1 (10:00 AM – 8:00 PM · 8–9 Hrs): Darshan at Shri Krishna Janmabhoomi, Banke Bihari Temple, Prem Mandir, Char Dham, ISKCON & Dwarkadhish Temple.",
+      "Day 1 Night (8:00–9:00 PM): Evening departure from Mathura to Agra (~1 hr drive) for 1-night stay and overnight rest.",
+      "Day 2 Morning: Early morning Taj Mahal visit, followed by Agra Fort and 1–2 heritage stops (Itimad-ud-Daulah / Mehtab Bagh).",
+      "Day 2 Evening (5:00–6:00 PM → 9:00–10:00 PM): Depart Agra by 5:00–6:00 PM via Yamuna Expressway for final night drop in Delhi around 9:00–10:00 PM."
+    ],
+    "heroImage": "/images/cities/mathura-prem-mandir.webp",
+    "images": [
+      { "label": "Prem Mandir, Vrindavan", "src": "/images/cities/mathura-prem-mandir.webp" },
+      { "label": "Taj Mahal, Agra", "src": "/images/home/kex3kcdk0qyf5p9xh8ez.webp" },
+      { "label": "Agra Fort", "src": "/images/cities/agra-fort.webp" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": false,
+    "published": true,
+    "sortOrder": 4
   }
 ]

@@ -2,7 +2,7 @@
   "brand": {
     "name": "Sawariya Tour and Travels",
     "legal": "Nombre legal: Sawariya Tour and Travels",
-    "base": "Base: Jaipur, Rajastán, India"
+    "base": "Base: Delhi, UP y Rajastán, India"
   },
   "units": {
     "km": "km",
@@ -64,7 +64,7 @@
     "legalPolicies": "Políticas y Privacidad"
   },
   "hero": {
-    "eyebrow": "TOURS PRIVADOS CON CHÓFER DESDE JAIPUR",
+    "eyebrow": "TOURS PRIVADOS CON CHÓFER EN DELHI, UP Y RAJASTÁN",
     "title": "Descubre la India real a tu ritmo",
     "subtitle": "Tours a medida por Rajastán, Delhi, Uttar Pradesh y más allá — en coche privado con aire acondicionado, chófer experto y precios claros.",
     "planTrip": "Planear mi viaje",
@@ -119,7 +119,7 @@
     }
   },
   "marquee": [
-    "Equipo en Jaipur",
+    "Equipo en Delhi, UP y Rajastán",
     "Coches privados A/C",
     "Chóferes expertos",
     "Tarifas transparentes",
@@ -310,7 +310,7 @@
     "trust": [
       {
         "title": "Servicio directo",
-        "copy": "Comunicación directa con nuestro equipo en Jaipur."
+        "copy": "Comunicación directa con nuestro equipo en Delhi, UP y Rajastán."
       },
       {
         "title": "Tarifas transparentes",
@@ -352,7 +352,7 @@
       },
       {
         "q": "¿Los traslados son 100 % privados y los conductores hablan inglés?",
-        "a": "Tu grupo siempre tiene coche y conductor exclusivos. Fundada en 2014 en Jaipur por Rohit Savariya, nuestra empresa asigna chóferes con experiencia turística, inglés conversacional y asistencia 24/7 (+91 7374817474)."
+        "a": "Tu grupo siempre tiene coche y conductor exclusivos. Fundada en 2014 en Delhi, UP y Rajastán por Rohit Sawariya, nuestra empresa asigna chóferes con experiencia turística, inglés conversacional y asistencia 24/7 (+91 7374817474)."
       },
       {
         "q": "¿Cómo funcionan las divisas, el anticipo y la confirmación final?",
@@ -369,7 +369,7 @@
     ]
   },
   "footer": {
-    "intro": "Tours privados con chófer, alquiler de coches y traslados interurbanos desde Jaipur, Rajastán.",
+    "intro": "Tours privados con chófer, alquiler de coches y traslados interurbanos desde Delhi, UP y Rajastán.",
     "phoneLabel": "Teléfono / WhatsApp",
     "currencyDisclaimer": "Los precios en moneda extranjera son estimaciones. La confirmación final puede revisarse en INR.",
     "topDestinations": "Destinos principales",

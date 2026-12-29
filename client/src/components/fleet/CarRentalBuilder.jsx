@@ -9,7 +9,7 @@ import { submitInquiry } from '../../services/api';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
 
 const HOUR_PRESETS = [6, 8, 10, 12, 14, 15, 18, 24];
-const KM_PRESETS = [60, 80, 100, 120, 160, 220];
+const KM_PRESETS = [60, 80, 100, 120];
 
 const RENTAL_SHORT_TIERS = [
   { maxExclusiveHours: 8, baseHours: 6, baseKm: 60, isShortTier: true },
@@ -278,7 +278,7 @@ export default function CarRentalBuilder({
                       {car.name.replace('Maruti Suzuki ', '').replace('Toyota ', '')}
                     </strong>
                     <span>{formatPrice(car.rental12h80kmINR)} · {carBaseH}h/{carBaseKm}km</span>
-                    <small>Driver Incl. · +{formatPrice(car.ratePerKmINR)}/km</small>
+                    <small>Private Driver Included</small>
                   </button>
                 );
               })}
@@ -305,7 +305,7 @@ export default function CarRentalBuilder({
             <div className="rental-meter-box">
               <div className="rental-meter-head">
                 <label className="label" htmlFor="rental-hours-input">Duration Needed (Hours)</label>
-                <strong>{normalizedHours} hrs {extraHours > 0 ? `(+${extraHours} extra hrs)` : `(Includes ${packageSpec.baseKm} km)`}</strong>
+                <strong>{normalizedHours} hrs</strong>
               </div>
               <input
                 id="rental-hours-input"
@@ -328,23 +328,20 @@ export default function CarRentalBuilder({
                   </button>
                 ))}
               </div>
-              <small className="rental-rate-note">
-                After {packageSpec.baseHours} hrs: <strong>+{formatPrice(activeCar.extraHourINR)} / extra hour</strong>
-              </small>
             </div>
 
             <div className="rental-meter-box">
               <div className="rental-meter-head">
                 <label className="label" htmlFor="rental-km-input">Estimated Distance (km)</label>
-                <strong>{normalizedKm} km {extraKm > 0 ? `(+${extraKm} extra km)` : `(Base ${packageSpec.baseKm} km)`}</strong>
+                <strong>{normalizedKm} km</strong>
               </div>
               <input
                 id="rental-km-input"
                 type="range"
                 min={packageSpec.baseKm}
-                max={300}
+                max={120}
                 step={10}
-                value={normalizedKm}
+                value={Math.min(120, normalizedKm)}
                 onChange={(e) => setKilometers(Math.max(packageSpec.baseKm, Number(e.target.value)))}
               />
               <div className="rental-preset-row">
@@ -361,9 +358,6 @@ export default function CarRentalBuilder({
                   </button>
                 ))}
               </div>
-              <small className="rental-rate-note">
-                After {packageSpec.baseKm} km: <strong>+{formatPrice(activeCar.ratePerKmINR)} / extra km</strong>
-              </small>
             </div>
           </div>
 
@@ -469,7 +463,7 @@ export default function CarRentalBuilder({
             <>
               <dl className="rental-breakdown-list">
                 <div>
-                  <dt>{packageSpec.baseHours} Hrs / {packageSpec.baseKm} km Package (Driver Incl.)</dt>
+                  <dt>{packageSpec.baseHours} Hrs / {packageSpec.baseKm} km Base Package (Driver Incl.)</dt>
                   <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.baseINR)}</dd>
                 </div>
                 <div>
@@ -477,18 +471,8 @@ export default function CarRentalBuilder({
                   <dd>{estimateLoading || !estimate ? 'Calculating…' : `Included (${formatPrice(0)})`}</dd>
                 </div>
                 <div>
-                  <dt>
-                    Extra Hours Beyond {packageSpec.baseHours} hrs
-                    <small>{extraHours} hr × {formatPrice(activeCar.extraHourINR)}/hr</small>
-                  </dt>
-                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.breakdown?.extraHourCostINR ?? 0)}</dd>
-                </div>
-                <div>
-                  <dt>
-                    Extra Distance Beyond {packageSpec.baseKm} km
-                    <small>{extraKm} km × {formatPrice(activeCar.ratePerKmINR)}/km</small>
-                  </dt>
-                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.breakdown?.extraKmCostINR ?? 0)}</dd>
+                  <dt>Usage Fare ({normalizedHours} hrs · {normalizedKm} km)</dt>
+                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.subtotalINR)}</dd>
                 </div>
                 {estimate && estimate.gstINR > 0 && (
                   <div>

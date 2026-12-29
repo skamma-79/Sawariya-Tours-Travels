@@ -17,7 +17,7 @@ export const FAQS = [
   },
   {
     q: 'Are rides strictly private, and do chauffeurs speak English and assist foreign tourists?',
-    a: 'Every vehicle is 100% private exclusively for your group — never shared. Operating since 2014 from Jaipur under founder Rohit Savariya, our vetted highway chauffeurs converse comfortably in English, help with sunrise monument timings and clean highway stops, and stay backed 24/7 by our operations desk (+91 7374817474 / +91 8561997438).'
+    a: 'Every vehicle is 100% private exclusively for your group — never shared. Operating since 2014 across Delhi, UP & Rajasthan under founder Rohit Sawariya, our vetted highway chauffeurs converse comfortably in English, help with sunrise monument timings and clean highway stops, and stay backed 24/7 by our operations desk (+91 7374817474 / +91 8561997438).'
   },
   {
     q: 'How do currency conversion, advance deposits, and final booking confirmation work?',

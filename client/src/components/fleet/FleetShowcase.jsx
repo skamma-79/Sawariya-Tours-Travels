@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, CarFront, CheckCircle2, Clock, Gauge, UserCheck, Users, Wind } from 'lucide-react';
+import { ArrowRight, Briefcase, CarFront, CheckCircle2, Clock, UserCheck, Users, Wind } from 'lucide-react';
 import { useCatalog } from '../../context/CatalogContext';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -32,7 +32,7 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
     return (
       <EmptyCatalogState
         title="No fleet vehicles available right now"
-        description="Please check back shortly or contact our Jaipur desk directly."
+        description="Please check back shortly or contact our Delhi, UP & Rajasthan desk directly."
       />
     );
   }
@@ -165,8 +165,8 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
             </strong>
             <span>
               {hasCustomBase
-                ? `Starts at ${formatPrice(withDriver12hINR)} for ${showcaseBaseHours} hrs / ${showcaseBaseKm} km. Extra hours add +${formatPrice(activeVehicle.extraHourINR)}/hr and extra km add +${formatPrice(activeVehicle.ratePerKmINR)}/km.`
-                : `Choose 6h (60 km), 8h (80 km), 10h (100 km), or 12h+ (80 km) below. Extra hours add ${formatPrice(activeVehicle.extraHourINR)}/hr and extra km add ${formatPrice(activeVehicle.ratePerKmINR)}/km.`}
+                ? `Starts at ${formatPrice(withDriver12hINR)} for ${showcaseBaseHours} hrs / ${showcaseBaseKm} km — customize hours and distance directly in the builder below.`
+                : 'Choose 6h (60 km), 8h (80 km), 10h (100 km), or 12h+ (80 km) directly in the builder below.'}
             </span>
           </div>
           <div className="fleet-detail-row">
@@ -181,18 +181,14 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
           </div>
         </div>
 
-        <div className="fleet-tariff-highlight is-rental-three">
+        <div className="fleet-tariff-highlight">
           <div>
             <small>Base ({showcaseBaseHours}h/{showcaseBaseKm}km · Driver Incl.)</small>
             <strong>{formatPrice(withDriver12hINR)}</strong>
           </div>
           <div>
-            <small>Extra Hour Rate</small>
-            <strong>+{formatPrice(activeVehicle.extraHourINR)} <span>/ hr</span></strong>
-          </div>
-          <div>
-            <small><Gauge size={11} /> Extra Distance Rate</small>
-            <strong>+{formatPrice(activeVehicle.ratePerKmINR)} <span>/ km</span></strong>
+            <small>Private Chauffeur</small>
+            <strong>Included <span>· ₹0 Extra</span></strong>
           </div>
         </div>
 

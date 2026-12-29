@@ -2,7 +2,7 @@
   "brand": {
     "name": "Sawariya Tour and Travels",
     "legal": "Ragione sociale: Sawariya Tour and Travels",
-    "base": "Sede: Jaipur, Rajasthan, India"
+    "base": "Sede: Delhi, UP e Rajasthan, India"
   },
   "units": {
     "km": "km",
@@ -64,7 +64,7 @@
     "legalPolicies": "Politiche e Privacy"
   },
   "hero": {
-    "eyebrow": "TOUR PRIVATI CON AUTISTA DA JAIPUR",
+    "eyebrow": "TOUR PRIVATI CON AUTISTA A DELHI, UP E RAJASTHAN",
     "title": "Scopri l’India reale al tuo ritmo",
     "subtitle": "Tour su misura in Rajasthan, Delhi, Uttar Pradesh e oltre — in auto privata con aria condizionata, autista esperto e tariffe chiare.",
     "planTrip": "Pianifica il viaggio",
@@ -119,7 +119,7 @@
     }
   },
   "marquee": [
-    "Team a Jaipur",
+    "Team a Delhi, UP e Rajasthan",
     "Auto private A/C",
     "Autisti esperti",
     "Tariffe trasparenti",
@@ -310,7 +310,7 @@
     "trust": [
       {
         "title": "Servizio diretto",
-        "copy": "Comunicazione diretta con il nostro team a Jaipur."
+        "copy": "Comunicazione diretta con il nostro team a Delhi, UP e Rajasthan."
       },
       {
         "title": "Tariffe trasparenti",
@@ -352,7 +352,7 @@
       },
       {
         "q": "I servizi sono esclusivamente privati e gli autisti parlano inglese?",
-        "a": "Ogni auto è 100% privata per il vostro gruppo. Attivi dal 2014 da Jaipur sotto la guida di Rohit Savariya, i nostri autisti parlano inglese e hanno supporto h24 al +91 7374817474."
+        "a": "Ogni auto è 100% privata per il vostro gruppo. Attivi dal 2014 tra Delhi, UP e Rajasthan sotto la guida di Rohit Sawariya, i nostri autisti parlano inglese e hanno supporto h24 al +91 7374817474."
       },
       {
         "q": "Come funzionano valute, acconto e conferma della prenotazione?",
@@ -369,7 +369,7 @@
     ]
   },
   "footer": {
-    "intro": "Tour privati con autista, noleggio auto e tratte interurbane da Jaipur, Rajasthan.",
+    "intro": "Tour privati con autista, noleggio auto e tratte interurbane da Delhi, UP e Rajasthan.",
     "phoneLabel": "Telefono / WhatsApp",
     "currencyDisclaimer": "I prezzi in valuta estera sono stime indicative. La conferma finale può essere verificata in INR.",
     "topDestinations": "Destinazioni top",

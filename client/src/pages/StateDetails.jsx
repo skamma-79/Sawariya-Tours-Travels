@@ -325,7 +325,7 @@ export default function StateDetails() {
               <h2>Build your custom {state.name} itinerary</h2>
               <p>
                 Pick your exact cities ({state.suggestedCitiesText}), travel dates, hotel stay preference
-                (or car-only), and vehicle category. Our Jaipur team reviews every request personally and sends a transparent quote.
+                (or car-only), and vehicle category. Our Delhi, UP &amp; Rajasthan team reviews every request personally and sends a transparent quote.
               </p>
               <ul className="state-custom-points">
                 <li><CheckCircle2 size={15} /> Multi-city sightseeing across {state.name}</li>

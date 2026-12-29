@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, Check, Clock, Gauge, UserCheck, Users, Wind } from 'lucide-react';
+import { ArrowRight, Briefcase, Check, Clock, UserCheck, Users, Wind } from 'lucide-react';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -34,13 +34,9 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
             <span><strong>{baseHours} Hrs / {baseKm} km</strong> Package</span>
             <strong>{formatPrice(defaultPackINR)}</strong>
           </div>
-          <div className="fleet-rule-extras">
-            <span>Extra hr: <strong>+{formatPrice(vehicle.extraHourINR)}/hr</strong></span>
-            <span>Extra km: <strong>+{formatPrice(vehicle.ratePerKmINR)}/km</strong></span>
-          </div>
           <small className="fleet-rule-sub">
             {hasCustomBase
-              ? `Chauffeur included · +${formatPrice(vehicle.extraHourINR)}/hr & +${formatPrice(vehicle.ratePerKmINR)}/km as usage increases`
+              ? 'Chauffeur included · Custom duration & distance scaling'
               : 'Chauffeur included · 6h/60km, 8h/80km & 10h/100km slots available'}
           </small>
         </div>
@@ -88,13 +84,9 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
             <span><Clock size={12} /> Base Package ({baseHours}h/{baseKm}km)</span>
             <strong>{formatPrice(defaultPackINR)}</strong>
           </div>
-          <div className="fleet-rule-extras">
-            <span>Extra hr: <strong>+{formatPrice(vehicle.extraHourINR)}/hr</strong></span>
-            <span><Gauge size={11} /> Extra km: <strong>+{formatPrice(vehicle.ratePerKmINR)}/km</strong></span>
-          </div>
           <small className="fleet-rule-sub">
             {hasCustomBase
-              ? <>Private chauffeur included · Add hours (+{formatPrice(vehicle.extraHourINR)}/hr) or km (+{formatPrice(vehicle.ratePerKmINR)}/km)</>
+              ? 'Private chauffeur included · Flexible hours & distance'
               : <>Private chauffeur included · <strong>6h / 8h / 10h / 12h+</strong> options</>}
           </small>
         </div>

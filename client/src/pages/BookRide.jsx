@@ -6,25 +6,26 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import BookRideForm from '../components/fleet/BookRideForm';
+import OutstationRouteFilter, { useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
 import RouteTripBuilder from '../components/fleet/RouteTripBuilder';
 
-const matchRouteIndexFromParams = (routes, routeSlugParam, pickupParam, destParam) => {
-  if (!routes.length) return 0;
+const matchRouteFromParams = (routes, routeSlugParam, pickupParam, destParam) => {
+  if (!routes.length) return null;
   if (routeSlugParam) {
-    const slugIdx = routes.findIndex((item) => item.slug === routeSlugParam);
-    if (slugIdx >= 0) return slugIdx;
+    const bySlug = routes.find((item) => item.slug === routeSlugParam);
+    if (bySlug) return bySlug;
   }
   const p = (pickupParam || '').trim().toLowerCase();
   const d = (destParam || '').trim().toLowerCase();
-  if (!p && !d) return 0;
+  if (!p && !d) return routes[0];
 
-  const exactIdx = routes.findIndex((item) => {
+  const exact = routes.find((item) => {
     const [rPick = '', rDest = ''] = item.route.split('→').map((s) => s.trim().toLowerCase());
     const pickOk = !p || rPick.includes(p) || p.includes(rPick);
     const destOk = !d || rDest.includes(d) || d.includes(rDest);
     return pickOk && destOk;
   });
-  return exactIdx >= 0 ? exactIdx : 0;
+  return exact || routes[0];
 };
 
 export default function BookRide() {
@@ -42,7 +43,14 @@ export default function BookRide() {
   const [tripType, setTripType] = useState(() =>
     searchParams.get('tripType') === 'Round trip' ? 'Round trip' : 'One-way'
   );
-  const [selectedRouteIndex, setSelectedRouteIndex] = useState(0);
+  const [pickupFilter, setPickupFilter] = useState('');
+  const [selectedRouteSlug, setSelectedRouteSlug] = useState('');
+
+  const {
+    orderedRoutes,
+    filteredRoutes,
+    pickupCityToken
+  } = useRouteCustomization(routes, pickupFilter);
 
   useEffect(() => {
     const paramMode = searchParams.get('mode');
@@ -52,16 +60,24 @@ export default function BookRide() {
     }
     if (paramMode === 'city') {
       setMode('city');
-    } else if (routes.length && (paramRouteSlug || paramPickup || paramDestination)) {
+    } else if (orderedRoutes.length && (paramRouteSlug || paramPickup || paramDestination)) {
       setMode('routes');
-      setSelectedRouteIndex(matchRouteIndexFromParams(routes, paramRouteSlug, paramPickup, paramDestination));
+      const matched = matchRouteFromParams(orderedRoutes, paramRouteSlug, paramPickup, paramDestination);
+      if (matched?.slug) setSelectedRouteSlug(matched.slug);
     }
-  }, [searchParams, routes, paramRouteSlug, paramPickup, paramDestination]);
+  }, [searchParams, orderedRoutes, paramRouteSlug, paramPickup, paramDestination]);
 
-  const selectedRoute = routes[selectedRouteIndex] || routes[0] || null;
+  useEffect(() => {
+    if (!filteredRoutes.length) return;
+    if (!selectedRouteSlug || !filteredRoutes.some((r) => r.slug === selectedRouteSlug)) {
+      setSelectedRouteSlug(filteredRoutes[0].slug);
+    }
+  }, [filteredRoutes, selectedRouteSlug]);
 
-  const handleSelectRoute = (index, scrollDown = true) => {
-    setSelectedRouteIndex(index);
+  const selectedRoute = filteredRoutes.find((r) => r.slug === selectedRouteSlug) || filteredRoutes[0] || orderedRoutes[0] || null;
+
+  const handleSelectRoute = (routeSlug, scrollDown = true) => {
+    setSelectedRouteSlug(routeSlug);
     setMode('routes');
     if (scrollDown) {
       window.setTimeout(() => {
@@ -79,7 +95,7 @@ export default function BookRide() {
             <h1>{mode === 'routes' ? t('routesSection.title') : t('pages.bookRideTitle')}</h1>
             <p className="muted">
               {mode === 'routes'
-                ? 'Choose any popular outstation corridor below to load its distance, drive time, and custom intercity trip builder right underneath.'
+                ? 'Choose trip type and pickup/destination city below to filter routes and customize your intercity journey.'
                 : 'Select your state and city to request a custom point-to-point city transfer.'}
             </p>
           </div>
@@ -114,89 +130,105 @@ export default function BookRide() {
             <EmptyCatalogState title="No outstation routes available right now" />
           ) : (
             <>
-              <div className="routes-page-toolbar">
-                <p className="routes-toolbar-hint">
-                  Pick a route card to customize your journey below:
-                </p>
-                <div className="segmented-control" aria-label="Choose trip type">
-                  <button
-                    type="button"
-                    aria-pressed={tripType === 'One-way'}
-                    className={tripType === 'One-way' ? 'selected' : ''}
-                    onClick={() => setTripType('One-way')}
-                  >
-                    {t('routesSection.oneWay')}
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={tripType === 'Round trip'}
-                    className={tripType === 'Round trip' ? 'selected' : ''}
-                    onClick={() => setTripType('Round trip')}
-                  >
-                    {t('routesSection.roundTrip')}
-                  </button>
-                </div>
-              </div>
+              <OutstationRouteFilter
+                tripType={tripType}
+                onTripTypeChange={setTripType}
+                routes={routes}
+                selectedPickup={pickupFilter}
+                onPickupChange={setPickupFilter}
+                matchCount={filteredRoutes.length}
+              />
 
-              <div className="route-grid" style={{ marginTop: '1rem' }}>
-                {routes.map((route, index) => {
-                  const isSelected = index === selectedRouteIndex;
-                  const displayFareINR = tripType === 'Round trip'
-                    ? (route.roundTripFareINR ?? route.fareINR)
-                    : (route.oneWayFareINR ?? route.fareINR);
-                  return (
-                    <article
-                      className={`route-card route-selector-card ${isSelected ? 'is-selected-route' : ''}`}
-                      key={route.slug || route.route}
-                      onClick={() => handleSelectRoute(index, false)}
-                    >
-                      <div className="route-card-top">
-                        <span className="route-card-icon"><MapPin size={17} /></span>
-                        <span className={`route-card-type ${isSelected ? 'is-selected-badge' : ''}`}>
-                          {isSelected ? (
-                            <><CheckCircle2 size={11} style={{ marginRight: 4, verticalAlign: '-1px' }} /> Selected Route</>
-                          ) : (
-                            t('routesSection.badge')
-                          )}
-                        </span>
-                      </div>
-                      <h3>{route.route}</h3>
-                      <div className="route-card-meta">
-                        <span><CarFront size={14} /> {t('units.distanceKm', { km: route.distanceKm })}</span>
-                        <span><span className="route-clock" aria-hidden="true">◷</span> {t('units.approxHrs', { hours: route.durationHours })}</span>
-                      </div>
-                      <div className="route-card-bottom">
-                        <div>
-                          <small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : t('routesSection.oneWayFareFrom')}</small>
-                          <strong>{formatPrice(displayFareINR)}</strong>
+              {filteredRoutes.length ? (
+                <div className="route-grid" style={{ marginTop: '1rem' }}>
+                  {filteredRoutes.map((route) => {
+                    const isSelected = route.slug === selectedRoute?.slug;
+                    const displayFareINR = tripType === 'Round trip'
+                      ? (route.roundTripFareINR ?? route.fareINR)
+                      : (route.oneWayFareINR ?? route.fareINR);
+                    return (
+                      <article
+                        className={`route-card route-selector-card ${isSelected ? 'is-selected-route' : ''}`}
+                        key={route.slug || route.route}
+                        onClick={() => handleSelectRoute(route.slug, false)}
+                      >
+                        <div className="route-card-top">
+                          <span className="route-card-icon"><MapPin size={17} /></span>
+                          <span className={`route-card-type ${isSelected ? 'is-selected-badge' : ''}`}>
+                            {isSelected ? (
+                              <><CheckCircle2 size={11} style={{ marginRight: 4, verticalAlign: '-1px' }} /> Selected Route</>
+                            ) : (
+                              t('routesSection.badge')
+                            )}
+                          </span>
                         </div>
-                        <button
-                          type="button"
-                          className={`route-card-quote ${isSelected ? 'is-selected-btn' : ''}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleSelectRoute(index, true);
-                          }}
-                        >
-                          {isSelected ? (
-                            <>Customize Below <ArrowDown size={14} /></>
-                          ) : (
-                            <>Select &amp; Customize <ArrowRight size={14} /></>
-                          )}
-                        </button>
+                        <h3>{route.route}</h3>
+                        <div className="route-card-meta">
+                          <span><CarFront size={14} /> {t('units.distanceKm', { km: route.distanceKm })}</span>
+                          <span><span className="route-clock" aria-hidden="true">◷</span> {t('units.approxHrs', { hours: route.durationHours })}</span>
+                        </div>
+                        <div className="route-card-bottom">
+                          <div>
+                            <small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : t('routesSection.oneWayFareFrom')}</small>
+                            <strong>{formatPrice(displayFareINR)}</strong>
+                          </div>
+                          <button
+                            type="button"
+                            className={`route-card-quote ${isSelected ? 'is-selected-btn' : ''}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleSelectRoute(route.slug, true);
+                            }}
+                          >
+                            {isSelected ? (
+                              <>Customize Below <ArrowDown size={14} /></>
+                            ) : (
+                              <>Select &amp; Customize <ArrowRight size={14} /></>
+                            )}
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="route-grid" style={{ marginTop: '1rem' }}>
+                  <article className="route-card route-selector-card is-selected-route">
+                    <div className="route-card-top">
+                      <span className="route-card-icon"><MapPin size={17} /></span>
+                      <span className="route-card-type is-selected-badge">
+                        <CheckCircle2 size={11} style={{ marginRight: 4, verticalAlign: '-1px' }} /> Custom Route Ready
+                      </span>
+                    </div>
+                    <h3>{pickupCityToken || 'Your Pickup'} → Your Destination</h3>
+                    <div className="route-card-meta">
+                      <span><CarFront size={14} /> Custom intercity route</span>
+                      <span>{tripType}</span>
+                    </div>
+                    <div className="route-card-bottom">
+                      <div>
+                        <small>Status</small>
+                        <strong>Customize in Builder Below</strong>
                       </div>
-                    </article>
-                  );
-                })}
-              </div>
+                      <button
+                        type="button"
+                        className="route-card-quote is-selected-btn"
+                        onClick={() => builderRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                      >
+                        Customize Below <ArrowDown size={14} />
+                      </button>
+                    </div>
+                  </article>
+                </div>
+              )}
 
               <div ref={builderRef} style={{ marginTop: '2.25rem', scrollMarginTop: '108px' }}>
                 <RouteTripBuilder
                   selectedRoute={selectedRoute}
                   tripType={tripType}
                   onTripTypeChange={setTripType}
-                  customPickupOverride={paramPickup && selectedRouteIndex === 0 && !selectedRoute?.route?.toLowerCase().includes(paramPickup.toLowerCase()) ? paramPickup : undefined}
-                  customDestinationOverride={paramDestination && selectedRouteIndex === 0 && !selectedRoute?.route?.toLowerCase().includes(paramDestination.toLowerCase()) ? paramDestination : undefined}
+                  customPickupOverride={pickupCityToken || (paramPickup && !selectedRoute?.route?.toLowerCase().includes(paramPickup.toLowerCase()) ? paramPickup : undefined)}
+                  customDestinationOverride={paramDestination && !selectedRoute?.route?.toLowerCase().includes(paramDestination.toLowerCase()) ? paramDestination : undefined}
                   sourcePage="/book-a-ride"
                 />
               </div>

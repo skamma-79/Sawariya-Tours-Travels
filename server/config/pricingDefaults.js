@@ -45,8 +45,8 @@ module.exports = {
   customTripDailyVehicleINR: 3800,
   customTripNightlyHotelINR: 2800,
   vehicleRatesPerKmINR: {
-    'Maruti Suzuki Swift Dzire': 26.65,
-    'Swift Dzire': 26.65,
+    'Maruti Suzuki Swift Dzire': 12,
+    'Swift Dzire': 12,
     'Toyota Etios': 12,
     'Maruti Suzuki Ertiga': 15,
     'Ertiga': 15,
