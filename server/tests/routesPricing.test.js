@@ -215,7 +215,7 @@ test('Routes API, centralized pricing engine (all modes), and Inquiry anti-tampe
     assert.equal(routeEst.data.estimatedTotal, 4950);
     assert.equal(routeEst.data.currency, 'INR');
 
-    // 3. POST /api/pricing/estimate (rental_12h mode for Innova Crysta)
+    // 3. POST /api/pricing/estimate (rental_12h mode for Innova Crysta — driver included, no extra ₹500 fee)
     const rentalEstRes = await fetch(`${baseUrl}/pricing/estimate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -230,9 +230,83 @@ test('Routes API, centralized pricing engine (all modes), and Inquiry anti-tampe
     const rentalEst = await rentalEstRes.json();
     assert.equal(rentalEstRes.status, 200);
     assert.equal(rentalEst.data.base, 3400);
-    assert.equal(rentalEst.data.driverAllowance, 500);
+    assert.equal(rentalEst.data.driverAllowance, 0);
+    assert.equal(rentalEst.data.breakdown.chauffeurIncluded, true);
     assert.equal(rentalEst.data.extras, 880);
-    assert.equal(rentalEst.data.estimatedTotalINR, 4780);
+    assert.equal(rentalEst.data.estimatedTotalINR, 4280);
+
+    // 3b. Swift Dzire (6h/60km = ₹1,599 base + ₹266.5/hr + ₹26.65/km) & standard fleet duration tiers (Toyota Etios)
+    for (const [h, km, extraHrExpected, extraKmExpected] of [
+      [6, 60, 0, 0],
+      [6, 80, 0, 20],
+      [7, 60, 1, 0],
+      [8, 60, 2, 0],
+      [8, 80, 2, 20],
+      [10, 100, 4, 40]
+    ]) {
+      const dzireRes = await fetch(`${baseUrl}/pricing/estimate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'rental_12h',
+          vehicle: 'swift-dzire',
+          hours: h,
+          kilometers: km
+        })
+      });
+      const dzireJson = await dzireRes.json();
+      assert.equal(dzireRes.status, 200);
+      assert.equal(dzireJson.data.base, 1599);
+      assert.equal(dzireJson.data.driverAllowance, 0);
+      assert.equal(dzireJson.data.breakdown.rentalBaseHours, 6);
+      assert.equal(dzireJson.data.breakdown.rentalBaseKm, 60);
+      assert.equal(dzireJson.data.breakdown.extraHours, extraHrExpected);
+      assert.equal(dzireJson.data.breakdown.extraKm, extraKmExpected);
+      const expectedTotal = Math.round((1599 + extraHrExpected * 266.5 + extraKmExpected * 26.65) * 100) / 100;
+      assert.equal(dzireJson.data.estimatedTotalINR, expectedTotal);
+    }
+
+    for (const [h, km, extraKmExpected] of [
+      [6, 60, 0],
+      [8, 80, 0],
+      [10, 100, 0],
+      [10, 120, 20]
+    ]) {
+      const tierRes = await fetch(`${baseUrl}/pricing/estimate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'rental_12h',
+          vehicle: 'toyota-etios',
+          hours: h,
+          kilometers: km
+        })
+      });
+      const tierJson = await tierRes.json();
+      assert.equal(tierRes.status, 200);
+      assert.equal(tierJson.data.base, 1900);
+      assert.equal(tierJson.data.driverAllowance, 0);
+      assert.equal(tierJson.data.breakdown.rentalBaseHours, h);
+      assert.equal(tierJson.data.breakdown.extraKm, extraKmExpected);
+      assert.equal(tierJson.data.estimatedTotalINR, 1900 + extraKmExpected * 12);
+    }
+
+    // 3c. Round trip route fare verification (Delhi -> Jaipur = 280 km * 2 = 560 km)
+    const roundTripRes = await fetch(`${baseUrl}/pricing/estimate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: 'route',
+        routeSlug: 'delhi-to-jaipur',
+        vehicle: 'swift-dzire',
+        tripType: 'Round trip',
+        tripDays: 2
+      })
+    });
+    const roundTripJson = await roundTripRes.json();
+    assert.equal(roundTripRes.status, 200);
+    assert.equal(roundTripJson.data.breakdown.totalBillableKm, 560);
+    assert.equal(roundTripJson.data.estimatedTotalINR, Math.round((280 * 26.65 + 300) * 1.8));
 
     // 4. POST /api/pricing/estimate (custom_trip mode)
     const customEstRes = await fetch(`${baseUrl}/pricing/estimate`, {

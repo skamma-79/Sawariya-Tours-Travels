@@ -10,6 +10,18 @@ const pricingConfigSchema = new mongoose.Schema({
   roundTripIncludedDays: { type: Number, required: true, min: 1, max: 30, default: 2 },
   rentalBaseHours: { type: Number, required: true, min: 1, max: 48, default: 12 },
   rentalBaseKm: { type: Number, required: true, min: 10, max: 1000, default: 80 },
+  rentalPackageTiers: {
+    type: [{
+      hours: { type: Number, required: true, min: 1, max: 48 },
+      km: { type: Number, required: true, min: 10, max: 1000 }
+    }],
+    default: () => [
+      { hours: 6, km: 60 },
+      { hours: 8, km: 80 },
+      { hours: 10, km: 100 },
+      { hours: 12, km: 80 }
+    ]
+  },
   defaultSedanRatePerKmINR: { type: Number, required: true, min: 1, max: 500, default: 12 },
   customTripDailyVehicleINR: { type: Number, required: true, min: 500, max: 50000, default: 3800 },
   customTripNightlyHotelINR: { type: Number, required: true, min: 0, max: 100000, default: 2800 },

@@ -18,7 +18,9 @@ const vehicleSchema = new mongoose.Schema({
   },
   pricing: {
     rental12h80kmINR: { type: Number, required: true, min: 0 },
-    chauffeurFee12hINR: { type: Number, required: true, min: 0 },
+    basePackageHours: { type: Number, min: 1, default: null },
+    basePackageKm: { type: Number, min: 1, default: null },
+    chauffeurFee12hINR: { type: Number, required: true, min: 0, default: 0 },
     extraHourINR: { type: Number, required: true, min: 0 },
     ratePerKmINR: { type: Number, required: true, min: 0 },
     perDayMinINR: { type: Number, required: true, min: 0 }
@@ -43,6 +45,8 @@ const vehicleSchema = new mongoose.Schema({
       ret.luggage = ret.specs?.luggage ?? ret.luggage;
       ret.ac = ret.specs?.acLabel || (ret.specs?.ac === false ? 'Non-AC' : 'AC');
       ret.rental12h80kmINR = ret.pricing?.rental12h80kmINR;
+      ret.basePackageHours = ret.pricing?.basePackageHours ?? null;
+      ret.basePackageKm = ret.pricing?.basePackageKm ?? null;
       ret.chauffeurFee12hINR = ret.pricing?.chauffeurFee12hINR;
       ret.extraHourINR = ret.pricing?.extraHourINR;
       ret.ratePerKmINR = ret.pricing?.ratePerKmINR;

@@ -1,13 +1,13 @@
 import { findDestinationCity } from '../../utils/customTrip';
 
 const PACKAGE_CATEGORIES = [
-  { label: 'All Tour Packages', detail: 'Full catalog & filters', to: '/packages', image: '/images/home/rajasthan-amber-fort.jpg' },
-  { label: 'Golden Triangle', detail: 'Delhi · Agra · Jaipur', to: '/packages?category=Golden%20Triangle', image: '/images/cities/old-delhi-red-fort.jpg' },
-  { label: 'Same-Day Tours', detail: 'Jaipur, Delhi & Agra', to: '/packages?category=Same-Day%20Tours', image: '/images/cities/south-delhi-qutub.jpg' },
-  { label: 'Rajasthan Tours', detail: 'Forts, lakes & desert', to: '/packages?category=Rajasthan', image: '/images/home/jaisalmer-desert.jpg' },
-  { label: 'Delhi & UP Spiritual', detail: 'Varanasi, Ayodhya & Prayagraj', to: '/packages?category=Delhi%20%26%20UP', image: '/images/cities/mathura-prem-mandir.jpg' },
-  { label: 'Multi-Day Heritage', detail: 'Private palace circuits', to: '/packages?category=Multi-Day%20Heritage', image: '/images/home/udaipur-lake-palace.jpg' },
-  { label: 'Pan-India Escapes', detail: 'Himachal & Kerala', to: '/packages?category=Pan-India', image: '/images/cities/munnar-tea-gardens.jpg' }
+  { label: 'All Tour Packages', detail: 'Full catalog & filters', to: '/packages', image: '/images/home/po71el3cayjwxmtjszgb.webp' },
+  { label: 'Golden Triangle', detail: 'Delhi · Agra · Jaipur', to: '/packages?category=Golden%20Triangle', image: '/images/cities/xqibsk7bizmgmszjliqn.webp' },
+  { label: 'Same-Day Tours', detail: 'Jaipur, Delhi & Agra', to: '/packages?category=Same-Day%20Tours', image: '/images/cities/uebrnu0idgwx9jfyjphq.webp' },
+  { label: 'Rajasthan Tours', detail: 'Forts, lakes & desert', to: '/packages?category=Rajasthan', image: '/images/home/nanakwn53zxbnvn6fgik.webp' },
+  { label: 'Delhi & UP Spiritual', detail: 'Varanasi, Ayodhya & Prayagraj', to: '/packages?category=Delhi%20%26%20UP', image: '/images/cities/mathura-prem-mandir.webp' },
+  { label: 'Multi-Day Heritage', detail: 'Private palace circuits', to: '/packages?category=Multi-Day%20Heritage', image: '/images/home/ezvikiqgdffpxbrb5ibh.webp' },
+  { label: 'Pan-India Escapes', detail: 'Himachal & Kerala', to: '/packages?category=Pan-India', image: '/images/cities/pnjll99kezijugudivy7.webp' }
 ];
 
 const parseRoute = (route) => {
@@ -48,9 +48,11 @@ export const buildNavItems = (
 
   const fleetLinks = vehicles.map((vehicle) => {
     const slug = vehicle.slug || vehicle.id;
+    const baseH = Number(vehicle.basePackageHours) || 12;
+    const baseKm = Number(vehicle.basePackageKm) || 80;
     return {
       label: vehicle.name,
-      detail: `${formatPrice(vehicle.rental12h80kmINR)} · 12h/80km · +${formatPrice(vehicle.extraHourINR)}/hr`,
+      detail: `${formatPrice(vehicle.rental12h80kmINR)} (${baseH}h/${baseKm}km) · Driver Incl. · +${formatPrice(vehicle.ratePerKmINR)}/km`,
       to: `/fleet?vehicle=${slug}#car-rental-builder`,
       image: vehicle.heroImage || vehicle.gallery?.[0]?.src
     };
@@ -143,10 +145,10 @@ export const buildNavItems = (
         {
           heading: t('nav.rentalOptions'),
           items: [
-            { label: '12 Hrs / 80 km Flexible Pack', detail: 'No fixed destination · Extra hr & km clear', to: '/fleet#car-rental-builder', image: '/images/fleet/dzire-side.jpg' },
-            { label: 'With Private Chauffeur', detail: 'Checked by default · Driver included', to: '/fleet?chauffeur=true#car-rental-builder', image: '/images/fleet/dzire-dashboard.jpg' },
-            { label: 'Car-Only Rental (No Driver)', detail: 'Uncheck chauffeur option for car-only hire', to: '/fleet?chauffeur=false#car-rental-builder', image: '/images/fleet/etios-dashboard.jpg' },
-            { label: 'Compare Full Rental Fleet', detail: 'Dzire, Etios, Ertiga & Innova Crysta', to: '/fleet', image: '/images/fleet/dzire-cabin.jpg' }
+            { label: 'Flexible Rental Packs', detail: '6h/60km, 8h/80km, 10h/100km & 12h/80km', to: '/fleet#car-rental-builder', image: '/images/fleet/gnc7krgggnioyhtn6rdg.webp' },
+            { label: 'Private Chauffeur Included', detail: 'Driver included in package price · ₹0 extra', to: '/fleet#car-rental-builder', image: '/images/fleet/m6oupfjlt1degnilv6ka.webp' },
+            { label: 'Delhi & NCR Pickups', detail: 'Primary starting hub + Jaipur & Pan-India', to: '/book-a-ride', image: '/images/fleet/om0vmb98ijb08vswt0oa.webp' },
+            { label: 'Compare Full Rental Fleet', detail: 'Dzire, Etios, Ertiga & Innova Crysta', to: '/fleet', image: '/images/fleet/imscfmvywmaqhfijpsfl.webp' }
           ]
         }
       ],

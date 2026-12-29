@@ -15,11 +15,11 @@ const GOLDEN_TRIANGLE_STOPS = [
     driveInfo: 'Starting Point · Hotel Pickup',
     summary: 'Explore Mughal walled-city lanes in Old Delhi alongside wide imperial boulevards and UNESCO monuments in New & South Delhi.',
     highlights: ['India Gate', 'Red Fort', 'Humayun’s Tomb', 'Qutub Minar'],
-    image: '/images/home/delhi-india-gate.jpg',
+    image: '/images/home/udxjcriflkl0xxxpvusx.webp',
     alt: 'India Gate in New Delhi — Stop 1 of the Golden Triangle',
     secondaryImages: [
-      { src: '/images/cities/old-delhi-red-fort.jpg', caption: 'Red Fort, Old Delhi' },
-      { src: '/images/cities/south-delhi-qutub.jpg', caption: 'Qutub Minar, South Delhi' }
+      { src: '/images/cities/xqibsk7bizmgmszjliqn.webp', caption: 'Red Fort, Old Delhi' },
+      { src: '/images/cities/uebrnu0idgwx9jfyjphq.webp', caption: 'Qutub Minar, South Delhi' }
     ]
   },
   {
@@ -31,11 +31,11 @@ const GOLDEN_TRIANGLE_STOPS = [
     driveInfo: '~230 km · 3.5 hrs via Yamuna Expressway',
     summary: 'Witness the ivory marble Taj Mahal at sunrise, explore red-sandstone Agra Fort, and enjoy sunset views across the Yamuna River.',
     highlights: ['Taj Mahal Sunrise', 'Agra Fort', 'Mehtab Bagh', 'Marble Craft Quarter'],
-    image: '/images/home/agra-taj-mahal.jpg',
+    image: '/images/home/kex3kcdk0qyf5p9xh8ez.webp',
     alt: 'Taj Mahal in Agra — Stop 2 of the Golden Triangle',
     secondaryImages: [
-      { src: '/images/cities/mathura-prem-mandir.jpg', caption: 'Braj En-route Heritage' },
-      { src: '/images/home/agra-taj-mahal.jpg', caption: 'Taj Mahal Reflection Grounds' }
+      { src: '/images/cities/mathura-prem-mandir.webp', caption: 'Braj En-route Heritage' },
+      { src: '/images/home/kex3kcdk0qyf5p9xh8ez.webp', caption: 'Taj Mahal Reflection Grounds' }
     ]
   },
   {
@@ -47,11 +47,11 @@ const GOLDEN_TRIANGLE_STOPS = [
     driveInfo: '~240 km · 4.5 hrs via Fatehpur Sikri',
     summary: 'Ascend hilltop Amber Fort, admire the honeycomb facade of Hawa Mahal, tour royal City Palace courtyards, and browse colourful bazaars.',
     highlights: ['Amber Fort', 'Hawa Mahal', 'City Palace', 'Jal Mahal'],
-    image: '/images/home/jaipur-hawa-mahal.jpg',
+    image: '/images/home/hdd8b9bsyrsefrzqkgan.webp',
     alt: 'Hawa Mahal in Jaipur — Stop 3 of the Golden Triangle',
     secondaryImages: [
-      { src: '/images/home/rajasthan-amber-fort.jpg', caption: 'Amber Fort, Jaipur' },
-      { src: '/images/home/jaipur-hawa-mahal.jpg', caption: 'Hawa Mahal Old City' }
+      { src: '/images/home/po71el3cayjwxmtjszgb.webp', caption: 'Amber Fort, Jaipur' },
+      { src: '/images/home/hdd8b9bsyrsefrzqkgan.webp', caption: 'Hawa Mahal Old City' }
     ]
   }
 ];

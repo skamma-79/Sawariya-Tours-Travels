@@ -11,22 +11,24 @@
       "acLabel": "AC"
     },
     "pricing": {
-      "rental12h80kmINR": 1800,
-      "chauffeurFee12hINR": 400,
-      "extraHourINR": 150,
-      "ratePerKmINR": 12,
+      "rental12h80kmINR": 1599,
+      "basePackageHours": 6,
+      "basePackageKm": 60,
+      "chauffeurFee12hINR": 0,
+      "extraHourINR": 266.5,
+      "ratePerKmINR": 26.65,
       "perDayMinINR": 2400
     },
-    "heroImage": "/images/home/fleet-dzire.jpg",
+    "heroImage": "/images/home/mpo9xevxtcen5u2lr9py.webp",
     "gallery": [
-      { "label": "Exterior Front", "src": "/images/home/fleet-dzire.jpg" },
-      { "label": "Dashboard Cockpit", "src": "/images/fleet/dzire-dashboard.jpg" },
-      { "label": "Rear Cabin", "src": "/images/fleet/dzire-cabin.jpg" },
-      { "label": "Side & Rear View", "src": "/images/fleet/dzire-side.jpg" }
+      { "label": "Exterior Front", "src": "/images/home/mpo9xevxtcen5u2lr9py.webp" },
+      { "label": "Dashboard Cockpit", "src": "/images/fleet/m6oupfjlt1degnilv6ka.webp" },
+      { "label": "Rear Cabin", "src": "/images/fleet/imscfmvywmaqhfijpsfl.webp" },
+      { "label": "Side & Rear View", "src": "/images/fleet/gnc7krgggnioyhtn6rdg.webp" }
     ],
     "idealFor": "Solo, Couple, Small Family",
     "cabinNote": "Compact boot fits 2 medium suitcases comfortably for flexible hourly & local city hire.",
-    "bestFor": "12 hr / 80 km flexible rental & city errands",
+    "bestFor": "6 hr / 60 km flexible rental (₹1,599 base, +₹266.5/hr & +₹26.65/km)",
     "tags": ["sedan", "ac", "chauffeur-optional", "city-errands"],
     "ownershipType": "owned",
     "status": "Available",
@@ -46,15 +48,15 @@
     },
     "pricing": {
       "rental12h80kmINR": 1900,
-      "chauffeurFee12hINR": 400,
+      "chauffeurFee12hINR": 0,
       "extraHourINR": 160,
       "ratePerKmINR": 12,
       "perDayMinINR": 2500
     },
-    "heroImage": "/images/home/fleet-etios.jpg",
+    "heroImage": "/images/home/zznqmqbcp93msj8ds7qq.webp",
     "gallery": [
-      { "label": "Exterior Front", "src": "/images/home/fleet-etios.jpg" },
-      { "label": "Dashboard Cockpit", "src": "/images/fleet/etios-dashboard.jpg" },
+      { "label": "Exterior Front", "src": "/images/home/zznqmqbcp93msj8ds7qq.webp" },
+      { "label": "Dashboard Cockpit", "src": "/images/fleet/om0vmb98ijb08vswt0oa.webp" },
       { "label": "Sedan Profile", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Etios_1.5_XLS_Sedan_2019.jpg?width=1200" },
       { "label": "Saloon View", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Etios_saloon,_Jakarta.jpg?width=1200" }
     ],
@@ -80,14 +82,14 @@
     },
     "pricing": {
       "rental12h80kmINR": 2400,
-      "chauffeurFee12hINR": 400,
+      "chauffeurFee12hINR": 0,
       "extraHourINR": 200,
       "ratePerKmINR": 15,
       "perDayMinINR": 3000
     },
-    "heroImage": "/images/home/fleet-ertiga.jpg",
+    "heroImage": "/images/home/da1gszdhainqiyegqiqb.webp",
     "gallery": [
-      { "label": "Exterior Front", "src": "/images/home/fleet-ertiga.jpg" },
+      { "label": "Exterior Front", "src": "/images/home/da1gszdhainqiyegqiqb.webp" },
       { "label": "Dashboard Interior", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_Suzuki_Ertiga_Interior.jpg?width=1200" },
       { "label": "Passenger Cabin", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Suzuki_Ertiga_1.5_manual_white_interior_view_in_Brunei.jpg?width=1200" },
       { "label": "Side & Rear View", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2020_Suzuki_Ertiga_GX_(Rear).jpg?width=1200" }
@@ -114,14 +116,14 @@
     },
     "pricing": {
       "rental12h80kmINR": 3400,
-      "chauffeurFee12hINR": 500,
+      "chauffeurFee12hINR": 0,
       "extraHourINR": 250,
       "ratePerKmINR": 19,
       "perDayMinINR": 4200
     },
-    "heroImage": "/images/home/fleet-innova-crysta.jpg",
+    "heroImage": "/images/home/k9fjyam6po5mtykkgfhr.webp",
     "gallery": [
-      { "label": "Exterior Front", "src": "/images/home/fleet-innova-crysta.jpg" },
+      { "label": "Exterior Front", "src": "/images/home/k9fjyam6po5mtykkgfhr.webp" },
       { "label": "Dashboard Interior", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Toyota_Innova_2.4G_diesel_6AT_grey_interior_view_in_Brunei.jpg?width=1200" },
       { "label": "Passenger Cabin", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_Toyota_Innova_2.0_G_(74).jpg?width=1200" },
       { "label": "Side & Rear View", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2017_Toyota_Kijang_Innova_2.4_V_(rear),_West_Surabaya.jpg?width=1200" }

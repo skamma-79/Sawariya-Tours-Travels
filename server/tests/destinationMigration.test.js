@@ -350,7 +350,7 @@ test('Destination public GET and Admin CRUD endpoints enforce RBAC and resolve j
       body: JSON.stringify({
         name: 'Uttarakhand',
         tagline: 'Himalayan rivers & shrines',
-        heroImage: '/images/home/himachal-manali.jpg'
+        heroImage: '/images/home/zuhkpr568u58aeewylrr.webp'
       })
     });
     const createStateJson = await createStateRes.json();

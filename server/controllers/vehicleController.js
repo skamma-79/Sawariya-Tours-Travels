@@ -60,7 +60,7 @@ function normalizeVehiclePayload(body = {}, { isUpdate = false } = {}) {
   }
 
   const rawPricing = next.pricing || {};
-  const pricingFields = ['rental12h80kmINR', 'chauffeurFee12hINR', 'extraHourINR', 'ratePerKmINR', 'perDayMinINR'];
+  const pricingFields = ['rental12h80kmINR', 'basePackageHours', 'basePackageKm', 'chauffeurFee12hINR', 'extraHourINR', 'ratePerKmINR', 'perDayMinINR'];
 
   if (isUpdate) {
     delete next.pricing;

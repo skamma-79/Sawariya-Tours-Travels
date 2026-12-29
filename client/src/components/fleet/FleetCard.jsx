@@ -9,7 +9,10 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
   const vehicleSlug = vehicle.slug || vehicle.id;
   const cardImage = image || vehicle.heroImage || vehicle.gallery?.[0]?.src || '';
   const rentHref = `/fleet?vehicle=${encodeURIComponent(vehicleSlug)}#car-rental-builder`;
-  const defaultPackINR = (Number(vehicle.rental12h80kmINR) || 0) + (Number(vehicle.chauffeurFee12hINR) || 0);
+  const defaultPackINR = Number(vehicle.rental12h80kmINR) || 0;
+  const baseHours = Number(vehicle.basePackageHours) || 12;
+  const baseKm = Number(vehicle.basePackageKm) || 80;
+  const hasCustomBase = Boolean(vehicle.basePackageHours && vehicle.basePackageKm);
 
   if (variant === 'home') {
     return (
@@ -24,18 +27,22 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
         <div className="fleet-specs">
           <span>{vehicle.passengers}</span>
           <span>{vehicle.luggage}</span>
-          <span>Chauffeur Optional</span>
+          <span>Driver Included</span>
         </div>
         <div className="fleet-rental-rules">
           <div className="fleet-rule-head">
-            <span><strong>12 Hrs / 80 km</strong> Base</span>
+            <span><strong>{baseHours} Hrs / {baseKm} km</strong> Package</span>
             <strong>{formatPrice(defaultPackINR)}</strong>
           </div>
           <div className="fleet-rule-extras">
-            <span>Extra hr (&gt;12h): <strong>+{formatPrice(vehicle.extraHourINR)}/hr</strong></span>
-            <span>Extra km (&gt;80km): <strong>+{formatPrice(vehicle.ratePerKmINR)}/km</strong></span>
+            <span>Extra hr: <strong>+{formatPrice(vehicle.extraHourINR)}/hr</strong></span>
+            <span>Extra km: <strong>+{formatPrice(vehicle.ratePerKmINR)}/km</strong></span>
           </div>
-          <small className="fleet-rule-sub">Car-only from {formatPrice(vehicle.rental12h80kmINR)} if chauffeur unchecked</small>
+          <small className="fleet-rule-sub">
+            {hasCustomBase
+              ? `Chauffeur included · +${formatPrice(vehicle.extraHourINR)}/hr & +${formatPrice(vehicle.ratePerKmINR)}/km as usage increases`
+              : 'Chauffeur included · 6h/60km, 8h/80km & 10h/100km slots available'}
+          </small>
         </div>
         {onSelectVehicle ? (
           <button
@@ -73,20 +80,22 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
           <span><Users size={11} /> {vehicle.passengers}</span>
           <span><Briefcase size={11} /> {vehicle.luggage}</span>
           <span><Wind size={11} /> {vehicle.ac}</span>
-          <span><UserCheck size={11} /> Chauffeur</span>
+          <span><UserCheck size={11} /> Driver Incl.</span>
         </div>
 
         <div className="fleet-rental-rules is-catalog">
           <div className="fleet-rule-head">
-            <span><Clock size={12} /> 12h / 80 km</span>
+            <span><Clock size={12} /> Base Package ({baseHours}h/{baseKm}km)</span>
             <strong>{formatPrice(defaultPackINR)}</strong>
           </div>
           <div className="fleet-rule-extras">
-            <span>&gt;12h: <strong>+{formatPrice(vehicle.extraHourINR)}/hr</strong></span>
-            <span><Gauge size={11} /> &gt;80km: <strong>+{formatPrice(vehicle.ratePerKmINR)}/km</strong></span>
+            <span>Extra hr: <strong>+{formatPrice(vehicle.extraHourINR)}/hr</strong></span>
+            <span><Gauge size={11} /> Extra km: <strong>+{formatPrice(vehicle.ratePerKmINR)}/km</strong></span>
           </div>
           <small className="fleet-rule-sub">
-            Car-only (no driver): <strong>{formatPrice(vehicle.rental12h80kmINR)}</strong>
+            {hasCustomBase
+              ? <>Private chauffeur included · Add hours (+{formatPrice(vehicle.extraHourINR)}/hr) or km (+{formatPrice(vehicle.ratePerKmINR)}/km)</>
+              : <>Private chauffeur included · <strong>6h / 8h / 10h / 12h+</strong> options</>}
           </small>
         </div>
 

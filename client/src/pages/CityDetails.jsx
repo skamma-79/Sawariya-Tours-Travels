@@ -112,10 +112,21 @@ export default function CityDetails() {
     preferences: `Tailored ${city.name} (${state.name}) sightseeing tour with optional hotel stay.`
   });
 
-  const matchingPackages = allPackages.filter((pkg) =>
-    pkg.state === state.slug ||
-    pkg.cities.some((pkgCity) => city.name.toLowerCase().includes(pkgCity.toLowerCase()) || pkgCity.toLowerCase().includes(city.name.toLowerCase()))
-  ).slice(0, 3);
+  const normalizeToken = (val = '') => val.toLowerCase().trim();
+  const cityTokens = new Set(
+    [city.slug, city.name, ...String(city.name || '').split(/&|,|\band\b/i)]
+      .map(normalizeToken)
+      .filter(Boolean)
+  );
+  if (city.slug === 'new-delhi' || city.slug === 'old-delhi') {
+    cityTokens.add('delhi');
+  }
+
+  const matchingPackages = allPackages
+    .filter((pkg) =>
+      (pkg.cities || []).some((pkgCity) => cityTokens.has(normalizeToken(pkgCity)))
+    )
+    .slice(0, 3);
 
   const whatsappUrl = buildWhatsAppUrl({
     page: `/explore/${state.slug}/${city.slug}`,
@@ -195,7 +206,7 @@ export default function CityDetails() {
         </div>
       </section>
 
-      {matchingPackages.length > 0 && (
+      {matchingPackages.length > 0 ? (
         <section className="section state-packages-section">
           <div className="container">
             <div className="section-header">
@@ -207,6 +218,28 @@ export default function CityDetails() {
             </div>
             <div className="grid-3">
               {matchingPackages.map((pkg) => <PackageCard key={pkg.slug} pkg={pkg} />)}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="section state-packages-section">
+          <div className="container">
+            <div className="city-stay-box">
+              <div>
+                <span className="section-kicker">— &nbsp; CUSTOM {city.name.toUpperCase()} ITINERARY</span>
+                <h3>Private Sightseeing &amp; Multi-City {city.name} Tours</h3>
+                <p className="muted">
+                  Explore {city.name} with a dedicated private AC chauffeur, flexible sightseeing timings, and optional hotel stays tailored around your schedule.
+                </p>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <Link to={customCityUrl} className="btn btn-primary">
+                  Customize {city.name} Trip <ArrowRight size={15} />
+                </Link>
+                <Link className="btn btn-outline" to={`/explore/${state.slug}`}>
+                  All {state.name} Packages
+                </Link>
+              </div>
             </div>
           </div>
         </section>

@@ -18,6 +18,8 @@ export function normalizeVehicle(raw) {
     luggage: raw.luggage ?? specs.luggage ?? '2 Bags',
     ac: raw.ac ?? specs.acLabel ?? (specs.ac === false ? 'Non-AC' : 'AC'),
     rental12h80kmINR: Number(raw.rental12h80kmINR ?? pricing.rental12h80kmINR ?? 0),
+    basePackageHours: raw.basePackageHours ?? pricing.basePackageHours ?? null,
+    basePackageKm: raw.basePackageKm ?? pricing.basePackageKm ?? null,
     chauffeurFee12hINR: Number(raw.chauffeurFee12hINR ?? pricing.chauffeurFee12hINR ?? 0),
     extraHourINR: Number(raw.extraHourINR ?? pricing.extraHourINR ?? 0),
     ratePerKmINR: Number(raw.ratePerKmINR ?? pricing.ratePerKmINR ?? 12),

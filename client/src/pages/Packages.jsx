@@ -143,15 +143,15 @@ export default function Packages() {
             </div>
             <div className="gt-packages-strip-photos">
               <Link to="/packages/golden-triangle-classic" className="gt-strip-tile">
-                <img src="/images/home/delhi-india-gate.jpg" alt="New Delhi — India Gate" loading="lazy" />
+                <img src="/images/home/udxjcriflkl0xxxpvusx.webp" alt="New Delhi — India Gate" loading="lazy" />
                 <span>01 · Delhi</span>
               </Link>
               <Link to="/packages/golden-triangle-classic" className="gt-strip-tile">
-                <img src="/images/home/agra-taj-mahal.jpg" alt="Agra — Taj Mahal" loading="lazy" />
+                <img src="/images/home/kex3kcdk0qyf5p9xh8ez.webp" alt="Agra — Taj Mahal" loading="lazy" />
                 <span>02 · Agra</span>
               </Link>
               <Link to="/packages/golden-triangle-classic" className="gt-strip-tile">
-                <img src="/images/home/jaipur-hawa-mahal.jpg" alt="Jaipur — Hawa Mahal" loading="lazy" />
+                <img src="/images/home/hdd8b9bsyrsefrzqkgan.webp" alt="Jaipur — Hawa Mahal" loading="lazy" />
                 <span>03 · Jaipur</span>
               </Link>
             </div>

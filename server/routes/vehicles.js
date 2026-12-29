@@ -24,6 +24,8 @@ const createVehicleSchema = {
   luggage: { type: 'string', max: 40 },
   ac: { type: 'boolean', coerce: true },
   rental12h80kmINR: { type: 'number', coerce: true, min: 0 },
+  basePackageHours: { type: 'integer', coerce: true, min: 1, max: 72 },
+  basePackageKm: { type: 'number', coerce: true, min: 1, max: 2000 },
   chauffeurFee12hINR: { type: 'number', coerce: true, min: 0 },
   extraHourINR: { type: 'number', coerce: true, min: 0 },
   ratePerKmINR: { type: 'number', coerce: true, min: 0 },

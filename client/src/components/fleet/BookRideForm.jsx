@@ -36,11 +36,11 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
     [rideStates, searchParams]
   );
 
-  const [selectedState, setSelectedState] = useState('all');
+  const [selectedState, setSelectedState] = useState('delhi');
 
   const [form, setForm] = useState(() => ({
-    tripCategory: searchParams.get('city') || searchParams.get('tripCategory') || '',
-    pickup: searchParams.get('pickup') || '',
+    tripCategory: searchParams.get('city') || searchParams.get('tripCategory') || 'New Delhi',
+    pickup: searchParams.get('pickup') || 'Delhi',
     destination: searchParams.get('destination') || '',
     pickupDate: '',
     pickupTime: '',
@@ -74,12 +74,12 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
     }
 
     setForm((prev) => {
-      const nextCity = paramCity?.name || prev.tripCategory || allCities[0]?.name || '';
+      const nextCity = paramCity?.name || prev.tripCategory || allCities[0]?.name || 'New Delhi';
       const nextVehicle = paramVehicle || prev.vehicle || vehicles[0]?.name || '';
       return {
         ...prev,
         tripCategory: nextCity,
-        pickup: paramPickup ?? prev.pickup,
+        pickup: paramPickup ?? (prev.pickup || nextCity),
         destination: paramDestination ?? prev.destination,
         vehicle: nextVehicle
       };
@@ -320,7 +320,7 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
             </div>
           ) : selectedVehicleObj ? (
             <p className="muted" style={{ fontSize: '0.85rem', marginBottom: '0.9rem' }}>
-              Active tariff for {selectedVehicleObj.name}: {formatPrice(selectedVehicleObj.rental12h80kmINR)} (12h/80km base) · {formatPrice(selectedVehicleObj.ratePerKmINR)}/km outstation. Final quote confirmed after destination review.
+              Active tariff for {selectedVehicleObj.name}: {formatPrice(selectedVehicleObj.rental12h80kmINR)} package (driver included) · {formatPrice(selectedVehicleObj.ratePerKmINR)}/km outstation. Final quote confirmed after destination review.
             </p>
           ) : null}
 

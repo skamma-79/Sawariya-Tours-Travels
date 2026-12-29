@@ -263,7 +263,7 @@ test('Vehicle, Package (with filters + :slug), and Mood public & admin HTTP rout
     const vAll = await (await fetch(`${baseUrl}/api/vehicles`)).json();
     assert.equal(vAll.success, true);
     assert.equal(vAll.data.items.length, 4);
-    assert.equal(vAll.data.items[0].rental12h80kmINR, 1800);
+    assert.equal(vAll.data.items[0].rental12h80kmINR, 1599);
 
     const vOne = await fetch(`${baseUrl}/api/vehicles/innova-crysta`);
     assert.equal(vOne.status, 200);

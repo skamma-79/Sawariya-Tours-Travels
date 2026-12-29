@@ -30,6 +30,11 @@ function assertFiniteNumber(value, field, { min = 0, max = 1e8, fallback } = {})
   return num;
 }
 
+function roundMoney(value) {
+  const num = Number(value);
+  return Number.isFinite(num) ? Math.round(num * 100) / 100 : 0;
+}
+
 function toPlain(doc) {
   if (!doc) return null;
   return typeof doc.toJSON === 'function' ? doc.toJSON() : { ...doc };
@@ -79,24 +84,28 @@ async function resolveVehiclePricing(vehicleInput, config) {
       name: matched.name,
       ratePerKmINR: Number(matched.ratePerKmINR ?? p.ratePerKmINR ?? config.defaultSedanRatePerKmINR ?? 12),
       rental12h80kmINR: Number(matched.rental12h80kmINR ?? p.rental12h80kmINR ?? 1800),
-      chauffeurFee12hINR: Number(matched.chauffeurFee12hINR ?? p.chauffeurFee12hINR ?? 400),
+      basePackageHours: matched.basePackageHours ?? p.basePackageHours ?? null,
+      basePackageKm: matched.basePackageKm ?? p.basePackageKm ?? null,
+      chauffeurFee12hINR: 0,
       extraHourINR: Number(matched.extraHourINR ?? p.extraHourINR ?? 150)
     };
   }
 
+  const isDzire = !cleanSlug || cleanSlug === 'swift-dzire';
   const fallbackRate =
     config.vehicleRatesPerKmINR?.[clean] ||
     defaults.vehicleRatesPerKmINR?.[clean] ||
-    config.defaultSedanRatePerKmINR ||
-    12;
+    (isDzire ? 26.65 : (config.defaultSedanRatePerKmINR || 12));
 
   return {
     slug: cleanSlug || 'swift-dzire',
     name: clean || 'Maruti Suzuki Swift Dzire',
     ratePerKmINR: fallbackRate,
-    rental12h80kmINR: 1800,
-    chauffeurFee12hINR: 400,
-    extraHourINR: 150
+    rental12h80kmINR: isDzire ? 1599 : 1800,
+    basePackageHours: isDzire ? 6 : null,
+    basePackageKm: isDzire ? 60 : null,
+    chauffeurFee12hINR: 0,
+    extraHourINR: isDzire ? 266.5 : 150
   };
 }
 
@@ -114,13 +123,13 @@ async function resolveRouteDoc(routeSlugOrLabel) {
 }
 
 function buildCurrencySummary({ baseINR, driverAllowanceINR, extrasINR, discountINR, gstRatePercent, currency = 'INR', exchangeRate }) {
-  const safeBase = Math.max(0, Math.round(baseINR));
-  const safeAllowance = Math.max(0, Math.round(driverAllowanceINR));
-  const safeExtras = Math.max(0, Math.round(extrasINR));
-  const safeDiscount = Math.max(0, Math.round(discountINR));
-  const subtotalINR = Math.max(0, safeBase + safeAllowance + safeExtras - safeDiscount);
-  const gstINR = Math.round(subtotalINR * (gstRatePercent / 100));
-  const estimatedTotalINR = subtotalINR + gstINR;
+  const safeBase = Math.max(0, roundMoney(baseINR));
+  const safeAllowance = Math.max(0, roundMoney(driverAllowanceINR));
+  const safeExtras = Math.max(0, roundMoney(extrasINR));
+  const safeDiscount = Math.max(0, roundMoney(discountINR));
+  const subtotalINR = Math.max(0, roundMoney(safeBase + safeAllowance + safeExtras - safeDiscount));
+  const gstINR = roundMoney(subtotalINR * (gstRatePercent / 100));
+  const estimatedTotalINR = roundMoney(subtotalINR + gstINR);
 
   const code = String(currency || 'INR').trim().toUpperCase() || 'INR';
   const rate =
@@ -184,19 +193,32 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
   const discountINR = assertFiniteNumber(payload.discountINR, 'discountINR', { min: 0, max: 5000000, fallback: 0 });
 
   if (inferredMode === 'rental_12h') {
-    const baseHours = Number(config.rentalBaseHours ?? 12);
-    const baseKm = Number(config.rentalBaseKm ?? 80);
-    const plannedHours = assertFiniteNumber(payload.hours ?? payload.plannedHours, 'hours', { min: baseHours, max: 72, fallback: baseHours });
-    const plannedKm = assertFiniteNumber(payload.kilometers ?? payload.plannedKilometers, 'kilometers', { min: baseKm, max: 2000, fallback: baseKm });
-    const withChauffeur = payload.withChauffeur === undefined ? true : Boolean(payload.withChauffeur);
+    const hasFixedVehicleBase = Boolean(vehicleInfo.basePackageHours && vehicleInfo.basePackageKm);
+    const minHoursBound = hasFixedVehicleBase ? Number(vehicleInfo.basePackageHours) : 6;
+    const requestedHours = assertFiniteNumber(payload.hours ?? payload.plannedHours, 'hours', { min: 6, max: 72, fallback: Number(vehicleInfo.basePackageHours ?? config.rentalBaseHours ?? 12) });
+    const packageSpec = hasFixedVehicleBase
+      ? {
+          baseHours: Number(vehicleInfo.basePackageHours),
+          baseKm: Number(vehicleInfo.basePackageKm),
+          isShortTier: false
+        }
+      : (typeof defaults.resolveRentalPackageSpec === 'function'
+          ? defaults.resolveRentalPackageSpec(requestedHours, config)
+          : { baseHours: Number(config.rentalBaseHours ?? 12), baseKm: Number(config.rentalBaseKm ?? 80), isShortTier: false });
+    const baseHours = packageSpec.baseHours;
+    const baseKm = packageSpec.baseKm;
+    const plannedHours = Math.max(minHoursBound, baseHours, Math.round(requestedHours));
+    const rawPlannedKm = assertFiniteNumber(payload.kilometers ?? payload.plannedKilometers, 'kilometers', { min: 1, max: 2000, fallback: baseKm });
+    const plannedKm = Math.max(baseKm, Math.round(rawPlannedKm));
 
-    const extraHours = Math.max(0, Math.round(plannedHours) - baseHours);
-    const extraKm = Math.max(0, Math.round(plannedKm) - baseKm);
+    const extraHours = Math.max(0, plannedHours - baseHours);
+    const extraKm = Math.max(0, plannedKm - baseKm);
     const baseINR = vehicleInfo.rental12h80kmINR;
-    const driverAllowanceINR = withChauffeur ? vehicleInfo.chauffeurFee12hINR : 0;
-    const extraHourCostINR = extraHours * vehicleInfo.extraHourINR;
-    const extraKmCostINR = extraKm * vehicleInfo.ratePerKmINR;
-    const extrasINR = extraHourCostINR + extraKmCostINR;
+    // Confirmed client rule: private chauffeur is included in the package price (no extra ₹400/₹500 surcharge)
+    const driverAllowanceINR = 0;
+    const extraHourCostINR = roundMoney(extraHours * vehicleInfo.extraHourINR);
+    const extraKmCostINR = roundMoney(extraKm * vehicleInfo.ratePerKmINR);
+    const extrasINR = roundMoney(extraHourCostINR + extraKmCostINR);
 
     const money = buildCurrencySummary({
       baseINR,
@@ -218,19 +240,23 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
         vehicleName: vehicleInfo.name,
         ratePerKmINR: vehicleInfo.ratePerKmINR,
         rental12h80kmINR: vehicleInfo.rental12h80kmINR,
-        chauffeurFee12hINR: vehicleInfo.chauffeurFee12hINR,
+        chauffeurFee12hINR: 0,
+        chauffeurIncluded: true,
         extraHourINR: vehicleInfo.extraHourINR,
         rentalBaseHours: baseHours,
         rentalBaseKm: baseKm,
-        normalizedHours: Math.round(plannedHours),
-        normalizedKm: Math.round(plannedKm),
+        normalizedHours: plannedHours,
+        normalizedKm: plannedKm,
         extraHours,
         extraKm,
         extraHourCostINR,
         extraKmCostINR,
-        withChauffeur
+        withChauffeur: true,
+        isShortTierFallback: Boolean(packageSpec.isShortTier)
       },
-      note: 'Indicative 12h/80km flexible rental estimate; state permits/tolls outside city limits apply at actuals.'
+      note: packageSpec.isShortTier
+        ? `Private chauffeur included in package price; ${baseHours}h / ${baseKm}km allowance uses base vehicle tariff pending separate short-duration package rates.`
+        : `Private chauffeur included in ${baseHours}h / ${baseKm}km package price; state permits & tolls outside city limits apply at actuals.`
     };
   }
 
@@ -258,7 +284,7 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
     const stopoverKm = payload.includeOptionalStop && routeStop
       ? Number(routeStop.extraKm || 0)
       : (!routeDoc ? assertFiniteNumber(payload.extraKm, 'extraKm', { min: 0, max: 2000, fallback: 0 }) : 0);
-    const stopoverCostINR = stopoverKm * vehicleInfo.ratePerKmINR;
+    const stopoverCostINR = roundMoney(stopoverKm * vehicleInfo.ratePerKmINR);
     const totalBillableKm = (isRoundTrip ? baseDistanceKm * 2 : baseDistanceKm) + stopoverKm;
 
     const tollINR = assertFiniteNumber(payload.tollINR, 'tollINR', { min: 0, max: 500000, fallback: 0 });
@@ -427,7 +453,7 @@ function calculateEstimatedFare(params = {}) {
     name: cleanVehicle,
     ratePerKmINR,
     rental12h80kmINR: 1800,
-    chauffeurFee12hINR: 400,
+    chauffeurFee12hINR: 0,
     extraHourINR: 150
   };
   return calculateEstimateFromModels({ payload: params, config, vehicleInfo });

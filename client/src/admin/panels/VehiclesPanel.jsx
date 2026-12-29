@@ -17,7 +17,7 @@ const EMPTY_VEHICLE = {
   passengers: '4 Pax',
   luggage: '2 Bags',
   rental12h80kmINR: 1800,
-  chauffeurFee12hINR: 400,
+  chauffeurFee12hINR: 0,
   extraHourINR: 150,
   ratePerKmINR: 12,
   perDayMinINR: 2400,
@@ -73,7 +73,7 @@ export default function VehiclesPanel({ uploadConfig, onNotify, onRequestConfirm
       passengers: v.passengers ?? v.specs?.passengers ?? '4 Pax',
       luggage: v.luggage ?? v.specs?.luggage ?? '2 Bags',
       rental12h80kmINR: v.rental12h80kmINR ?? v.pricing?.rental12h80kmINR ?? 1800,
-      chauffeurFee12hINR: v.chauffeurFee12hINR ?? v.pricing?.chauffeurFee12hINR ?? 400,
+      chauffeurFee12hINR: v.chauffeurFee12hINR ?? v.pricing?.chauffeurFee12hINR ?? 0,
       extraHourINR: v.extraHourINR ?? v.pricing?.extraHourINR ?? 150,
       ratePerKmINR: v.ratePerKmINR ?? v.pricing?.ratePerKmINR ?? 12,
       perDayMinINR: v.perDayMinINR ?? v.pricing?.perDayMinINR ?? 2400,
@@ -197,7 +197,7 @@ export default function VehiclesPanel({ uploadConfig, onNotify, onRequestConfirm
                       <strong>{v.name}</strong>
                       <div className="muted" style={{ fontSize: '0.78rem', fontWeight: 400 }}>{v.category} · {v.passengers}</div>
                     </th>
-                    <td data-label="12h / 80km">₹{v.rental12h80kmINR} (+₹{v.chauffeurFee12hINR} drv)</td>
+                    <td data-label="12h / 80km">₹{v.rental12h80kmINR} (Driver Incl.)</td>
                     <td data-label="Per Km">₹{v.ratePerKmINR}/km · +₹{v.extraHourINR}/hr</td>
                     <td data-label="Status">
                       <span className={`admin-chip ${v.active === false ? 'is-muted' : v.status === 'Available' ? 'is-success' : ''}`}>
@@ -263,11 +263,11 @@ export default function VehiclesPanel({ uploadConfig, onNotify, onRequestConfirm
           </div>
           <div className="form-group">
             <label className="label" htmlFor="veh-hr">Extra Hour (INR)</label>
-            <input id="veh-hr" type="number" min="0" className="input" value={form.extraHourINR} onChange={(e) => setForm({ ...form, extraHourINR: e.target.value })} />
+            <input id="veh-hr" type="number" step="any" min="0" className="input" value={form.extraHourINR} onChange={(e) => setForm({ ...form, extraHourINR: e.target.value })} />
           </div>
           <div className="form-group">
             <label className="label" htmlFor="veh-km">Rate / Km (INR)</label>
-            <input id="veh-km" type="number" min="1" className="input" value={form.ratePerKmINR} onChange={(e) => setForm({ ...form, ratePerKmINR: e.target.value })} />
+            <input id="veh-km" type="number" step="any" min="1" className="input" value={form.ratePerKmINR} onChange={(e) => setForm({ ...form, ratePerKmINR: e.target.value })} />
           </div>
         </div>
 

@@ -46,7 +46,10 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
       ? [{ label: 'Exterior', src: fallbackImage }]
       : [];
   const activeAngle = gallery[activeAngleIdx] || gallery[0] || { label: 'Exterior', src: fallbackImage };
-  const withDriver12hINR = activeVehicle.rental12h80kmINR + activeVehicle.chauffeurFee12hINR;
+  const withDriver12hINR = Number(activeVehicle.rental12h80kmINR) || 0;
+  const showcaseBaseHours = Number(activeVehicle.basePackageHours) || 12;
+  const showcaseBaseKm = Number(activeVehicle.basePackageKm) || 80;
+  const hasCustomBase = Boolean(activeVehicle.basePackageHours && activeVehicle.basePackageKm);
 
   const selectCar = (carId) => {
     setInternalId(carId);
@@ -112,7 +115,7 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
               <span><Users size={12} /> {activeVehicle.passengers}</span>
               <span><Briefcase size={12} /> {activeVehicle.luggage}</span>
               <span><Wind size={12} /> Dual {activeVehicle.ac}</span>
-              <span><UserCheck size={12} /> Chauffeur Optional</span>
+              <span><UserCheck size={12} /> Driver Included</span>
             </div>
           </div>
         </div>
@@ -155,15 +158,21 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
 
         <div className="fleet-detail-box">
           <div className="fleet-detail-row">
-            <strong><Clock size={15} /> Flexible 12 Hrs / 80 km Usage Rules</strong>
+            <strong>
+              <Clock size={15} /> {hasCustomBase
+                ? `${showcaseBaseHours}h / ${showcaseBaseKm} km Base Package (${formatPrice(withDriver12hINR)})`
+                : 'Flexible 6h / 8h / 10h / 12h+ Packages'}
+            </strong>
             <span>
-              Base hire covers 12 hours and 80 km. Driving 14–15+ hrs adds {formatPrice(activeVehicle.extraHourINR)}/hr beyond 12 hrs; driving past 80 km adds {formatPrice(activeVehicle.ratePerKmINR)}/km.
+              {hasCustomBase
+                ? `Starts at ${formatPrice(withDriver12hINR)} for ${showcaseBaseHours} hrs / ${showcaseBaseKm} km. Extra hours add +${formatPrice(activeVehicle.extraHourINR)}/hr and extra km add +${formatPrice(activeVehicle.ratePerKmINR)}/km.`
+                : `Choose 6h (60 km), 8h (80 km), 10h (100 km), or 12h+ (80 km) below. Extra hours add ${formatPrice(activeVehicle.extraHourINR)}/hr and extra km add ${formatPrice(activeVehicle.ratePerKmINR)}/km.`}
             </span>
           </div>
           <div className="fleet-detail-row">
-            <strong><UserCheck size={15} /> With Chauffeur (Default) or Car-Only</strong>
+            <strong><UserCheck size={15} /> Private Chauffeur Included in Package</strong>
             <span>
-              Chauffeur support (+{formatPrice(activeVehicle.chauffeurFee12hINR)}) is checked by default below — uncheck it if you only want the car ({formatPrice(activeVehicle.rental12h80kmINR)} base).
+              Verified private chauffeur is included in the {formatPrice(withDriver12hINR)} package price — no separate driver fee added.
             </span>
           </div>
           <div className="fleet-detail-row">
@@ -174,15 +183,15 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
 
         <div className="fleet-tariff-highlight is-rental-three">
           <div>
-            <small>12 Hrs / 80 km (Driver Incl.)</small>
+            <small>Base ({showcaseBaseHours}h/{showcaseBaseKm}km · Driver Incl.)</small>
             <strong>{formatPrice(withDriver12hINR)}</strong>
           </div>
           <div>
-            <small>Extra After 12 Hrs</small>
+            <small>Extra Hour Rate</small>
             <strong>+{formatPrice(activeVehicle.extraHourINR)} <span>/ hr</span></strong>
           </div>
           <div>
-            <small><Gauge size={11} /> Extra After 80 km</small>
+            <small><Gauge size={11} /> Extra Distance Rate</small>
             <strong>+{formatPrice(activeVehicle.ratePerKmINR)} <span>/ km</span></strong>
           </div>
         </div>

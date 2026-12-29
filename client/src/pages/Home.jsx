@@ -134,7 +134,7 @@ export default function Home() {
       {
         key: 'golden-triangle',
         to: '/packages/golden-triangle-classic',
-        image: spotlight?.heroImage || '/images/cities/fatehpur-sikri.jpg',
+        image: spotlight?.heroImage || '/images/cities/fatehpur-sikri.webp',
         fallbackTitle: 'Golden Triangle',
         fallbackSubtitle: 'Delhi · Agra · Jaipur'
       }
@@ -389,7 +389,7 @@ export default function Home() {
           ) : circuits.length ? (
             <>
               <div className="circuit-track" ref={circuitsRef} onScroll={(event) => { const el = event.currentTarget; setCircuitProgress(el.scrollWidth > el.clientWidth ? el.scrollLeft / (el.scrollWidth - el.clientWidth) : 0); }}>{circuits.map((circuit, index) => {
-                const gallery = circuit.gallery?.length ? circuit.gallery : [{ label: circuit.title, src: '/images/home/agra-taj-mahal.jpg' }];
+                const gallery = circuit.gallery?.length ? circuit.gallery : [{ label: circuit.title, src: '/images/home/kex3kcdk0qyf5p9xh8ez.webp' }];
                 const activePhotoIndex = circuitPhotoTick % gallery.length;
                 const activePhoto = gallery[activePhotoIndex];
                 return (
@@ -440,7 +440,7 @@ export default function Home() {
           ) : (
             <div className="package-grid" ref={packagesRef}><aside className="custom-promo"><span className="promo-icon"><Compass /></span><div className="section-kicker">{t('packagesSection.promoKicker')}</div><h3>{t('packagesSection.promoTitle')}</h3><p>{t('packagesSection.promoDesc')}</p><ul>{(Array.isArray(promoBullets) ? promoBullets : []).map((bullet) => <li key={bullet}><Check size={15} /> {bullet}</li>)}</ul><Link to="/custom-trip" className="btn btn-accent">{t('packagesSection.promoCta')} <ArrowRight size={15} /></Link></aside>
               {visiblePackages.length ? visiblePackages.map((pkg) => {
-                const pkgGallery = pkg.images?.length ? pkg.images : [{ label: pkg.title, src: pkg.heroImage || '/images/home/agra-taj-mahal.jpg' }];
+                const pkgGallery = pkg.images?.length ? pkg.images : [{ label: pkg.title, src: pkg.heroImage || '/images/home/kex3kcdk0qyf5p9xh8ez.webp' }];
                 const activePkgPhotoIdx = circuitPhotoTick % pkgGallery.length;
                 const activePkgPhoto = pkgGallery[activePkgPhotoIdx];
                 return (
@@ -551,7 +551,7 @@ export default function Home() {
             const label = item.name || item.mood;
             return (
               <Link key={`${item.slug || label}-${index}`} to={`/travel-by-mood?mood=${encodeURIComponent(label)}`} className="mood-card">
-                <img src={item.image || '/images/home/udaipur-lake-palace.jpg'} alt={`${label} in India`} loading="lazy" />
+                <img src={item.image || '/images/home/ezvikiqgdffpxbrb5ibh.webp'} alt={`${label} in India`} loading="lazy" />
                 <span>{t(`moodsSection.items.${label}`, label)}<ArrowRight size={14} /></span>
               </Link>
             );

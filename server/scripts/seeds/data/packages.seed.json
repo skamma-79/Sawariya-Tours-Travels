@@ -33,9 +33,9 @@
     ],
     "heroImage": "https://upload.wikimedia.org/wikipedia/commons/4/47/Fatehpur_Sikri_042.JPG",
     "images": [
-      { "label": "Old Delhi", "src": "/images/cities/old-delhi-red-fort.jpg" },
-      { "label": "Agra · Taj", "src": "/images/home/agra-taj-mahal.jpg" },
-      { "label": "Jaipur", "src": "/images/home/jaipur-hawa-mahal.jpg" }
+      { "label": "Old Delhi", "src": "/images/cities/xqibsk7bizmgmszjliqn.webp" },
+      { "label": "Agra · Taj", "src": "/images/home/kex3kcdk0qyf5p9xh8ez.webp" },
+      { "label": "Jaipur", "src": "/images/home/hdd8b9bsyrsefrzqkgan.webp" }
     ],
     "isCircuit": true,
     "circuitMeta": {
@@ -44,9 +44,9 @@
       "desc": "Delhi, Agra & Jaipur private chauffeur heritage circuit.",
       "sortOrder": 1,
       "gallery": [
-        { "label": "Delhi", "src": "/images/home/delhi-india-gate.jpg" },
-        { "label": "Agra", "src": "/images/home/agra-taj-mahal.jpg" },
-        { "label": "Jaipur", "src": "/images/home/jaipur-hawa-mahal.jpg" }
+        { "label": "Delhi", "src": "/images/home/udxjcriflkl0xxxpvusx.webp" },
+        { "label": "Agra", "src": "/images/home/kex3kcdk0qyf5p9xh8ez.webp" },
+        { "label": "Jaipur", "src": "/images/home/hdd8b9bsyrsefrzqkgan.webp" }
       ]
     },
     "popular": true,
@@ -89,9 +89,9 @@
     ],
     "heroImage": "https://upload.wikimedia.org/wikipedia/commons/7/77/Jaipur%2C_Jal_Mahal.jpg",
     "images": [
-      { "label": "Jal Mahal", "src": "/images/cities/jaipur-jal-mahal.jpg" },
-      { "label": "Amber Fort", "src": "/images/home/rajasthan-amber-fort.jpg" },
-      { "label": "Hawa Mahal", "src": "/images/home/jaipur-hawa-mahal.jpg" }
+      { "label": "Jal Mahal", "src": "/images/cities/jaipur-jal-mahal.webp" },
+      { "label": "Amber Fort", "src": "/images/home/po71el3cayjwxmtjszgb.webp" },
+      { "label": "Hawa Mahal", "src": "/images/home/hdd8b9bsyrsefrzqkgan.webp" }
     ],
     "isCircuit": false,
     "popular": true,
@@ -130,11 +130,11 @@
       "Day 3: Drive to Prayagraj Sangam & Ayodhya",
       "Day 4: Ayodhya Ram Janmabhoomi Darshan & Departure"
     ],
-    "heroImage": "/images/home/varanasi-ghats.jpg",
+    "heroImage": "/images/home/wuinhpvqjkib8cupbfdr.webp",
     "images": [
-      { "label": "Varanasi", "src": "/images/home/varanasi-ghats.jpg" },
-      { "label": "Ayodhya", "src": "/images/cities/ayodhya-ram-mandir.jpg" },
-      { "label": "Prayagraj", "src": "/images/cities/prayagraj-sangam.jpg" }
+      { "label": "Varanasi", "src": "/images/home/wuinhpvqjkib8cupbfdr.webp" },
+      { "label": "Ayodhya", "src": "/images/cities/ayodhya-ram-mandir.webp" },
+      { "label": "Prayagraj", "src": "/images/cities/cfrr0v7rgaenz4erxhyj.webp" }
     ],
     "isCircuit": true,
     "circuitMeta": {
@@ -143,9 +143,9 @@
       "desc": "Varanasi ghats, Ayodhya & Prayagraj sacred journey.",
       "sortOrder": 3,
       "gallery": [
-        { "label": "Varanasi Ghats", "src": "/images/home/varanasi-ghats.jpg" },
-        { "label": "Ayodhya", "src": "/images/cities/ayodhya-ram-mandir.jpg" },
-        { "label": "Prayagraj", "src": "/images/cities/prayagraj-sangam.jpg" }
+        { "label": "Varanasi Ghats", "src": "/images/home/wuinhpvqjkib8cupbfdr.webp" },
+        { "label": "Ayodhya", "src": "/images/cities/ayodhya-ram-mandir.webp" },
+        { "label": "Prayagraj", "src": "/images/cities/cfrr0v7rgaenz4erxhyj.webp" }
       ]
     },
     "popular": true,
@@ -189,9 +189,9 @@
     ],
     "heroImage": "https://upload.wikimedia.org/wikipedia/commons/6/69/City_Palace%2C_Jaipur.jpg",
     "images": [
-      { "label": "Jaipur", "src": "/images/home/rajasthan-amber-fort.jpg" },
-      { "label": "Jodhpur", "src": "/images/home/jodhpur-blue-city.jpg" },
-      { "label": "Jaisalmer", "src": "/images/home/jaisalmer-desert.jpg" }
+      { "label": "Jaipur", "src": "/images/home/po71el3cayjwxmtjszgb.webp" },
+      { "label": "Jodhpur", "src": "/images/home/azpklnlvrpecw6w6hvly.webp" },
+      { "label": "Jaisalmer", "src": "/images/home/nanakwn53zxbnvn6fgik.webp" }
     ],
     "isCircuit": true,
     "circuitMeta": {
@@ -200,9 +200,9 @@
       "desc": "Jaipur, Jodhpur, Jaisalmer & Udaipur royal architecture.",
       "sortOrder": 2,
       "gallery": [
-        { "label": "Jaipur Fort", "src": "/images/home/rajasthan-amber-fort.jpg" },
-        { "label": "Jodhpur Fort", "src": "/images/home/jodhpur-blue-city.jpg" },
-        { "label": "Jaisalmer Fort", "src": "/images/home/jaisalmer-desert.jpg" }
+        { "label": "Jaipur Fort", "src": "/images/home/po71el3cayjwxmtjszgb.webp" },
+        { "label": "Jodhpur Fort", "src": "/images/home/azpklnlvrpecw6w6hvly.webp" },
+        { "label": "Jaisalmer Fort", "src": "/images/home/nanakwn53zxbnvn6fgik.webp" }
       ]
     },
     "popular": true,
@@ -242,11 +242,11 @@
       "Old Delhi and Red Fort exterior",
       "Return drop at your preferred location"
     ],
-    "heroImage": "/images/cities/south-delhi-qutub.jpg",
+    "heroImage": "/images/cities/uebrnu0idgwx9jfyjphq.webp",
     "images": [
-      { "label": "Qutub Minar", "src": "/images/cities/south-delhi-qutub.jpg" },
-      { "label": "India Gate", "src": "/images/home/delhi-india-gate.jpg" },
-      { "label": "Red Fort", "src": "/images/cities/old-delhi-red-fort.jpg" }
+      { "label": "Qutub Minar", "src": "/images/cities/uebrnu0idgwx9jfyjphq.webp" },
+      { "label": "India Gate", "src": "/images/home/udxjcriflkl0xxxpvusx.webp" },
+      { "label": "Red Fort", "src": "/images/cities/xqibsk7bizmgmszjliqn.webp" }
     ],
     "isCircuit": false,
     "popular": false,
@@ -286,11 +286,11 @@
       "Agra Fort visit",
       "Evening return to Delhi"
     ],
-    "heroImage": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Agra_03-2016_16_Agra_Fort.jpg",
+    "heroImage": "/images/home/kex3kcdk0qyf5p9xh8ez.webp",
     "images": [
-      { "label": "Agra Fort", "src": "/images/cities/agra-fort.jpg" },
-      { "label": "Taj Mahal", "src": "/images/home/agra-taj-mahal.jpg" },
-      { "label": "Fatehpur Sikri", "src": "/images/cities/fatehpur-sikri.jpg" }
+      { "label": "Taj Mahal", "src": "/images/home/kex3kcdk0qyf5p9xh8ez.webp" },
+      { "label": "Agra Fort", "src": "/images/cities/agra-fort.webp" },
+      { "label": "Fatehpur Sikri", "src": "/images/cities/fatehpur-sikri.webp" }
     ],
     "isCircuit": false,
     "popular": true,
@@ -331,9 +331,9 @@
     ],
     "heroImage": "https://upload.wikimedia.org/wikipedia/commons/6/69/Udaipur_City_Palace.jpg",
     "images": [
-      { "label": "City Palace", "src": "/images/cities/udaipur-city-palace.jpg" },
-      { "label": "Lake Pichola", "src": "/images/home/udaipur-lake-palace.jpg" },
-      { "label": "Jaipur Link", "src": "/images/home/jaipur-hawa-mahal.jpg" }
+      { "label": "City Palace", "src": "/images/cities/ls3uylikaoujt8uhygdx.webp" },
+      { "label": "Lake Pichola", "src": "/images/home/ezvikiqgdffpxbrb5ibh.webp" },
+      { "label": "Jaipur Link", "src": "/images/home/hdd8b9bsyrsefrzqkgan.webp" }
     ],
     "isCircuit": false,
     "popular": true,
@@ -374,11 +374,11 @@
       "Day 5: Drive towards Udaipur",
       "Day 6: Udaipur departure"
     ],
-    "heroImage": "/images/home/jaisalmer-desert.jpg",
+    "heroImage": "/images/home/nanakwn53zxbnvn6fgik.webp",
     "images": [
-      { "label": "Bikaner", "src": "/images/cities/bikaner-junagarh.jpg" },
-      { "label": "Jaisalmer", "src": "/images/home/jaisalmer-desert.jpg" },
-      { "label": "Udaipur", "src": "/images/home/udaipur-lake-palace.jpg" }
+      { "label": "Bikaner", "src": "/images/cities/bikaner-junagarh.webp" },
+      { "label": "Jaisalmer", "src": "/images/home/nanakwn53zxbnvn6fgik.webp" },
+      { "label": "Udaipur", "src": "/images/home/ezvikiqgdffpxbrb5ibh.webp" }
     ],
     "isCircuit": true,
     "circuitMeta": {
@@ -387,9 +387,9 @@
       "desc": "Bikaner, Jaisalmer dunes & Udaipur lakeside stays.",
       "sortOrder": 4,
       "gallery": [
-        { "label": "Bikaner", "src": "/images/cities/bikaner-junagarh.jpg" },
-        { "label": "Jaisalmer Dunes", "src": "/images/home/jaisalmer-desert.jpg" },
-        { "label": "Udaipur Lakes", "src": "/images/home/udaipur-lake-palace.jpg" }
+        { "label": "Bikaner", "src": "/images/cities/bikaner-junagarh.webp" },
+        { "label": "Jaisalmer Dunes", "src": "/images/home/nanakwn53zxbnvn6fgik.webp" },
+        { "label": "Udaipur Lakes", "src": "/images/home/ezvikiqgdffpxbrb5ibh.webp" }
       ]
     },
     "popular": false,
@@ -430,11 +430,11 @@
       "Day 5: Valley excursion",
       "Day 6: Departure transfer"
     ],
-    "heroImage": "/images/home/himachal-manali.jpg",
+    "heroImage": "/images/home/zuhkpr568u58aeewylrr.webp",
     "images": [
-      { "label": "Shimla", "src": "/images/cities/shimla-ridge.jpg" },
-      { "label": "Manali", "src": "/images/home/himachal-manali.jpg" },
-      { "label": "Solang Valley", "src": "/images/cities/solang-valley.jpg" }
+      { "label": "Shimla", "src": "/images/cities/zcfmdd4tmcwzwgwyo4pm.webp" },
+      { "label": "Manali", "src": "/images/home/zuhkpr568u58aeewylrr.webp" },
+      { "label": "Solang Valley", "src": "/images/cities/j2atvq2bwtz3wlrqyd2s.webp" }
     ],
     "isCircuit": true,
     "circuitMeta": {
@@ -443,9 +443,9 @@
       "desc": "Shimla, Manali & mountain valley transfers.",
       "sortOrder": 5,
       "gallery": [
-        { "label": "Shimla", "src": "/images/cities/shimla-ridge.jpg" },
-        { "label": "Manali", "src": "/images/home/himachal-manali.jpg" },
-        { "label": "Solang Valley", "src": "/images/cities/solang-valley.jpg" }
+        { "label": "Shimla", "src": "/images/cities/zcfmdd4tmcwzwgwyo4pm.webp" },
+        { "label": "Manali", "src": "/images/home/zuhkpr568u58aeewylrr.webp" },
+        { "label": "Solang Valley", "src": "/images/cities/j2atvq2bwtz3wlrqyd2s.webp" }
       ]
     },
     "popular": false,
@@ -486,11 +486,11 @@
       "Day 5: Backwater experience",
       "Day 6: Kochi departure transfer"
     ],
-    "heroImage": "/images/home/kerala-backwaters.jpg",
+    "heroImage": "/images/home/yvc8uxuvifvpvl0kd1yy.webp",
     "images": [
-      { "label": "Kochi", "src": "/images/cities/fort-kochi.jpg" },
-      { "label": "Munnar Hills", "src": "/images/cities/munnar-tea-gardens.jpg" },
-      { "label": "Alleppey", "src": "/images/home/kerala-backwaters.jpg" }
+      { "label": "Kochi", "src": "/images/cities/fort-kochi.webp" },
+      { "label": "Munnar Hills", "src": "/images/cities/pnjll99kezijugudivy7.webp" },
+      { "label": "Alleppey", "src": "/images/home/yvc8uxuvifvpvl0kd1yy.webp" }
     ],
     "isCircuit": true,
     "circuitMeta": {
@@ -499,9 +499,9 @@
       "desc": "Kochi, Munnar tea hills & Alleppey houseboats.",
       "sortOrder": 6,
       "gallery": [
-        { "label": "Kochi", "src": "/images/cities/fort-kochi.jpg" },
-        { "label": "Munnar Hills", "src": "/images/cities/munnar-tea-gardens.jpg" },
-        { "label": "Alleppey", "src": "/images/home/kerala-backwaters.jpg" }
+        { "label": "Kochi", "src": "/images/cities/fort-kochi.webp" },
+        { "label": "Munnar Hills", "src": "/images/cities/pnjll99kezijugudivy7.webp" },
+        { "label": "Alleppey", "src": "/images/home/yvc8uxuvifvpvl0kd1yy.webp" }
       ]
     },
     "popular": false,
@@ -540,11 +540,11 @@
       "Day 3: Old Goa Churches & South Goa — Colva & Palolem Beach",
       "Day 4: Leisure morning & hotel / departure drop"
     ],
-    "heroImage": "/images/home/goa-beach.jpg",
+    "heroImage": "/images/home/e7v2hxxtut0cbvlsmiej.webp",
     "images": [
-      { "label": "South Goa", "src": "/images/home/goa-beach.jpg" },
-      { "label": "Fort Aguada", "src": "/images/cities/north-goa-aguada.jpg" },
-      { "label": "Old Goa", "src": "/images/cities/old-goa-heritage.jpg" }
+      { "label": "South Goa", "src": "/images/home/e7v2hxxtut0cbvlsmiej.webp" },
+      { "label": "Fort Aguada", "src": "/images/cities/bkhovelk3i2ue4soag7m.webp" },
+      { "label": "Old Goa", "src": "/images/cities/zf7va5tab2o9vmz8gtjy.webp" }
     ],
     "isCircuit": false,
     "popular": false,
@@ -584,11 +584,11 @@
       "Day 4: Scenic valley drive & local craft markets",
       "Day 5: Local market stop & Srinagar departure drop"
     ],
-    "heroImage": "/images/home/kashmir-dal-lake.jpg",
+    "heroImage": "/images/home/vxmxa6ioypv07bvz5wur.webp",
     "images": [
-      { "label": "Dal Lake", "src": "/images/home/kashmir-dal-lake.jpg" },
-      { "label": "Gulmarg", "src": "/images/cities/gulmarg-snow-valley.jpg" },
-      { "label": "Mughal Gardens", "src": "/images/cities/kashmir-mughal-garden.jpg" }
+      { "label": "Dal Lake", "src": "/images/home/vxmxa6ioypv07bvz5wur.webp" },
+      { "label": "Gulmarg", "src": "/images/cities/gulmarg-snow-valley.webp" },
+      { "label": "Mughal Gardens", "src": "/images/cities/kashmir-mughal-garden.webp" }
     ],
     "isCircuit": false,
     "popular": false,

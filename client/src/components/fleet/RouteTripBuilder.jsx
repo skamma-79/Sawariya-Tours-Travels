@@ -150,7 +150,7 @@ export default function RouteTripBuilder({
           <strong>{activeRouteLabel}</strong>
         </div>
         <div className="selected-route-metrics">
-          <span><Navigation size={13} /> {selectedRoute?.distance || `${baseDistanceKm} km`} ({isRoundTrip ? 'Round Trip' : 'One-Way'})</span>
+          <span><Navigation size={13} /> {totalBillableKm} km ({isRoundTrip ? 'Round Trip' : 'One-Way'})</span>
           <span><Route size={13} /> Est. Drive {selectedRoute?.duration || '~5 hrs'}</span>
           <span><ShieldCheck size={13} /> Chauffeur Included</span>
         </div>

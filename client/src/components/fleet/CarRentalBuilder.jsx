@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CarFront, Check, Clock, Gauge, ShieldCheck, UserCheck } from 'lucide-react';
 import { findDestinationCity, findDestinationState } from '../../utils/customTrip';
@@ -8,8 +8,24 @@ import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
 import { submitInquiry } from '../../services/api';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
 
-const HOUR_PRESETS = [12, 14, 15, 18, 24];
-const KM_PRESETS = [80, 100, 120, 160, 220];
+const HOUR_PRESETS = [6, 8, 10, 12, 14, 15, 18, 24];
+const KM_PRESETS = [60, 80, 100, 120, 160, 220];
+
+const RENTAL_SHORT_TIERS = [
+  { maxExclusiveHours: 8, baseHours: 6, baseKm: 60, isShortTier: true },
+  { maxExclusiveHours: 10, baseHours: 8, baseKm: 80, isShortTier: true },
+  { maxExclusiveHours: 12, baseHours: 10, baseKm: 100, isShortTier: true }
+];
+
+function resolveLocalRentalPackageSpec(hours) {
+  const safeHours = Math.max(6, Math.round(Number(hours) || 12));
+  for (const tier of RENTAL_SHORT_TIERS) {
+    if (safeHours < tier.maxExclusiveHours) {
+      return { baseHours: tier.baseHours, baseKm: tier.baseKm, isShortTier: tier.isShortTier };
+    }
+  }
+  return { baseHours: 12, baseKm: 80, isShortTier: false };
+}
 
 const resolveVehicleId = (param, vehicles) => {
   if (!param || !vehicles.length) return null;
@@ -47,19 +63,14 @@ export default function CarRentalBuilder({
     [rideStates, searchParams]
   );
 
-  const [selectedState, setSelectedState] = useState('rajasthan');
+  const [selectedState, setSelectedState] = useState('delhi');
 
   const [vehicleId, setVehicleId] = useState(() => selectedVehicleId || '');
 
-  const [withChauffeur, setWithChauffeur] = useState(() => {
-    const param = searchParams.get('chauffeur');
-    if (param === 'false' || param === '0') return false;
-    return true;
-  });
-
-  const [hours, setHours] = useState(12);
-  const [kilometers, setKilometers] = useState(80);
-  const [pickupCity, setPickupCity] = useState(() => searchParams.get('city') || searchParams.get('pickup') || 'Jaipur');
+  const [hours, setHours] = useState(6);
+  const [kilometers, setKilometers] = useState(60);
+  const lastSyncedVehicleRef = useRef('');
+  const [pickupCity, setPickupCity] = useState(() => searchParams.get('city') || searchParams.get('pickup') || 'New Delhi');
   const [pickupAddress, setPickupAddress] = useState('');
   const [pickupDate, setPickupDate] = useState('');
   const [pickupTime, setPickupTime] = useState('');
@@ -84,12 +95,8 @@ export default function CarRentalBuilder({
   }, [searchParams, vehicles, vehicleId]);
 
   useEffect(() => {
-    const paramChauffeur = searchParams.get('chauffeur');
     const paramState = initialStateMatch;
     const paramCity = initialCityMatch;
-
-    if (paramChauffeur === 'false' || paramChauffeur === '0') setWithChauffeur(false);
-    else if (paramChauffeur === 'true' || paramChauffeur === '1') setWithChauffeur(true);
 
     if (paramState) {
       setSelectedState(paramState.slug);
@@ -98,20 +105,48 @@ export default function CarRentalBuilder({
       setSelectedState(paramCity.stateSlug);
       setPickupCity(paramCity.name);
     } else if (rideStates.length && !rideStates.some((st) => st.slug === selectedState)) {
-      const firstState = rideStates[0];
-      setSelectedState(firstState.slug);
-      if (firstState.cities?.[0]) setPickupCity(firstState.cities[0].name);
+      const preferredState = rideStates.find((st) => st.slug === 'delhi') || rideStates[0];
+      setSelectedState(preferredState.slug);
+      if (preferredState.cities?.[0]) setPickupCity(preferredState.cities[0].name);
     }
   }, [searchParams, initialStateMatch, initialCityMatch, rideStates, selectedState]);
-
-  const normalizedHours = Math.max(12, Number(hours) || 12);
-  const normalizedKm = Math.max(80, Number(kilometers) || 80);
-  const extraHours = Math.max(0, normalizedHours - 12);
-  const extraKm = Math.max(0, normalizedKm - 80);
 
   const selectedVehicleObj = !vehiclesLoading && !vehiclesError && vehicles.length
     ? (vehicles.find((car) => (car.slug || car.id) === vehicleId) || vehicles[0])
     : null;
+
+  useEffect(() => {
+    if (!selectedVehicleObj) return;
+    const slug = selectedVehicleObj.slug || selectedVehicleObj.id;
+    if (lastSyncedVehicleRef.current !== slug) {
+      lastSyncedVehicleRef.current = slug;
+      const nextHrs = Number(selectedVehicleObj.basePackageHours) || 12;
+      const nextKm = Number(selectedVehicleObj.basePackageKm) || 80;
+      setHours(nextHrs);
+      setKilometers(nextKm);
+    }
+  }, [selectedVehicleObj]);
+
+  const fixedBaseHours = Number(selectedVehicleObj?.basePackageHours) || 0;
+  const fixedBaseKm = Number(selectedVehicleObj?.basePackageKm) || 0;
+  const hasFixedBasePack = fixedBaseHours > 0 && fixedBaseKm > 0;
+
+  const normalizedHours = Math.max(fixedBaseHours || 6, Math.min(24, Number(hours) || (fixedBaseHours || 12)));
+  const packageSpec = useMemo(() => {
+    if (hasFixedBasePack) {
+      return {
+        baseHours: fixedBaseHours,
+        baseKm: fixedBaseKm,
+        isShortTier: false,
+        isFixedVehicleBase: true
+      };
+    }
+    return resolveLocalRentalPackageSpec(normalizedHours);
+  }, [hasFixedBasePack, fixedBaseHours, fixedBaseKm, normalizedHours]);
+
+  const normalizedKm = Math.max(packageSpec.baseKm, Number(kilometers) || packageSpec.baseKm);
+  const extraHours = Math.max(0, normalizedHours - packageSpec.baseHours);
+  const extraKm = Math.max(0, normalizedKm - packageSpec.baseKm);
 
   const {
     estimate,
@@ -122,7 +157,7 @@ export default function CarRentalBuilder({
     {
       mode: 'rental_12h',
       vehicle: selectedVehicleObj?.slug || selectedVehicleObj?.name,
-      withChauffeur,
+      withChauffeur: true,
       hours: normalizedHours,
       kilometers: normalizedKm
     },
@@ -159,14 +194,27 @@ export default function CarRentalBuilder({
     onSelectVehicleId?.(nextId);
   };
 
+  const handleHoursChange = (nextRawHours) => {
+    const minHrs = fixedBaseHours || 6;
+    const nextHours = Math.max(minHrs, Math.min(24, Number(nextRawHours) || (fixedBaseHours || 12)));
+    setHours(nextHours);
+    if (!hasFixedBasePack) {
+      const prevSpec = resolveLocalRentalPackageSpec(normalizedHours);
+      const nextSpec = resolveLocalRentalPackageSpec(nextHours);
+      if (nextSpec.baseHours !== prevSpec.baseHours || kilometers < nextSpec.baseKm) {
+        setKilometers(nextSpec.baseKm);
+      }
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       await submitInquiry({
         vehicle: activeCar.name,
-        withChauffeur,
-        rentalMode: withChauffeur ? 'Flexible Car Rental (With Chauffeur)' : 'Flexible Car Rental (Car-Only / No Chauffeur)',
-        basePackage: '12 Hours / 80 km',
+        withChauffeur: true,
+        rentalMode: `Flexible Car Rental (${packageSpec.baseHours}h / ${packageSpec.baseKm}km Base · Driver Included)`,
+        basePackage: `${packageSpec.baseHours} Hours / ${packageSpec.baseKm} km`,
         plannedHours: normalizedHours,
         plannedKilometers: normalizedKm,
         extraHours,
@@ -182,9 +230,7 @@ export default function CarRentalBuilder({
         sourcePage
       });
       setStatus(
-        `Car rental request submitted for ${activeCar.name} (${normalizedHours} hrs / ${normalizedKm} km, ${
-          withChauffeur ? 'With Chauffeur' : 'Car-Only Without Chauffeur'
-        }). Our Jaipur desk will confirm availability shortly.`
+        `Car rental request submitted for ${activeCar.name} (${normalizedHours} hrs / ${normalizedKm} km, Private Chauffeur Included). Our reservations desk will confirm availability shortly.`
       );
     } catch {
       setStatus('Backend offline right now — please call 7374817474 / 8561997438 or WhatsApp us.');
@@ -195,16 +241,16 @@ export default function CarRentalBuilder({
     <div className="rental-builder-shell" id="car-rental-builder">
       <div className="rental-builder-head">
         <div>
-          <span className="section-kicker"><CarFront size={13} /> FLEXIBLE CAR RENTAL · NO FIXED DESTINATION</span>
-          <h2>Rent a Car Your Way (12 Hrs / 80 km Base)</h2>
+          <span className="section-kicker"><CarFront size={13} /> FLEXIBLE CAR RENTAL · DRIVER INCLUDED</span>
+          <h2>Rent a Car Your Way (6h / 8h / 10h / 12h+ Packages)</h2>
           <p className="muted">
-            Pure flexible vehicle hire — we do not restrict where you drive. Start with a 12-hour / 80 km base pack; extra hours beyond 12 hrs and extra distance beyond 80 km are calculated transparently.
+            Flexible chauffeur-driven car hire — pick 6h/60km, 8h/80km, 10h/100km, or 12h/80km and extend hours or distance transparently with no separate driver surcharge.
           </p>
         </div>
         <div className="rental-limit-badges">
-          <span><Clock size={14} /> Base Pack: 12 Hours</span>
-          <span><Gauge size={14} /> Limit Included: 80 km</span>
-          <span><UserCheck size={14} /> Chauffeur: {withChauffeur ? 'Included (Default)' : 'Car-Only'}</span>
+          <span><Clock size={14} /> Selected Slot: {packageSpec.baseHours} Hours</span>
+          <span><Gauge size={14} /> Limit Included: {packageSpec.baseKm} km</span>
+          <span><UserCheck size={14} /> Chauffeur: Included in Package</span>
         </div>
       </div>
 
@@ -216,6 +262,8 @@ export default function CarRentalBuilder({
               {vehicles.map((car) => {
                 const carSlug = car.slug || car.id;
                 const isSelected = carSlug === (activeCar.slug || activeCar.id);
+                const carBaseH = Number(car.basePackageHours) || (isSelected ? packageSpec.baseHours : 12);
+                const carBaseKm = Number(car.basePackageKm) || (isSelected ? packageSpec.baseKm : 80);
                 return (
                   <button
                     key={carSlug}
@@ -229,8 +277,8 @@ export default function CarRentalBuilder({
                       {isSelected && <Check size={13} style={{ marginRight: 4, verticalAlign: '-2px' }} />}
                       {car.name.replace('Maruti Suzuki ', '').replace('Toyota ', '')}
                     </strong>
-                    <span>{formatPrice(car.rental12h80kmINR)} · 12h/80km</span>
-                    <small>+{formatPrice(car.extraHourINR)}/hr · +{formatPrice(car.ratePerKmINR)}/km</small>
+                    <span>{formatPrice(car.rental12h80kmINR)} · {carBaseH}h/{carBaseKm}km</span>
+                    <small>Driver Incl. · +{formatPrice(car.ratePerKmINR)}/km</small>
                   </button>
                 );
               })}
@@ -238,42 +286,35 @@ export default function CarRentalBuilder({
           </div>
 
           <div className="rental-chauffeur-toggle">
-            <label className={`chauffeur-check-card ${withChauffeur ? 'is-checked' : ''}`}>
-              <input
-                type="checkbox"
-                checked={withChauffeur}
-                onChange={(e) => setWithChauffeur(e.target.checked)}
-              />
+            <div className="chauffeur-check-card is-checked">
               <div className="chauffeur-check-copy">
                 <div className="chauffeur-check-title">
-                  <strong>Include Private Chauffeur</strong>
+                  <strong><UserCheck size={15} style={{ marginRight: 6, verticalAlign: '-2px' }} />Private Chauffeur Included in Package</strong>
                   <span className="chauffeur-status-pill">
-                    {withChauffeur ? `Checked (Default · +${formatPrice(activeCar.chauffeurFee12hINR)})` : 'Unchecked · Car-Only Hire'}
+                    Included · ₹0 Extra Fee
                   </span>
                 </div>
                 <p>
-                  {withChauffeur
-                    ? 'Verified chauffeur included by default for stress-free driving. Uncheck this box anytime if you only want the car.'
-                    : 'You have chosen Car-Only rental (without chauffeur). Check again anytime if you want a private driver included.'}
+                  A verified, uniformed private driver is already included in every car rental package at no separate chauffeur charge.
                 </p>
               </div>
-            </label>
+            </div>
           </div>
 
           <div className="rental-sliders-grid">
             <div className="rental-meter-box">
               <div className="rental-meter-head">
                 <label className="label" htmlFor="rental-hours-input">Duration Needed (Hours)</label>
-                <strong>{normalizedHours} hrs {extraHours > 0 ? `(+${extraHours} extra hrs)` : '(Base 12 hrs)'}</strong>
+                <strong>{normalizedHours} hrs {extraHours > 0 ? `(+${extraHours} extra hrs)` : `(Includes ${packageSpec.baseKm} km)`}</strong>
               </div>
               <input
                 id="rental-hours-input"
                 type="range"
-                min={12}
+                min={6}
                 max={24}
                 step={1}
                 value={normalizedHours}
-                onChange={(e) => setHours(Number(e.target.value))}
+                onChange={(e) => handleHoursChange(Number(e.target.value))}
               />
               <div className="rental-preset-row">
                 {HOUR_PRESETS.map((hr) => (
@@ -281,45 +322,47 @@ export default function CarRentalBuilder({
                     key={hr}
                     type="button"
                     className={`rental-preset-btn ${normalizedHours === hr ? 'is-active' : ''}`}
-                    onClick={() => setHours(hr)}
+                    onClick={() => handleHoursChange(hr)}
                   >
                     {hr} hrs
                   </button>
                 ))}
               </div>
               <small className="rental-rate-note">
-                After 12 hrs: <strong>+{formatPrice(activeCar.extraHourINR)} / extra hour</strong>
+                After {packageSpec.baseHours} hrs: <strong>+{formatPrice(activeCar.extraHourINR)} / extra hour</strong>
               </small>
             </div>
 
             <div className="rental-meter-box">
               <div className="rental-meter-head">
                 <label className="label" htmlFor="rental-km-input">Estimated Distance (km)</label>
-                <strong>{normalizedKm} km {extraKm > 0 ? `(+${extraKm} extra km)` : '(Base 80 km)'}</strong>
+                <strong>{normalizedKm} km {extraKm > 0 ? `(+${extraKm} extra km)` : `(Base ${packageSpec.baseKm} km)`}</strong>
               </div>
               <input
                 id="rental-km-input"
                 type="range"
-                min={80}
+                min={packageSpec.baseKm}
                 max={300}
                 step={10}
                 value={normalizedKm}
-                onChange={(e) => setKilometers(Number(e.target.value))}
+                onChange={(e) => setKilometers(Math.max(packageSpec.baseKm, Number(e.target.value)))}
               />
               <div className="rental-preset-row">
                 {KM_PRESETS.map((kmVal) => (
                   <button
                     key={kmVal}
                     type="button"
+                    disabled={kmVal < packageSpec.baseKm}
                     className={`rental-preset-btn ${normalizedKm === kmVal ? 'is-active' : ''}`}
-                    onClick={() => setKilometers(kmVal)}
+                    style={kmVal < packageSpec.baseKm ? { opacity: 0.42, cursor: 'not-allowed' } : undefined}
+                    onClick={() => setKilometers(Math.max(packageSpec.baseKm, kmVal))}
                   >
                     {kmVal} km
                   </button>
                 ))}
               </div>
               <small className="rental-rate-note">
-                After 80 km: <strong>+{formatPrice(activeCar.ratePerKmINR)} / extra km</strong>
+                After {packageSpec.baseKm} km: <strong>+{formatPrice(activeCar.ratePerKmINR)} / extra km</strong>
               </small>
             </div>
           </div>
@@ -426,23 +469,23 @@ export default function CarRentalBuilder({
             <>
               <dl className="rental-breakdown-list">
                 <div>
-                  <dt>12 Hrs / 80 km Base Car Rental</dt>
+                  <dt>{packageSpec.baseHours} Hrs / {packageSpec.baseKm} km Package (Driver Incl.)</dt>
                   <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.baseINR)}</dd>
                 </div>
                 <div>
-                  <dt>Private Chauffeur ({withChauffeur ? 'Included' : 'Unchecked · Car-Only'})</dt>
-                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.driverAllowanceINR)}</dd>
+                  <dt>Private Chauffeur Surcharge</dt>
+                  <dd>{estimateLoading || !estimate ? 'Calculating…' : `Included (${formatPrice(0)})`}</dd>
                 </div>
                 <div>
                   <dt>
-                    Extra Hours Beyond 12 hrs
+                    Extra Hours Beyond {packageSpec.baseHours} hrs
                     <small>{extraHours} hr × {formatPrice(activeCar.extraHourINR)}/hr</small>
                   </dt>
                   <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.breakdown?.extraHourCostINR ?? 0)}</dd>
                 </div>
                 <div>
                   <dt>
-                    Extra Distance Beyond 80 km
+                    Extra Distance Beyond {packageSpec.baseKm} km
                     <small>{extraKm} km × {formatPrice(activeCar.ratePerKmINR)}/km</small>
                   </dt>
                   <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.breakdown?.extraKmCostINR ?? 0)}</dd>
@@ -458,13 +501,17 @@ export default function CarRentalBuilder({
               <div className="rental-quote-total">
                 <span>Estimated Total ({normalizedHours}h · {normalizedKm}km)</span>
                 <strong>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.estimatedTotalINR)}</strong>
-                <small>Indicative estimate; state permits/tolls billed at actuals if driven outside city limits.</small>
+                <small>
+                  {packageSpec.isShortTier
+                    ? `${packageSpec.baseHours}h/${packageSpec.baseKm}km slot quotes at the confirmed standard package tariff; tolls/parking billed at actuals.`
+                    : 'Indicative estimate with driver included; tolls & state permits billed at actuals if driven outside city limits.'}
+                </small>
               </div>
             </>
           )}
 
           <button type="submit" className="btn btn-accent" style={{ width: '100%' }}>
-            Request {withChauffeur ? 'Chauffeur' : 'Car-Only'} Rental
+            Request Chauffeur-Driven Rental
           </button>
           {status && <p className="rental-submit-msg">{status}</p>}
         </aside>
