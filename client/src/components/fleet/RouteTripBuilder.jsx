@@ -5,6 +5,12 @@ import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
 import { submitInquiry } from '../../services/api';
+import {
+  collectValidationErrors,
+  validateNameField,
+  validatePhoneField,
+  validateRequiredText
+} from '../../utils/inquiryValidation';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
 
 const DAY_OPTIONS = [1, 2, 3, 4, 5];
@@ -37,6 +43,7 @@ export default function RouteTripBuilder({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [status, setStatus] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
 
   useEffect(() => {
     const [nextPickup = '', nextDestination = ''] = (selectedRoute?.route || '')
@@ -111,6 +118,18 @@ export default function RouteTripBuilder({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const check = collectValidationErrors([
+      ['pickupCity', validateRequiredText(pickupCity, 'Pickup City')],
+      ['destinationCity', validateRequiredText(destinationCity, 'Destination City')],
+      ['name', validateNameField(name)],
+      ['phone', validatePhoneField(phone)]
+    ]);
+    if (!check.valid) {
+      setFieldErrors(check.errors);
+      setStatus(check.summary);
+      return;
+    }
+    setFieldErrors({});
     try {
       await submitInquiry({
         routeSlug: selectedRoute?.slug,
@@ -185,7 +204,7 @@ export default function RouteTripBuilder({
         </div>
       </div>
 
-      <form className="rental-builder-grid" onSubmit={handleSubmit}>
+      <form className="rental-builder-grid" noValidate onSubmit={handleSubmit}>
         <div className="rental-config-panel">
           <div className="rental-step-block">
             <span className="label">1. Select Vehicle for {activeRouteLabel}</span>
@@ -269,24 +288,32 @@ export default function RouteTripBuilder({
 
           <div className="grid-2" style={{ marginTop: '0.9rem' }}>
             <div className="form-group">
-              <label className="label" htmlFor="route-pickup-city">Pickup City</label>
+              <label className="label" htmlFor="route-pickup-city">Pickup City *</label>
               <input
                 id="route-pickup-city"
                 required
-                className="input"
+                className={`input ${fieldErrors.pickupCity ? 'is-invalid' : ''}`}
                 value={pickupCity}
-                onChange={(e) => setPickupCity(e.target.value)}
+                onChange={(e) => {
+                  setPickupCity(e.target.value);
+                  if (fieldErrors.pickupCity) setFieldErrors((prev) => ({ ...prev, pickupCity: '' }));
+                }}
               />
+              {fieldErrors.pickupCity && <span className="field-error-msg">{fieldErrors.pickupCity}</span>}
             </div>
             <div className="form-group">
-              <label className="label" htmlFor="route-destination-city">Destination City</label>
+              <label className="label" htmlFor="route-destination-city">Destination City *</label>
               <input
                 id="route-destination-city"
                 required
-                className="input"
+                className={`input ${fieldErrors.destinationCity ? 'is-invalid' : ''}`}
                 value={destinationCity}
-                onChange={(e) => setDestinationCity(e.target.value)}
+                onChange={(e) => {
+                  setDestinationCity(e.target.value);
+                  if (fieldErrors.destinationCity) setFieldErrors((prev) => ({ ...prev, destinationCity: '' }));
+                }}
               />
+              {fieldErrors.destinationCity && <span className="field-error-msg">{fieldErrors.destinationCity}</span>}
             </div>
           </div>
 
@@ -340,25 +367,37 @@ export default function RouteTripBuilder({
               <input
                 id="route-guest-name"
                 required
-                className="input"
+                className={`input ${fieldErrors.name ? 'is-invalid' : ''}`}
                 placeholder="Full name"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: '' }));
+                }}
               />
+              {fieldErrors.name && <span className="field-error-msg">{fieldErrors.name}</span>}
             </div>
             <div className="form-group">
-              <label className="label" htmlFor="route-guest-phone">Phone / WhatsApp *</label>
+              <label className="label" htmlFor="route-guest-phone">Phone / WhatsApp (10 digits) *</label>
               <input
                 id="route-guest-phone"
                 type="tel"
+                inputMode="numeric"
                 required
-                className="input"
-                placeholder="+91 98XXXXXXXX"
+                className={`input ${fieldErrors.phone ? 'is-invalid' : ''}`}
+                placeholder="10-digit mobile (e.g. 9876543210)"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: '' }));
+                }}
               />
+              {fieldErrors.phone && <span className="field-error-msg">{fieldErrors.phone}</span>}
             </div>
           </div>
+          {Object.values(fieldErrors).some(Boolean) && status && (
+            <div className="form-validation-banner" role="alert">{status}</div>
+          )}
         </div>
 
         <aside className="rental-quote-summary">

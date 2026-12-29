@@ -2,7 +2,16 @@ const { AppError } = require('./errorHandler');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const PHONE_RE = /^[+\d()\s-]{7,20}$/;
+const PHONE_CHARS_RE = /^[+\d()\s-]+$/;
+
+function isValidStrictPhone(rawValue) {
+  if (typeof rawValue !== 'string') return false;
+  const clean = rawValue.trim();
+  if (!clean || /[A-Za-z]/.test(clean) || !PHONE_CHARS_RE.test(clean)) return false;
+  const digits = clean.replace(/\D/g, '');
+  const localDigits = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+  return localDigits.length === 10 && !/^0{10}$/.test(localDigits);
+}
 
 function isEmpty(value) {
   return value === undefined || value === null || (typeof value === 'string' && value.trim() === '');
@@ -25,7 +34,7 @@ function checkType(value, rule) {
     case 'email':
       return typeof value === 'string' && EMAIL_RE.test(value.trim());
     case 'phone':
-      return typeof value === 'string' && PHONE_RE.test(value.trim());
+      return isValidStrictPhone(value);
     case 'slug':
       return typeof value === 'string' && SLUG_RE.test(value.trim());
     default:

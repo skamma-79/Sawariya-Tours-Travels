@@ -6,6 +6,7 @@ import { normalizePackage, useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import PackageCard from '../components/packages/PackageCard';
+import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 
 const MIN_BUDGET_INR = 2000;
@@ -197,7 +198,16 @@ export default function Packages() {
         ) : error ? (
           <ApiErrorState message={error} onRetry={loadFilteredPackages} />
         ) : items.length ? (
-          <div className="grid-3">{items.map((p) => <PackageCard key={p.slug} pkg={p} />)}</div>
+          <>
+            <div className="grid-3">{items.map((p) => <PackageCard key={p.slug} pkg={p} />)}</div>
+            <div style={{ marginTop: '2.75rem' }}>
+              <GoldenTriangleShowcase
+                pkg={allCatalogPackages.find((p) => p.slug === 'delhi-vrindavan-mathura-agra-2d1n') || null}
+                variantSlug="delhi-vrindavan-mathura-agra-2d1n"
+                mode="home"
+              />
+            </div>
+          </>
         ) : (
           <EmptyCatalogState
             title={t('pages.noPackages')}

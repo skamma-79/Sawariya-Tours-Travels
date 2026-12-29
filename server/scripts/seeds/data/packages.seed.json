@@ -97,7 +97,7 @@
     "popular": true,
     "featured": false,
     "published": true,
-    "sortOrder": 2
+    "sortOrder": 3
   },
   {
     "slug": "varanasi-ayodhya-spiritual-tour",
@@ -638,6 +638,6 @@
     "popular": true,
     "featured": false,
     "published": true,
-    "sortOrder": 4
+    "sortOrder": 2
   }
 ]

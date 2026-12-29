@@ -8,6 +8,12 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
 import { ApiErrorState } from '../common/AsyncState';
 import { submitInquiry } from '../../services/api';
+import {
+  collectValidationErrors,
+  validateNameField,
+  validatePhoneField,
+  validateRequiredText
+} from '../../utils/inquiryValidation';
 
 const resolveVehicleName = (param, vehicles) => {
   if (!param) return null;
@@ -26,6 +32,7 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
   const { formatPrice, currency } = useCurrency();
   const { t } = useLanguage();
   const [msg, setMsg] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
 
   const initialCityMatch = useMemo(
     () => findDestinationCity(allCities, searchParams.get('city') || searchParams.get('tripCategory') || searchParams.get('destination')),
@@ -134,6 +141,18 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const check = collectValidationErrors([
+      ['pickup', validateRequiredText(form.pickup, 'Pickup Location')],
+      ['destination', validateRequiredText(form.destination, 'Destination')],
+      ['name', validateNameField(form.name)],
+      ['phone', validatePhoneField(form.phone)]
+    ]);
+    if (!check.valid) {
+      setFieldErrors(check.errors);
+      setMsg(check.summary);
+      return;
+    }
+    setFieldErrors({});
     try {
       await submitInquiry({
         ...form,
@@ -192,7 +211,7 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
         </div>
       </div>
 
-      <form className="card book-ride-form-card" onSubmit={handleSubmit}>
+      <form className="card book-ride-form-card" noValidate onSubmit={handleSubmit}>
         <div className="card-body">
           <div className="grid-2">
             <div className="form-group">
@@ -240,24 +259,32 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
 
           <div className="grid-2">
             <div className="form-group">
-              <label className="label">{t('pages.pickupLocation')}</label>
+              <label className="label">{t('pages.pickupLocation')} *</label>
               <input
                 required
-                className="input"
+                className={`input ${fieldErrors.pickup ? 'is-invalid' : ''}`}
                 placeholder={form.tripCategory}
                 value={form.pickup}
-                onChange={(e) => setForm({ ...form, pickup: e.target.value })}
+                onChange={(e) => {
+                  setForm({ ...form, pickup: e.target.value });
+                  if (fieldErrors.pickup) setFieldErrors((prev) => ({ ...prev, pickup: '' }));
+                }}
               />
+              {fieldErrors.pickup && <span className="field-error-msg">{fieldErrors.pickup}</span>}
             </div>
             <div className="form-group">
-              <label className="label">{t('pages.destination')}</label>
+              <label className="label">{t('pages.destination')} *</label>
               <input
                 required
-                className="input"
+                className={`input ${fieldErrors.destination ? 'is-invalid' : ''}`}
                 placeholder={form.tripCategory}
                 value={form.destination}
-                onChange={(e) => setForm({ ...form, destination: e.target.value })}
+                onChange={(e) => {
+                  setForm({ ...form, destination: e.target.value });
+                  if (fieldErrors.destination) setFieldErrors((prev) => ({ ...prev, destination: '' }));
+                }}
               />
+              {fieldErrors.destination && <span className="field-error-msg">{fieldErrors.destination}</span>}
             </div>
           </div>
 
@@ -284,24 +311,40 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
 
           <div className="grid-2">
             <div className="form-group">
-              <label className="label">{t('pages.name')}</label>
+              <label className="label">{t('pages.name')} *</label>
               <input
                 required
-                className="input"
+                className={`input ${fieldErrors.name ? 'is-invalid' : ''}`}
+                placeholder="Full name"
                 value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                onChange={(e) => {
+                  setForm({ ...form, name: e.target.value });
+                  if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: '' }));
+                }}
               />
+              {fieldErrors.name && <span className="field-error-msg">{fieldErrors.name}</span>}
             </div>
             <div className="form-group">
-              <label className="label">{t('pages.phone')}</label>
+              <label className="label">{t('pages.phone')} (10 digits) *</label>
               <input
                 required
-                className="input"
+                type="tel"
+                inputMode="numeric"
+                className={`input ${fieldErrors.phone ? 'is-invalid' : ''}`}
+                placeholder="10-digit mobile (e.g. 9876543210)"
                 value={form.phone}
-                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                onChange={(e) => {
+                  setForm({ ...form, phone: e.target.value });
+                  if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: '' }));
+                }}
               />
+              {fieldErrors.phone && <span className="field-error-msg">{fieldErrors.phone}</span>}
             </div>
           </div>
+
+          {Object.values(fieldErrors).some(Boolean) && msg && (
+            <div className="form-validation-banner" role="alert">{msg}</div>
+          )}
 
           {matchedRoute ? (
             <div style={{ marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: 10, background: 'var(--theme-secondary)' }}>

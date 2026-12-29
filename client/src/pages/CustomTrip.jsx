@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { MapPin, Navigation, Plus, Search, X } from 'lucide-react';
+import { Check, MapPin, Navigation, Plus, Search, X } from 'lucide-react';
 import { submitInquiry } from '../services/api';
+import {
+  collectValidationErrors,
+  validateEmailField,
+  validateNameField,
+  validatePhoneField,
+  validatePositiveNumber,
+  validateRequiredText
+} from '../utils/inquiryValidation';
 import { useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -38,13 +46,19 @@ const splitTokens = (value = '') =>
     .map((part) => part.trim())
     .filter(Boolean);
 
-const appendUniqueToken = (currentValue, token) => {
+const toggleUniqueToken = (currentValue, token) => {
   const existing = splitTokens(currentValue);
-  if (existing.some((item) => item.toLowerCase() === token.toLowerCase())) {
-    return currentValue;
+  const exists = existing.some((item) => item.toLowerCase() === token.toLowerCase());
+  if (exists) {
+    return existing.filter((item) => item.toLowerCase() !== token.toLowerCase()).join(', ');
   }
   return [...existing, token].join(', ');
 };
+
+const removeTokenAt = (currentValue, targetToken) =>
+  splitTokens(currentValue)
+    .filter((item) => item.toLowerCase() !== targetToken.toLowerCase())
+    .join(', ');
 
 export default function CustomTrip() {
   const [searchParams] = useSearchParams();
@@ -54,6 +68,8 @@ export default function CustomTrip() {
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState('');
   const [placeQuery, setPlaceQuery] = useState('');
+  const [customPlaceInput, setCustomPlaceInput] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
 
   const orderedStates = useMemo(() => {
     return [...rideStates].sort((a, b) => {
@@ -203,21 +219,46 @@ export default function CustomTrip() {
     }));
   };
 
+  const selectedTokens = useMemo(() => splitTokens(form.cities), [form.cities]);
+  const selectedTokenSet = useMemo(
+    () => new Set(selectedTokens.map((t) => t.toLowerCase())),
+    [selectedTokens]
+  );
+
   const handlePickPlaceOrCity = (stateName, cityName, placeName = '') => {
-    const addition = placeName ? `${placeName} (${cityName})` : cityName;
+    const token = placeName ? `${placeName} (${cityName})` : cityName;
     setForm((prev) => {
-      const nextState =
-        !prev.destinationState || prev.destinationState === stateName
-          ? stateName
-          : prev.cities.trim()
-            ? 'Multi-State / Pan-India'
-            : stateName;
+      const nextCities = toggleUniqueToken(prev.cities, token);
+      const nextList = splitTokens(nextCities);
+      const isAdding = nextList.length > splitTokens(prev.cities).length;
+      let nextState = prev.destinationState;
+      if (isAdding) {
+        if (!prev.cities.trim() || prev.destinationState === stateName) {
+          nextState = stateName;
+        } else {
+          nextState = 'Multi-State / Pan-India';
+        }
+      } else if (nextList.length === 0) {
+        nextState = stateName;
+      }
       return {
         ...prev,
         destinationState: nextState,
-        cities: appendUniqueToken(prev.cities, addition)
+        cities: nextCities
       };
     });
+  };
+
+  const handleAddCustomPlace = () => {
+    const clean = customPlaceInput.trim();
+    if (!clean) return;
+    setForm((prev) => ({
+      ...prev,
+      cities: splitTokens(prev.cities).some((item) => item.toLowerCase() === clean.toLowerCase())
+        ? prev.cities
+        : [...splitTokens(prev.cities), clean].join(', ')
+    }));
+    setCustomPlaceInput('');
   };
 
   const pickupSummary = form.pickupPoint.trim()
@@ -237,8 +278,47 @@ export default function CustomTrip() {
     vehicle: form.vehicle || 'Maruti Suzuki Ertiga'
   });
 
+  const validateStepBeforeAdvance = (currentStep) => {
+    const checks = [];
+    if (currentStep === 1) {
+      checks.push(['pickupCity', validateRequiredText(form.pickupCity, 'Pickup City')]);
+      checks.push(['cities', validateRequiredText(form.cities, 'Selected Cities & Places')]);
+    } else if (currentStep === 2) {
+      checks.push(['days', validatePositiveNumber(form.days, 'Days', { min: 1, max: 90 })]);
+      checks.push(['nights', validatePositiveNumber(form.nights, 'Nights', { min: 0, max: 90 })]);
+    } else if (currentStep === 3) {
+      checks.push(['adults', validatePositiveNumber(form.adults, 'Adults', { min: 1, max: 100 })]);
+      checks.push(['children', validatePositiveNumber(form.children, 'Children', { min: 0, max: 100 })]);
+    }
+    const check = collectValidationErrors(checks);
+    if (!check.valid) {
+      setFieldErrors(check.errors);
+      setStatus(check.summary);
+      return false;
+    }
+    setFieldErrors({});
+    setStatus('');
+    return true;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const check = collectValidationErrors([
+      ['pickupCity', validateRequiredText(form.pickupCity, 'Pickup City')],
+      ['cities', validateRequiredText(form.cities, 'Selected Cities & Places')],
+      ['days', validatePositiveNumber(form.days, 'Days', { min: 1, max: 90 })],
+      ['nights', validatePositiveNumber(form.nights, 'Nights', { min: 0, max: 90 })],
+      ['adults', validatePositiveNumber(form.adults, 'Adults', { min: 1, max: 100 })],
+      ['name', validateNameField(form.name)],
+      ['phone', validatePhoneField(form.phone)],
+      ['email', validateEmailField(form.email, { required: false })]
+    ]);
+    if (!check.valid) {
+      setFieldErrors(check.errors);
+      setStatus(check.summary);
+      return;
+    }
+    setFieldErrors({});
     setStatus('Submitting...');
     try {
       await submitInquiry({
@@ -267,7 +347,7 @@ export default function CustomTrip() {
         )}
         <h1>Custom Trip Builder (8-Step Wizard)</h1>
         <p className="muted">Step {step} of 8 — Note: Generated estimates are quotation requests, not confirmed bookings.</p>
-        <form className="card" onSubmit={handleSubmit}><div className="card-body">
+        <form className="card" noValidate onSubmit={handleSubmit}><div className="card-body">
           {step === 1 && (
             <div className="custom-step1-shell">
               <div className="custom-step-panel">
@@ -341,33 +421,42 @@ export default function CustomTrip() {
                           <span>{st.cities.length} {st.cities.length === 1 ? 'city' : 'cities'}</span>
                         </div>
                         <div className="custom-state-cities">
-                          {st.cities.map((city) => (
-                            <div className="custom-city-block" key={`${st.slug}-${city.slug}`}>
-                              <button
-                                type="button"
-                                className="custom-city-chip"
-                                onClick={() => handlePickPlaceOrCity(st.name, city.name)}
-                              >
-                                <Plus size={12} /> {city.name}
-                                {city.subtitle && <small>{city.subtitle}</small>}
-                              </button>
-                              {city.places.length > 0 && (
-                                <div className="custom-places-row">
-                                  {city.places.map((place) => (
-                                    <button
-                                      type="button"
-                                      key={`${city.slug}-${place}`}
-                                      className="custom-place-chip"
-                                      onClick={() => handlePickPlaceOrCity(st.name, city.name, place)}
-                                      title={`Add ${place} (${city.name}, ${st.name})`}
-                                    >
-                                      + {place}
-                                    </button>
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          ))}
+                          {st.cities.map((city) => {
+                            const isCityAdded = selectedTokenSet.has(city.name.toLowerCase());
+                            return (
+                              <div className="custom-city-block" key={`${st.slug}-${city.slug}`}>
+                                <button
+                                  type="button"
+                                  aria-pressed={isCityAdded}
+                                  className={`custom-city-chip ${isCityAdded ? 'is-selected' : ''}`}
+                                  onClick={() => handlePickPlaceOrCity(st.name, city.name)}
+                                >
+                                  {isCityAdded ? <Check size={12} /> : <Plus size={12} />} {city.name}
+                                  {city.subtitle && <small>{city.subtitle}</small>}
+                                </button>
+                                {city.places.length > 0 && (
+                                  <div className="custom-places-row">
+                                    {city.places.map((place) => {
+                                      const placeToken = `${place} (${city.name})`;
+                                      const isPlaceAdded = selectedTokenSet.has(placeToken.toLowerCase()) || selectedTokenSet.has(place.toLowerCase());
+                                      return (
+                                        <button
+                                          type="button"
+                                          key={`${city.slug}-${place}`}
+                                          aria-pressed={isPlaceAdded}
+                                          className={`custom-place-chip ${isPlaceAdded ? 'is-selected' : ''}`}
+                                          onClick={() => handlePickPlaceOrCity(st.name, city.name, place)}
+                                          title={isPlaceAdded ? `Remove ${place}` : `Add ${place} (${city.name}, ${st.name})`}
+                                        >
+                                          {isPlaceAdded ? '✓' : '+'} {place}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
                     ))}
@@ -378,27 +467,81 @@ export default function CustomTrip() {
                   </p>
                 )}
 
-                <div className="grid-2" style={{ marginTop: '0.85rem', gap: '0.75rem' }}>
-                  <div className="form-group">
-                    <label className="label" htmlFor="ct-dest-state">Destination State / Region</label>
-                    <select
-                      id="ct-dest-state"
-                      className="select"
-                      value={destinationStateOptions.includes(form.destinationState) ? form.destinationState : 'Multi-State / Pan-India'}
-                      onChange={(e) => setForm({ ...form, destinationState: e.target.value })}
-                    >
-                      {destinationStateOptions.map((option) => <option key={option} value={option}>{option}</option>)}
-                    </select>
+                <div className="custom-selected-tray" aria-live="polite">
+                  <div className="custom-selected-head">
+                    <div>
+                      <span className="label" style={{ marginBottom: 0 }}>
+                        Selected Cities &amp; Places to Visit
+                      </span>
+                      <span className="custom-selected-count">
+                        {selectedTokens.length} {selectedTokens.length === 1 ? 'place' : 'places'} added
+                      </span>
+                    </div>
+                    {selectedTokens.length > 0 && (
+                      <button
+                        type="button"
+                        className="btn btn-outline route-filter-reset"
+                        onClick={() => setForm((prev) => ({ ...prev, cities: '' }))}
+                      >
+                        Clear all
+                      </button>
+                    )}
                   </div>
-                  <div className="form-group">
-                    <label className="label" htmlFor="ct-dest-cities">Selected Cities &amp; Places to Visit</label>
-                    <input
-                      id="ct-dest-cities"
-                      className="input"
-                      value={form.cities}
-                      onChange={(e) => setForm({ ...form, cities: e.target.value })}
-                      placeholder="Cities & places to visit"
-                    />
+
+                  {selectedTokens.length > 0 ? (
+                    <div className="custom-selected-chips">
+                      {selectedTokens.map((token) => (
+                        <span className="custom-selected-tag" key={token}>
+                          <span>{token}</span>
+                          <button
+                            type="button"
+                            aria-label={`Remove ${token}`}
+                            onClick={() => setForm((prev) => ({ ...prev, cities: removeTokenAt(prev.cities, token) }))}
+                          >
+                            <X size={12} />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="muted" style={{ fontSize: '0.8rem', margin: '0.45rem 0' }}>
+                      No places added yet — click any city or place above, or add a custom place below.
+                    </p>
+                  )}
+
+                  <div className="custom-selected-bottom-grid">
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label className="label" htmlFor="ct-dest-state">Destination State / Region</label>
+                      <select
+                        id="ct-dest-state"
+                        className="select"
+                        value={destinationStateOptions.includes(form.destinationState) ? form.destinationState : 'Multi-State / Pan-India'}
+                        onChange={(e) => setForm({ ...form, destinationState: e.target.value })}
+                      >
+                        {destinationStateOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+                      </select>
+                    </div>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label className="label" htmlFor="ct-dest-cities">Add Other City / Place</label>
+                      <div className="custom-add-inline">
+                        <input
+                          id="ct-dest-cities"
+                          className="input"
+                          value={customPlaceInput}
+                          onChange={(e) => setCustomPlaceInput(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              handleAddCustomPlace();
+                            }
+                          }}
+                          placeholder="Type city or temple/spot & press Add..."
+                        />
+                        <button type="button" className="btn btn-primary" onClick={handleAddCustomPlace}>
+                          <Plus size={14} /> Add
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -435,13 +578,81 @@ export default function CustomTrip() {
               )}
             </div>
           )}
-          {step === 8 && <div><h3>8. Submit Inquiry</h3><div className="form-group"><label className="label">Full Name</label><input required className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div><div className="form-group"><label className="label">Phone / WhatsApp</label><input required className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div><div className="form-group"><label className="label">Email (optional)</label><input type="email" className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div><button type="submit" className="btn btn-primary">Submit Quotation Request</button></div>}
+          {step === 8 && (
+            <div>
+              <h3>8. Submit Inquiry</h3>
+              <div className="form-group">
+                <label className="label" htmlFor="ct-name">Full Name *</label>
+                <input
+                  id="ct-name"
+                  required
+                  className={`input ${fieldErrors.name ? 'is-invalid' : ''}`}
+                  placeholder="Your full name"
+                  value={form.name}
+                  onChange={(e) => {
+                    setForm({ ...form, name: e.target.value });
+                    if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: '' }));
+                  }}
+                />
+                {fieldErrors.name && <span className="field-error-msg">{fieldErrors.name}</span>}
+              </div>
+              <div className="form-group">
+                <label className="label" htmlFor="ct-phone">Phone / WhatsApp (10 digits) *</label>
+                <input
+                  id="ct-phone"
+                  type="tel"
+                  inputMode="numeric"
+                  required
+                  className={`input ${fieldErrors.phone ? 'is-invalid' : ''}`}
+                  placeholder="10-digit mobile (e.g. 9876543210)"
+                  value={form.phone}
+                  onChange={(e) => {
+                    setForm({ ...form, phone: e.target.value });
+                    if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: '' }));
+                  }}
+                />
+                {fieldErrors.phone && <span className="field-error-msg">{fieldErrors.phone}</span>}
+              </div>
+              <div className="form-group">
+                <label className="label" htmlFor="ct-email">Email (optional)</label>
+                <input
+                  id="ct-email"
+                  type="email"
+                  className={`input ${fieldErrors.email ? 'is-invalid' : ''}`}
+                  placeholder="you@example.com"
+                  value={form.email}
+                  onChange={(e) => {
+                    setForm({ ...form, email: e.target.value });
+                    if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: '' }));
+                  }}
+                />
+                {fieldErrors.email && <span className="field-error-msg">{fieldErrors.email}</span>}
+              </div>
+              <button type="submit" className="btn btn-primary">Submit Quotation Request</button>
+            </div>
+          )}
+
+          {Object.values(fieldErrors).some(Boolean) && status && (
+            <div className="form-validation-banner" role="alert">{status}</div>
+          )}
 
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1.25rem' }}>
-            <button type="button" className="btn btn-outline" disabled={step === 1} onClick={() => setStep(step - 1)}>Previous</button>
-            {step < 8 && <button type="button" className="btn btn-primary" onClick={() => setStep(step + 1)}>Next Step</button>}
+            <button type="button" className="btn btn-outline" disabled={step === 1} onClick={() => { setFieldErrors({}); setStatus(''); setStep(step - 1); }}>Previous</button>
+            {step < 8 && (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  if (validateStepBeforeAdvance(step)) setStep(step + 1);
+                }}
+              >
+                Next Step
+              </button>
+            )}
           </div>
-          {status && <p style={{ marginTop: 12, fontWeight: 600 }}>{status}</p>}
+          {status && !Object.values(fieldErrors).some(Boolean) && (
+            <p style={{ marginTop: 12, fontWeight: 600 }}>{status}</p>
+          )}
         </div></form>
       </div>
     </section>

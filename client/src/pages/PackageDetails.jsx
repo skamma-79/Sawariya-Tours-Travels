@@ -88,7 +88,9 @@ export default function PackageDetails() {
     );
   }
 
-  const isGoldenTriangle = pkg.slug === 'golden-triangle-classic';
+  const isInteractiveShowcase =
+    pkg.slug === 'golden-triangle-classic' ||
+    pkg.slug === 'delhi-vrindavan-mathura-agra-2d1n';
   const heroImage = pkg.heroImage || pkg.images?.[0]?.src || '';
   const daysMatch = (pkg.duration || '').match(/(\d+)\s*Day/i);
   const nightsMatch = (pkg.duration || '').match(/(\d+)\s*Night/i);
@@ -126,7 +128,7 @@ export default function PackageDetails() {
           <Link to="/packages">Packages</Link> / <span>{pkg.title}</span>
         </div>
 
-        {isGoldenTriangle ? (
+        {isInteractiveShowcase ? (
           <div className="gt-page-hero-wrap">
             <GoldenTriangleShowcase
               pkg={pkg}

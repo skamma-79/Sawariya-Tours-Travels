@@ -6,7 +6,13 @@ const { validateBody } = require('../middleware/validate');
 const router = express.Router();
 
 const createInquirySchema = {
-  name: { type: 'string', required: true, min: 2, max: 120 },
+  name: {
+    type: 'string',
+    required: true,
+    min: 2,
+    max: 120,
+    custom: (val) => (/[A-Za-z]/.test(val) ? true : 'Name must contain valid letters.')
+  },
   phone: { type: 'phone', required: true },
   email: { type: 'email', max: 160 },
   serviceCategory: { type: 'string', max: 80 },

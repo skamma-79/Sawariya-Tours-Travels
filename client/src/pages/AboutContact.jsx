@@ -5,6 +5,13 @@ import { FOUNDER_PROFILE } from '../data/brand';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { submitInquiry } from '../services/api';
+import {
+  collectValidationErrors,
+  validateEmailField,
+  validateNameField,
+  validatePhoneField,
+  validateRequiredText
+} from '../utils/inquiryValidation';
 import { updatePageMeta } from '../utils/seo';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
@@ -13,6 +20,12 @@ export default function AboutContact() {
   const { language } = useLanguage();
   const [status, setStatus] = useState('');
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
+  const [fieldErrors, setFieldErrors] = useState({});
+
+  const updateField = (key, value) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    if (fieldErrors[key]) setFieldErrors((prev) => ({ ...prev, [key]: '' }));
+  };
 
   useEffect(() => {
     updatePageMeta({
@@ -24,6 +37,18 @@ export default function AboutContact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const check = collectValidationErrors([
+      ['name', validateNameField(form.name)],
+      ['phone', validatePhoneField(form.phone)],
+      ['email', validateEmailField(form.email, { required: true })],
+      ['message', validateRequiredText(form.message, 'Message', { min: 5 })]
+    ]);
+    if (!check.valid) {
+      setFieldErrors(check.errors);
+      setStatus(check.summary);
+      return;
+    }
+    setFieldErrors({});
     try {
       const res = await submitInquiry({ ...form, serviceCategory: 'General Contact', sourcePage: '/contact' });
       const refId = res?.data?.data?.inquiry?.referenceId || res?.data?.inquiry?.referenceId;
@@ -102,7 +127,7 @@ export default function AboutContact() {
             </article>
           </div>
 
-          <form id="send-inquiry" className="card about-inquiry-card" onSubmit={handleSubmit}>
+          <form id="send-inquiry" className="card about-inquiry-card" noValidate onSubmit={handleSubmit}>
             <div className="card-body">
               <span className="section-kicker">— &nbsp; DIRECT CONTACT</span>
               <h2>Send an Inquiry</h2>
@@ -115,25 +140,28 @@ export default function AboutContact() {
                 <input
                   id="contact-name"
                   required
-                  className="input"
+                  className={`input ${fieldErrors.name ? 'is-invalid' : ''}`}
                   placeholder="Your full name"
                   value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  onChange={(e) => updateField('name', e.target.value)}
                 />
+                {fieldErrors.name && <span className="field-error-msg">{fieldErrors.name}</span>}
               </div>
 
               <div className="grid-2">
                 <div className="form-group">
-                  <label className="label" htmlFor="contact-phone">Phone Number *</label>
+                  <label className="label" htmlFor="contact-phone">Phone Number (10 digits) *</label>
                   <input
                     id="contact-phone"
                     type="tel"
+                    inputMode="numeric"
                     required
-                    className="input"
-                    placeholder="+91 98XXXXXXXX"
+                    className={`input ${fieldErrors.phone ? 'is-invalid' : ''}`}
+                    placeholder="10-digit mobile number (e.g. 9876543210)"
                     value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    onChange={(e) => updateField('phone', e.target.value)}
                   />
+                  {fieldErrors.phone && <span className="field-error-msg">{fieldErrors.phone}</span>}
                 </div>
                 <div className="form-group">
                   <label className="label" htmlFor="contact-email">Email ID *</label>
@@ -141,11 +169,12 @@ export default function AboutContact() {
                     id="contact-email"
                     type="email"
                     required
-                    className="input"
+                    className={`input ${fieldErrors.email ? 'is-invalid' : ''}`}
                     placeholder="you@example.com"
                     value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    onChange={(e) => updateField('email', e.target.value)}
                   />
+                  {fieldErrors.email && <span className="field-error-msg">{fieldErrors.email}</span>}
                 </div>
               </div>
 
@@ -154,18 +183,25 @@ export default function AboutContact() {
                 <textarea
                   id="contact-message"
                   required
-                  className="textarea"
+                  className={`textarea ${fieldErrors.message ? 'is-invalid' : ''}`}
                   rows="4"
                   placeholder="Tell us about your route, dates, vehicle preference, or question..."
                   value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  onChange={(e) => updateField('message', e.target.value)}
                 />
+                {fieldErrors.message && <span className="field-error-msg">{fieldErrors.message}</span>}
               </div>
+
+              {Object.values(fieldErrors).some(Boolean) && status && (
+                <div className="form-validation-banner" role="alert">{status}</div>
+              )}
 
               <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
                 Send Inquiry
               </button>
-              {status && <p style={{ marginTop: 12, fontWeight: 600 }}>{status}</p>}
+              {status && !Object.values(fieldErrors).some(Boolean) && (
+                <p style={{ marginTop: 12, fontWeight: 600 }}>{status}</p>
+              )}
             </div>
           </form>
         </div>

@@ -50,6 +50,15 @@ test('validateFields checks required fields, types, ranges, and strips unknown f
   assert.equal(invalid.valid, false);
   assert.equal(invalid.errors.length, 4);
 
+  const phoneLetter = validateFields({ name: 'Aarav', phone: '987654321a' }, schema);
+  assert.equal(phoneLetter.valid, false);
+  const phoneShort = validateFields({ name: 'Aarav', phone: '987654321' }, schema);
+  assert.equal(phoneShort.valid, false);
+  const phoneLong = validateFields({ name: 'Aarav', phone: '98765432101' }, schema);
+  assert.equal(phoneLong.valid, false);
+  const phonePlainTen = validateFields({ name: 'Aarav', phone: '9876543210' }, schema);
+  assert.equal(phonePlainTen.valid, true);
+
   const valid = validateFields({ name: '  Aarav  ', phone: '+91 9876543210', days: '5', injected: true }, schema);
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.data, { name: 'Aarav', phone: '+91 9876543210', days: 5 });

@@ -126,6 +126,10 @@ export default function Home() {
     () => packages.find((p) => p.slug === 'golden-triangle-classic') || packages.find((p) => p.featured) || packages[0] || null,
     [packages]
   );
+  const vrindavanAgraPkg = useMemo(
+    () => packages.find((p) => p.slug === 'delhi-vrindavan-mathura-agra-2d1n') || null,
+    [packages]
+  );
 
   const destinations = useMemo(() => {
     const stateCards = exploreStates.map((st) => ({
@@ -524,6 +528,13 @@ export default function Home() {
               )}
             </div>
           )}
+          <div style={{ marginTop: '2.5rem' }}>
+            <GoldenTriangleShowcase
+              pkg={vrindavanAgraPkg}
+              variantSlug="delhi-vrindavan-mathura-agra-2d1n"
+              mode="home"
+            />
+          </div>
         </div>
       </section>
 
