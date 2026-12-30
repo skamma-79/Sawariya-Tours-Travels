@@ -9,7 +9,8 @@ const { sendSuccess } = require('../utils/apiResponse');
 const router = express.Router();
 
 const pricingEstimateSchema = {
-  mode: { type: 'string', enum: ['route', 'rental_12h', 'custom_trip', 'standard'] },
+  mode: { type: 'string', enum: ['route', 'fixed_one_way', 'rental_12h', 'custom_trip', 'standard'] },
+  fixedRouteSlug: { type: 'string', max: 140 },
   routeSlug: { type: 'string', max: 140 },
   selectedRoute: { type: 'string', max: 200 },
   tripType: { type: 'string', max: 40 },

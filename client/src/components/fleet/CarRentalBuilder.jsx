@@ -13,6 +13,11 @@ import {
   validateRequiredText
 } from '../../utils/inquiryValidation';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
+import PriceWithUsd from '../common/PriceWithUsd';
+import PickupCityDropdown, {
+  findPickupStateForCity,
+  mergePickupGroupsWithStates
+} from '../common/PickupCityDropdown';
 
 const HOUR_PRESETS = [6, 8, 10, 12, 14, 15, 18, 24];
 const KM_PRESETS = [60, 80, 100, 120];
@@ -33,6 +38,14 @@ function resolveLocalRentalPackageSpec(hours) {
   return { baseHours: 12, baseKm: 80, isShortTier: false };
 }
 
+function getPairedKmForHours(hours, minBaseKm = 60) {
+  const safeHours = Math.max(6, Math.round(Number(hours) || 12));
+  if (safeHours < 8) return Math.max(minBaseKm, 60);
+  if (safeHours < 10) return Math.max(minBaseKm, 80);
+  if (safeHours < 12) return Math.max(minBaseKm, 100);
+  return Math.max(minBaseKm, 80);
+}
+
 const resolveVehicleId = (param, vehicles) => {
   if (!param || !vehicles.length) return null;
   const normalized = param.trim().toLowerCase();
@@ -47,7 +60,8 @@ const resolveVehicleId = (param, vehicles) => {
 export default function CarRentalBuilder({
   sourcePage = '/fleet',
   selectedVehicleId,
-  onSelectVehicleId
+  onSelectVehicleId,
+  onSummaryChange
 }) {
   const [searchParams] = useSearchParams();
   const {
@@ -58,7 +72,7 @@ export default function CarRentalBuilder({
     rideStates,
     allCities
   } = useCatalog();
-  const { formatPrice, currency } = useCurrency();
+  const { formatPrice, formatUsd, currency } = useCurrency();
 
   const initialCityMatch = useMemo(
     () => findDestinationCity(allCities, searchParams.get('city') || searchParams.get('pickup')),
@@ -76,6 +90,8 @@ export default function CarRentalBuilder({
   const [hours, setHours] = useState(6);
   const [kilometers, setKilometers] = useState(60);
   const lastSyncedVehicleRef = useRef('');
+  const lastVehicleParamKeyRef = useRef('');
+  const lastPlaceParamKeyRef = useRef('');
   const [pickupCity, setPickupCity] = useState(() => searchParams.get('city') || searchParams.get('pickup') || 'New Delhi');
   const [pickupAddress, setPickupAddress] = useState('');
   const [pickupDate, setPickupDate] = useState('');
@@ -85,38 +101,55 @@ export default function CarRentalBuilder({
   const [status, setStatus] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
 
+  const searchKey = searchParams.toString();
+
   useEffect(() => {
-    if (selectedVehicleId && selectedVehicleId !== vehicleId) {
+    if (selectedVehicleId) {
       setVehicleId(selectedVehicleId);
     }
-  }, [selectedVehicleId, vehicleId]);
+  }, [selectedVehicleId]);
 
   useEffect(() => {
     if (!vehicles.length) return;
     const paramVehicle = resolveVehicleId(searchParams.get('vehicle'), vehicles);
-    if (paramVehicle) {
-      setVehicleId(paramVehicle);
-    } else if (!vehicleId || !vehicles.some((v) => (v.slug || v.id) === vehicleId)) {
-      setVehicleId(vehicles[0].slug || vehicles[0].id);
+    if (lastVehicleParamKeyRef.current !== searchKey) {
+      lastVehicleParamKeyRef.current = searchKey;
+      if (paramVehicle) {
+        setVehicleId(paramVehicle);
+        return;
+      }
     }
-  }, [searchParams, vehicles, vehicleId]);
+    setVehicleId((prev) =>
+      prev && vehicles.some((v) => (v.slug || v.id) === prev)
+        ? prev
+        : (vehicles[0].slug || vehicles[0].id)
+    );
+  }, [searchKey, searchParams, vehicles]);
 
   useEffect(() => {
+    if (!rideStates.length) return;
+    if (lastPlaceParamKeyRef.current === searchKey) return;
+    lastPlaceParamKeyRef.current = searchKey;
+
     const paramState = initialStateMatch;
     const paramCity = initialCityMatch;
 
     if (paramState) {
       setSelectedState(paramState.slug);
-      if (paramState.cities?.[0]) setPickupCity(paramState.cities[0].name);
+      if (paramCity && paramCity.stateSlug === paramState.slug) {
+        setPickupCity(paramCity.name);
+      } else if (paramState.cities?.[0]) {
+        setPickupCity(paramState.cities[0].name);
+      }
     } else if (paramCity) {
       setSelectedState(paramCity.stateSlug);
       setPickupCity(paramCity.name);
-    } else if (rideStates.length && !rideStates.some((st) => st.slug === selectedState)) {
+    } else if (!rideStates.some((st) => st.slug === selectedState)) {
       const preferredState = rideStates.find((st) => st.slug === 'delhi') || rideStates[0];
       setSelectedState(preferredState.slug);
       if (preferredState.cities?.[0]) setPickupCity(preferredState.cities[0].name);
     }
-  }, [searchParams, initialStateMatch, initialCityMatch, rideStates, selectedState]);
+  }, [searchKey, initialStateMatch, initialCityMatch, rideStates]);
 
   const selectedVehicleObj = !vehiclesLoading && !vehiclesError && vehicles.length
     ? (vehicles.find((car) => (car.slug || car.id) === vehicleId) || vehicles[0])
@@ -171,6 +204,22 @@ export default function CarRentalBuilder({
     { enabled: Boolean(selectedVehicleObj) }
   );
 
+  useEffect(() => {
+    if (!selectedVehicleObj) return;
+    onSummaryChange?.({
+      vehicleId: selectedVehicleObj.slug || selectedVehicleObj.id,
+      hours: normalizedHours,
+      kilometers: normalizedKm,
+      totalINR: estimate?.estimatedTotalINR ?? null,
+      loading: estimateLoading
+    });
+  }, [onSummaryChange, selectedVehicleObj, normalizedHours, normalizedKm, estimate, estimateLoading]);
+
+  const rentalPickupGroups = useMemo(
+    () => mergePickupGroupsWithStates(rideStates),
+    [rideStates]
+  );
+
   if (vehiclesLoading) {
     return <LoadingSkeletonGrid count={2} columns={2} compact />;
   }
@@ -185,16 +234,8 @@ export default function CarRentalBuilder({
 
   const activeCar = selectedVehicleObj;
   const activeStateObj = rideStates.find((st) => st.slug === selectedState);
-  const stateCities = activeStateObj ? (activeStateObj.cities || []) : allCities;
-
-  const handleStateChange = (stateSlug) => {
-    setSelectedState(stateSlug);
-    const nextState = rideStates.find((st) => st.slug === stateSlug);
-    if (nextState?.cities?.length) {
-      const stillValid = nextState.cities.some((c) => c.name === pickupCity);
-      if (!stillValid) setPickupCity(nextState.cities[0].name);
-    }
-  };
+  const matchedPickupGroup = findPickupStateForCity(rentalPickupGroups, pickupCity);
+  const activePickupStateName = matchedPickupGroup?.stateName || activeStateObj?.name || 'India';
 
   const handleVehiclePick = (nextId) => {
     setVehicleId(nextId);
@@ -205,13 +246,10 @@ export default function CarRentalBuilder({
     const minHrs = fixedBaseHours || 6;
     const nextHours = Math.max(minHrs, Math.min(24, Number(nextRawHours) || (fixedBaseHours || 12)));
     setHours(nextHours);
-    if (!hasFixedBasePack) {
-      const prevSpec = resolveLocalRentalPackageSpec(normalizedHours);
-      const nextSpec = resolveLocalRentalPackageSpec(nextHours);
-      if (nextSpec.baseHours !== prevSpec.baseHours || kilometers < nextSpec.baseKm) {
-        setKilometers(nextSpec.baseKm);
-      }
-    }
+    const nextSpec = hasFixedBasePack
+      ? { baseKm: fixedBaseKm }
+      : resolveLocalRentalPackageSpec(nextHours);
+    setKilometers(getPairedKmForHours(nextHours, nextSpec.baseKm));
   };
 
   const handleSubmit = async (e) => {
@@ -231,14 +269,14 @@ export default function CarRentalBuilder({
       await submitInquiry({
         vehicle: activeCar.name,
         withChauffeur: true,
-        rentalMode: `Flexible Car Rental (${packageSpec.baseHours}h / ${packageSpec.baseKm}km Base · Driver Included)`,
-        basePackage: `${packageSpec.baseHours} Hours / ${packageSpec.baseKm} km`,
+        rentalMode: `Flexible Car Rental (${normalizedHours}h / ${normalizedKm}km · Driver Included)`,
+        packageSelection: `${normalizedHours} Hours / ${normalizedKm} km`,
         plannedHours: normalizedHours,
         plannedKilometers: normalizedKm,
         extraHours,
         extraKm,
         preferredCurrency: currency,
-        state: activeStateObj?.name || 'India',
+        state: activePickupStateName,
         pickup: pickupAddress.trim() ? `${pickupCity} — ${pickupAddress.trim()}` : pickupCity,
         pickupDate,
         pickupTime,
@@ -266,9 +304,9 @@ export default function CarRentalBuilder({
           </p>
         </div>
         <div className="rental-limit-badges">
-          <span><Clock size={14} /> Selected Slot: {packageSpec.baseHours} Hours</span>
-          <span><Gauge size={14} /> Limit Included: {packageSpec.baseKm} km</span>
-          <span><UserCheck size={14} /> Chauffeur: Included in Package</span>
+          <span><Clock size={14} /> Selected Duration: {normalizedHours} Hours</span>
+          <span><Gauge size={14} /> Selected Distance: {normalizedKm} km</span>
+          <span><UserCheck size={14} /> Chauffeur: Included</span>
         </div>
       </div>
 
@@ -280,8 +318,15 @@ export default function CarRentalBuilder({
               {vehicles.map((car) => {
                 const carSlug = car.slug || car.id;
                 const isSelected = carSlug === (activeCar.slug || activeCar.id);
-                const carBaseH = Number(car.basePackageHours) || (isSelected ? packageSpec.baseHours : 12);
-                const carBaseKm = Number(car.basePackageKm) || (isSelected ? packageSpec.baseKm : 80);
+                const carDefaultH = Number(car.basePackageHours) || 12;
+                const carDefaultKm = Number(car.basePackageKm) || 80;
+                const pillHours = isSelected ? normalizedHours : carDefaultH;
+                const pillKm = isSelected ? normalizedKm : carDefaultKm;
+                const pillAmountINR = isSelected && estimate && !estimateLoading
+                  ? estimate.estimatedTotalINR
+                  : car.rental12h80kmINR;
+                const pillPrice = formatPrice(pillAmountINR);
+                const pillUsd = formatUsd(pillAmountINR);
                 return (
                   <button
                     key={carSlug}
@@ -295,7 +340,8 @@ export default function CarRentalBuilder({
                       {isSelected && <Check size={13} style={{ marginRight: 4, verticalAlign: '-2px' }} />}
                       {car.name.replace('Maruti Suzuki ', '').replace('Toyota ', '')}
                     </strong>
-                    <span>{formatPrice(car.rental12h80kmINR)} · {carBaseH}h/{carBaseKm}km</span>
+                    <span>{pillPrice} · {pillHours}h/{pillKm}km</span>
+                    <small className="pill-usd-sub">{pillUsd}</small>
                     <small>Private Driver Included</small>
                   </button>
                 );
@@ -309,7 +355,7 @@ export default function CarRentalBuilder({
                 <div className="chauffeur-check-title">
                   <strong><UserCheck size={15} style={{ marginRight: 6, verticalAlign: '-2px' }} />Private Chauffeur Included in Package</strong>
                   <span className="chauffeur-status-pill">
-                    Included · ₹0 Extra Fee
+                    Included · {formatPrice(0)} ({formatUsd(0)})
                   </span>
                 </div>
                 <p>
@@ -346,6 +392,10 @@ export default function CarRentalBuilder({
                   </button>
                 ))}
               </div>
+              <small className="rental-rate-note">
+                Hourly tariff: <strong>{formatPrice(activeCar.extraHourINR)} / hr</strong>{' '}
+                <span className="usd-inline-tag">({formatUsd(activeCar.extraHourINR)}/hr)</span> beyond included hours
+              </small>
             </div>
 
             <div className="rental-meter-box">
@@ -376,49 +426,58 @@ export default function CarRentalBuilder({
                   </button>
                 ))}
               </div>
+              <small className="rental-rate-note">
+                Per kilometer price: <strong>{formatPrice(activeCar.ratePerKmINR)} / km</strong>{' '}
+                <span className="usd-inline-tag">({formatUsd(activeCar.ratePerKmINR)}/km)</span>
+              </small>
             </div>
           </div>
 
           <div className="grid-2" style={{ marginTop: '0.85rem' }}>
             <div className="form-group">
-              <label className="label" htmlFor="rental-state-select">Pickup State / Region</label>
-              <select
-                id="rental-state-select"
-                className="select"
-                value={selectedState}
-                onChange={(e) => handleStateChange(e.target.value)}
-              >
-                {rideStates.map((st) => (
-                  <option key={st.slug} value={st.slug}>{st.name}</option>
-                ))}
-              </select>
-            </div>
-            <div className="form-group">
-              <label className="label" htmlFor="rental-city-select">Pickup City</label>
-              <select
+              <label className="label" htmlFor="rental-city-select">
+                Pickup City (From) — Delhi (NCR), Rajasthan, UP &amp; Haryana
+              </label>
+              <PickupCityDropdown
                 id="rental-city-select"
-                className="select"
+                required
+                groups={rentalPickupGroups}
+                displayMode="city"
+                allowStateSelection={false}
+                inputClassName={fieldErrors.pickupCity ? 'is-invalid' : ''}
+                placeholder="Select State → Pickup City (e.g. Rajasthan → Jaipur, Jaisalmer...)"
                 value={pickupCity}
-                onChange={(e) => setPickupCity(e.target.value)}
-              >
-                {stateCities.map((city) => (
-                  <option key={city.slug} value={city.name}>{city.name}</option>
-                ))}
-              </select>
+                onChange={(nextVal, meta) => {
+                  setPickupCity(nextVal);
+                  if (meta?.stateSlug) {
+                    setSelectedState(meta.stateSlug);
+                  } else {
+                    const matched = findPickupStateForCity(rentalPickupGroups, nextVal);
+                    if (matched?.stateSlug) setSelectedState(matched.stateSlug);
+                  }
+                  if (fieldErrors.pickupCity) setFieldErrors((prev) => ({ ...prev, pickupCity: '' }));
+                }}
+                ariaLabel="Pickup City"
+              />
+              {fieldErrors.pickupCity ? (
+                <span className="field-error-msg">{fieldErrors.pickupCity}</span>
+              ) : (
+                <small className="rental-rate-note">Selected Pickup State: {activePickupStateName}</small>
+              )}
             </div>
-          </div>
-
-          <div className="grid-3" style={{ gap: '0.75rem' }}>
             <div className="form-group">
               <label className="label" htmlFor="rental-pickup-address">Pickup Point / Hotel (Optional)</label>
               <input
                 id="rental-pickup-address"
                 className="input"
-                placeholder={`Area or hotel in ${pickupCity}`}
+                placeholder={`Area or hotel in ${pickupCity || 'city'}`}
                 value={pickupAddress}
                 onChange={(e) => setPickupAddress(e.target.value)}
               />
             </div>
+          </div>
+
+          <div className="grid-2" style={{ gap: '0.75rem' }}>
             <div className="form-group">
               <label className="label" htmlFor="rental-date">Pickup Date</label>
               <input
@@ -493,32 +552,58 @@ export default function CarRentalBuilder({
             <>
               <dl className="rental-breakdown-list">
                 <div>
-                  <dt>{packageSpec.baseHours} Hrs / {packageSpec.baseKm} km Base Package (Driver Incl.)</dt>
-                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.baseINR)}</dd>
+                  <dt>{normalizedHours} Hrs / {normalizedKm} km Package (Driver Incl.)</dt>
+                  <dd>
+                    {estimateLoading || !estimate
+                      ? 'Calculating…'
+                      : <PriceWithUsd amount={estimate.subtotalINR} className="price-dual-dark price-dual-right" />}
+                  </dd>
                 </div>
                 <div>
-                  <dt>Private Chauffeur Surcharge</dt>
-                  <dd>{estimateLoading || !estimate ? 'Calculating…' : `Included (${formatPrice(0)})`}</dd>
+                  <dt>Private Chauffeur</dt>
+                  <dd>
+                    {estimateLoading || !estimate ? 'Calculating…' : (
+                      <div className="rental-waived-stack">
+                        <span className="rental-waived-fee">
+                          <del>{formatPrice(499)}</del>
+                          <span>Included ({formatPrice(0)})</span>
+                        </span>
+                        <small className="price-dual-usd-dark"><del>{formatUsd(499)}</del> · {formatUsd(0)}</small>
+                      </div>
+                    )}
+                  </dd>
                 </div>
                 <div>
-                  <dt>Usage Fare ({normalizedHours} hrs · {normalizedKm} km)</dt>
-                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.subtotalINR)}</dd>
+                  <dt>Convenience Fee</dt>
+                  <dd>
+                    {estimateLoading || !estimate ? 'Calculating…' : (
+                      <div className="rental-waived-stack">
+                        <span className="rental-waived-fee">
+                          <del>{formatPrice(299)}</del>
+                          <span>Free ({formatPrice(0)})</span>
+                        </span>
+                        <small className="price-dual-usd-dark"><del>{formatUsd(299)}</del> · {formatUsd(0)}</small>
+                      </div>
+                    )}
+                  </dd>
                 </div>
                 {estimate && estimate.gstINR > 0 && (
                   <div>
                     <dt>GST ({estimate.gstRatePercent}%)</dt>
-                    <dd>{formatPrice(estimate.gstINR)}</dd>
+                    <dd><PriceWithUsd amount={estimate.gstINR} className="price-dual-dark price-dual-right" /></dd>
                   </div>
                 )}
               </dl>
 
               <div className="rental-quote-total">
                 <span>Estimated Total ({normalizedHours}h · {normalizedKm}km)</span>
-                <strong>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.estimatedTotalINR)}</strong>
+                {estimateLoading || !estimate ? (
+                  <strong>Calculating…</strong>
+                ) : (
+                  <PriceWithUsd amount={estimate.estimatedTotalINR} className="price-dual-dark-total" />
+                )}
                 <small>
-                  {packageSpec.isShortTier
-                    ? `${packageSpec.baseHours}h/${packageSpec.baseKm}km slot quotes at the confirmed standard package tariff; tolls/parking billed at actuals.`
-                    : 'Indicative estimate with driver included; tolls & state permits billed at actuals if driven outside city limits.'}
+                  Indicative estimate with driver &amp; convenience fee waived; tolls &amp; state permits billed at actuals if driven outside city limits.
                 </small>
               </div>
             </>

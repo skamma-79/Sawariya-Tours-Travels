@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Briefcase, Check, Clock, UserCheck, Users, Wind } from 'lucide-react';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
+import PriceWithUsd from '../common/PriceWithUsd';
 
-export default function FleetCard({ vehicle, image, variant = 'catalog', isSelected = false, onSelectVehicle }) {
-  const { formatPrice } = useCurrency();
+export default function FleetCard({ vehicle, image, variant = 'catalog', isSelected = false, onSelectVehicle, liveQuote }) {
+  const { formatPrice, formatUsd } = useCurrency();
   const { t } = useLanguage();
   const vehicleSlug = vehicle.slug || vehicle.id;
   const cardImage = image || vehicle.heroImage || vehicle.gallery?.[0]?.src || '';
@@ -12,6 +13,10 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
   const defaultPackINR = Number(vehicle.rental12h80kmINR) || 0;
   const baseHours = Number(vehicle.basePackageHours) || 12;
   const baseKm = Number(vehicle.basePackageKm) || 80;
+  const isLive = Boolean(isSelected && liveQuote?.totalINR != null);
+  const displayHours = isLive ? liveQuote.hours : baseHours;
+  const displayKm = isLive ? liveQuote.kilometers : baseKm;
+  const displayPriceINR = isLive ? liveQuote.totalINR : defaultPackINR;
   const hasCustomBase = Boolean(vehicle.basePackageHours && vehicle.basePackageKm);
 
   if (variant === 'home') {
@@ -31,8 +36,12 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
         </div>
         <div className="fleet-rental-rules">
           <div className="fleet-rule-head">
-            <span><strong>{baseHours} Hrs / {baseKm} km</strong> Package</span>
-            <strong>{formatPrice(defaultPackINR)}</strong>
+            <span><strong>{displayHours} Hrs / {displayKm} km</strong> Package</span>
+            <PriceWithUsd amount={displayPriceINR} className="price-dual-right" />
+          </div>
+          <div className="fleet-rule-waivers">
+            <span>Chauffeur: <del>{formatPrice(499)}</del> ({formatUsd(499)}) <strong>Free</strong></span>
+            <span>Conv. Fee: <del>{formatPrice(299)}</del> ({formatUsd(299)}) <strong>Free</strong></span>
           </div>
           <small className="fleet-rule-sub">
             {hasCustomBase
@@ -81,8 +90,12 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
 
         <div className="fleet-rental-rules is-catalog">
           <div className="fleet-rule-head">
-            <span><Clock size={12} /> Base Package ({baseHours}h/{baseKm}km)</span>
-            <strong>{formatPrice(defaultPackINR)}</strong>
+            <span><Clock size={12} /> Package ({displayHours}h/{displayKm}km)</span>
+            <PriceWithUsd amount={displayPriceINR} className="price-dual-right" />
+          </div>
+          <div className="fleet-rule-waivers">
+            <span>Chauffeur: <del>{formatPrice(499)}</del> ({formatUsd(499)}) <strong>Free</strong></span>
+            <span>Conv. Fee: <del>{formatPrice(299)}</del> ({formatUsd(299)}) <strong>Free</strong></span>
           </div>
           <small className="fleet-rule-sub">
             {hasCustomBase

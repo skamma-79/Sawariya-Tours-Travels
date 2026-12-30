@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Check, MapPin, Navigation, Plus, Search, X } from 'lucide-react';
 import { submitInquiry } from '../services/api';
@@ -15,6 +15,17 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useDebouncedEstimate } from '../hooks/useDebouncedEstimate';
 import { ApiErrorState } from '../components/common/AsyncState';
+import PriceWithUsd from '../components/common/PriceWithUsd';
+import {
+  ACCOMMODATION_STAY_OPTIONS,
+  getAccommodationLabel,
+  normalizeAccommodationValue,
+  TRIP_DURATION_OPTIONS
+} from '../utils/customTrip';
+import PickupCityDropdown, {
+  findPickupStateForCity,
+  mergePickupGroupsWithStates
+} from '../components/common/PickupCityDropdown';
 
 const FALLBACK_STATES = [
   'Delhi / NCR',
@@ -32,14 +43,6 @@ const PREFERRED_STATE_ORDER = {
   rajasthan: 3
 };
 
-const ACCOMMODATION_OPTIONS = [
-  'No hotel required',
-  'Budget stay',
-  'Standard Stay',
-  'Premium hotel',
-  'Luxury hotel'
-];
-
 const splitTokens = (value = '') =>
   String(value)
     .split(',')
@@ -53,6 +56,32 @@ const toggleUniqueToken = (currentValue, token) => {
     return existing.filter((item) => item.toLowerCase() !== token.toLowerCase()).join(', ');
   }
   return [...existing, token].join(', ');
+};
+
+const resolveStateLabel = (rawState = '', rideStates = [], fallback = 'Delhi / NCR') => {
+  const clean = String(rawState || '').trim();
+  if (!clean) return fallback;
+  const lower = clean.toLowerCase();
+  if (lower.includes('multi-state') || lower.includes('pan-india')) return 'Multi-State / Pan-India';
+  const match = rideStates.find(
+    (st) =>
+      (st.name || '').toLowerCase() === lower ||
+      (st.slug || '').toLowerCase() === lower ||
+      (st.id || '').toLowerCase() === lower
+  );
+  if (match?.name) return match.name;
+  const fallbackMatch = FALLBACK_STATES.find((s) => s.toLowerCase() === lower);
+  return fallbackMatch || clean;
+};
+
+const resolveMatchingCity = (rawCity = '', cityNames = []) => {
+  const clean = String(rawCity || '').trim();
+  if (!clean) return cityNames[0] || '';
+  const lower = clean.toLowerCase();
+  const exact = cityNames.find((c) => c.toLowerCase() === lower);
+  if (exact) return exact;
+  const partial = cityNames.find((c) => c.toLowerCase().includes(lower) || lower.includes(c.toLowerCase()));
+  return partial || clean;
 };
 
 const removeTokenAt = (currentValue, targetToken) =>
@@ -90,24 +119,31 @@ export default function CustomTrip() {
     [pickupStateOptions]
   );
 
-  const vehicleOptions = vehicles.map((car) => car.name);
+  const vehicleOptions = useMemo(() => vehicles.map((car) => car.name), [vehicles]);
 
   const buildInitialForm = () => {
     const paramAccommodation = searchParams.get('accommodation');
     const paramVehicle = searchParams.get('vehicle');
+    const paramDestState = resolveStateLabel(searchParams.get('state'), orderedStates, 'Rajasthan');
+    const inferredPickupState = searchParams.get('pickupState')
+      ? resolveStateLabel(searchParams.get('pickupState'), orderedStates, 'Delhi / NCR')
+      : (paramDestState && paramDestState !== 'Multi-State / Pan-India' ? paramDestState : 'Delhi / NCR');
+    const paramCitiesList = splitTokens(searchParams.get('cities') || '');
+    const defaultPickupCity = searchParams.get('pickup') || (inferredPickupState === 'Delhi / NCR' ? 'New Delhi' : (paramCitiesList[0] || 'New Delhi'));
+
     return {
-      pickupState: searchParams.get('pickupState') || 'Delhi / NCR',
-      pickupCity: searchParams.get('pickup') || 'New Delhi',
+      pickupState: inferredPickupState,
+      pickupCity: defaultPickupCity,
       pickupPoint: '',
-      destinationState: searchParams.get('state') || 'Rajasthan',
+      destinationState: paramDestState,
       cities: searchParams.get('cities') || 'Jaipur, Udaipur',
       days: Number(searchParams.get('days')) || 4,
       nights: searchParams.get('nights') !== null ? Number(searchParams.get('nights')) : 3,
       adults: 2,
       children: 0,
-      accommodation: ACCOMMODATION_OPTIONS.includes(paramAccommodation) ? paramAccommodation : 'Standard Stay',
+      accommodation: normalizeAccommodationValue(paramAccommodation, 'Standard Stay'),
       vehicle: paramVehicle || '',
-      preferences: searchParams.get('preferences') || '',
+      preferences: '',
       name: '',
       phone: '',
       email: ''
@@ -115,23 +151,22 @@ export default function CustomTrip() {
   };
 
   const [form, setForm] = useState(buildInitialForm);
-  const prefilledFrom = searchParams.get('state');
+  const prefilledFrom = searchParams.get('state') || searchParams.get('cities');
 
-  const activePickupStateObj = useMemo(
-    () => orderedStates.find((st) => st.name.toLowerCase() === String(form.pickupState || '').toLowerCase()) || orderedStates[0] || null,
-    [orderedStates, form.pickupState]
+  const pickupGroups = useMemo(
+    () => mergePickupGroupsWithStates(orderedStates),
+    [orderedStates]
   );
-
-  const pickupCitiesForState = useMemo(() => {
-    const list = (activePickupStateObj?.cities || []).map((c) => c.name).filter(Boolean);
-    if (list.length) return list;
-    return [form.pickupCity || 'New Delhi'];
-  }, [activePickupStateObj, form.pickupCity]);
 
   useEffect(() => {
     if (!vehicles.length) return;
     setForm((prev) => {
-      if (prev.vehicle && vehicleOptions.includes(prev.vehicle)) return prev;
+      if (prev.vehicle) {
+        const matched = vehicleOptions.find(
+          (name) => name.toLowerCase() === prev.vehicle.toLowerCase() || name.toLowerCase().includes(prev.vehicle.toLowerCase())
+        );
+        if (matched) return matched === prev.vehicle ? prev : { ...prev, vehicle: matched };
+      }
       return {
         ...prev,
         vehicle: vehicleOptions.find((name) => name.includes('Ertiga')) || vehicleOptions[0] || ''
@@ -139,7 +174,14 @@ export default function CustomTrip() {
     });
   }, [vehicles, vehicleOptions]);
 
+  const lastAppliedQueryRef = useRef('');
+  const searchKey = searchParams.toString();
+
   useEffect(() => {
+    if (!orderedStates.length) return;
+    if (lastAppliedQueryRef.current === searchKey) return;
+    lastAppliedQueryRef.current = searchKey;
+
     if (
       searchParams.get('state') ||
       searchParams.get('pickupState') ||
@@ -148,32 +190,62 @@ export default function CustomTrip() {
       searchParams.get('days') ||
       searchParams.get('nights') ||
       searchParams.get('accommodation') ||
-      searchParams.get('vehicle') ||
-      searchParams.get('preferences')
+      searchParams.get('vehicle')
     ) {
       setForm((prev) => {
         const paramAccommodation = searchParams.get('accommodation');
         const paramVehicle = searchParams.get('vehicle');
+        const nextDestState = searchParams.get('state')
+          ? resolveStateLabel(searchParams.get('state'), orderedStates, prev.destinationState)
+          : prev.destinationState;
+        const nextPickupState = searchParams.get('pickupState')
+          ? resolveStateLabel(searchParams.get('pickupState'), orderedStates, prev.pickupState)
+          : (nextDestState && nextDestState !== 'Multi-State / Pan-India' ? nextDestState : 'Delhi / NCR');
+        const nextCitiesParam = searchParams.get('cities') || '';
+        const stateObj = orderedStates.find((st) => st.name.toLowerCase() === nextPickupState.toLowerCase());
+        const stateCityNames = (stateObj?.cities || []).map((c) => c.name);
+        const destStateObj = orderedStates.find((st) => st.name.toLowerCase() === nextDestState.toLowerCase());
+        const resolvedCities = nextCitiesParam
+          || (nextDestState !== 'Multi-State / Pan-India' && destStateObj?.cities?.length
+            ? destStateObj.cities.slice(0, 2).map((c) => c.name).join(', ')
+            : prev.cities);
+        const paramCities = splitTokens(resolvedCities);
+        const rawPickup = searchParams.get('pickup') || (nextPickupState === 'Delhi / NCR' ? 'New Delhi' : (paramCities[0] || stateCityNames[0] || prev.pickupCity));
+        const nextPickupCity = resolveMatchingCity(rawPickup, stateCityNames);
+
         return {
           ...prev,
-          pickupState: searchParams.get('pickupState') || prev.pickupState,
-          pickupCity: searchParams.get('pickup') || prev.pickupCity,
-          destinationState: searchParams.get('state') || prev.destinationState,
-          cities: searchParams.get('cities') || prev.cities,
+          pickupState: nextPickupState,
+          pickupCity: nextPickupCity,
+          destinationState: nextDestState,
+          cities: resolvedCities,
           days: searchParams.get('days') ? Number(searchParams.get('days')) || prev.days : prev.days,
           nights: searchParams.get('nights') !== null ? Number(searchParams.get('nights')) : prev.nights,
-          accommodation: ACCOMMODATION_OPTIONS.includes(paramAccommodation) ? paramAccommodation : prev.accommodation,
-          vehicle: paramVehicle || prev.vehicle,
-          preferences: searchParams.get('preferences') ?? prev.preferences
+          accommodation: paramAccommodation ? normalizeAccommodationValue(paramAccommodation, prev.accommodation) : prev.accommodation,
+          vehicle: paramVehicle || prev.vehicle
         };
       });
       setStep(1);
     }
-  }, [searchParams]);
+  }, [searchKey, searchParams, orderedStates]);
+
+  const isSingleStateScope = Boolean(
+    form.destinationState && form.destinationState !== 'Multi-State / Pan-India'
+  );
+
+  const scopedStates = useMemo(() => {
+    if (!isSingleStateScope) return orderedStates;
+    const match = orderedStates.filter(
+      (st) =>
+        (st.name || '').toLowerCase() === form.destinationState.toLowerCase() ||
+        (st.slug || '').toLowerCase() === form.destinationState.toLowerCase()
+    );
+    return match.length ? match : orderedStates;
+  }, [orderedStates, isSingleStateScope, form.destinationState]);
 
   const filteredCatalog = useMemo(() => {
     const q = placeQuery.trim().toLowerCase();
-    return orderedStates
+    return scopedStates
       .map((st) => {
         const stateMatch = !q || (st.name || '').toLowerCase().includes(q) || (st.themeName || '').toLowerCase().includes(q);
         const cities = (st.cities || [])
@@ -207,16 +279,47 @@ export default function CustomTrip() {
         };
       })
       .filter(Boolean);
-  }, [orderedStates, placeQuery]);
+  }, [scopedStates, placeQuery]);
 
-  const handlePickupStateChange = (nextStateName) => {
-    const stateObj = orderedStates.find((st) => st.name === nextStateName);
-    const firstCity = stateObj?.cities?.[0]?.name || nextStateName;
-    setForm((prev) => ({
-      ...prev,
-      pickupState: nextStateName,
-      pickupCity: firstCity
-    }));
+  const handleDestinationStateChange = (nextDestState) => {
+    setPlaceQuery('');
+    if (!nextDestState || nextDestState === 'Multi-State / Pan-India') {
+      setForm((prev) => ({
+        ...prev,
+        destinationState: 'Multi-State / Pan-India'
+      }));
+      return;
+    }
+
+    const targetState = orderedStates.find(
+      (st) =>
+        (st.name || '').toLowerCase() === nextDestState.toLowerCase() ||
+        (st.slug || '').toLowerCase() === nextDestState.toLowerCase()
+    );
+    const allowedCities = new Set((targetState?.cities || []).map((c) => c.name.toLowerCase()));
+    const allowedPlaces = new Set(
+      (targetState?.cities || []).flatMap((c) =>
+        (Array.isArray(c.attractions) && c.attractions.length ? c.attractions : c.highlights || [])
+          .map((p) => `${String(p).toLowerCase()} (${c.name.toLowerCase()})`)
+      )
+    );
+
+    setForm((prev) => {
+      const currentTokens = splitTokens(prev.cities);
+      const keptTokens = currentTokens.filter((token) => {
+        const norm = token.toLowerCase();
+        if (allowedCities.has(norm) || allowedPlaces.has(norm)) return true;
+        return Array.from(allowedCities).some((city) => norm.includes(`(${city})`));
+      });
+      const nextCities = keptTokens.length
+        ? keptTokens.join(', ')
+        : (targetState?.cities || []).slice(0, 2).map((c) => c.name).join(', ');
+      return {
+        ...prev,
+        destinationState: targetState?.name || nextDestState,
+        cities: nextCities
+      };
+    });
   };
 
   const selectedTokens = useMemo(() => splitTokens(form.cities), [form.cities]);
@@ -341,39 +444,50 @@ export default function CustomTrip() {
     <section className="section">
       <div className="container" style={{ maxWidth: 820 }}>
         {prefilledFrom && (
-          <span className="badge" style={{ marginBottom: 10 }}>
-            Customizing {prefilledFrom} itinerary
-          </span>
+          <div className="custom-prefill-summary">
+            <span className="badge">Customizing {form.destinationState} itinerary</span>
+            <span>
+              <strong>Pickup:</strong> {form.pickupCity}, {form.pickupState} · <strong>Stay:</strong> {getAccommodationLabel(form.accommodation)} · <strong>Duration:</strong> {form.days}D/{form.nights}N{form.vehicle ? ` · ${form.vehicle}` : ''}
+            </span>
+          </div>
         )}
         <h1>Custom Trip Builder (8-Step Wizard)</h1>
         <p className="muted">Step {step} of 8 — Note: Generated estimates are quotation requests, not confirmed bookings.</p>
-        <form className="card" noValidate onSubmit={handleSubmit}><div className="card-body">
+        <form className="card card-overflow-visible" noValidate onSubmit={handleSubmit}><div className="card-body">
           {step === 1 && (
             <div className="custom-step1-shell">
               <div className="custom-step-panel">
                 <span className="label"><MapPin size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} /> 1A. Pickup Location (Where from?)</span>
-                <div className="grid-3 custom-pickup-grid">
+                <div className="grid-2 custom-pickup-grid">
                   <div className="form-group">
-                    <label className="label" htmlFor="ct-pickup-state">Pickup State</label>
-                    <select
-                      id="ct-pickup-state"
-                      className="select"
-                      value={pickupStateOptions.includes(form.pickupState) ? form.pickupState : pickupStateOptions[0]}
-                      onChange={(e) => handlePickupStateChange(e.target.value)}
-                    >
-                      {pickupStateOptions.map((option) => <option key={option} value={option}>{option}</option>)}
-                    </select>
-                  </div>
-                  <div className="form-group">
-                    <label className="label" htmlFor="ct-pickup-city">Pickup City</label>
-                    <select
+                    <label className="label" htmlFor="ct-pickup-city">
+                      Pickup City (From) — Delhi (NCR), Rajasthan, UP &amp; Haryana
+                    </label>
+                    <PickupCityDropdown
                       id="ct-pickup-city"
-                      className="select"
-                      value={pickupCitiesForState.includes(form.pickupCity) ? form.pickupCity : pickupCitiesForState[0]}
-                      onChange={(e) => setForm({ ...form, pickupCity: e.target.value })}
-                    >
-                      {pickupCitiesForState.map((cityName) => <option key={cityName} value={cityName}>{cityName}</option>)}
-                    </select>
+                      required
+                      groups={pickupGroups}
+                      displayMode="city"
+                      allowStateSelection={false}
+                      inputClassName={fieldErrors.pickupCity ? 'is-invalid' : ''}
+                      placeholder="Select State → Pickup City (e.g. Rajasthan → Jaipur, Jaisalmer...)"
+                      value={form.pickupCity}
+                      onChange={(nextVal, meta) => {
+                        const matchedGroup = meta?.stateName ? meta : findPickupStateForCity(pickupGroups, nextVal);
+                        setForm((prev) => ({
+                          ...prev,
+                          pickupCity: nextVal,
+                          pickupState: matchedGroup?.stateName || prev.pickupState
+                        }));
+                        if (fieldErrors.pickupCity) setFieldErrors((prev) => ({ ...prev, pickupCity: '' }));
+                      }}
+                      ariaLabel="Pickup City"
+                    />
+                    {fieldErrors.pickupCity ? (
+                      <span className="field-error-msg">{fieldErrors.pickupCity}</span>
+                    ) : (
+                      <small className="rental-rate-note">Pickup State: {form.pickupState}</small>
+                    )}
                   </div>
                   <div className="form-group">
                     <label className="label" htmlFor="ct-pickup-point">Hotel / Airport / Area (Optional)</label>
@@ -389,13 +503,33 @@ export default function CustomTrip() {
               </div>
 
               <div className="custom-step-panel">
-                <span className="label"><Navigation size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} /> 1B. Search &amp; Choose Destination (States, Cities &amp; Places)</span>
+                <div className="custom-step1b-head">
+                  <span className="label" style={{ marginBottom: 0 }}>
+                    <Navigation size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />{' '}
+                    {isSingleStateScope
+                      ? `1B. Search & Choose Places in ${form.destinationState}`
+                      : '1B. Search & Choose Destination (All States, Cities & Places)'}
+                  </span>
+                  {isSingleStateScope && (
+                    <button
+                      type="button"
+                      className="custom-scope-switch"
+                      onClick={() => handleDestinationStateChange('Multi-State / Pan-India')}
+                    >
+                      Browse all states
+                    </button>
+                  )}
+                </div>
                 <div className="custom-place-search-box">
                   <Search size={16} aria-hidden="true" />
                   <input
                     type="search"
                     className="custom-place-search-input"
-                    placeholder="Search any state, city or famous place (e.g. Delhi, Taj Mahal, Jaipur, Varanasi...)"
+                    placeholder={
+                      isSingleStateScope
+                        ? `Search cities or famous places in ${form.destinationState}...`
+                        : 'Search any state, city or famous place (e.g. Delhi, Taj Mahal, Jaipur, Varanasi...)'
+                    }
                     value={placeQuery}
                     onChange={(e) => setPlaceQuery(e.target.value)}
                     aria-label="Search destination states, cities and places"
@@ -516,7 +650,7 @@ export default function CustomTrip() {
                         id="ct-dest-state"
                         className="select"
                         value={destinationStateOptions.includes(form.destinationState) ? form.destinationState : 'Multi-State / Pan-India'}
-                        onChange={(e) => setForm({ ...form, destinationState: e.target.value })}
+                        onChange={(e) => handleDestinationStateChange(e.target.value)}
                       >
                         {destinationStateOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                       </select>
@@ -547,9 +681,96 @@ export default function CustomTrip() {
               </div>
             </div>
           )}
-          {step === 2 && <div className="grid-2"><div className="form-group"><label className="label">2. Days</label><input type="number" className="input" min="1" value={form.days} onChange={(e) => setForm({ ...form, days: e.target.value })} /></div><div className="form-group"><label className="label">Nights</label><input type="number" className="input" min="0" value={form.nights} onChange={(e) => setForm({ ...form, nights: e.target.value })} /></div></div>}
+          {step === 2 && (
+            <div className="custom-step-panel">
+              <span className="label">2. Choose Trip Duration (Days &amp; Nights)</span>
+              <div className="custom-duration-pills" role="group" aria-label="Quick trip duration presets">
+                {TRIP_DURATION_OPTIONS.map((opt) => {
+                  const isActive = Number(form.days) === opt.days && Number(form.nights) === opt.nights;
+                  return (
+                    <button
+                      type="button"
+                      key={opt.label}
+                      aria-pressed={isActive}
+                      className={`rental-preset-btn ${isActive ? 'is-active' : ''}`}
+                      onClick={() => setForm((prev) => ({ ...prev, days: opt.days, nights: opt.nights }))}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="grid-3" style={{ marginTop: '0.85rem', gap: '0.75rem' }}>
+                <div className="form-group">
+                  <label className="label" htmlFor="ct-days">Custom Days</label>
+                  <input
+                    id="ct-days"
+                    type="number"
+                    className="input"
+                    min="1"
+                    value={form.days}
+                    onChange={(e) => setForm({ ...form, days: e.target.value })}
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="label" htmlFor="ct-nights">Custom Nights</label>
+                  <input
+                    id="ct-nights"
+                    type="number"
+                    className="input"
+                    min="0"
+                    value={form.nights}
+                    onChange={(e) => setForm({ ...form, nights: e.target.value })}
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="label" htmlFor="ct-step2-accommodation">Hotel Stay Category</label>
+                  <select
+                    id="ct-step2-accommodation"
+                    className="select"
+                    value={form.accommodation}
+                    onChange={(e) => setForm({ ...form, accommodation: e.target.value })}
+                  >
+                    {ACCOMMODATION_STAY_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+          )}
           {step === 3 && <div className="grid-2"><div className="form-group"><label className="label">3. Adults</label><input type="number" className="input" min="1" value={form.adults} onChange={(e) => setForm({ ...form, adults: e.target.value })} /></div><div className="form-group"><label className="label">Children</label><input type="number" className="input" min="0" value={form.children} onChange={(e) => setForm({ ...form, children: e.target.value })} /></div></div>}
-          {step === 4 && <div className="form-group"><label className="label">4. Accommodation (Optional Hotel Stay)</label><select className="select" value={form.accommodation} onChange={(e) => setForm({ ...form, accommodation: e.target.value })}>{ACCOMMODATION_OPTIONS.map((option) => <option key={option}>{option}</option>)}</select></div>}
+          {step === 4 && (
+            <div className="custom-step-panel">
+              <label className="label" htmlFor="ct-accommodation">4. Accommodation (Optional Hotel Stay)</label>
+              <div className="custom-duration-pills" role="group" aria-label="Hotel stay star category" style={{ marginBottom: '0.75rem' }}>
+                {ACCOMMODATION_STAY_OPTIONS.map((opt) => {
+                  const isActive = form.accommodation === opt.value;
+                  return (
+                    <button
+                      type="button"
+                      key={opt.value}
+                      aria-pressed={isActive}
+                      className={`rental-preset-btn ${isActive ? 'is-active' : ''}`}
+                      onClick={() => setForm({ ...form, accommodation: opt.value })}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <select
+                id="ct-accommodation"
+                className="select"
+                value={form.accommodation}
+                onChange={(e) => setForm({ ...form, accommodation: e.target.value })}
+              >
+                {ACCOMMODATION_STAY_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>{opt.label}</option>
+                ))}
+              </select>
+            </div>
+          )}
           {step === 5 && (
             <div className="form-group">
               <label className="label">5. Vehicle Preference</label>
@@ -567,13 +788,17 @@ export default function CustomTrip() {
             <div>
               <h3>7. Trip Summary</h3>
               <p><strong>Pickup:</strong> {pickupSummary}</p>
-              <p><strong>Destination:</strong> {form.destinationState} ({form.cities}) • {form.days}D/{form.nights}N • {form.adults} Adults, {form.children} Children • {form.vehicle} • {form.accommodation}</p>
+              <p><strong>Destination:</strong> {form.destinationState} ({form.cities}) • {form.days}D/{form.nights}N • {form.adults} Adults, {form.children} Children • {form.vehicle} • {getAccommodationLabel(form.accommodation)}</p>
               {estimateError ? (
                 <ApiErrorState message={estimateError} onRetry={reloadEstimate} />
               ) : (
-                <h4>
-                  Indicative Quotation Estimate:{' '}
-                  {estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.estimatedTotalINR)}
+                <h4 style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '0.45rem' }}>
+                  <span>Indicative Quotation Estimate:</span>
+                  {estimateLoading || !estimate ? (
+                    'Calculating…'
+                  ) : (
+                    <PriceWithUsd amount={estimate.estimatedTotalINR} className="price-dual-heading" />
+                  )}
                 </h4>
               )}
             </div>

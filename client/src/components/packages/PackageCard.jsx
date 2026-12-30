@@ -4,6 +4,8 @@ import { useLanguage } from '../../context/LanguageContext';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { useCatalog } from '../../context/CatalogContext';
 import { buildCustomTripUrl } from '../../utils/customTrip';
+import PriceWithUsd from '../common/PriceWithUsd';
+import PackageTierPreview from './PackageTierPreview';
 
 const parseDuration = (duration = '') => {
   const daysMatch = duration.match(/(\d+)\s*Day/i);
@@ -24,8 +26,7 @@ export default function PackageCard({ pkg }) {
     cities: (pkg.cities || []).join(', '),
     days,
     nights,
-    accommodation: pkg.hotelInfo?.startsWith('No hotel') ? 'No hotel required' : 'Standard Stay',
-    preferences: `Interested in customizing: ${pkg.title}`
+    accommodation: pkg.hotelInfo?.startsWith('No hotel') ? 'No hotel required' : 'Standard Stay'
   });
   const image = pkg.heroImage || pkg.images?.[0]?.src || '';
 
@@ -46,16 +47,15 @@ export default function PackageCard({ pkg }) {
           </div>
         )}
         <h3>{pkg.title}</h3>
-        <p className="muted">Cities: {(pkg.cities || []).join(' • ')}</p>
+        <p className="muted">{pkg.routeSummary || `Cities: ${(pkg.cities || []).join(' • ')}`}</p>
         <p style={{ fontSize: '0.86rem', margin: '0.5rem 0' }}>
           <strong>Vehicle:</strong> {pkg.vehicle}<br />
           <strong>Stay:</strong> {pkg.hotelInfo}
         </p>
+        <PackageTierPreview pkg={pkg} variant="card" />
         <div style={{ margin: '0.85rem 0', padding: '0.6rem', background: 'var(--theme-secondary)', borderRadius: 8 }}>
-          <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--theme-primary)' }}>
-            {formatPrice(pkg.priceINR)}
-          </div>
-          <div style={{ fontSize: '0.75rem' }}>{pkg.priceBasis}</div>
+          <PriceWithUsd amount={pkg.priceINR} className="price-dual-pkgcard" />
+          <div style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>{pkg.priceBasis}</div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <Link to={`/packages/${pkg.slug}`} className="btn btn-primary">View Details</Link>

@@ -11,7 +11,7 @@ import { buildNavItems } from './navData';
 export default function Navbar() {
   const { pathname, search } = useLocation();
   const { vehicles, packages, states, featuredCities, allCities, routes } = useCatalog();
-  const { formatPrice } = useCurrency();
+  const { formatPrice, formatUsd } = useCurrency();
   const { language, t } = useLanguage();
   const { setActiveState } = useTheme();
   const [drawer, setDrawer] = useState('');
@@ -32,8 +32,8 @@ export default function Navbar() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const navItems = useMemo(
-    () => buildNavItems(formatPrice, t, { vehicles, packages, states, featuredCities, allCities, routes }),
-    [formatPrice, language, t, vehicles, packages, states, featuredCities, allCities, routes]
+    () => buildNavItems((amt) => `${formatPrice(amt)} · ${formatUsd(amt)}`, t, { vehicles, packages, states, featuredCities, allCities, routes }),
+    [formatPrice, formatUsd, language, t, vehicles, packages, states, featuredCities, allCities, routes]
   );
 
   useEffect(() => {

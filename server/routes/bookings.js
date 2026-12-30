@@ -17,6 +17,7 @@ const createBookingSchema = {
   inquiryId: { type: 'string', max: 64 },
   packageId: { type: 'string', max: 64 },
   packageSlug: { type: 'string', max: 140 },
+  packageTier: { type: 'string', max: 60 },
   vehicleId: { type: 'string', max: 64 },
   vehicle: { type: 'string', max: 120 },
   routeSlug: { type: 'string', max: 140 },

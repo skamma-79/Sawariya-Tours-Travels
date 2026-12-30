@@ -27,6 +27,7 @@ const inquirySchema = new mongoose.Schema({
   estimatedAmountINR: Number,
   pricingBreakdown: { type: mongoose.Schema.Types.Mixed },
   routeSlug: String,
+  fixedRouteSlug: String,
   selectedRoute: String,
   customRoute: String,
   tripType: String,

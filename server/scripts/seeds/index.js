@@ -1,7 +1,8 @@
-const { Vehicle, Package, Mood } = require('../../models');
+const { Vehicle, Package, Mood, OneWayFare } = require('../../models');
 const vehiclesSeed = require('./data/vehicles.seed.json');
 const packagesSeed = require('./data/packages.seed.json');
 const moodsSeed = require('./data/moods.seed.json');
+const oneWayFaresSeed = require('./data/oneWayFares.seed.json');
 const { seedDestinations } = require('./seedDestinations');
 const { seedRoutesPricing } = require('./seedRoutesPricing');
 const { seedReviews } = require('./seedReviews');
@@ -32,6 +33,12 @@ const SEED_REGISTRY = [
   {
     name: 'routes-pricing',
     run: seedRoutesPricing
+  },
+  {
+    name: 'one-way-fares',
+    Model: OneWayFare,
+    items: oneWayFaresSeed,
+    getFilter: (doc) => ({ slug: doc.slug })
   },
   {
     name: 'reviews',

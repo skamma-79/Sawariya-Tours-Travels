@@ -285,7 +285,7 @@ test('Auth (forced customer role), Bookings (server pricing & owner cancel), Adm
     });
     const bkJson = await bkRes.json();
     assert.equal(bkRes.status, 201);
-    assert.equal(bkJson.data.booking.finalAmountINR, 18500);
+    assert.equal(bkJson.data.booking.finalAmountINR, 26000);
     assert.equal(bkJson.data.booking.bookingStatus, 'Pending Confirmation');
     assert.ok(bkJson.data.booking.bookingNumber.startsWith('STT-BK-'));
 
@@ -307,6 +307,33 @@ test('Auth (forced customer role), Bookings (server pricing & owner cancel), Adm
     });
     assert.equal(ownerCancel.status, 200);
     assert.equal((await ownerCancel.json()).data.booking.bookingStatus, 'Cancelled');
+
+    // Tiered package booking uses server-side tier tariff & validates invalid tier
+    const tierBkRes = await fetch(`${baseUrl}/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token2}` },
+      body: JSON.stringify({
+        bookingType: 'package',
+        packageSlug: 'classic-golden-triangle-private-tour',
+        packageTier: 'superior',
+        finalAmountINR: 100
+      })
+    });
+    const tierBkJson = await tierBkRes.json();
+    assert.equal(tierBkRes.status, 201);
+    assert.equal(tierBkJson.data.booking.finalAmountINR, 45000);
+    assert.equal(tierBkJson.data.booking.pricingBreakdown.packageTier, 'Superior');
+
+    const badTierRes = await fetch(`${baseUrl}/bookings`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token2}` },
+      body: JSON.stringify({
+        bookingType: 'package',
+        packageSlug: 'classic-golden-triangle-private-tour',
+        packageTier: 'nonexistent-tier'
+      })
+    });
+    assert.equal(badTierRes.status, 400);
 
     // 4. Reviews: GET approved-only, POST pending moderation, Admin approve & delete
     const pubReviews1 = await fetch(`${baseUrl}/reviews`);

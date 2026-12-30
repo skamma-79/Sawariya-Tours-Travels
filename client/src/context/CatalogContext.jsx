@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { fetchMoods, fetchPackages, fetchReviews, fetchRoutes, fetchStates, fetchVehicles } from '../services/api';
+import { fetchMoods, fetchOneWayFares, fetchPackages, fetchReviews, fetchRoutes, fetchStates, fetchVehicles } from '../services/api';
 import { buildStateDisplayNames } from '../utils/customTrip';
 
 const CatalogContext = createContext(null);
@@ -44,7 +44,10 @@ export function normalizePackage(raw) {
     cities: Array.isArray(raw.cities) ? raw.cities : [],
     inclusions: Array.isArray(raw.inclusions) ? raw.inclusions : [],
     exclusions: Array.isArray(raw.exclusions) ? raw.exclusions : [],
-    itinerary: Array.isArray(raw.itinerary) ? raw.itinerary : []
+    itinerary: Array.isArray(raw.itinerary) ? raw.itinerary : [],
+    highlights: Array.isArray(raw.highlights) ? raw.highlights : [],
+    goodToKnow: Array.isArray(raw.goodToKnow) ? raw.goodToKnow : [],
+    tiers: Array.isArray(raw.tiers) ? raw.tiers : []
   };
 }
 
@@ -176,6 +179,10 @@ export function CatalogProvider({ children }) {
   const [routesError, setRoutesError] = useState('');
   const [pricingConfig, setPricingConfig] = useState(null);
 
+  const [oneWayFares, setOneWayFares] = useState([]);
+  const [oneWayFaresLoading, setOneWayFaresLoading] = useState(true);
+  const [oneWayFaresError, setOneWayFaresError] = useState('');
+
   const [reviews, setReviews] = useState([]);
   const [reviewsLoading, setReviewsLoading] = useState(true);
   const [reviewsError, setReviewsError] = useState('');
@@ -252,6 +259,20 @@ export function CatalogProvider({ children }) {
     }
   }, []);
 
+  const loadOneWayFares = useCallback(async () => {
+    setOneWayFaresLoading(true);
+    setOneWayFaresError('');
+    try {
+      const res = await fetchOneWayFares();
+      setOneWayFares(extractItems(res));
+    } catch (err) {
+      setOneWayFares([]);
+      setOneWayFaresError(getFriendlyError(err, 'Unable to load fixed one-way cab fares right now.'));
+    } finally {
+      setOneWayFaresLoading(false);
+    }
+  }, []);
+
   const loadReviews = useCallback(async () => {
     setReviewsLoading(true);
     setReviewsError('');
@@ -272,8 +293,9 @@ export function CatalogProvider({ children }) {
     loadMoods();
     loadStates();
     loadRoutes();
+    loadOneWayFares();
     loadReviews();
-  }, [loadVehicles, loadPackages, loadMoods, loadStates, loadRoutes, loadReviews]);
+  }, [loadVehicles, loadPackages, loadMoods, loadStates, loadRoutes, loadOneWayFares, loadReviews]);
 
   const circuits = useMemo(() => {
     return packages
@@ -351,6 +373,10 @@ export function CatalogProvider({ children }) {
     routesError,
     reloadRoutes: loadRoutes,
     pricingConfig,
+    oneWayFares,
+    oneWayFaresLoading,
+    oneWayFaresError,
+    reloadOneWayFares: loadOneWayFares,
     reviews,
     reviewsLoading,
     reviewsError,
@@ -367,6 +393,7 @@ export function CatalogProvider({ children }) {
     moods, moodsLoading, moodsError, loadMoods,
     states, statesLoading, statesError, loadStates,
     routes, routesLoading, routesError, loadRoutes, pricingConfig,
+    oneWayFares, oneWayFaresLoading, oneWayFaresError, loadOneWayFares,
     reviews, reviewsLoading, reviewsError, loadReviews,
     exploreStates, rideStates, allCities, featuredCities, stateDisplayNames
   ]);

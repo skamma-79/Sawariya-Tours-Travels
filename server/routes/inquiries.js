@@ -33,6 +33,7 @@ const createInquirySchema = {
   accommodation: { type: 'string', max: 100 },
   vehicle: { type: 'string', max: 120 },
   routeSlug: { type: 'string', max: 140 },
+  fixedRouteSlug: { type: 'string', max: 140 },
   selectedRoute: { type: 'string', max: 200 },
   customRoute: { type: 'string', max: 200 },
   tripType: { type: 'string', max: 40 },

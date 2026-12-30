@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Check, Hotel, MapPin, Sparkles, X } from 'lucide-react';
-import { buildCustomTripUrl } from '../../utils/customTrip';
+import { ACCOMMODATION_STAY_OPTIONS, buildCustomTripUrl, TRIP_DURATION_OPTIONS } from '../../utils/customTrip';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
+import PriceWithUsd from '../common/PriceWithUsd';
 
 const POPUP_TRIPS = [
   {
@@ -110,21 +111,32 @@ const POPUP_TRIPS = [
   }
 ];
 
-const DURATION_OPTIONS = [
-  { label: '3 Days / 2N', days: 3, nights: 2 },
-  { label: '5 Days / 4N', days: 5, nights: 4 },
-  { label: '7 Days / 6N', days: 7, nights: 6 },
-  { label: '10 Days / 9N', days: 10, nights: 9 }
-];
+const DURATION_OPTIONS = TRIP_DURATION_OPTIONS;
 
-const STAY_OPTIONS = [
-  { label: 'Standard Stay', value: 'Standard Stay' },
-  { label: 'Premium Hotel', value: 'Premium hotel' },
-  { label: 'Luxury Hotel', value: 'Luxury hotel' },
-  { label: 'Car-Only (No Hotel)', value: 'No hotel required' }
-];
+const STAY_OPTIONS = ACCOMMODATION_STAY_OPTIONS;
 
 const POPUP_DELAY_AFTER_PRELOADER_MS = 7000;
+
+function inferPopupPickup(trip, cities = []) {
+  const firstCity = String(cities[0] || trip.defaultCities?.[0] || '').trim();
+  if (trip.id === 'golden-triangle') {
+    if (firstCity === 'Agra' || firstCity === 'Fatehpur Sikri') {
+      return { pickupState: 'Uttar Pradesh', pickup: 'Agra' };
+    }
+    if (firstCity === 'Jaipur') {
+      return { pickupState: 'Rajasthan', pickup: 'Jaipur' };
+    }
+    return { pickupState: 'Delhi / NCR', pickup: 'New Delhi' };
+  }
+  if (trip.id === 'goa' && firstCity === 'Old Goa Heritage') {
+    return { pickupState: 'Goa', pickup: 'Old Goa' };
+  }
+  const resolvedState = trip.stateValue === 'Multi-State / Pan-India' ? 'Delhi / NCR' : trip.stateValue;
+  return {
+    pickupState: resolvedState,
+    pickup: firstCity || 'New Delhi'
+  };
+}
 
 export default function CustomTripPopup() {
   const { pathname } = useLocation();
@@ -312,14 +324,16 @@ export default function CustomTripPopup() {
 
   const handleConvert = () => {
     handleDismiss();
+    const { pickupState, pickup } = inferPopupPickup(activeTrip, selectedCities);
     const targetUrl = buildCustomTripUrl({
+      pickupState,
+      pickup,
       state: activeTrip.stateValue,
       cities: selectedCities.join(', '),
       days,
       nights,
       accommodation,
-      vehicle: activeTrip.vehicle,
-      preferences: `Converted from Custom Trip planner popup (${activeTrip.label}: ${selectedCities.join(' -> ')}, ${days}D/${nights}N, ${accommodation}).`
+      vehicle: activeTrip.vehicle
     });
     navigate(targetUrl);
   };
@@ -480,8 +494,10 @@ export default function CustomTripPopup() {
               <button type="button" className="btn btn-outline" onClick={reloadEstimate} style={{ padding: '0.2rem 0.6rem', fontSize: '0.78rem' }}>
                 Retry quote
               </button>
+            ) : estimateLoading || !estimate ? (
+              <strong>Calculating…</strong>
             ) : (
-              <strong>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.estimatedTotalINR)}</strong>
+              <PriceWithUsd amount={estimate.estimatedTotalINR} />
             )}
           </div>
           <button type="button" className="btn btn-primary ctp-convert-btn" onClick={handleConvert}>

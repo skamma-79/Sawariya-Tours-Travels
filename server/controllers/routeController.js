@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { Route } = require('../models');
+const { Route, OneWayFare } = require('../models');
 const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const { sendSuccess } = require('../utils/apiResponse');
 const { toSlug } = require('../utils/slugify');
@@ -124,8 +124,24 @@ const deleteRoute = asyncHandler(async (req, res) => {
   });
 });
 
+const listOneWayFares = asyncHandler(async (req, res) => {
+  const filter = { active: true };
+  if (req.query.hub) {
+    filter.hub = String(req.query.hub).trim().toLowerCase();
+  }
+  const docs = await OneWayFare.find(filter).sort({ sortOrder: 1 });
+  const items = docs.map(toPlain);
+
+  return sendSuccess(res, {
+    data: { items },
+    message: 'All-inclusive one-way cab fares fetched',
+    legacy: { items }
+  });
+});
+
 module.exports = {
   listRoutes,
+  listOneWayFares,
   getRouteBySlug,
   createRoute,
   updateRoute,

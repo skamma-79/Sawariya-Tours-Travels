@@ -65,7 +65,7 @@ function findMatch(store, filter) {
 
 test('seed snapshots contain complete real frontend counts and valid schema shapes', () => {
   assert.equal(vehiclesSeed.length, 4);
-  assert.equal(packagesSeed.length, 13);
+  assert.equal(packagesSeed.length, 18);
   assert.equal(packagesSeed.filter((p) => p.isCircuit).length, 6);
   assert.equal(moodsSeed.length, 10);
 
@@ -104,7 +104,7 @@ test('vehicles, packages, and moods seeders are idempotent and preserve admin ed
   const pRes1 = await runDatasetSeed({ name: 'packages', Model: FakePackage, items: packagesSeed, getFilter: (d) => ({ slug: d.slug }) });
   const mRes1 = await runDatasetSeed({ name: 'moods', Model: FakeMood, items: moodsSeed, getFilter: (d) => ({ slug: d.slug }) });
   assert.equal(vRes1.inserted, 4);
-  assert.equal(pRes1.inserted, 13);
+  assert.equal(pRes1.inserted, 18);
   assert.equal(mRes1.inserted, 10);
 
   // Admin edits price in DB directly
@@ -117,7 +117,7 @@ test('vehicles, packages, and moods seeders are idempotent and preserve admin ed
   assert.equal(vRes2.inserted, 0);
   assert.equal(vRes2.skipped, 4);
   assert.equal(pRes2.inserted, 0);
-  assert.equal(pRes2.skipped, 13);
+  assert.equal(pRes2.skipped, 18);
   assert.equal(mRes2.inserted, 0);
   assert.equal(mRes2.skipped, 10);
   assert.equal(pStore.get('golden-triangle-classic').priceINR, 22999);
@@ -275,13 +275,32 @@ test('Vehicle, Package (with filters + :slug), and Mood public & admin HTTP rout
 
     // Public GET packages + filters + slug
     const pFeatured = await (await fetch(`${baseUrl}/api/packages?featured=true`)).json();
-    assert.equal(pFeatured.data.items.length, 3);
+    assert.equal(pFeatured.data.items.length, packagesSeed.filter((p) => p.published && p.featured).length);
 
     const pMood = await (await fetch(`${baseUrl}/api/packages?mood=romantic-escape`)).json();
-    assert.equal(pMood.data.items.length, 2);
+    assert.equal(pMood.data.items.length, packagesSeed.filter((p) => p.published && (p.moodSlugs || []).includes('romantic-escape')).length);
 
     const pStateBudget = await (await fetch(`${baseUrl}/api/packages?state=rajasthan&maxBudget=20000`)).json();
-    assert.equal(pStateBudget.data.items.length, 3);
+    assert.equal(pStateBudget.data.items.length, packagesSeed.filter((p) => p.published && p.state === 'rajasthan' && p.priceINR <= 20000).length);
+
+    const pRajCat = await (await fetch(`${baseUrl}/api/packages?category=Rajasthan`)).json();
+    for (const slug of [
+      'royal-rajasthan-blue-city-tour',
+      'painted-havelis-thar-desert-experience',
+      'rajasthan-wildlife-leopard-safari-escape',
+      'jaipur-offbeat-heritage-artisan-tour'
+    ]) {
+      assert.ok(pRajCat.data.items.some((p) => p.slug === slug), `Rajasthan category missing ${slug}`);
+    }
+
+    const pGtCat = await (await fetch(`${baseUrl}/api/packages?category=Golden%20Triangle`)).json();
+    assert.ok(pGtCat.data.items.some((p) => p.slug === 'classic-golden-triangle-private-tour'));
+
+    const pBespoke = await (await fetch(`${baseUrl}/api/packages/classic-golden-triangle-private-tour`)).json();
+    assert.equal(pBespoke.data.package.tiers.length, 3);
+    assert.ok(pBespoke.data.package.tiers[0].vehicle.includes('Swift Dzire / Hyundai Aura / Honda Amaze'));
+    assert.ok(pBespoke.data.package.tiers[1].vehicle.includes('Maruti Ertiga / Kia Carens'));
+    assert.ok(pBespoke.data.package.tiers[2].vehicle.includes('Innova Crysta / Innova Hycross'));
 
     const pSearch = await (await fetch(`${baseUrl}/api/packages?search=Taj`)).json();
     assert.ok(pSearch.data.items.some((p) => p.slug === 'agra-taj-same-day'));

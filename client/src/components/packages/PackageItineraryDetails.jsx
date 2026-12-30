@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
+import { CheckCircle2, Info, RotateCcw, XCircle } from 'lucide-react';
 
 const parseStep = (raw, index) => {
   const match = raw.match(/^(Day\s*\d+(?:\s*[–-]\s*\d+)?)\s*:\s*(.+)$/i);
@@ -217,6 +217,20 @@ export default function PackageItineraryDetails({
               ))}
             </ul>
           </div>
+
+          {Array.isArray(pkg.goodToKnow) && pkg.goodToKnow.length > 0 && (
+            <div className="pkg-inc-exc-block pkg-good-to-know" style={{ marginTop: '1.35rem' }}>
+              <h3>Good to Know</h3>
+              <ul className="pkg-check-list is-notes">
+                {pkg.goodToKnow.map((item, idx) => (
+                  <li key={item} style={{ '--item-delay': `${idx * 0.08 + 0.35}s` }}>
+                    <span className="pkg-check-icon"><Info size={15} /></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </div>

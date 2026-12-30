@@ -4,8 +4,9 @@ const http = require('node:http');
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 
-const { Route, PricingConfig, Vehicle, Inquiry } = require('../models');
+const { Route, PricingConfig, Vehicle, Inquiry, OneWayFare } = require('../models');
 const { seedRoutesPricing, routesSeed, pricingConfigSeed } = require('../scripts/seeds/seedRoutesPricing');
+const oneWayFaresSeed = require('../scripts/seeds/data/oneWayFares.seed.json');
 const { vehiclesSeed } = require('../scripts/seeds/seedVehicles');
 const { createApp } = require('../server');
 
@@ -381,6 +382,81 @@ test('Routes API, centralized pricing engine (all modes), and Inquiry anti-tampe
       headers: { Authorization: `Bearer ${adminToken}` }
     });
     assert.equal(delRouteRes.status, 200);
+
+    // 7. All-Inclusive Fixed One-Way Cab Fares (Jaipur 10 + Delhi/NCR 5)
+    assert.equal(oneWayFaresSeed.length, 15);
+    const origOneWayFare = {
+      find: OneWayFare.find,
+      findOne: OneWayFare.findOne
+    };
+    try {
+      OneWayFare.find = (filter = {}) => {
+        const list = oneWayFaresSeed.filter((r) => {
+          if (filter.active !== undefined && r.active !== filter.active) return false;
+          if (filter.hub && r.hub !== filter.hub) return false;
+          return true;
+        });
+        return {
+          sort: () => Object.assign(Promise.resolve([...list]), {
+            lean: async () => [...list]
+          })
+        };
+      };
+      OneWayFare.findOne = (filter = {}) => {
+        const doc = oneWayFaresSeed.find((r) => r.slug === filter.slug && (filter.active === undefined || r.active === filter.active)) || null;
+        return Object.assign(Promise.resolve(doc), {
+          lean: async () => doc
+        });
+      };
+
+      const allFixedRes = await fetch(`${baseUrl}/routes/one-way-fares`);
+      assert.equal(allFixedRes.status, 200);
+      const allFixedJson = await allFixedRes.json();
+      assert.equal(allFixedJson.data.items.length, 15);
+
+      const jaipurFixedRes = await fetch(`${baseUrl}/routes/one-way-fares?hub=jaipur`);
+      const jaipurFixedJson = await jaipurFixedRes.json();
+      assert.equal(jaipurFixedJson.data.items.length, 10);
+
+      const delhiFixedRes = await fetch(`${baseUrl}/routes/one-way-fares?hub=delhi`);
+      const delhiFixedJson = await delhiFixedRes.json();
+      assert.equal(delhiFixedJson.data.items.length, 5);
+
+      const ajmerSedanRes = await fetch(`${baseUrl}/pricing/estimate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'fixed_one_way', fixedRouteSlug: 'jaipur-to-ajmer-one-way', vehicle: 'swift-dzire' })
+      });
+      assert.equal(ajmerSedanRes.status, 200);
+      const ajmerSedan = await ajmerSedanRes.json();
+      assert.equal(ajmerSedan.data.estimatedTotalINR, 2299);
+
+      const ajmerCrystaRes = await fetch(`${baseUrl}/pricing/estimate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'fixed_one_way', fixedRouteSlug: 'jaipur-to-ajmer-one-way', vehicle: 'innova-crysta' })
+      });
+      const ajmerCrysta = await ajmerCrystaRes.json();
+      assert.equal(ajmerCrysta.data.estimatedTotalINR, 4399);
+
+      const meerutErtigaRes = await fetch(`${baseUrl}/pricing/estimate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'fixed_one_way', fixedRouteSlug: 'delhi-to-meerut-one-way', vehicle: 'maruti-ertiga' })
+      });
+      const meerutErtiga = await meerutErtigaRes.json();
+      assert.equal(meerutErtiga.data.estimatedTotalINR, 2199);
+
+      const meerutCrystaRes = await fetch(`${baseUrl}/pricing/estimate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'fixed_one_way', fixedRouteSlug: 'delhi-to-meerut-one-way', vehicle: 'innova-crysta' })
+      });
+      const meerutCrysta = await meerutCrystaRes.json();
+      assert.equal(meerutCrysta.data.estimatedTotalINR, 3999);
+    } finally {
+      Object.assign(OneWayFare, origOneWayFare);
+    }
   } finally {
     await new Promise((resolve) => server.close(resolve));
     Object.assign(Route, origRoute);

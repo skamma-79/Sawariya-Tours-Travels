@@ -229,20 +229,20 @@
     "guideTitle": "Which car should I pick?",
     "guideItems": [
       {
-        "group": "Small family / couple",
-        "car": "Sedan"
+        "group": "1–2 Guests (Small family / couple)",
+        "car": "Swift Dzire / Hyundai Aura / Honda Amaze / Etios"
       },
       {
-        "group": "Family trip",
-        "car": "Ertiga / Innova"
+        "group": "3–4 Guests (Family trip)",
+        "car": "Maruti Ertiga / Kia Carens / Innova Crysta"
       },
       {
-        "group": "Larger family / group",
-        "car": "Innova Crysta"
+        "group": "5–7 Guests (Larger family / group)",
+        "car": "Innova Crysta / Innova Hycross / Force Urbania"
       },
       {
-        "group": "Large group",
-        "car": "Urbania / minibus / coach — coming soon"
+        "group": "8–35+ Guests (Large group)",
+        "car": "Luxury Tempo Traveller (12–17s) / Mini & Luxury Coach"
       }
     ],
     "comingTitle": "Coming to our fleet",

@@ -5,19 +5,21 @@ import { useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
+import PriceWithUsd from '../components/common/PriceWithUsd';
 import BookRideForm from '../components/fleet/BookRideForm';
 import OutstationRouteFilter, { useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
 import RouteTripBuilder from '../components/fleet/RouteTripBuilder';
+import AllInclusiveOneWaySection from '../components/fleet/AllInclusiveOneWaySection';
 
 const matchRouteFromParams = (routes, routeSlugParam, pickupParam, destParam) => {
-  if (!routes.length) return null;
+  if (!routes.length) return { matched: null, hasExactMatch: false };
   if (routeSlugParam) {
     const bySlug = routes.find((item) => item.slug === routeSlugParam);
-    if (bySlug) return bySlug;
+    if (bySlug) return { matched: bySlug, hasExactMatch: true };
   }
   const p = (pickupParam || '').trim().toLowerCase();
   const d = (destParam || '').trim().toLowerCase();
-  if (!p && !d) return routes[0];
+  if (!p && !d) return { matched: routes[0], hasExactMatch: false };
 
   const exact = routes.find((item) => {
     const [rPick = '', rDest = ''] = item.route.split('→').map((s) => s.trim().toLowerCase());
@@ -25,26 +27,33 @@ const matchRouteFromParams = (routes, routeSlugParam, pickupParam, destParam) =>
     const destOk = !d || rDest.includes(d) || d.includes(rDest);
     return pickOk && destOk;
   });
-  return exact || routes[0];
+  return exact ? { matched: exact, hasExactMatch: true } : { matched: routes[0], hasExactMatch: false };
 };
 
 export default function BookRide() {
-  const [searchParams] = useSearchParams();
-  const { routes, routesLoading, routesError, reloadRoutes } = useCatalog();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { routes, routesLoading, routesError, reloadRoutes, oneWayFares } = useCatalog();
   const { formatPrice } = useCurrency();
   const { t } = useLanguage();
   const builderRef = useRef(null);
+  const lastAppliedQueryRef = useRef('');
 
   const paramRouteSlug = searchParams.get('route') || '';
+  const paramFixedRoute = searchParams.get('fixedRoute') || '';
+  const paramVehicle = searchParams.get('vehicle') || '';
   const paramPickup = searchParams.get('pickup') || '';
   const paramDestination = searchParams.get('destination') || '';
 
   const [mode, setMode] = useState(() => (searchParams.get('mode') === 'city' ? 'city' : 'routes'));
   const [tripType, setTripType] = useState(() =>
-    searchParams.get('tripType') === 'Round trip' ? 'Round trip' : 'One-way'
+    !paramFixedRoute && searchParams.get('tripType') === 'Round trip' ? 'Round trip' : 'One-way'
   );
   const [pickupFilter, setPickupFilter] = useState('');
   const [selectedRouteSlug, setSelectedRouteSlug] = useState('');
+  const [selectedFixedSlug, setSelectedFixedSlug] = useState(paramFixedRoute);
+  const [selectedVehicleSlug, setSelectedVehicleSlug] = useState(paramVehicle);
+  const [unmatchedOverrides, setUnmatchedOverrides] = useState({ pickup: '', destination: '' });
+  const hashScrolledRef = useRef('');
 
   const {
     orderedRoutes,
@@ -52,20 +61,48 @@ export default function BookRide() {
     pickupCityToken
   } = useRouteCustomization(routes, pickupFilter);
 
+  const searchKey = searchParams.toString();
+
   useEffect(() => {
+    if (paramFixedRoute && !oneWayFares.length) {
+      return;
+    }
+    if (!paramFixedRoute && !orderedRoutes.length && (paramRouteSlug || paramPickup || paramDestination)) {
+      return;
+    }
+    if (lastAppliedQueryRef.current === searchKey) return;
+    lastAppliedQueryRef.current = searchKey;
+
     const paramMode = searchParams.get('mode');
     const paramTripType = searchParams.get('tripType');
+    if (paramFixedRoute) {
+      setMode('routes');
+      setTripType('One-way');
+      setSelectedFixedSlug(paramFixedRoute);
+      if (paramVehicle) setSelectedVehicleSlug(paramVehicle);
+      setUnmatchedOverrides({ pickup: '', destination: '' });
+      return;
+    }
+
+    setSelectedFixedSlug('');
+    if (paramVehicle) setSelectedVehicleSlug(paramVehicle);
     if (paramTripType === 'Round trip' || paramTripType === 'One-way') {
       setTripType(paramTripType);
     }
     if (paramMode === 'city') {
       setMode('city');
+      setUnmatchedOverrides({ pickup: '', destination: '' });
     } else if (orderedRoutes.length && (paramRouteSlug || paramPickup || paramDestination)) {
       setMode('routes');
-      const matched = matchRouteFromParams(orderedRoutes, paramRouteSlug, paramPickup, paramDestination);
+      const { matched, hasExactMatch } = matchRouteFromParams(orderedRoutes, paramRouteSlug, paramPickup, paramDestination);
       if (matched?.slug) setSelectedRouteSlug(matched.slug);
+      setUnmatchedOverrides(
+        !hasExactMatch && (paramPickup || paramDestination)
+          ? { pickup: paramPickup, destination: paramDestination }
+          : { pickup: '', destination: '' }
+      );
     }
-  }, [searchParams, orderedRoutes, paramRouteSlug, paramPickup, paramDestination]);
+  }, [searchKey, searchParams, orderedRoutes, oneWayFares, paramRouteSlug, paramFixedRoute, paramVehicle, paramPickup, paramDestination]);
 
   useEffect(() => {
     if (!filteredRoutes.length) return;
@@ -75,14 +112,82 @@ export default function BookRide() {
   }, [filteredRoutes, selectedRouteSlug]);
 
   const selectedRoute = filteredRoutes.find((r) => r.slug === selectedRouteSlug) || filteredRoutes[0] || orderedRoutes[0] || null;
+  const selectedFixedRoute = (oneWayFares || []).find((r) => r.slug === selectedFixedSlug) || null;
+
+  useEffect(() => {
+    if (!selectedFixedRoute?.slug) return;
+    if (typeof window !== 'undefined' && window.location.hash === '#route-trip-builder' && hashScrolledRef.current !== searchKey) {
+      hashScrolledRef.current = searchKey;
+      window.setTimeout(() => {
+        builderRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+  }, [selectedFixedRoute, searchKey]);
 
   const handleSelectRoute = (routeSlug, scrollDown = true) => {
+    setSelectedFixedSlug('');
     setSelectedRouteSlug(routeSlug);
+    setUnmatchedOverrides({ pickup: '', destination: '' });
     setMode('routes');
+
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('route', routeSlug);
+    nextParams.delete('fixedRoute');
+    nextParams.delete('vehicle');
+    nextParams.delete('pickup');
+    nextParams.delete('destination');
+    nextParams.delete('tripCategory');
+    nextParams.delete('state');
+    nextParams.delete('mode');
+    lastAppliedQueryRef.current = nextParams.toString();
+    setSearchParams(nextParams, { replace: true });
+
     if (scrollDown) {
       window.setTimeout(() => {
         builderRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
+    }
+  };
+
+  const handleSelectFixedRoute = (fixedSlug, vehicleSlug = '', scrollDown = true) => {
+    setSelectedFixedSlug(fixedSlug);
+    if (vehicleSlug) setSelectedVehicleSlug(vehicleSlug);
+    setTripType('One-way');
+    setUnmatchedOverrides({ pickup: '', destination: '' });
+    setMode('routes');
+
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('fixedRoute', fixedSlug);
+    if (vehicleSlug) {
+      nextParams.set('vehicle', vehicleSlug);
+    } else {
+      nextParams.delete('vehicle');
+    }
+    nextParams.delete('route');
+    nextParams.delete('pickup');
+    nextParams.delete('destination');
+    nextParams.delete('tripCategory');
+    nextParams.delete('state');
+    nextParams.delete('mode');
+    lastAppliedQueryRef.current = nextParams.toString();
+    setSearchParams(nextParams, { replace: true });
+
+    if (scrollDown) {
+      window.setTimeout(() => {
+        builderRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  };
+
+  const handleTripTypeChange = (nextType) => {
+    setTripType(nextType);
+    if (nextType === 'Round trip' && selectedFixedSlug) {
+      setSelectedFixedSlug('');
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete('fixedRoute');
+      nextParams.delete('vehicle');
+      lastAppliedQueryRef.current = nextParams.toString();
+      setSearchParams(nextParams, { replace: true });
     }
   };
 
@@ -170,7 +275,7 @@ export default function BookRide() {
                         <div className="route-card-bottom">
                           <div>
                             <small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : t('routesSection.oneWayFareFrom')}</small>
-                            <strong>{formatPrice(displayFareINR)}</strong>
+                            <PriceWithUsd amount={displayFareINR} />
                           </div>
                           <button
                             type="button"
@@ -222,13 +327,22 @@ export default function BookRide() {
                 </div>
               )}
 
-              <div ref={builderRef} style={{ marginTop: '2.25rem', scrollMarginTop: '108px' }}>
+              <AllInclusiveOneWaySection
+                id="fixed-one-way-fares"
+                selectedFixedSlug={selectedFixedSlug}
+                selectedVehicleSlug={selectedVehicleSlug}
+                onSelectFixedRoute={handleSelectFixedRoute}
+              />
+
+              <div ref={builderRef} id="route-trip-builder" style={{ marginTop: '2.25rem', scrollMarginTop: '108px' }}>
                 <RouteTripBuilder
                   selectedRoute={selectedRoute}
+                  selectedFixedRoute={selectedFixedRoute}
+                  preferredVehicleSlug={selectedVehicleSlug}
                   tripType={tripType}
-                  onTripTypeChange={setTripType}
-                  customPickupOverride={pickupCityToken || (paramPickup && !selectedRoute?.route?.toLowerCase().includes(paramPickup.toLowerCase()) ? paramPickup : undefined)}
-                  customDestinationOverride={paramDestination && !selectedRoute?.route?.toLowerCase().includes(paramDestination.toLowerCase()) ? paramDestination : undefined}
+                  onTripTypeChange={handleTripTypeChange}
+                  customPickupOverride={filteredRoutes.length === 0 ? pickupCityToken : (unmatchedOverrides.pickup || undefined)}
+                  customDestinationOverride={filteredRoutes.length === 0 ? undefined : (unmatchedOverrides.destination || undefined)}
                   sourcePage="/book-a-ride"
                 />
               </div>

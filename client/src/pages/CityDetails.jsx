@@ -108,8 +108,7 @@ export default function CityDetails() {
     days: 2,
     nights: 1,
     accommodation: state.defaultAccommodation || 'Standard Stay',
-    vehicle: state.recommendedVehicle || 'Maruti Suzuki Ertiga',
-    preferences: `Tailored ${city.name} (${state.name}) sightseeing tour with optional hotel stay.`
+    vehicle: state.recommendedVehicle || 'Maruti Suzuki Ertiga'
   });
 
   const normalizeToken = (val = '') => val.toLowerCase().trim();

@@ -71,8 +71,8 @@ test('Admin overview and catalog listing endpoints enforce admin RBAC and return
     assert.equal(ov.data.stats.totalBookings, 1);
     assert.equal(ov.data.stats.activeVehicles, 3);
     assert.equal(ov.data.stats.totalVehicles, 4);
-    assert.equal(ov.data.stats.publishedPackages, 12);
-    assert.equal(ov.data.stats.totalPackages, 13);
+    assert.equal(ov.data.stats.publishedPackages, 17);
+    assert.equal(ov.data.stats.totalPackages, 18);
     assert.equal(ov.data.stats.pendingReviews, 1);
     assert.equal(ov.data.stats.approvedReviews, 15);
 
@@ -81,7 +81,7 @@ test('Admin overview and catalog listing endpoints enforce admin RBAC and return
     assert.equal((await adminVehRes.json()).data.items.length, 4);
 
     const adminPkgRes = await fetch(`${baseUrl}/admin/packages`, { headers: { Authorization: `Bearer ${adminToken}` } });
-    assert.equal((await adminPkgRes.json()).data.items.length, 13);
+    assert.equal((await adminPkgRes.json()).data.items.length, 18);
 
     const adminStatesRes = await fetch(`${baseUrl}/admin/destinations/states`, { headers: { Authorization: `Bearer ${adminToken}` } });
     assert.equal((await adminStatesRes.json()).data.items.length, 8);

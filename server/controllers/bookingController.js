@@ -80,15 +80,30 @@ const createBooking = asyncHandler(async (req, res) => {
   let pricingBreakdown;
   let finalAmountINR;
 
+  let selectedTier = null;
   if (packageDoc) {
+    if (body.packageTier && Array.isArray(packageDoc.tiers) && packageDoc.tiers.length) {
+      const requestedTier = String(body.packageTier).trim().toLowerCase();
+      selectedTier = packageDoc.tiers.find(
+        (t) =>
+          String(t.key || '').toLowerCase() === requestedTier ||
+          String(t.label || '').toLowerCase() === requestedTier
+      ) || null;
+      if (!selectedTier) {
+        throw AppError.badRequest(`Requested package tier "${body.packageTier}" is not valid for this tour.`);
+      }
+    }
     const config = await getActivePricingConfig();
-    const baseINR = Number(packageDoc.priceINR || 0);
+    const baseINR = Number(selectedTier ? selectedTier.priceINR : (packageDoc.priceINR || 0));
     const gstRatePercent = Number(config.gstRatePercent ?? 0);
     const gstINR = Math.round(baseINR * (gstRatePercent / 100));
     finalAmountINR = baseINR + gstINR;
     pricingBreakdown = {
       mode: 'package',
       packageSlug: packageDoc.slug,
+      packageTier: selectedTier ? selectedTier.label : undefined,
+      tierVehicle: selectedTier ? selectedTier.vehicle : undefined,
+      tierHotel: selectedTier ? selectedTier.hotel : undefined,
       baseINR,
       driverAllowanceINR: 0,
       extrasINR: 0,
@@ -144,7 +159,7 @@ const createBooking = asyncHandler(async (req, res) => {
     packageTitle: packageDoc?.title,
     vehicleId: vehicleDoc?._id,
     vehicleSlug: vehicleDoc?.slug,
-    vehicleName: vehicleDoc?.name || body.vehicle || packageDoc?.vehicle,
+    vehicleName: selectedTier?.vehicle || vehicleDoc?.name || body.vehicle || packageDoc?.vehicle,
     bookingType,
     routeSlug: body.routeSlug,
     pickupCity: body.pickupCity || packageDoc?.cities?.[0],
@@ -155,7 +170,7 @@ const createBooking = asyncHandler(async (req, res) => {
     nights: body.nights ?? packageDoc?.nights,
     adults: body.adults ?? 2,
     children: body.children ?? 0,
-    accommodation: body.accommodation,
+    accommodation: selectedTier?.hotel || body.accommodation,
     withChauffeur: body.withChauffeur,
     plannedHours: body.plannedHours,
     plannedKilometers: body.plannedKilometers,

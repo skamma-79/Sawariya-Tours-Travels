@@ -1,6 +1,7 @@
 const express = require('express');
 const {
   listRoutes,
+  listOneWayFares,
   getRouteBySlug,
   createRoute,
   updateRoute,
@@ -35,6 +36,7 @@ const updateRouteSchema = {
 };
 
 router.get('/', listRoutes);
+router.get('/one-way-fares', listOneWayFares);
 router.get('/:slug', getRouteBySlug);
 router.post('/', requireAuth(['admin']), validateBody(createRouteSchema), createRoute);
 router.put('/:slugOrId', requireAuth(['admin']), validateBody(updateRouteSchema), updateRoute);

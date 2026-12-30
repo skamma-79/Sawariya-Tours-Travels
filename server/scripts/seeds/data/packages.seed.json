@@ -11,7 +11,7 @@
     "mood": "Heritage Experience",
     "moodSlugs": ["heritage-experience", "luxury-travel"],
     "vehicle": "Toyota Innova Crysta / Dzire",
-    "priceINR": 18500,
+    "priceINR": 26000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Optional Hotel Add-on (3★ / 4★ / 5★ Heritage) on request",
     "inclusions": [
@@ -66,7 +66,7 @@
     "mood": "Family Holiday",
     "moodSlugs": ["family-holiday", "heritage-experience"],
     "vehicle": "Swift Dzire / Etios / Ertiga",
-    "priceINR": 2800,
+    "priceINR": 3500,
     "priceBasis": "Indicative per-vehicle starting fare",
     "hotelInfo": "No hotel required (same-day return)",
     "inclusions": [
@@ -111,7 +111,7 @@
     "mood": "Spiritual Travel",
     "moodSlugs": ["spiritual-travel", "family-holiday"],
     "vehicle": "Maruti Ertiga / Innova Crysta",
-    "priceINR": 16500,
+    "priceINR": 25000,
     "priceBasis": "Indicative per-vehicle starting fare",
     "hotelInfo": "Partner hotel arrangement available on request",
     "inclusions": [
@@ -165,7 +165,7 @@
     "mood": "Heritage Experience",
     "moodSlugs": ["heritage-experience", "family-holiday", "wildlife"],
     "vehicle": "Toyota Innova Crysta / Ertiga",
-    "priceINR": 29500,
+    "priceINR": 38000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Optional heritage hotel stays on request",
     "inclusions": [
@@ -222,7 +222,7 @@
     "mood": "Heritage Experience",
     "moodSlugs": ["heritage-experience"],
     "vehicle": "Swift Dzire / Etios / Ertiga",
-    "priceINR": 3200,
+    "priceINR": 3500,
     "priceBasis": "Indicative per-vehicle starting fare",
     "hotelInfo": "No hotel required (same-day return)",
     "inclusions": [
@@ -266,7 +266,7 @@
     "mood": "Romantic Escape",
     "moodSlugs": ["romantic-escape", "weekend-getaway"],
     "vehicle": "Swift Dzire / Etios / Ertiga",
-    "priceINR": 4200,
+    "priceINR": 6500,
     "priceBasis": "Indicative per-vehicle starting fare",
     "hotelInfo": "No hotel required (same-day return)",
     "inclusions": [
@@ -310,7 +310,7 @@
     "mood": "Romantic Escape",
     "moodSlugs": ["romantic-escape"],
     "vehicle": "Toyota Etios / Ertiga / Innova Crysta",
-    "priceINR": 17800,
+    "priceINR": 23000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Optional lakeside hotel add-on on request",
     "inclusions": [
@@ -353,7 +353,7 @@
     "mood": "Adventure",
     "moodSlugs": ["adventure", "group-trip"],
     "vehicle": "Toyota Ertiga / Innova Crysta",
-    "priceINR": 24500,
+    "priceINR": 32000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Desert camp and hotel options available on request",
     "inclusions": [
@@ -409,7 +409,7 @@
     "mood": "Nature Retreat",
     "moodSlugs": ["nature-retreat", "adventure"],
     "vehicle": "Toyota Ertiga / Innova Crysta",
-    "priceINR": 22000,
+    "priceINR": 29000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Mountain-view hotel arrangements available on request",
     "inclusions": [
@@ -465,7 +465,7 @@
     "mood": "Nature Retreat",
     "moodSlugs": ["nature-retreat"],
     "vehicle": "Toyota Ertiga / Innova Crysta",
-    "priceINR": 26000,
+    "priceINR": 29000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Houseboat and hotel stays available on request",
     "inclusions": [
@@ -521,7 +521,7 @@
     "mood": "Weekend Getaway",
     "moodSlugs": ["weekend-getaway"],
     "vehicle": "Swift Dzire / Toyota Etios / Ertiga",
-    "priceINR": 13500,
+    "priceINR": 18000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Optional beach resort & boutique hotel stays (3★ / 4★ / 5★) on request",
     "inclusions": [
@@ -564,7 +564,7 @@
     "mood": "Nature Retreat",
     "moodSlugs": ["nature-retreat", "adventure"],
     "vehicle": "Toyota Etios / Ertiga / Innova Crysta",
-    "priceINR": 21500,
+    "priceINR": 26000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Optional Dal Lake houseboat & valley hotel stays on request",
     "inclusions": [
@@ -608,7 +608,7 @@
     "mood": "Spiritual Travel",
     "moodSlugs": ["spiritual-travel", "weekend-getaway", "family-holiday"],
     "vehicle": "Swift Dzire / Toyota Etios / Ertiga / Innova Crysta",
-    "priceINR": 7500,
+    "priceINR": 17000,
     "priceBasis": "Indicative per-vehicle starting fare (car-only / optional Agra 1-night hotel add-on)",
     "hotelInfo": "1-Night Agra hotel stay available on request (3★ / 4★ / 5★) or car-only option",
     "inclusions": [
@@ -639,5 +639,448 @@
     "featured": false,
     "published": true,
     "sortOrder": 2
+  },
+  {
+    "slug": "classic-golden-triangle-private-tour",
+    "title": "Classic Golden Triangle Private Tour",
+    "state": "delhi",
+    "cities": ["Delhi", "Agra", "Fatehpur Sikri", "Jaipur"],
+    "duration": "5 Days / 4 Nights",
+    "days": 5,
+    "nights": 4,
+    "arrival": "Delhi (Airport / Hotel / Railway Station)",
+    "departure": "Delhi Airport",
+    "routeSummary": "Delhi -> Agra -> Fatehpur Sikri -> Jaipur -> Delhi",
+    "highlights": [
+      "Private sunrise Taj Mahal & Agra Fort",
+      "Fatehpur Sikri (UNESCO)",
+      "Jaipur (Amber Fort, Hawa Mahal, City Palace, Jantar Mantar)",
+      "AC car, English-speaking chauffeur, tolls, parking & permits included"
+    ],
+    "category": "Golden Triangle",
+    "mood": "Heritage Experience",
+    "moodSlugs": ["heritage-experience", "luxury-travel", "family-holiday"],
+    "vehicle": "Swift Dzire / Hyundai Aura / Honda Amaze · Maruti Ertiga / Kia Carens · Innova Crysta / Innova Hycross",
+    "priceINR": 28500,
+    "priceBasis": "Total for 1–2 Guests (1 Room + Breakfast) · Standard ₹28,500 · Superior ₹45,000 · Luxury ₹74,500",
+    "hotelInfo": "Standard (3-Star Boutique) · Superior (4-Star Heritage) · Luxury (5-Star Luxury)",
+    "tiers": [
+      {
+        "key": "standard",
+        "label": "Standard",
+        "vehicle": "Swift Dzire / Hyundai Aura / Honda Amaze",
+        "hotel": "3-Star Boutique",
+        "priceINR": 28500,
+        "referenceUsd": 345,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "superior",
+        "label": "Superior",
+        "vehicle": "Maruti Ertiga / Kia Carens",
+        "hotel": "4-Star Heritage",
+        "priceINR": 45000,
+        "referenceUsd": 540,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "luxury",
+        "label": "Luxury",
+        "vehicle": "Innova Crysta / Innova Hycross",
+        "hotel": "5-Star Luxury",
+        "priceINR": 74500,
+        "referenceUsd": 895,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      }
+    ],
+    "groupUpgrade": "3–4, 5–7, 35+ guests: Maruti Ertiga / Kia Carens · Innova Crysta / Innova Hycross · Force Urbania / Tempo Traveller / Coach (custom quote on WhatsApp)",
+    "goodToKnow": [
+      "Rates are total for 1–2 guests (1 room, breakfast)",
+      "Vehicle-only, Delhi transfers & group quotes (3–35+ guests) on request",
+      "Peak season (Dec–Jan) supplements may apply"
+    ],
+    "inclusions": [
+      "Private AC car + English-speaking chauffeur",
+      "Fuel, tolls, parking, inter-state permits & driver allowance",
+      "Hotel stay (3-Star / 4-Star / 5-Star tier) + daily breakfast",
+      "Complimentary bottled water & onboard Wi-Fi"
+    ],
+    "exclusions": [
+      "Monument entry & camera fees",
+      "Meals (lunch/dinner), personal expenses & tips",
+      "Flights / trains"
+    ],
+    "itinerary": [
+      "Day 1: Delhi Arrival (Airport / Hotel / Railway Station) & Old/New Delhi Sightseeing",
+      "Day 2: Delhi to Agra — Private Sunrise Taj Mahal & Agra Fort",
+      "Day 3: Agra to Jaipur via Fatehpur Sikri (UNESCO World Heritage)",
+      "Day 4: Jaipur — Amber Fort, Hawa Mahal, City Palace & Jantar Mantar",
+      "Day 5: Return Drive to Delhi Airport Departure"
+    ],
+    "heroImage": "/images/home/kex3kcdk0qyf5p9xh8ez.webp",
+    "images": [
+      { "label": "Delhi · India Gate", "src": "/images/home/udxjcriflkl0xxxpvusx.webp" },
+      { "label": "Agra · Taj Mahal", "src": "/images/home/kex3kcdk0qyf5p9xh8ez.webp" },
+      { "label": "Fatehpur Sikri & Jaipur", "src": "/images/cities/fatehpur-sikri.webp" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": true,
+    "published": true,
+    "sortOrder": 2
+  },
+  {
+    "slug": "royal-rajasthan-blue-city-tour",
+    "title": "Royal Rajasthan & Blue City Tour",
+    "state": "rajasthan",
+    "cities": ["Jaipur", "Pushkar", "Jodhpur", "Ranakpur", "Udaipur"],
+    "duration": "6 Days / 5 Nights",
+    "days": 6,
+    "nights": 5,
+    "arrival": "Jaipur (Airport / Hotel / Railway Station)",
+    "departure": "Udaipur Airport / Hotel (Delhi on request)",
+    "routeSummary": "Jaipur -> Pushkar -> Jodhpur -> Ranakpur -> Udaipur",
+    "highlights": [
+      "Pushkar Lake & Brahma Temple",
+      "Mehrangarh Fort & Blue City walk",
+      "Ranakpur Jain Temples",
+      "Private sunset boat cruise on Lake Pichola"
+    ],
+    "category": "Rajasthan",
+    "mood": "Heritage Experience",
+    "moodSlugs": ["heritage-experience", "romantic-escape", "luxury-travel"],
+    "vehicle": "Swift Dzire / Hyundai Aura / Honda Amaze · Maruti Ertiga / Kia Carens · Innova Crysta / Innova Hycross",
+    "priceINR": 34500,
+    "priceBasis": "Total for 1–2 Guests (1 Room + Breakfast) · Standard ₹34,500 · Superior ₹54,500 · Luxury ₹91,500",
+    "hotelInfo": "Standard (3-Star Boutique) · Superior (4-Star Heritage) · Luxury (5-Star Luxury)",
+    "tiers": [
+      {
+        "key": "standard",
+        "label": "Standard",
+        "vehicle": "Swift Dzire / Hyundai Aura / Honda Amaze",
+        "hotel": "3-Star Boutique",
+        "priceINR": 34500,
+        "referenceUsd": 415,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "superior",
+        "label": "Superior",
+        "vehicle": "Maruti Ertiga / Kia Carens",
+        "hotel": "4-Star Heritage",
+        "priceINR": 54500,
+        "referenceUsd": 655,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "luxury",
+        "label": "Luxury",
+        "vehicle": "Innova Crysta / Innova Hycross",
+        "hotel": "5-Star Luxury",
+        "priceINR": 91500,
+        "referenceUsd": 1100,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      }
+    ],
+    "groupUpgrade": "3–4, 5–7, 35+ guests: Maruti Ertiga / Kia Carens · Innova Crysta / Innova Hycross · Force Urbania / Tempo Traveller / Coach (custom quote on WhatsApp)",
+    "goodToKnow": [
+      "Rates are total for 1–2 guests (1 room, breakfast)",
+      "Vehicle-only, Delhi transfers & group quotes on request",
+      "Peak season (Dec–Jan) supplements may apply"
+    ],
+    "inclusions": [
+      "Private AC car + English-speaking chauffeur",
+      "Fuel, tolls, parking, inter-state permits & driver allowance",
+      "Hotel stay (3-Star / 4-Star / 5-Star tier) + daily breakfast",
+      "Complimentary bottled water & onboard Wi-Fi"
+    ],
+    "exclusions": [
+      "Monument entry & camera fees",
+      "Meals (lunch/dinner), personal expenses & tips",
+      "Flights / trains"
+    ],
+    "itinerary": [
+      "Day 1: Jaipur Arrival (Airport / Hotel / Railway Station) & Pink City Forts",
+      "Day 2: Jaipur to Pushkar — Holy Pushkar Lake & Brahma Temple",
+      "Day 3: Pushkar to Jodhpur — Mehrangarh Fort & Blue City Heritage Walk",
+      "Day 4: Jodhpur to Udaipur via Carved Ranakpur Jain Temples",
+      "Day 5: Udaipur City Palace, Saheliyon Ki Bari & Sunset Boat Cruise on Lake Pichola",
+      "Day 6: Udaipur Airport / Hotel Departure (Delhi transfer on request)"
+    ],
+    "heroImage": "/images/home/azpklnlvrpecw6w6hvly.webp",
+    "images": [
+      { "label": "Jodhpur · Blue City", "src": "/images/home/azpklnlvrpecw6w6hvly.webp" },
+      { "label": "Pushkar Sacred Lake", "src": "/images/cities/uberyryvptrxuzylewec.webp" },
+      { "label": "Udaipur · Lake Pichola", "src": "/images/home/ezvikiqgdffpxbrb5ibh.webp" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": true,
+    "published": true,
+    "sortOrder": 3
+  },
+  {
+    "slug": "painted-havelis-thar-desert-experience",
+    "title": "Painted Havelis & Thar Desert Experience",
+    "state": "rajasthan",
+    "cities": ["Jaipur", "Mandawa", "Bikaner", "Jaisalmer", "Jodhpur"],
+    "duration": "6 Days / 5 Nights",
+    "days": 6,
+    "nights": 5,
+    "arrival": "Jaipur (Airport / Hotel / Railway Station)",
+    "departure": "Jodhpur Airport / Hotel (Delhi on request)",
+    "routeSummary": "Jaipur -> Mandawa -> Bikaner -> Jaisalmer (Desert Camp) -> Jodhpur",
+    "snapshot": "D1 Mandawa | D2 Bikaner | D3 Jaisalmer | D4 Sam Camp | D5 Jodhpur | D6 Sightseeing & Departure",
+    "highlights": [
+      "Mandawa painted havelis",
+      "Junagarh Fort & Bikaner bazaars",
+      "Jaisalmer Fort & Patwon Ki Haveli",
+      "Sunset camel ride & luxury desert camp (Sam)"
+    ],
+    "category": "Rajasthan",
+    "mood": "Heritage Experience",
+    "moodSlugs": ["heritage-experience", "adventure", "family-holiday"],
+    "vehicle": "Swift Dzire / Hyundai Aura / Honda Amaze · Maruti Ertiga / Kia Carens · Innova Crysta / Innova Hycross",
+    "priceINR": 37500,
+    "priceBasis": "Total for 1–2 Guests (1 Room + Breakfast) · Standard ₹37,500 · Superior ₹57,500 · Luxury ₹95,500",
+    "hotelInfo": "Standard (3-Star Hotel & Camp) · Superior (4-Star Heritage & Luxury Camp) · Luxury (5-Star Hotel & Luxury Camp)",
+    "tiers": [
+      {
+        "key": "standard",
+        "label": "Standard",
+        "vehicle": "Swift Dzire / Hyundai Aura / Honda Amaze",
+        "hotel": "3-Star Hotel & Camp",
+        "priceINR": 37500,
+        "referenceUsd": 450,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "superior",
+        "label": "Superior",
+        "vehicle": "Maruti Ertiga / Kia Carens",
+        "hotel": "4-Star Heritage & Luxury Camp",
+        "priceINR": 57500,
+        "referenceUsd": 690,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "luxury",
+        "label": "Luxury",
+        "vehicle": "Innova Crysta / Innova Hycross",
+        "hotel": "5-Star Hotel & Luxury Camp",
+        "priceINR": 95500,
+        "referenceUsd": 1150,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      }
+    ],
+    "groupUpgrade": "3–4, 5–7, 35+ guests: Maruti Ertiga / Kia Carens · Innova Crysta / Innova Hycross · Force Urbania / Tempo Traveller / Coach (custom quote on WhatsApp)",
+    "goodToKnow": [
+      "Rates are total for 1–2 guests (1 room, breakfast)",
+      "Vehicle-only, Delhi transfers & group quotes on request",
+      "Peak season (Dec–Jan) supplements may apply"
+    ],
+    "inclusions": [
+      "Private AC car + English-speaking chauffeur",
+      "Fuel, tolls, parking, inter-state permits & driver allowance",
+      "Hotel & Sam desert camp stay + daily breakfast",
+      "Complimentary bottled water & onboard Wi-Fi"
+    ],
+    "exclusions": [
+      "Monument entry & camera fees",
+      "Meals (lunch/dinner), personal expenses & tips",
+      "Flights / trains"
+    ],
+    "itinerary": [
+      "Day 1: Jaipur Arrival to Mandawa — Painted Fresco Havelis Walk",
+      "Day 2: Mandawa to Bikaner — Junagarh Fort & Old Bazaars",
+      "Day 3: Bikaner to Jaisalmer — Golden Fort & Patwon Ki Haveli",
+      "Day 4: Sam Sand Dunes — Sunset Camel Ride & Luxury Desert Camp",
+      "Day 5: Jaisalmer to Jodhpur via Desert Highway",
+      "Day 6: Jodhpur Mehrangarh Sightseeing & Airport / Hotel Departure"
+    ],
+    "heroImage": "/images/home/nanakwn53zxbnvn6fgik.webp",
+    "images": [
+      { "label": "Jaisalmer · Sam Dunes", "src": "/images/home/nanakwn53zxbnvn6fgik.webp" },
+      { "label": "Bikaner · Junagarh", "src": "/images/cities/bikaner-junagarh.webp" },
+      { "label": "Jodhpur · Mehrangarh", "src": "/images/home/azpklnlvrpecw6w6hvly.webp" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": false,
+    "published": true,
+    "sortOrder": 4
+  },
+  {
+    "slug": "rajasthan-wildlife-leopard-safari-escape",
+    "title": "Rajasthan Wildlife & Leopard Safari Escape",
+    "state": "rajasthan",
+    "cities": ["Jaipur", "Ranthambore", "Jawai", "Udaipur", "Jodhpur"],
+    "duration": "3 Days / 2 Nights",
+    "days": 3,
+    "nights": 2,
+    "arrival": "Jaipur",
+    "departure": "Jaipur (Ranthambore) OR Udaipur / Jodhpur (Jawai) (Delhi on request)",
+    "routeSummary": "Jaipur -> Ranthambore (Tiger Reserve) OR Jawai (Leopard Hills)",
+    "highlights": [
+      "Morning & evening open-jeep safaris (permits at actuals)",
+      "Jawai granite hills & Rabari culture",
+      "Private chauffeur transfers"
+    ],
+    "category": "Rajasthan",
+    "mood": "Wildlife",
+    "moodSlugs": ["wildlife", "adventure", "nature-retreat"],
+    "vehicle": "Swift Dzire / Hyundai Aura / Honda Amaze · Maruti Ertiga / Kia Carens · Innova Crysta / Innova Hycross",
+    "priceINR": 16000,
+    "priceBasis": "Total for 1–2 Guests (1 Room + Breakfast) · Standard ₹16,000 · Superior ₹25,000 · Luxury ₹40,000",
+    "hotelInfo": "Standard (3-Star Resort) · Superior (4-Star Wildlife Resort) · Luxury (5-Star Luxury Lodge)",
+    "tiers": [
+      {
+        "key": "standard",
+        "label": "Standard",
+        "vehicle": "Swift Dzire / Hyundai Aura / Honda Amaze",
+        "hotel": "3-Star Resort",
+        "priceINR": 16000,
+        "referenceUsd": 195,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "superior",
+        "label": "Superior",
+        "vehicle": "Maruti Ertiga / Kia Carens",
+        "hotel": "4-Star Wildlife Resort",
+        "priceINR": 25000,
+        "referenceUsd": 300,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "luxury",
+        "label": "Luxury",
+        "vehicle": "Innova Crysta / Innova Hycross",
+        "hotel": "5-Star Luxury Lodge",
+        "priceINR": 40000,
+        "referenceUsd": 480,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      }
+    ],
+    "groupUpgrade": "3–4, 5–7, 35+ guests: Maruti Ertiga / Kia Carens · Innova Crysta / Innova Hycross · Force Urbania / Tempo Traveller / Coach (custom quote on WhatsApp)",
+    "goodToKnow": [
+      "Rates are total for 1–2 guests (1 room, breakfast)",
+      "Safari jeep permits (Ranthambore / Jawai) booked separately at actuals",
+      "Vehicle-only, Delhi transfers & group quotes on request; peak season (Dec–Jan) supplements may apply"
+    ],
+    "inclusions": [
+      "Private AC car + English-speaking chauffeur",
+      "Fuel, tolls, parking, inter-state permits & driver allowance",
+      "Wildlife resort / lodge stay (3-Star / 4-Star / 5-Star tier) + daily breakfast",
+      "Complimentary bottled water & onboard Wi-Fi"
+    ],
+    "exclusions": [
+      "Safari jeep permits (Ranthambore / Jawai)",
+      "Monument entry & camera fees",
+      "Meals (lunch/dinner), personal expenses & tips",
+      "Flights / trains"
+    ],
+    "itinerary": [
+      "Day 1: Jaipur Pickup & Transfer to Ranthambore Tiger Reserve OR Jawai Leopard Hills",
+      "Day 2: Morning & Evening Open-Jeep Wildlife Safaris + Rabari Culture / Aravalli Trails",
+      "Day 3: Leisure Morning & Drop at Jaipur (Ranthambore) or Udaipur / Jodhpur (Jawai)"
+    ],
+    "heroImage": "/images/home/t3y1i54plfw7t9k8rd4m.webp",
+    "images": [
+      { "label": "Ranthambore Tiger Reserve", "src": "/images/home/t3y1i54plfw7t9k8rd4m.webp" },
+      { "label": "Jawai Aravalli Hills", "src": "/images/home/da1gszdhainqiyegqiqb.webp" },
+      { "label": "Jaipur Safari Hub", "src": "/images/home/po71el3cayjwxmtjszgb.webp" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": false,
+    "published": true,
+    "sortOrder": 5
+  },
+  {
+    "slug": "jaipur-offbeat-heritage-artisan-tour",
+    "title": "Jaipur Offbeat Heritage & Artisan Tour (Full-Day)",
+    "state": "rajasthan",
+    "cities": ["Jaipur"],
+    "duration": "1 Day (8–10 Hours)",
+    "days": 1,
+    "nights": 0,
+    "arrival": "Jaipur (Delhi transfer on request)",
+    "departure": "Jaipur (Delhi transfer on request)",
+    "routeSummary": "Jaipur -> Amber Fort & Panna Meena Stepwell -> Bagru / Sanganer Artisans -> Nahargarh Sunset",
+    "highlights": [
+      "Amber Fort & Panna Meena Stepwell",
+      "Bagru / Sanganer block printing",
+      "Old-city markets",
+      "Sunset at Nahargarh Fort"
+    ],
+    "category": "Rajasthan",
+    "mood": "Heritage Experience",
+    "moodSlugs": ["heritage-experience", "weekend-getaway", "family-holiday"],
+    "vehicle": "Swift Dzire / Hyundai Aura / Honda Amaze · Maruti Ertiga / Kia Carens · Innova Crysta / Innova Hycross",
+    "priceINR": 2900,
+    "priceBasis": "Vehicle & Chauffeur Total (8–10 Hours) · Sedan ₹2,900 ($35) · SUV ₹3,800 ($45) · Crysta/Hycross ₹4,500 ($55)",
+    "hotelInfo": "Full-Day Car + Chauffeur Total (No hotel required · Delhi transfer on request)",
+    "tiers": [
+      {
+        "key": "standard",
+        "label": "Sedan",
+        "vehicle": "Swift Dzire / Hyundai Aura / Honda Amaze",
+        "hotel": "Vehicle & Chauffeur Total",
+        "priceINR": 2900,
+        "referenceUsd": 35,
+        "guestScope": "Full-Day (8–10 Hours)"
+      },
+      {
+        "key": "superior",
+        "label": "SUV",
+        "vehicle": "Maruti Ertiga / Kia Carens",
+        "hotel": "Vehicle & Chauffeur Total",
+        "priceINR": 3800,
+        "referenceUsd": 45,
+        "guestScope": "Full-Day (8–10 Hours)"
+      },
+      {
+        "key": "luxury",
+        "label": "Innova",
+        "vehicle": "Innova Crysta / Innova Hycross",
+        "hotel": "Vehicle & Chauffeur Total",
+        "priceINR": 4500,
+        "referenceUsd": 55,
+        "guestScope": "Full-Day (8–10 Hours)"
+      }
+    ],
+    "groupUpgrade": "8–35+ guests: Luxury Tempo Traveller (12–17 seater) / Force Urbania / Coach (custom quote on WhatsApp)",
+    "goodToKnow": [
+      "Rates cover complete vehicle & English-speaking chauffeur for 8–10 hours in Jaipur",
+      "Fuel, tolls, parking, inter-state permits & driver allowance included",
+      "Delhi same-day / overnight transfer & multi-day extensions on request"
+    ],
+    "inclusions": [
+      "Private AC car + English-speaking chauffeur",
+      "Fuel, tolls, parking & driver allowance",
+      "Complimentary bottled water & onboard Wi-Fi"
+    ],
+    "exclusions": [
+      "Monument entry & camera fees",
+      "Meals (lunch/dinner), personal expenses & tips"
+    ],
+    "itinerary": [
+      "Morning Pickup: Amber Fort & Panna Meena Ka Kund Stepwell",
+      "Midday: Bagru / Sanganer Traditional Block Printing Workshops",
+      "Afternoon: Old-City Markets, Johari & Bapu Bazaar Walk",
+      "Evening: Sunset Panoramic View at Nahargarh Fort & Hotel Drop"
+    ],
+    "heroImage": "/images/cities/jaipur-jal-mahal.webp",
+    "images": [
+      { "label": "Amber Fort & Stepwell", "src": "/images/home/po71el3cayjwxmtjszgb.webp" },
+      { "label": "Jaipur Artisans & City", "src": "/images/cities/jaipur-jal-mahal.webp" },
+      { "label": "Old City & Hawa Mahal", "src": "/images/home/hdd8b9bsyrsefrzqkgan.webp" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": false,
+    "published": true,
+    "sortOrder": 6
   }
 ]

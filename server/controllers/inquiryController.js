@@ -25,6 +25,15 @@ async function computeAuthoritativePricing(body = {}) {
     });
   }
 
+  if (body.fixedRouteSlug || service === 'All-Inclusive One-Way Cab') {
+    return estimateFareFromDb({
+      mode: 'fixed_one_way',
+      fixedRouteSlug: body.fixedRouteSlug || body.routeSlug,
+      vehicle: body.vehicle,
+      currency: body.preferredCurrency || 'INR'
+    });
+  }
+
   if (service === 'Outstation Route Booking' || body.routeSlug || body.selectedRoute) {
     return estimateFareFromDb({
       mode: 'route',

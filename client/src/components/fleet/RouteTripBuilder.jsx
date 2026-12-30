@@ -12,11 +12,16 @@ import {
   validateRequiredText
 } from '../../utils/inquiryValidation';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
+import PickupCityDropdown, { PICKUP_STATE_CITIES } from '../common/PickupCityDropdown';
+import PriceWithUsd from '../common/PriceWithUsd';
+import { ACCOMMODATION_STAY_OPTIONS, getAccommodationLabel } from '../../utils/customTrip';
 
-const DAY_OPTIONS = [1, 2, 3, 4, 5];
+const DAY_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 10];
 
 export default function RouteTripBuilder({
   selectedRoute,
+  selectedFixedRoute = null,
+  preferredVehicleSlug = '',
   tripType = 'One-way',
   onTripTypeChange,
   customPickupOverride,
@@ -24,7 +29,7 @@ export default function RouteTripBuilder({
   sourcePage = '/book-a-ride'
 }) {
   const { vehicles, vehiclesLoading, vehiclesError, reloadVehicles, pricingConfig } = useCatalog();
-  const { formatPrice, currency } = useCurrency();
+  const { formatPrice, formatUsd, currency } = useCurrency();
   const { t } = useLanguage();
 
   const [defaultPickup = 'Delhi', defaultDestination = 'Jaipur'] = (selectedRoute?.route || '')
@@ -36,6 +41,7 @@ export default function RouteTripBuilder({
   const [destinationCity, setDestinationCity] = useState(customDestinationOverride || defaultDestination);
   const [includeOptionalStop, setIncludeOptionalStop] = useState(false);
   const [tripDays, setTripDays] = useState(() => (tripType === 'Round trip' ? 2 : 1));
+  const [accommodation, setAccommodation] = useState('No hotel required');
   const [hotelNote, setHotelNote] = useState('');
   const [customStops, setCustomStops] = useState('');
   const [pickupDate, setPickupDate] = useState('');
@@ -46,6 +52,7 @@ export default function RouteTripBuilder({
   const [fieldErrors, setFieldErrors] = useState({});
 
   useEffect(() => {
+    if (selectedFixedRoute?.slug) return;
     const [nextPickup = '', nextDestination = ''] = (selectedRoute?.route || '')
       .split('→')
       .map((part) => part.trim());
@@ -53,12 +60,28 @@ export default function RouteTripBuilder({
     if (nextDestination) setDestinationCity(nextDestination);
     setIncludeOptionalStop(false);
     setStatus('');
-  }, [selectedRoute]);
+  }, [selectedRoute, selectedFixedRoute]);
 
   useEffect(() => {
-    if (customPickupOverride) setPickupCity(customPickupOverride);
-    if (customDestinationOverride) setDestinationCity(customDestinationOverride);
-  }, [customPickupOverride, customDestinationOverride]);
+    if (!selectedFixedRoute?.slug) return;
+    setPickupCity(selectedFixedRoute.from || '');
+    setDestinationCity(selectedFixedRoute.to || '');
+    setIncludeOptionalStop(false);
+    setTripDays(1);
+    setAccommodation('No hotel required');
+    setStatus('');
+  }, [selectedFixedRoute]);
+
+  useEffect(() => {
+    if (customPickupOverride && !selectedFixedRoute?.slug) setPickupCity(customPickupOverride);
+    if (customDestinationOverride && !selectedFixedRoute?.slug) setDestinationCity(customDestinationOverride);
+  }, [customPickupOverride, customDestinationOverride, selectedFixedRoute]);
+
+  useEffect(() => {
+    if (!preferredVehicleSlug || !vehicles.length) return;
+    const match = vehicles.find((v) => (v.slug || v.id) === preferredVehicleSlug);
+    if (match) setVehicleId(match.slug || match.id);
+  }, [preferredVehicleSlug, vehicles]);
 
   useEffect(() => {
     setTripDays((prev) => {
@@ -75,10 +98,21 @@ export default function RouteTripBuilder({
   }, [vehicles, vehicleId]);
 
   const activeCar = vehicles.find((car) => (car.slug || car.id) === vehicleId) || vehicles[0] || null;
-  const isRoundTrip = tripType === 'Round trip';
-  const baseDistanceKm = selectedRoute?.distanceKm || 250;
+  const isFixedOneWay = Boolean(selectedFixedRoute?.slug);
+  const isRoundTrip = !isFixedOneWay && tripType === 'Round trip';
+  const baseDistanceKm = isFixedOneWay
+    ? (selectedFixedRoute.distanceKm || 150)
+    : (selectedRoute?.distanceKm || 250);
   const includedDays = isRoundTrip ? 2 : 1;
-  const normalizedDays = Math.max(includedDays, Number(tripDays) || includedDays);
+  const normalizedDays = isFixedOneWay ? 1 : Math.max(includedDays, Number(tripDays) || includedDays);
+
+  const getFixedFareForCar = (fixedRoute, car) => {
+    if (!fixedRoute || !car) return 0;
+    const slug = String(car.slug || car.id || car.name || '').toLowerCase();
+    if (slug.includes('crysta') || slug.includes('innova')) return Number(fixedRoute.crystaINR || 0);
+    if (slug.includes('ertiga') || slug.includes('suv')) return Number(fixedRoute.suvINR || 0);
+    return Number(fixedRoute.sedanINR || 0);
+  };
 
   const {
     estimate,
@@ -86,16 +120,22 @@ export default function RouteTripBuilder({
     error: estimateError,
     reload: reloadEstimate
   } = useDebouncedEstimate(
-    {
-      mode: 'route',
-      routeSlug: selectedRoute?.slug,
-      distanceKm: baseDistanceKm,
-      vehicle: activeCar?.slug || activeCar?.name,
-      tripType,
-      tripDays: normalizedDays,
-      includeOptionalStop
-    },
-    { enabled: Boolean(activeCar && (selectedRoute?.slug || baseDistanceKm)) }
+    isFixedOneWay
+      ? {
+          mode: 'fixed_one_way',
+          fixedRouteSlug: selectedFixedRoute.slug,
+          vehicle: activeCar?.slug || activeCar?.name || preferredVehicleSlug || 'swift-dzire'
+        }
+      : {
+          mode: 'route',
+          routeSlug: selectedRoute?.slug,
+          distanceKm: baseDistanceKm,
+          vehicle: activeCar?.slug || activeCar?.name,
+          tripType,
+          tripDays: normalizedDays,
+          includeOptionalStop
+        },
+    { enabled: Boolean(activeCar && (isFixedOneWay ? selectedFixedRoute?.slug : (selectedRoute?.slug || baseDistanceKm))) }
   );
 
   if (vehiclesLoading) {
@@ -110,11 +150,17 @@ export default function RouteTripBuilder({
     return <EmptyCatalogState title="No fleet vehicles available right now" />;
   }
 
-  const extraStopKm = estimate?.breakdown?.stopoverKm ?? (includeOptionalStop && selectedRoute?.optionalStop ? selectedRoute.optionalStop.extraKm : 0);
-  const totalBillableKm = estimate?.breakdown?.totalBillableKm ?? ((isRoundTrip ? baseDistanceKm * 2 : baseDistanceKm) + extraStopKm);
+  const extraStopKm = isFixedOneWay
+    ? 0
+    : (estimate?.breakdown?.stopoverKm ?? (includeOptionalStop && selectedRoute?.optionalStop ? selectedRoute.optionalStop.extraKm : 0));
+  const totalBillableKm = isFixedOneWay
+    ? baseDistanceKm
+    : (estimate?.breakdown?.totalBillableKm ?? ((isRoundTrip ? baseDistanceKm * 2 : baseDistanceKm) + extraStopKm));
   const driverBataPerDayINR = estimate?.breakdown?.driverAllowancePerDayINR ?? pricingConfig?.driverAllowancePerDayINR ?? 300;
   const availableDays = isRoundTrip ? DAY_OPTIONS.filter((d) => d >= 2) : DAY_OPTIONS;
-  const activeRouteLabel = `${pickupCity || defaultPickup} → ${destinationCity || defaultDestination}`;
+  const activeRouteLabel = isFixedOneWay
+    ? (selectedFixedRoute.route || `${pickupCity} → ${destinationCity}`)
+    : `${pickupCity || defaultPickup} → ${destinationCity || defaultDestination}`;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -132,15 +178,18 @@ export default function RouteTripBuilder({
     setFieldErrors({});
     try {
       await submitInquiry({
-        routeSlug: selectedRoute?.slug,
-        selectedRoute: selectedRoute?.route || activeRouteLabel,
+        ...(isFixedOneWay ? { fixedRouteSlug: selectedFixedRoute.slug } : { routeSlug: selectedRoute?.slug }),
+        selectedRoute: isFixedOneWay ? selectedFixedRoute.route : (selectedRoute?.route || activeRouteLabel),
         customRoute: activeRouteLabel,
-        tripType,
+        tripType: isFixedOneWay ? 'One-way' : tripType,
         distanceKm: baseDistanceKm,
         totalEstimatedKm: totalBillableKm,
-        tripDays: normalizedDays,
-        includeOptionalStop,
-        enRouteStopover: includeOptionalStop && selectedRoute?.optionalStop ? selectedRoute.optionalStop.label : 'Direct Highway Transfer',
+        tripDays: isFixedOneWay ? 1 : normalizedDays,
+        accommodation: isFixedOneWay ? 'No hotel required' : accommodation,
+        includeOptionalStop: isFixedOneWay ? false : includeOptionalStop,
+        enRouteStopover: isFixedOneWay
+          ? 'Direct All-Inclusive One-Way Drop'
+          : (includeOptionalStop && selectedRoute?.optionalStop ? selectedRoute.optionalStop.label : 'Direct Highway Transfer'),
         customStops,
         vehicle: activeCar.name,
         preferredCurrency: currency,
@@ -150,11 +199,13 @@ export default function RouteTripBuilder({
         pickupTime,
         name,
         phone,
-        serviceCategory: 'Outstation Route Booking',
+        serviceCategory: isFixedOneWay ? 'All-Inclusive One-Way Cab' : 'Outstation Route Booking',
         sourcePage
       });
       setStatus(
-        `Custom route inquiry sent for ${activeRouteLabel} (${tripType}, ${activeCar.name}). Our Jaipur dispatch desk will confirm your quotation shortly.`
+        isFixedOneWay
+          ? `Fixed all-inclusive one-way cab inquiry sent for ${activeRouteLabel} (${activeCar.name}). Our dispatch desk will confirm your cab shortly.`
+          : `Custom route inquiry sent for ${activeRouteLabel} (${tripType}, ${activeCar.name}). Our Jaipur dispatch desk will confirm your quotation shortly.`
       );
     } catch {
       setStatus('Backend offline right now — please call 7374817474 / 8561997438 or WhatsApp us.');
@@ -165,22 +216,40 @@ export default function RouteTripBuilder({
     <div className="rental-builder-shell route-builder-shell" id="route-trip-builder">
       <div className="selected-route-banner">
         <div className="selected-route-banner-left">
-          <span className="selected-route-chip"><Check size={13} /> SELECTED ROUTE</span>
+          <span className="selected-route-chip"><Check size={13} /> {isFixedOneWay ? 'FIXED ALL-INCLUSIVE ONE-WAY DROP' : 'SELECTED ROUTE'}</span>
           <strong>{activeRouteLabel}</strong>
         </div>
         <div className="selected-route-metrics">
-          <span><Navigation size={13} /> {totalBillableKm} km ({isRoundTrip ? 'Round Trip' : 'One-Way'})</span>
-          <span><Route size={13} /> Est. Drive {selectedRoute?.duration || '~5 hrs'}</span>
-          <span><ShieldCheck size={13} /> Chauffeur Included</span>
+          <span>
+            <Navigation size={13} />{' '}
+            {isFixedOneWay
+              ? `${selectedFixedRoute.distanceLabel || `~${baseDistanceKm} km`} (One-Way Drop)`
+              : `${totalBillableKm} km (${isRoundTrip ? 'Round Trip' : 'One-Way'})`}
+          </span>
+          <span>
+            <Route size={13} />{' '}
+            {isFixedOneWay ? 'All-Inclusive Fixed Drop' : `Est. Drive ${selectedRoute?.duration || '~5 hrs'}`}
+          </span>
+          <span>
+            <ShieldCheck size={13} />{' '}
+            {isFixedOneWay ? 'Toll, Tax, Driver & Fuel Incl.' : 'Chauffeur Included'}
+          </span>
         </div>
       </div>
 
       <div className="rental-builder-head">
         <div>
-          <span className="section-kicker"><Compass size={13} /> INTERCITY ROUTE CUSTOMIZER · HIGHWAY PRICING</span>
-          <h2>Customize Your {activeRouteLabel} Trip</h2>
+          <span className="section-kicker">
+            <Compass size={13} />{' '}
+            {isFixedOneWay
+              ? 'ALL-INCLUSIVE FIXED ONE-WAY DROP · NO HIDDEN CHARGES'
+              : 'INTERCITY ROUTE CUSTOMIZER · HIGHWAY PRICING'}
+          </span>
+          <h2>{isFixedOneWay ? `Book Fixed One-Way: ${activeRouteLabel}` : `Customize Your ${activeRouteLabel} Trip`}</h2>
           <p className="muted">
-            Billing follows your chosen route highway distance ({formatPrice(activeCar.ratePerKmINR)}/km + chauffeur highway bata), round-trip return discount, and any optional en-route sightseeing halts.
+            {isFixedOneWay
+              ? (selectedFixedRoute.allInclusiveNote || 'Fixed point-to-point AC cab drop covering cab fare, fuel charges, driver allowance, all toll taxes & state border taxes. Parking & detours extra.')
+              : `Billing follows your chosen route highway distance (${formatPrice(activeCar.ratePerKmINR)}/km · ${formatUsd(activeCar.ratePerKmINR)}/km + chauffeur highway bata), round-trip return discount, and any optional en-route sightseeing halts.`}
           </p>
         </div>
 
@@ -212,6 +281,7 @@ export default function RouteTripBuilder({
               {vehicles.map((car) => {
                 const carSlug = car.slug || car.id;
                 const isSelected = carSlug === (activeCar.slug || activeCar.id);
+                const fixedTierINR = isFixedOneWay ? getFixedFareForCar(selectedFixedRoute, car) : 0;
                 return (
                   <button
                     key={carSlug}
@@ -226,18 +296,31 @@ export default function RouteTripBuilder({
                       {car.name.replace('Maruti Suzuki ', '').replace('Toyota ', '')}
                     </strong>
                     <span>
-                      {isSelected && estimate
-                        ? `${formatPrice(estimate.estimatedTotalINR)} · ${isRoundTrip ? 'Return' : 'One-Way'}`
-                        : `${formatPrice(car.ratePerKmINR)}/km · ${isRoundTrip ? 'Return' : 'One-Way'}`}
+                      {isFixedOneWay
+                        ? `${formatPrice(fixedTierINR)} · All-Inclusive`
+                        : isSelected && estimate
+                          ? `${formatPrice(estimate.estimatedTotalINR)} · ${isRoundTrip ? 'Return' : 'One-Way'}`
+                          : `${formatPrice(car.ratePerKmINR)}/km · ${isRoundTrip ? 'Return' : 'One-Way'}`}
                     </span>
-                    <small>{formatPrice(car.ratePerKmINR)}/km · {car.passengers}</small>
+                    <small className="pill-usd-sub">
+                      {isFixedOneWay
+                        ? `${formatUsd(fixedTierINR)}`
+                        : isSelected && estimate
+                          ? `${formatUsd(estimate.estimatedTotalINR)}`
+                          : `${formatUsd(car.ratePerKmINR)}/km`}
+                    </small>
+                    <small>
+                      {isFixedOneWay
+                        ? `Toll, tax & driver incl. · ${car.passengers}`
+                        : `${formatPrice(car.ratePerKmINR)}/km · ${car.passengers}`}
+                    </small>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {selectedRoute?.optionalStop && (
+          {!isFixedOneWay && selectedRoute?.optionalStop && (
             <div className="rental-chauffeur-toggle">
               <label className={`chauffeur-check-card ${includeOptionalStop ? 'is-checked' : ''}`}>
                 <input
@@ -264,7 +347,18 @@ export default function RouteTripBuilder({
             </div>
           )}
 
-          <div className="route-days-box">
+          {isFixedOneWay ? (
+            <div className="route-days-box" style={{ background: '#fbf7ee', borderColor: 'rgba(200, 164, 93, 0.45)' }}>
+              <div className="rental-meter-head">
+                <label className="label"><ShieldCheck size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />All-Inclusive Fixed Drop Scope</label>
+                <strong>No Hidden Charges</strong>
+              </div>
+              <small className="rental-rate-note" style={{ marginTop: 0 }}>
+                {selectedFixedRoute.pickupScope || 'Single pickup from city limits to single drop within destination city limits.'} Includes cab fare, fuel, driver allowance, toll taxes &amp; state border taxes. Airport/railway station parking charges &amp; extra sightseeing detours excluded.
+              </small>
+            </div>
+          ) : (
+            <div className="route-days-box">
             <div className="rental-meter-head">
               <label className="label"><CalendarDays size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />2. Journey Duration (For Sightseeing / Overnight Halts)</label>
               <strong>{normalizedDays} {normalizedDays === 1 ? 'Day (Highway Drop)' : 'Days Itinerary'}</strong>
@@ -277,27 +371,46 @@ export default function RouteTripBuilder({
                   className={`rental-preset-btn ${normalizedDays === d ? 'is-active' : ''}`}
                   onClick={() => setTripDays(d)}
                 >
-                  {d} {d === 1 ? 'Day' : 'Days'}
+                  {d === 1 ? '1 Day' : `${d}D / ${d - 1}N`}
                 </button>
               ))}
             </div>
+            <div className="form-group" style={{ marginTop: '0.65rem', marginBottom: '0.35rem' }}>
+              <label className="label" htmlFor="route-stay-select">Hotel / Accommodation Stay (Optional)</label>
+              <select
+                id="route-stay-select"
+                className="select"
+                value={accommodation}
+                onChange={(e) => setAccommodation(e.target.value)}
+              >
+                {ACCOMMODATION_STAY_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>{opt.label}</option>
+                ))}
+              </select>
+            </div>
             <small className="rental-rate-note">
-              Includes highway chauffeur allowance ({formatPrice(driverBataPerDayINR)}/day extra beyond {includedDays} {includedDays === 1 ? 'day' : 'days'}).
+              Includes highway chauffeur allowance ({formatPrice(driverBataPerDayINR)} / {formatUsd(driverBataPerDayINR)} per day extra beyond {includedDays} {includedDays === 1 ? 'day' : 'days'}).
             </small>
           </div>
+          )}
 
           <div className="grid-2" style={{ marginTop: '0.9rem' }}>
             <div className="form-group">
-              <label className="label" htmlFor="route-pickup-city">Pickup City *</label>
-              <input
+              <label className="label" htmlFor="route-pickup-city">Pickup City (From) *</label>
+              <PickupCityDropdown
                 id="route-pickup-city"
                 required
-                className={`input ${fieldErrors.pickupCity ? 'is-invalid' : ''}`}
+                groups={PICKUP_STATE_CITIES}
+                displayMode="city"
+                allowStateSelection={false}
+                inputClassName={fieldErrors.pickupCity ? 'is-invalid' : ''}
+                placeholder="Select State → Pickup City (e.g. Rajasthan → Jaipur, Jaisalmer...)"
                 value={pickupCity}
-                onChange={(e) => {
-                  setPickupCity(e.target.value);
+                onChange={(nextVal) => {
+                  setPickupCity(nextVal);
                   if (fieldErrors.pickupCity) setFieldErrors((prev) => ({ ...prev, pickupCity: '' }));
                 }}
+                ariaLabel="Pickup City"
               />
               {fieldErrors.pickupCity && <span className="field-error-msg">{fieldErrors.pickupCity}</span>}
             </div>
@@ -402,9 +515,13 @@ export default function RouteTripBuilder({
 
         <aside className="rental-quote-summary">
           <div className="rental-quote-top">
-            <span className="rental-quote-kicker"><MapPin size={14} /> ROUTE BILLING SUMMARY</span>
+            <span className="rental-quote-kicker"><MapPin size={14} /> {isFixedOneWay ? 'FIXED ONE-WAY BILLING SUMMARY' : 'ROUTE BILLING SUMMARY'}</span>
             <h3>{activeRouteLabel}</h3>
-            <p><CarFront size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />{activeCar.name} · {activeCar.passengers} · {tripType}</p>
+            <p>
+              <CarFront size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+              {activeCar.name} · {activeCar.passengers} · {isFixedOneWay ? 'Fixed One-Way Drop' : tripType}
+              {!isFixedOneWay && accommodation !== 'No hotel required' ? ` · ${getAccommodationLabel(accommodation)}` : ''}
+            </p>
           </div>
 
           {estimateError ? (
@@ -412,45 +529,107 @@ export default function RouteTripBuilder({
           ) : (
             <>
               <dl className="rental-breakdown-list">
-                <div>
-                  <dt>
-                    Route Highway Distance Fare
-                    <small>
-                      {isRoundTrip
-                        ? `${baseDistanceKm} km return package (${formatPrice(activeCar.ratePerKmINR)}/km)`
-                        : `${baseDistanceKm} km × ${formatPrice(activeCar.ratePerKmINR)}/km`}
-                    </small>
-                  </dt>
-                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.baseINR)}</dd>
-                </div>
-                <div>
-                  <dt>
-                    Chauffeur Highway Allowance
-                    <small>{normalizedDays} {normalizedDays === 1 ? 'day' : 'days'} highway bata</small>
-                  </dt>
-                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.driverAllowanceINR)}</dd>
-                </div>
-                <div>
-                  <dt>
-                    En-Route Sightseeing Add-on
-                    <small>{extraStopKm > 0 && selectedRoute?.optionalStop ? `${selectedRoute.optionalStop.label} (+${extraStopKm} km)` : 'Direct highway transfer'}</small>
-                  </dt>
-                  <dd>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.extrasINR)}</dd>
-                </div>
+                {isFixedOneWay ? (
+                  <>
+                    <div>
+                      <dt>
+                        Fixed All-Inclusive Drop ({activeCar.name})
+                        <small>{selectedFixedRoute.distanceLabel || `~${baseDistanceKm} km`} · AC Cab</small>
+                      </dt>
+                      <dd>{estimateLoading || !estimate ? 'Calculating…' : <PriceWithUsd amount={estimate.baseINR} className="price-dual-dark price-dual-right" />}</dd>
+                    </div>
+                    <div>
+                      <dt>
+                        Fuel, Toll Tax, Driver &amp; State Taxes
+                        <small>All-inclusive point-to-point drop</small>
+                      </dt>
+                      <dd>
+                        <div className="rental-waived-stack">
+                          <span>Included ({formatPrice(0)})</span>
+                          <small className="price-dual-usd-dark">{formatUsd(0)}</small>
+                        </div>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Convenience Fee</dt>
+                      <dd>
+                        <div className="rental-waived-stack">
+                          <span className="rental-waived-fee">
+                            <del>{formatPrice(299)}</del>
+                            <span>Free ({formatPrice(0)})</span>
+                          </span>
+                          <small className="price-dual-usd-dark"><del>{formatUsd(299)}</del> · {formatUsd(0)}</small>
+                        </div>
+                      </dd>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div>
+                      <dt>
+                        Route Highway Distance Fare
+                        <small>
+                          {isRoundTrip
+                            ? `${baseDistanceKm} km return package (${formatPrice(activeCar.ratePerKmINR)}/km)`
+                            : `${baseDistanceKm} km × ${formatPrice(activeCar.ratePerKmINR)}/km`}
+                        </small>
+                      </dt>
+                      <dd>{estimateLoading || !estimate ? 'Calculating…' : <PriceWithUsd amount={estimate.baseINR} className="price-dual-dark price-dual-right" />}</dd>
+                    </div>
+                    <div>
+                      <dt>
+                        Chauffeur Highway Allowance
+                        <small>{normalizedDays} {normalizedDays === 1 ? 'day' : 'days'} highway bata</small>
+                      </dt>
+                      <dd>{estimateLoading || !estimate ? 'Calculating…' : <PriceWithUsd amount={estimate.driverAllowanceINR} className="price-dual-dark price-dual-right" />}</dd>
+                    </div>
+                    <div>
+                      <dt>
+                        En-Route Sightseeing Add-on
+                        <small>{extraStopKm > 0 && selectedRoute?.optionalStop ? `${selectedRoute.optionalStop.label} (+${extraStopKm} km)` : 'Direct highway transfer'}</small>
+                      </dt>
+                      <dd>{estimateLoading || !estimate ? 'Calculating…' : <PriceWithUsd amount={estimate.extrasINR} className="price-dual-dark price-dual-right" />}</dd>
+                    </div>
+                    <div>
+                      <dt>Convenience Fee</dt>
+                      <dd>
+                        <div className="rental-waived-stack">
+                          <span className="rental-waived-fee">
+                            <del>{formatPrice(299)}</del>
+                            <span>Free ({formatPrice(0)})</span>
+                          </span>
+                          <small className="price-dual-usd-dark"><del>{formatUsd(299)}</del> · {formatUsd(0)}</small>
+                        </div>
+                      </dd>
+                    </div>
+                  </>
+                )}
                 {estimate && estimate.gstINR > 0 && (
                   <div>
                     <dt>
                       GST ({estimate.gstRatePercent}%)
                     </dt>
-                    <dd>{formatPrice(estimate.gstINR)}</dd>
+                    <dd><PriceWithUsd amount={estimate.gstINR} className="price-dual-dark price-dual-right" /></dd>
                   </div>
                 )}
               </dl>
 
               <div className="rental-quote-total">
-                <span>Estimated {tripType} Route Fare ({normalizedDays}D · ~{totalBillableKm} km)</span>
-                <strong>{estimateLoading || !estimate ? 'Calculating…' : formatPrice(estimate.estimatedTotalINR)}</strong>
-                <small>Intercity route billing by distance &amp; highway days. State border permits, FASTag tolls &amp; parking billed transparently at actuals.</small>
+                <span>
+                  {isFixedOneWay
+                    ? `All-Inclusive One-Way Fare (${selectedFixedRoute.distanceLabel || `~${baseDistanceKm} km`})`
+                    : `Estimated ${tripType} Route Fare (${normalizedDays}D · ~${totalBillableKm} km)`}
+                </span>
+                {estimateLoading || !estimate ? (
+                  <strong>Calculating…</strong>
+                ) : (
+                  <PriceWithUsd amount={estimate.estimatedTotalINR} className="price-dual-dark-total" />
+                )}
+                <small>
+                  {isFixedOneWay
+                    ? `${selectedFixedRoute.pickupScope || 'Single pickup from city limits to single drop within destination city limits.'} Airport/railway station parking & extra detours excluded; peak season/festival surges may vary.`
+                    : 'Intercity route billing by distance & highway days. State border permits, FASTag tolls & parking billed transparently at actuals.'}
+                </small>
               </div>
             </>
           )}

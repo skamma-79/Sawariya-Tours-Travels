@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useCatalog } from '../context/CatalogContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -21,22 +21,46 @@ const resolveFleetId = (param, vehicles) => {
 export default function VehicleRental() {
   const { t } = useLanguage();
   const { vehicles, vehiclesLoading, vehiclesError, reloadVehicles } = useCatalog();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [selectedVehicleId, setSelectedVehicleId] = useState('');
+  const [rentalLiveSummary, setRentalLiveSummary] = useState(null);
   const builderSectionRef = useRef(null);
+  const lastAppliedQueryRef = useRef('');
+
+  const handleRentalSummaryChange = useCallback((summary) => {
+    setRentalLiveSummary(summary);
+  }, []);
+
+  const searchKey = searchParams.toString();
 
   useEffect(() => {
     if (!vehicles.length) return;
     const paramVehicle = resolveFleetId(searchParams.get('vehicle'), vehicles);
-    if (paramVehicle) {
-      setSelectedVehicleId(paramVehicle);
-    } else if (!selectedVehicleId || !vehicles.some((v) => (v.slug || v.id) === selectedVehicleId)) {
-      setSelectedVehicleId(vehicles[0].slug || vehicles[0].id);
+    if (lastAppliedQueryRef.current !== searchKey) {
+      lastAppliedQueryRef.current = searchKey;
+      if (paramVehicle) {
+        setSelectedVehicleId(paramVehicle);
+        return;
+      }
     }
-  }, [searchParams, vehicles, selectedVehicleId]);
+    setSelectedVehicleId((prev) =>
+      prev && vehicles.some((v) => (v.slug || v.id) === prev)
+        ? prev
+        : (vehicles[0].slug || vehicles[0].id)
+    );
+  }, [searchKey, searchParams, vehicles]);
+
+  const handleSelectVehicleId = (nextId) => {
+    setSelectedVehicleId(nextId);
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextId) nextParams.set('vehicle', nextId);
+    else nextParams.delete('vehicle');
+    lastAppliedQueryRef.current = nextParams.toString();
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const handleBookVehicle = (vehicle) => {
-    setSelectedVehicleId(vehicle.slug || vehicle.id);
+    handleSelectVehicleId(vehicle.slug || vehicle.id);
     builderSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -46,8 +70,9 @@ export default function VehicleRental() {
         <div className="fleet-page-hero-wrap">
           <FleetShowcase
             selectedVehicleId={selectedVehicleId}
-            onSelectVehicleId={setSelectedVehicleId}
+            onSelectVehicleId={handleSelectVehicleId}
             onBookVehicle={handleBookVehicle}
+            liveSummary={rentalLiveSummary}
           />
         </div>
 
@@ -55,7 +80,8 @@ export default function VehicleRental() {
           <CarRentalBuilder
             sourcePage="/fleet"
             selectedVehicleId={selectedVehicleId}
-            onSelectVehicleId={setSelectedVehicleId}
+            onSelectVehicleId={handleSelectVehicleId}
+            onSummaryChange={handleRentalSummaryChange}
           />
         </div>
 
@@ -79,6 +105,7 @@ export default function VehicleRental() {
                   key={vehicleSlug}
                   vehicle={vehicle}
                   isSelected={selectedVehicleId === vehicleSlug}
+                  liveQuote={rentalLiveSummary?.vehicleId === vehicleSlug ? rentalLiveSummary : null}
                   onSelectVehicle={handleBookVehicle}
                 />
               );

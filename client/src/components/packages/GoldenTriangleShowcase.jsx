@@ -4,13 +4,14 @@ import { ArrowRight, CarFront, Clock, Compass, Hotel, MapPin } from 'lucide-reac
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
+import PriceWithUsd from '../common/PriceWithUsd';
 
 const GOLDEN_TRIANGLE_CONFIG = {
   slug: 'golden-triangle-classic',
   tablistLabel: 'Golden Triangle stops',
   thumbsLabel: 'All three Golden Triangle cities',
   defaultStopId: 'delhi',
-  fallbackPriceINR: 18500,
+  fallbackPriceINR: 26000,
   fallbackDuration: '5 Days / 4 Nights',
   fallbackHotelInfo: 'Car-only or 3★ / 4★ / 5★ Stays',
   kickerKey: 'flagship.kicker',
@@ -98,7 +99,7 @@ const VRINDAVAN_AGRA_CONFIG = {
   tablistLabel: 'Delhi Vrindavan Mathura Agra stops',
   thumbsLabel: 'All stops on the 2D/1N Braj & Taj circuit',
   defaultStopId: 'delhi-pickup',
-  fallbackPriceINR: 7500,
+  fallbackPriceINR: 17000,
   fallbackDuration: '2 Days / 1 Night',
   fallbackHotelInfo: '1-Night Agra hotel stay optional or car-only',
   fallbackKicker: 'BRAJ & TAJ EXPRESS CIRCUIT · 2D / 1N',
@@ -311,7 +312,7 @@ export default function GoldenTriangleShowcase({
 
         <div className="flagship-price">
           <span>{t('flagship.startingFrom')}</span>
-          <strong>{formatPrice(priceINR)}</strong>
+          <PriceWithUsd amount={priceINR} />
           <small>{metaText}</small>
         </div>
 

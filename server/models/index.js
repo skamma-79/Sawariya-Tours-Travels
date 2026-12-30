@@ -6,6 +6,7 @@ const Mood = require('./Mood');
 const State = require('./State');
 const City = require('./City');
 const Route = require('./Route');
+const OneWayFare = require('./OneWayFare');
 const PricingConfig = require('./PricingConfig');
 const Booking = require('./Booking');
 const Review = require('./Review');
@@ -19,6 +20,7 @@ module.exports = {
   State,
   City,
   Route,
+  OneWayFare,
   PricingConfig,
   Booking,
   Review

@@ -1,5 +1,5 @@
 const defaults = require('../config/pricingDefaults');
-const { Vehicle, Route, PricingConfig } = require('../models');
+const { Vehicle, Route, OneWayFare, PricingConfig } = require('../models');
 const { AppError } = require('../middleware/errorHandler');
 const { toSlug } = require('../utils/slugify');
 
@@ -122,6 +122,24 @@ async function resolveRouteDoc(routeSlugOrLabel) {
   return toPlain(doc);
 }
 
+async function resolveOneWayFareDoc(fixedSlug) {
+  const clean = String(fixedSlug || '').trim();
+  if (!clean) return null;
+  if (typeof OneWayFare?.findOne !== 'function') return null;
+  const doc = await OneWayFare.findOne({
+    active: true,
+    slug: toSlug(clean)
+  });
+  return toPlain(doc);
+}
+
+function resolveFixedOneWayVehicleFare(fixedDoc, vehicleInfo = {}) {
+  const key = `${vehicleInfo.slug || ''} ${vehicleInfo.name || ''}`.toLowerCase();
+  if (key.includes('crysta') || key.includes('innova')) return Number(fixedDoc.crystaINR || 0);
+  if (key.includes('ertiga') || key.includes('suv')) return Number(fixedDoc.suvINR || 0);
+  return Number(fixedDoc.sedanINR || 0);
+}
+
 function buildCurrencySummary({ baseINR, driverAllowanceINR, extrasINR, discountINR, gstRatePercent, currency = 'INR', exchangeRate }) {
   const safeBase = Math.max(0, roundMoney(baseINR));
   const safeAllowance = Math.max(0, roundMoney(driverAllowanceINR));
@@ -181,16 +199,57 @@ function computeRouteFaresFromConfig(routeDoc, config = defaults, ratePerKmINR =
 /**
  * Pure synchronous estimate computation using resolved DB records + config.
  */
-function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleInfo, routeDoc = null }) {
+function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleInfo, routeDoc = null, fixedDoc = null }) {
   const inferredMode = payload.mode
-    || (payload.routeSlug || payload.tripType ? 'route'
-      : payload.hours !== undefined || payload.plannedHours !== undefined ? 'rental_12h'
-        : payload.accommodation !== undefined || payload.nights !== undefined ? 'custom_trip'
-          : 'standard');
+    || (payload.fixedRouteSlug ? 'fixed_one_way'
+      : payload.routeSlug || payload.tripType ? 'route'
+        : payload.hours !== undefined || payload.plannedHours !== undefined ? 'rental_12h'
+          : payload.accommodation !== undefined || payload.nights !== undefined ? 'custom_trip'
+            : 'standard');
 
   const gstRatePercent = assertFiniteNumber(config.gstRatePercent, 'gstRatePercent', { min: 0, max: 50, fallback: 0 });
   const driverAllowancePerDayINR = assertFiniteNumber(config.driverAllowancePerDayINR, 'driverAllowancePerDayINR', { min: 0, max: 10000, fallback: 300 });
   const discountINR = assertFiniteNumber(payload.discountINR, 'discountINR', { min: 0, max: 5000000, fallback: 0 });
+
+  if (inferredMode === 'fixed_one_way') {
+    if (!fixedDoc) {
+      throw AppError.notFound('Requested fixed one-way route not found.');
+    }
+    const baseINR = resolveFixedOneWayVehicleFare(fixedDoc, vehicleInfo);
+    const money = buildCurrencySummary({
+      baseINR,
+      driverAllowanceINR: 0,
+      extrasINR: 0,
+      discountINR,
+      gstRatePercent: 0, // Taxes already included in All-Inclusive Fixed One-Way drop fares
+      currency: payload.currency,
+      exchangeRate: payload.exchangeRate
+    });
+
+    return {
+      mode: 'fixed_one_way',
+      ...money,
+      distanceCharge: baseINR,
+      breakdown: {
+        fixedRouteSlug: fixedDoc.slug,
+        hub: fixedDoc.hub,
+        route: fixedDoc.route,
+        from: fixedDoc.from,
+        to: fixedDoc.to,
+        distanceKm: fixedDoc.distanceKm,
+        distanceLabel: fixedDoc.distanceLabel,
+        vehicleSlug: vehicleInfo.slug,
+        vehicleName: vehicleInfo.name,
+        sedanINR: fixedDoc.sedanINR,
+        suvINR: fixedDoc.suvINR,
+        crystaINR: fixedDoc.crystaINR,
+        totalBillableKm: fixedDoc.distanceKm,
+        allInclusive: true,
+        pickupScope: fixedDoc.pickupScope
+      },
+      note: fixedDoc.allInclusiveNote || 'Cab fare, fuel charges, driver allowance, all toll taxes & state border taxes included. Airport/station parking & extra sightseeing detours excluded.'
+    };
+  }
 
   if (inferredMode === 'rental_12h') {
     const hasFixedVehicleBase = Boolean(vehicleInfo.basePackageHours && vehicleInfo.basePackageKm);
@@ -423,6 +482,20 @@ async function estimateFareFromDb(payload = {}) {
   const config = await getActivePricingConfig();
   const vehicleInfo = await resolveVehiclePricing(payload.vehicle, config);
 
+  let fixedDoc = null;
+  if (payload.fixedRouteSlug || payload.mode === 'fixed_one_way') {
+    fixedDoc = await resolveOneWayFareDoc(payload.fixedRouteSlug || payload.routeSlug);
+    if (!fixedDoc) {
+      throw AppError.notFound('Requested fixed one-way route not found.');
+    }
+    return calculateEstimateFromModels({
+      payload: { ...payload, mode: 'fixed_one_way' },
+      config,
+      vehicleInfo,
+      fixedDoc
+    });
+  }
+
   let routeDoc = null;
   if (payload.routeSlug) {
     routeDoc = await resolveRouteDoc(payload.routeSlug);
@@ -437,7 +510,8 @@ async function estimateFareFromDb(payload = {}) {
     payload,
     config,
     vehicleInfo,
-    routeDoc
+    routeDoc,
+    fixedDoc
   });
 }
 

@@ -87,6 +87,7 @@ export const fetchStateBySlug = (slug) => api.get(`/destinations/states/${slug}`
 export const fetchCityBySlug = (stateSlug, citySlug) =>
   api.get(`/destinations/states/${stateSlug}/cities/${citySlug}`);
 export const fetchRoutes = (params) => api.get('/routes', { params });
+export const fetchOneWayFares = (params) => api.get('/routes/one-way-fares', { params });
 export const fetchRouteBySlug = (slug) => api.get(`/routes/${slug}`);
 export const fetchPricingConfig = () => api.get('/pricing/config');
 

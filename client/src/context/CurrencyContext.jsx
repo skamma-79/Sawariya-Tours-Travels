@@ -61,23 +61,30 @@ export function CurrencyProvider({ children }) {
     };
   }, []);
 
-  const formatPrice = (amountInINR) => {
-    const info = rates[currency] || FALLBACK_RATES.INR;
+  const formatAmountInCurrency = (amountInINR, targetCode = currency) => {
+    const code = rates[targetCode] ? targetCode : 'INR';
+    const info = rates[code] || FALLBACK_RATES.INR;
     const raw = (Number(amountInINR) || 0) * info.rate;
-    if (currency === 'INR') {
+    const locale = code === 'INR' ? 'en-IN' : 'en-US';
+    if (code === 'INR') {
       const roundedPaise = Math.round(raw * 100) / 100;
       const hasFraction = Math.abs(roundedPaise - Math.round(roundedPaise)) > 0.001;
       return `${info.symbol}${roundedPaise.toLocaleString('en-IN', hasFraction ? { minimumFractionDigits: 1, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 })}`;
     }
-    if (raw > 0 && ((raw < 1) || (raw < 10 && currency !== 'INR' && currency !== 'JPY'))) {
+    if (raw > 0 && ((raw < 1) || (raw < 10 && code !== 'JPY'))) {
       return `${info.symbol}${raw.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
     const converted = Math.round(raw);
-    return `${info.symbol}${converted.toLocaleString('en-IN')}`;
+    return `${info.symbol}${converted.toLocaleString(locale)}`;
   };
 
+  const formatPrice = (amountInINR) => formatAmountInCurrency(amountInINR, currency);
+  const formatUsd = (amountInINR) => `${formatAmountInCurrency(amountInINR, 'USD')} USD`;
+
   return (
-    <CurrencyContext.Provider value={{ currency, setCurrency, formatPrice, currencies: rates, rateStatus }}>
+    <CurrencyContext.Provider
+      value={{ currency, setCurrency, formatPrice, formatUsd, formatAmountInCurrency, currencies: rates, rateStatus }}
+    >
       {children}
     </CurrencyContext.Provider>
   );

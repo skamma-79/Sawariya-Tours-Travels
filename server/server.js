@@ -62,13 +62,24 @@ function buildCorsOptions(rawOrigin = process.env.CLIENT_ORIGIN, nodeEnv = proce
 
 function createApp(options = {}) {
   const app = express();
-  const corsOptions = buildCorsOptions(options.clientOrigin ?? process.env.CLIENT_ORIGIN, options.nodeEnv ?? process.env.NODE_ENV);
+  const nodeEnv = options.nodeEnv ?? process.env.NODE_ENV;
+  const corsOptions = buildCorsOptions(options.clientOrigin ?? process.env.CLIENT_ORIGIN, nodeEnv);
 
   app.set('trust proxy', 1);
   app.use(cors(corsOptions));
   app.options('*', cors(corsOptions));
   app.use(express.json({ limit: '1mb' }));
-  app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 200, standardHeaders: true, legacyHeaders: false }));
+  if (options.enableRateLimit !== false) {
+    app.use(
+      rateLimit({
+        windowMs: 15 * 60 * 1000,
+        max: nodeEnv === 'production' ? 1000 : 5000,
+        skip: (req) => req.path === '/api/health',
+        standardHeaders: true,
+        legacyHeaders: false
+      })
+    );
+  }
 
   app.use('/api', apiRoutes);
   app.use(notFoundHandler);

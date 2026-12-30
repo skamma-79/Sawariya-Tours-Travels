@@ -146,7 +146,7 @@ export const buildNavItems = (
           heading: t('nav.rentalOptions'),
           items: [
             { label: 'Flexible Rental Packs', detail: '6h/60km, 8h/80km, 10h/100km & 12h/80km', to: '/fleet#car-rental-builder', image: '/images/fleet/gnc7krgggnioyhtn6rdg.webp' },
-            { label: 'Private Chauffeur Included', detail: 'Driver included in package price · ₹0 extra', to: '/fleet#car-rental-builder', image: '/images/fleet/m6oupfjlt1degnilv6ka.webp' },
+            { label: 'Private Chauffeur Included', detail: 'Driver included in package price · Free ($0 USD)', to: '/fleet#car-rental-builder', image: '/images/fleet/m6oupfjlt1degnilv6ka.webp' },
             { label: 'Delhi & NCR Pickups', detail: 'Primary starting hub + Jaipur & Pan-India', to: '/book-a-ride', image: '/images/fleet/om0vmb98ijb08vswt0oa.webp' },
             { label: 'Compare Full Rental Fleet', detail: 'Dzire, Etios, Ertiga & Innova Crysta', to: '/fleet', image: '/images/fleet/imscfmvywmaqhfijpsfl.webp' }
           ]

@@ -8,6 +8,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { cancelBooking, createBooking, fetchMyBookings, submitReview } from '../services/api';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
+import PriceWithUsd from '../components/common/PriceWithUsd';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function CustomerDashboard() {
@@ -216,8 +217,8 @@ export default function CustomerDashboard() {
                             Travel Date: {b.pickupDate}
                           </p>
                         )}
-                        <div style={{ margin: '0.8rem 0', fontSize: '1.1rem', fontWeight: 700, color: 'var(--theme-primary)' }}>
-                          {formatPrice(b.finalAmountINR)}
+                        <div style={{ margin: '0.8rem 0', fontSize: '1.1rem', color: 'var(--theme-primary)' }}>
+                          <PriceWithUsd amount={b.finalAmountINR} className="price-dual-pkgcard" />
                         </div>
 
                         {canCancel && (

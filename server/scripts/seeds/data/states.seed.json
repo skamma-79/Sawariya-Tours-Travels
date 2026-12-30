@@ -7,7 +7,7 @@
     "eyebrow": "CAPITAL GATEWAY · MONUMENTS, OLD CITY & NCR",
     "heroImage": "/images/home/udxjcriflkl0xxxpvusx.webp",
     "cardImage": "/images/cities/xqibsk7bizmgmszjliqn.webp",
-    "intro": "Trace Delhi’s layered history from grand imperial boulevards and UNESCO Mughal landmarks to Old Delhi’s bustling lanes and modern NCR districts. Travel across New Delhi, Old Delhi and South Delhi in one comfortable private car — with optional hotel stays and seamless extensions to Agra & Jaipur.",
+    "intro": "Trace Delhi’s layered history from grand imperial boulevards and UNESCO Mughal landmarks to Old Delhi’s bustling lanes and modern NCR districts. Travel across New Delhi, Old Delhi and South Delhi in one comfortable private car with optional hotel stays.",
     "bestTime": "October – March",
     "idealDuration": "2 – 4 Days",
     "suggestedDays": 3,
@@ -20,7 +20,7 @@
     "highlights": [
       { "title": "Multi-Zone Delhi Touring", "copy": "Cover New Delhi, Old Delhi and South Delhi seamlessly without juggling multiple cabs or metro transfers." },
       { "title": "Hotel Stay in Delhi / NCR", "copy": "Optional 3★, 4★ and 5★ hotel arrangements near Connaught Place, Karol Bagh or South Delhi." },
-      { "title": "Agra & Jaipur Extensions", "copy": "Easily extend your Delhi stay into a Taj Mahal same-day trip or the classic 5-day Golden Triangle tour." }
+      { "title": "Modern NCR & Cultural Landmarks", "copy": "Add Akshardham Temple, Lotus Temple, Qutub Complex and Dilli Haat smoothly to your private itinerary." }
     ],
     "hotelTiers": [
       { "tier": "Comfort / 3★ Hotels", "tag": "Great value", "copy": "Clean, well-connected stays near Karol Bagh, Paharganj or South Delhi with easy highway access." },
@@ -30,9 +30,9 @@
     "sampleRoute": [
       { "day": "Day 1", "title": "Arrival & New Delhi Landmarks", "detail": "Hotel pickup, India Gate, Rashtrapati Bhavan drive-past & Lodhi Gardens." },
       { "day": "Day 2", "title": "Old Delhi & South Delhi Heritage", "detail": "Red Fort, Jama Masjid, Chandni Chowk, Raj Ghat, Humayun’s Tomb, Qutub Minar & Lotus Temple." },
-      { "day": "Day 3", "title": "Leisure / Optional Agra Extension", "detail": "Shopping & local dining, departure transfer — or add a private same-day Agra Taj Mahal excursion." }
+      { "day": "Day 3", "title": "Akshardham, Museums & Departure", "detail": "Swaminarayan Akshardham, Dilli Haat craft bazaar & local dining before your airport or hotel drop." }
     ],
-    "relatedPackageSlugs": ["delhi-heritage-day-tour", "golden-triangle-classic"],
+    "relatedPackageSlugs": ["classic-golden-triangle-private-tour", "delhi-heritage-day-tour"],
     "heroSlides": [
       { "image": "/images/home/udxjcriflkl0xxxpvusx.webp", "caption": "India Gate — New Delhi" },
       { "image": "/images/cities/xqibsk7bizmgmszjliqn.webp", "caption": "Red Fort — Old Delhi" },
@@ -78,7 +78,7 @@
       { "day": "Day 4–5", "title": "Jodhpur & Jaisalmer Dunes", "detail": "Mehrangarh Fort, drive to Golden City, Jaisalmer Fort & evening desert camp stay." },
       { "day": "Day 6–7", "title": "Udaipur Lakes & Departure", "detail": "Lake Pichola, City Palace, Saheliyon Ki Bari & hotel stay before departure transfer." }
     ],
-    "relatedPackageSlugs": ["royal-rajasthan-heritage", "desert-lakes-rajasthan", "udaipur-lakes-escape", "jaipur-same-day-sightseeing"],
+    "relatedPackageSlugs": ["royal-rajasthan-blue-city-tour", "painted-havelis-thar-desert-experience", "rajasthan-wildlife-leopard-safari-escape", "jaipur-offbeat-heritage-artisan-tour", "royal-rajasthan-heritage", "desert-lakes-rajasthan", "udaipur-lakes-escape", "jaipur-same-day-sightseeing"],
     "heroSlides": [
       { "image": "/images/home/po71el3cayjwxmtjszgb.webp", "caption": "Amber Fort — Jaipur, Rajasthan" },
       { "image": "/images/home/ezvikiqgdffpxbrb5ibh.webp", "caption": "Lake Pichola & Palace — Udaipur" },
@@ -127,7 +127,7 @@
       { "day": "Day 2", "title": "Kashi Vishwanath & Sarnath", "detail": "Morning temple darshan, Sarnath Buddhist complex & local silk bazaar with overnight stay." },
       { "day": "Day 3–4", "title": "Prayagraj & Ayodhya Darshan", "detail": "Triveni Sangam stop, drive to Ayodhya, hotel stay, Ram Janmabhoomi & Saryu Ghat evening visit." }
     ],
-    "relatedPackageSlugs": ["varanasi-ayodhya-spiritual-tour", "agra-taj-same-day", "golden-triangle-classic"],
+    "relatedPackageSlugs": ["varanasi-ayodhya-spiritual-tour", "delhi-vrindavan-mathura-agra-2d1n", "agra-taj-same-day"],
     "heroSlides": [
       { "image": "/images/home/kex3kcdk0qyf5p9xh8ez.webp", "caption": "Taj Mahal — Agra" },
       { "image": "/images/home/wuinhpvqjkib8cupbfdr.webp", "caption": "The Ganges Ghats — Varanasi" },
@@ -353,7 +353,7 @@
     "sampleRoute": [
       { "day": "Day 1–2", "title": "Jaipur — The Pink City", "detail": "Amber Fort, Jal Mahal, Hawa Mahal, City Palace & Nahargarh sunset with hotel stay." }
     ],
-    "relatedPackageSlugs": ["jaipur-same-day-sightseeing", "golden-triangle-classic", "royal-rajasthan-heritage"],
+    "relatedPackageSlugs": ["jaipur-same-day-sightseeing"],
     "heroSlides": [
       { "image": "/images/home/hdd8b9bsyrsefrzqkgan.webp", "caption": "Hawa Mahal — Jaipur" },
       { "image": "/images/home/po71el3cayjwxmtjszgb.webp", "caption": "Amber Fort — Jaipur" },

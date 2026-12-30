@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CarFront, MapPin } from 'lucide-react';
 import { findDestinationCity, findDestinationState } from '../../utils/customTrip';
@@ -7,6 +7,8 @@ import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
 import { ApiErrorState } from '../common/AsyncState';
+import PickupCityDropdown, { mergePickupGroupsWithStates } from '../common/PickupCityDropdown';
+import PriceWithUsd from '../common/PriceWithUsd';
 import { submitInquiry } from '../../services/api';
 import {
   collectValidationErrors,
@@ -29,7 +31,7 @@ const resolveVehicleName = (param, vehicles) => {
 export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading = false }) {
   const [searchParams] = useSearchParams();
   const { vehicles, rideStates, allCities, routes, statesLoading, statesError, reloadStates } = useCatalog();
-  const { formatPrice, currency } = useCurrency();
+  const { formatPrice, formatUsd, currency } = useCurrency();
   const { t } = useLanguage();
   const [msg, setMsg] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
@@ -68,7 +70,19 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
     [visibleStates]
   );
 
+  const pickupGroups = useMemo(
+    () => mergePickupGroupsWithStates(rideStates),
+    [rideStates]
+  );
+
+  const lastAppliedQueryRef = useRef('');
+  const searchKey = searchParams.toString();
+
   useEffect(() => {
+    if (!vehicles.length && !allCities.length) return;
+    if (lastAppliedQueryRef.current === searchKey) return;
+    lastAppliedQueryRef.current = searchKey;
+
     const paramState = initialStateMatch;
     const paramCity = initialCityMatch;
     const paramPickup = searchParams.get('pickup');
@@ -91,7 +105,7 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
         vehicle: nextVehicle
       };
     });
-  }, [initialStateMatch, initialCityMatch, searchParams, vehicles, allCities]);
+  }, [searchKey, initialStateMatch, initialCityMatch, searchParams, vehicles, allCities]);
 
   const handleStateSelect = (stateSlug) => {
     setSelectedState(stateSlug);
@@ -259,16 +273,21 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
 
           <div className="grid-2">
             <div className="form-group">
-              <label className="label">{t('pages.pickupLocation')} *</label>
-              <input
+              <label className="label" htmlFor="book-ride-pickup">{t('pages.pickupLocation')} *</label>
+              <PickupCityDropdown
+                id="book-ride-pickup"
                 required
-                className={`input ${fieldErrors.pickup ? 'is-invalid' : ''}`}
-                placeholder={form.tripCategory}
+                groups={pickupGroups}
+                displayMode="city"
+                allowStateSelection={false}
+                inputClassName={fieldErrors.pickup ? 'is-invalid' : ''}
+                placeholder="Select State → Pickup City (e.g. Rajasthan → Jaipur, Jaisalmer...)"
                 value={form.pickup}
-                onChange={(e) => {
-                  setForm({ ...form, pickup: e.target.value });
+                onChange={(nextVal) => {
+                  setForm({ ...form, pickup: nextVal });
                   if (fieldErrors.pickup) setFieldErrors((prev) => ({ ...prev, pickup: '' }));
                 }}
+                ariaLabel={t('pages.pickupLocation')}
               />
               {fieldErrors.pickup && <span className="field-error-msg">{fieldErrors.pickup}</span>}
             </div>
@@ -355,15 +374,15 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
                   <span style={{ fontSize: '0.88rem' }}>
                     <strong>Matched Corridor:</strong> {matchedRoute.route} ({matchedRoute.distanceKm} km · {matchedRoute.estimatedDuration || matchedRoute.duration})
                   </span>
-                  <strong style={{ color: 'var(--theme-primary)' }}>
-                    {estimateLoading || !routeEstimate ? 'Calculating fare…' : `Est. ${formatPrice(routeEstimate.estimatedTotalINR)}`}
-                  </strong>
+                  <div style={{ color: 'var(--theme-primary)', textAlign: 'right' }}>
+                    {estimateLoading || !routeEstimate ? 'Calculating fare…' : <PriceWithUsd amount={routeEstimate.estimatedTotalINR} prefix="Est. " className="price-dual-right" />}
+                  </div>
                 </div>
               )}
             </div>
           ) : selectedVehicleObj ? (
             <p className="muted" style={{ fontSize: '0.85rem', marginBottom: '0.9rem' }}>
-              Active tariff for {selectedVehicleObj.name}: {formatPrice(selectedVehicleObj.rental12h80kmINR)} package (driver included) · {formatPrice(selectedVehicleObj.ratePerKmINR)}/km outstation. Final quote confirmed after destination review.
+              Active tariff for {selectedVehicleObj.name}: {formatPrice(selectedVehicleObj.rental12h80kmINR)} ({formatUsd(selectedVehicleObj.rental12h80kmINR)}) package (driver included) · {formatPrice(selectedVehicleObj.ratePerKmINR)}/km ({formatUsd(selectedVehicleObj.ratePerKmINR)}/km) outstation. Final quote confirmed after destination review.
             </p>
           ) : null}
 

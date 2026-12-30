@@ -4,7 +4,7 @@ import {
   ArrowRight, Calendar, CarFront, Clock, Compass, Hotel, MapPin, Mountain, Sparkles, Users
 } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
-import { buildCustomTripUrl } from '../utils/customTrip';
+import { buildCustomTripUrl, getAccommodationLabel } from '../utils/customTrip';
 import { useLanguage } from '../context/LanguageContext';
 import { updatePageMeta } from '../utils/seo';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
@@ -16,8 +16,7 @@ function MoodActionRow({ profile }) {
     days: profile.days,
     nights: profile.nights,
     accommodation: profile.accommodation,
-    vehicle: profile.vehicle,
-    preferences: `Mood style: ${profile.mood} (${profile.cities}).`
+    vehicle: profile.vehicle
   });
 
   const rideUrl = `/book-a-ride?state=${encodeURIComponent(profile.stateId)}&tripCategory=${encodeURIComponent(profile.primaryCity)}&vehicle=${encodeURIComponent(profile.vehicle)}`;
@@ -269,7 +268,7 @@ export default function TravelByMood() {
                       <span><Compass size={12} /> {profile.state}</span>
                       <span><Clock size={12} /> {profile.days}D / {profile.nights}N</span>
                       <span><CarFront size={12} /> {profile.vehicle}</span>
-                      <span><Hotel size={12} /> {profile.accommodation}</span>
+                      <span><Hotel size={12} /> {getAccommodationLabel(profile.accommodation)}</span>
                     </div>
                   </div>
 

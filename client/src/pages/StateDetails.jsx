@@ -103,8 +103,7 @@ export default function StateDetails() {
     days: state.suggestedDays || 4,
     nights: state.suggestedNights || 3,
     accommodation: state.defaultAccommodation || 'Standard Stay',
-    vehicle: state.recommendedVehicle || 'Maruti Suzuki Ertiga',
-    preferences: `Looking for a private chauffeur ${displayName} tour with multi-place sightseeing and optional hotel stay.`
+    vehicle: state.recommendedVehicle || 'Maruti Suzuki Ertiga'
   });
 
   const cities = state.cities.map((city) => ({
@@ -117,9 +116,21 @@ export default function StateDetails() {
     hotelNote: city.hotelNote || 'Optional 3★ / 4★ / 5★ hotel stays available on request.'
   }));
 
-  const packages = state.relatedPackageSlugs?.length
-    ? state.relatedPackageSlugs.map((slug) => allPackages.find((item) => item.slug === slug)).filter(Boolean)
-    : allPackages.filter((item) => item.state === state.slug);
+  const statePackages = allPackages.filter((item) =>
+    state.slug === 'jaipur'
+      ? (item.cities || []).some((city) => String(city).toLowerCase() === 'jaipur') && item.state === 'rajasthan'
+      : item.state === state.slug
+  );
+  const curatedMatches = state.relatedPackageSlugs?.length
+    ? state.relatedPackageSlugs
+        .map((slug) => allPackages.find((item) => item.slug === slug))
+        .filter((item) =>
+          item && (state.slug === 'jaipur'
+            ? item.slug === 'jaipur-same-day-sightseeing'
+            : item.state === state.slug)
+        )
+    : [];
+  const packages = curatedMatches.length ? curatedMatches : statePackages;
 
   const whatsappUrl = buildWhatsAppUrl({
     page: `/explore/${state.slug}`,
@@ -213,8 +224,7 @@ export default function StateDetails() {
                 days: 2,
                 nights: 1,
                 accommodation: state.defaultAccommodation,
-                vehicle: state.recommendedVehicle,
-                preferences: `Interested in visiting ${city.name} (${state.name}) with private car sightseeing and optional hotel stay.`
+                vehicle: state.recommendedVehicle
               });
               return (
                 <article className="state-city-card" key={city.slug}>

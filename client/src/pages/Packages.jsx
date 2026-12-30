@@ -7,15 +7,16 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import PackageCard from '../components/packages/PackageCard';
 import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
+import SawariyaStandardBanner from '../components/packages/SawariyaStandardBanner';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 
 const MIN_BUDGET_INR = 2000;
-const MAX_BUDGET_INR = 50000;
+const MAX_BUDGET_INR = 100000;
 
 export default function Packages() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { packages: allCatalogPackages, stateDisplayNames } = useCatalog();
-  const { currency, currencies, formatPrice } = useCurrency();
+  const { currency, currencies, formatPrice, formatUsd } = useCurrency();
   const { t } = useLanguage();
 
   const [category, setCategory] = useState(() => searchParams.get('category') || 'All');
@@ -120,10 +121,15 @@ export default function Packages() {
   };
 
   const resetFilters = () => {
-    updateCategory('All');
-    updateStateFilter('all');
+    setCategory('All');
+    setStateFilter('all');
     setMaxBudgetINR(MAX_BUDGET_INR);
     setDebouncedBudgetINR(MAX_BUDGET_INR);
+    const params = new URLSearchParams(searchParams);
+    params.delete('category');
+    params.delete('state');
+    params.delete('mood');
+    setSearchParams(params, { replace: true });
   };
 
   return (
@@ -174,7 +180,8 @@ export default function Packages() {
           </select>
           <div>
             <label className="label" htmlFor="packages-budget-slider">
-              {t('pages.maxBudget', { currency, amount: formatPrice(maxBudgetINR) })}
+              {t('pages.maxBudget', { currency, amount: formatPrice(maxBudgetINR) })}{' '}
+              <span className="usd-inline-tag">({formatUsd(maxBudgetINR)})</span>
             </label>
             <input
               id="packages-budget-slider"
@@ -187,8 +194,8 @@ export default function Packages() {
               style={{ width: '100%' }}
             />
             <div className="muted" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem' }}>
-              <span>{formatPrice(MIN_BUDGET_INR)}</span>
-              <span>{formatPrice(MAX_BUDGET_INR)}</span>
+              <span>{formatPrice(MIN_BUDGET_INR)} <small>({formatUsd(MIN_BUDGET_INR)})</small></span>
+              <span>{formatPrice(MAX_BUDGET_INR)} <small>({formatUsd(MAX_BUDGET_INR)})</small></span>
             </div>
           </div>
         </div>
@@ -206,6 +213,9 @@ export default function Packages() {
                 variantSlug="delhi-vrindavan-mathura-agra-2d1n"
                 mode="home"
               />
+            </div>
+            <div style={{ marginTop: '2.5rem' }}>
+              <SawariyaStandardBanner pagePath="/packages" />
             </div>
           </>
         ) : (

@@ -6,10 +6,11 @@ import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
+import PriceWithUsd from '../common/PriceWithUsd';
 
-export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, onBookVehicle }) {
+export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, onBookVehicle, liveSummary }) {
   const { vehicles, vehiclesLoading, vehiclesError, reloadVehicles } = useCatalog();
-  const { formatPrice, currency } = useCurrency();
+  const { formatPrice, formatUsd, currency } = useCurrency();
   const { language, t } = useLanguage();
   const [internalId, setInternalId] = useState('');
   const [activeAngleIdx, setActiveAngleIdx] = useState(0);
@@ -49,6 +50,10 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
   const withDriver12hINR = Number(activeVehicle.rental12h80kmINR) || 0;
   const showcaseBaseHours = Number(activeVehicle.basePackageHours) || 12;
   const showcaseBaseKm = Number(activeVehicle.basePackageKm) || 80;
+  const isLiveMatched = Boolean(liveSummary?.vehicleId === activeSlug && liveSummary?.totalINR != null);
+  const displayHours = isLiveMatched ? liveSummary.hours : showcaseBaseHours;
+  const displayKm = isLiveMatched ? liveSummary.kilometers : showcaseBaseKm;
+  const displayPriceINR = isLiveMatched ? liveSummary.totalINR : withDriver12hINR;
   const hasCustomBase = Boolean(activeVehicle.basePackageHours && activeVehicle.basePackageKm);
 
   const selectCar = (carId) => {
@@ -159,20 +164,18 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
         <div className="fleet-detail-box">
           <div className="fleet-detail-row">
             <strong>
-              <Clock size={15} /> {hasCustomBase
-                ? `${showcaseBaseHours}h / ${showcaseBaseKm} km Base Package (${formatPrice(withDriver12hINR)})`
-                : 'Flexible 6h / 8h / 10h / 12h+ Packages'}
+              <Clock size={15} /> {displayHours}h / {displayKm} km Package ({formatPrice(displayPriceINR)} · {formatUsd(displayPriceINR)})
             </strong>
             <span>
               {hasCustomBase
-                ? `Starts at ${formatPrice(withDriver12hINR)} for ${showcaseBaseHours} hrs / ${showcaseBaseKm} km — customize hours and distance directly in the builder below.`
+                ? `Starts at ${formatPrice(withDriver12hINR)} (${formatUsd(withDriver12hINR)}) for ${showcaseBaseHours} hrs / ${showcaseBaseKm} km — customize hours and distance directly in the builder below.`
                 : 'Choose 6h (60 km), 8h (80 km), 10h (100 km), or 12h+ (80 km) directly in the builder below.'}
             </span>
           </div>
           <div className="fleet-detail-row">
-            <strong><UserCheck size={15} /> Private Chauffeur Included in Package</strong>
+            <strong><UserCheck size={15} /> Private Chauffeur &amp; Convenience Fee Waived</strong>
             <span>
-              Verified private chauffeur is included in the {formatPrice(withDriver12hINR)} package price — no separate driver fee added.
+              Private chauffeur (<del>{formatPrice(499)}</del> {formatUsd(499)} Included) &amp; convenience fee (<del>{formatPrice(299)}</del> {formatUsd(299)} Free) — no hidden surcharge added.
             </span>
           </div>
           <div className="fleet-detail-row">
@@ -181,14 +184,20 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
           </div>
         </div>
 
-        <div className="fleet-tariff-highlight">
+        <div className="fleet-tariff-highlight is-rental-three">
           <div>
-            <small>Base ({showcaseBaseHours}h/{showcaseBaseKm}km · Driver Incl.)</small>
-            <strong>{formatPrice(withDriver12hINR)}</strong>
+            <small>{displayHours}h / {displayKm}km Package (Driver Incl.)</small>
+            <PriceWithUsd amount={displayPriceINR} />
           </div>
           <div>
             <small>Private Chauffeur</small>
-            <strong>Included <span>· ₹0 Extra</span></strong>
+            <strong><del className="price-strike-light">{formatPrice(499)}</del> Included</strong>
+            <small className="price-dual-usd-sub"><del>{formatUsd(499)}</del> · {formatUsd(0)}</small>
+          </div>
+          <div>
+            <small>Convenience Fee</small>
+            <strong><del className="price-strike-light">{formatPrice(299)}</del> Free</strong>
+            <small className="price-dual-usd-sub"><del>{formatUsd(299)}</del> · {formatUsd(0)}</small>
           </div>
         </div>
 
