@@ -7,14 +7,13 @@ import { useLanguage } from '../context/LanguageContext';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PriceWithUsd from '../components/common/PriceWithUsd';
 import BookRideForm from '../components/fleet/BookRideForm';
-import OutstationRouteFilter, { useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
+import OutstationRouteFilter, { mergeOutstationRoutes, useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
 import RouteTripBuilder from '../components/fleet/RouteTripBuilder';
-import AllInclusiveOneWaySection from '../components/fleet/AllInclusiveOneWaySection';
 
 const matchRouteFromParams = (routes, routeSlugParam, pickupParam, destParam) => {
   if (!routes.length) return { matched: null, hasExactMatch: false };
   if (routeSlugParam) {
-    const bySlug = routes.find((item) => item.slug === routeSlugParam);
+    const bySlug = routes.find((item) => item.slug === routeSlugParam || item.fixedRouteSlug === routeSlugParam);
     if (bySlug) return { matched: bySlug, hasExactMatch: true };
   }
   const p = (pickupParam || '').trim().toLowerCase();
@@ -22,7 +21,8 @@ const matchRouteFromParams = (routes, routeSlugParam, pickupParam, destParam) =>
   if (!p && !d) return { matched: routes[0], hasExactMatch: false };
 
   const exact = routes.find((item) => {
-    const [rPick = '', rDest = ''] = item.route.split('→').map((s) => s.trim().toLowerCase());
+    const rPick = (item.from || item.route.split('→')[0] || '').trim().toLowerCase();
+    const rDest = (item.to || item.route.split('→')[1] || '').trim().toLowerCase();
     const pickOk = !p || rPick.includes(p) || p.includes(rPick);
     const destOk = !d || rDest.includes(d) || d.includes(rDest);
     return pickOk && destOk;
@@ -55,11 +55,13 @@ export default function BookRide() {
   const [unmatchedOverrides, setUnmatchedOverrides] = useState({ pickup: '', destination: '' });
   const hashScrolledRef = useRef('');
 
+  const unifiedRoutes = mergeOutstationRoutes(routes, oneWayFares);
+
   const {
     orderedRoutes,
     filteredRoutes,
     pickupCityToken
-  } = useRouteCustomization(routes, pickupFilter);
+  } = useRouteCustomization(unifiedRoutes, pickupFilter);
 
   const searchKey = searchParams.toString();
 
@@ -113,6 +115,16 @@ export default function BookRide() {
 
   const selectedRoute = filteredRoutes.find((r) => r.slug === selectedRouteSlug) || filteredRoutes[0] || orderedRoutes[0] || null;
   const selectedFixedRoute = (oneWayFares || []).find((r) => r.slug === selectedFixedSlug) || null;
+  const routeBuilderRoute = selectedFixedRoute
+    ? {
+        slug: !selectedRoute?.isFixedOnly ? selectedRoute?.slug : undefined,
+        route: selectedFixedRoute.route,
+        from: selectedFixedRoute.from,
+        to: selectedFixedRoute.to,
+        distanceKm: selectedFixedRoute.distanceKm,
+        duration: selectedRoute?.duration
+      }
+    : selectedRoute;
 
   useEffect(() => {
     if (!selectedFixedRoute?.slug) return;
@@ -237,8 +249,8 @@ export default function BookRide() {
             <>
               <OutstationRouteFilter
                 tripType={tripType}
-                onTripTypeChange={setTripType}
-                routes={routes}
+                onTripTypeChange={handleTripTypeChange}
+                routes={unifiedRoutes}
                 selectedPickup={pickupFilter}
                 onPickupChange={setPickupFilter}
                 matchCount={filteredRoutes.length}
@@ -247,21 +259,36 @@ export default function BookRide() {
               {filteredRoutes.length ? (
                 <div className="route-grid" style={{ marginTop: '1rem' }}>
                   {filteredRoutes.map((route) => {
-                    const isSelected = route.slug === selectedRoute?.slug;
+                    const activeFixedSpec = tripType === 'One-way' ? route.fixedFareSpec : null;
+                    const isSelected = activeFixedSpec?.slug
+                      ? (selectedFixedSlug === activeFixedSpec.slug || (!selectedFixedSlug && route.slug === selectedRoute?.slug))
+                      : (!selectedFixedSlug && route.slug === selectedRoute?.slug);
                     const displayFareINR = tripType === 'Round trip'
                       ? (route.roundTripFareINR ?? route.fareINR)
-                      : (route.oneWayFareINR ?? route.fareINR);
+                      : (activeFixedSpec ? activeFixedSpec.sedanINR : (route.oneWayFareINR ?? route.fareINR));
+
+                    const onCardClick = (scrollDown) => {
+                      if (activeFixedSpec?.slug) {
+                        setSelectedRouteSlug(route.slug);
+                        handleSelectFixedRoute(activeFixedSpec.slug, selectedVehicleSlug || 'swift-dzire', scrollDown);
+                      } else {
+                        handleSelectRoute(route.slug, scrollDown);
+                      }
+                    };
+
                     return (
                       <article
                         className={`route-card route-selector-card ${isSelected ? 'is-selected-route' : ''}`}
                         key={route.slug || route.route}
-                        onClick={() => handleSelectRoute(route.slug, false)}
+                        onClick={() => onCardClick(false)}
                       >
                         <div className="route-card-top">
                           <span className="route-card-icon"><MapPin size={17} /></span>
                           <span className={`route-card-type ${isSelected ? 'is-selected-badge' : ''}`}>
                             {isSelected ? (
                               <><CheckCircle2 size={11} style={{ marginRight: 4, verticalAlign: '-1px' }} /> Selected Route</>
+                            ) : activeFixedSpec ? (
+                              'ALL-INCLUSIVE ONE-WAY'
                             ) : (
                               t('routesSection.badge')
                             )}
@@ -274,7 +301,7 @@ export default function BookRide() {
                         </div>
                         <div className="route-card-bottom">
                           <div>
-                            <small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : t('routesSection.oneWayFareFrom')}</small>
+                            <small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : (activeFixedSpec ? 'Fixed one-way sedan fare' : t('routesSection.oneWayFareFrom'))}</small>
                             <PriceWithUsd amount={displayFareINR} />
                           </div>
                           <button
@@ -282,7 +309,7 @@ export default function BookRide() {
                             className={`route-card-quote ${isSelected ? 'is-selected-btn' : ''}`}
                             onClick={(e) => {
                               e.stopPropagation();
-                              handleSelectRoute(route.slug, true);
+                              onCardClick(true);
                             }}
                           >
                             {isSelected ? (
@@ -327,16 +354,9 @@ export default function BookRide() {
                 </div>
               )}
 
-              <AllInclusiveOneWaySection
-                id="fixed-one-way-fares"
-                selectedFixedSlug={selectedFixedSlug}
-                selectedVehicleSlug={selectedVehicleSlug}
-                onSelectFixedRoute={handleSelectFixedRoute}
-              />
-
               <div ref={builderRef} id="route-trip-builder" style={{ marginTop: '2.25rem', scrollMarginTop: '108px' }}>
                 <RouteTripBuilder
-                  selectedRoute={selectedRoute}
+                  selectedRoute={routeBuilderRoute}
                   selectedFixedRoute={selectedFixedRoute}
                   preferredVehicleSlug={selectedVehicleSlug}
                   tripType={tripType}

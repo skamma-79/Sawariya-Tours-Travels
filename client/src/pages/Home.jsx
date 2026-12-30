@@ -16,12 +16,9 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { updatePageMeta } from '../utils/seo';
 import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
 import FleetCard from '../components/fleet/FleetCard';
-import OutstationRouteFilter, { useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
-import AllInclusiveOneWaySection from '../components/fleet/AllInclusiveOneWaySection';
+import OutstationRouteFilter, { mergeOutstationRoutes, useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
 import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
 import PackageItineraryDetails from '../components/packages/PackageItineraryDetails';
-import PackageTierPreview from '../components/packages/PackageTierPreview';
-import SawariyaStandardBanner from '../components/packages/SawariyaStandardBanner';
 import GuestReviewsSection from '../components/reviews/GuestReviewsSection';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PriceWithUsd from '../components/common/PriceWithUsd';
@@ -88,6 +85,7 @@ export default function Home() {
     routesLoading,
     routesError,
     reloadRoutes,
+    oneWayFares,
     reviews,
     reviewsLoading,
     reviewsError,
@@ -102,10 +100,14 @@ export default function Home() {
   const prevSlideIndex = heroSlideState.prev;
   const [tripType, setTripType] = useState('One-way');
   const [routePickupFilter, setRoutePickupFilter] = useState('');
+  const unifiedRoutes = useMemo(
+    () => mergeOutstationRoutes(routes, oneWayFares),
+    [routes, oneWayFares]
+  );
   const {
     filteredRoutes: filteredOutstationRoutes,
     pickupCityToken: filteredPickupCity
-  } = useRouteCustomization(routes, routePickupFilter);
+  } = useRouteCustomization(unifiedRoutes, routePickupFilter);
   const [circuitProgress, setCircuitProgress] = useState(0);
   const [circuitPhotoTick, setCircuitPhotoTick] = useState(0);
   const [savedTrips, setSavedTrips] = useLocalList('stt_wishlist', []);
@@ -376,30 +378,37 @@ export default function Home() {
               <OutstationRouteFilter
                 tripType={tripType}
                 onTripTypeChange={setTripType}
-                routes={routes}
+                routes={unifiedRoutes}
                 selectedPickup={routePickupFilter}
                 onPickupChange={setRoutePickupFilter}
                 matchCount={filteredOutstationRoutes.length}
               />
               {filteredOutstationRoutes.length ? (
                 <div className="route-grid">{filteredOutstationRoutes.map((route) => {
+                  const activeFixedSpec = tripType === 'One-way' ? route.fixedFareSpec : null;
                   const displayFareINR = tripType === 'Round trip'
                     ? (route.roundTripFareINR ?? route.fareINR)
-                    : (route.oneWayFareINR ?? route.fareINR);
-                  const [pickupCity = '', destinationCity = ''] = route.route.split('→').map((part) => part.trim());
+                    : (activeFixedSpec ? activeFixedSpec.sedanINR : (route.oneWayFareINR ?? route.fareINR));
+                  const pickupCity = route.from || route.route.split('→')[0]?.trim() || '';
+                  const destinationCity = route.to || route.route.split('→')[1]?.trim() || '';
                   const destMatch = findDestinationCity(allCities, destinationCity);
                   const routeParams = new URLSearchParams();
-                  if (route.slug) routeParams.set('route', route.slug);
-                  if (destMatch?.stateSlug) routeParams.set('state', destMatch.stateSlug);
+                  if (activeFixedSpec?.slug) {
+                    routeParams.set('fixedRoute', activeFixedSpec.slug);
+                    routeParams.set('vehicle', 'swift-dzire');
+                  } else if (route.slug) {
+                    routeParams.set('route', route.slug);
+                  }
+                  if (destMatch?.stateSlug || route.destinationStateSlug) routeParams.set('state', destMatch?.stateSlug || route.destinationStateSlug);
                   if (destMatch?.name || destinationCity) routeParams.set('tripCategory', destMatch?.name || destinationCity);
                   if (pickupCity) routeParams.set('pickup', pickupCity);
                   if (destinationCity) routeParams.set('destination', destinationCity);
                   if (tripType === 'Round trip') routeParams.set('tripType', 'Round trip');
                   return <article className="route-card" key={route.slug || route.route}>
-                    <div className="route-card-top"><span className="route-card-icon"><MapPin size={17} /></span><span className="route-card-type">{t('routesSection.badge')}</span></div>
+                    <div className="route-card-top"><span className="route-card-icon"><MapPin size={17} /></span><span className="route-card-type">{activeFixedSpec ? 'ALL-INCLUSIVE ONE-WAY' : t('routesSection.badge')}</span></div>
                     <h3>{route.route}</h3>
                     <div className="route-card-meta"><span><CarFront size={14} /> {t('units.distanceKm', { km: route.distanceKm })}</span><span><span className="route-clock" aria-hidden="true">◷</span> {t('units.approxHrs', { hours: route.durationHours })}</span></div>
-                    <div className="route-card-bottom"><div><small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : t('routesSection.oneWayFareFrom')}</small><PriceWithUsd amount={displayFareINR} /></div><Link to={`/book-a-ride?${routeParams.toString()}`} className="route-card-quote">{t('routesSection.getQuote')} <ArrowRight size={14} /></Link></div>
+                    <div className="route-card-bottom"><div><small>{tripType === 'Round trip' ? t('routesSection.roundTripFareFrom') : (activeFixedSpec ? 'Fixed one-way sedan fare' : t('routesSection.oneWayFareFrom'))}</small><PriceWithUsd amount={displayFareINR} /></div><Link to={`/book-a-ride?${routeParams.toString()}#route-trip-builder`} className="route-card-quote">{t('routesSection.getQuote')} <ArrowRight size={14} /></Link></div>
                   </article>;
                 })}</div>
               ) : (
@@ -497,15 +506,17 @@ export default function Home() {
                 return (
                   <article className="package-card" key={pkg.slug}>
                     <div className="package-image">
-                      {pkgGallery.map((photo, photoIdx) => (
-                        <img
-                          key={`${pkg.slug}-${photo.label || photoIdx}`}
-                          src={photo.src}
-                          alt={`${pkg.title} — ${photo.label || ''}`}
-                          className={`package-slide-img ${photoIdx === activePkgPhotoIdx ? 'is-active' : ''}`}
-                          decoding="async"
-                        />
-                      ))}
+                      <Link to={`/packages/${pkg.slug}`} className="package-image-link" aria-label={`View details for ${pkg.title}`}>
+                        {pkgGallery.map((photo, photoIdx) => (
+                          <img
+                            key={`${pkg.slug}-${photo.label || photoIdx}`}
+                            src={photo.src}
+                            alt={`${pkg.title} — ${photo.label || ''}`}
+                            className={`package-slide-img ${photoIdx === activePkgPhotoIdx ? 'is-active' : ''}`}
+                            decoding="async"
+                          />
+                        ))}
+                      </Link>
                       <span className="package-category">{t(`packagesSection.tabs.${pkg.category}`, pkg.category)}</span>
                       <span className="duration-chip">{(pkg.duration || '').split(' / ')[0]}</span>
                       <div className="package-slide-meta">
@@ -518,7 +529,7 @@ export default function Home() {
                       </div>
                       <button className={`wishlist-toggle ${savedTrips.includes(pkg.slug) ? 'is-saved' : ''}`} aria-label={savedTrips.includes(pkg.slug) ? `Remove ${pkg.title} from saved trips` : `Save ${pkg.title}`} onClick={() => toggleSavedTrip(pkg.slug)}><Heart size={18} fill={savedTrips.includes(pkg.slug) ? 'currentColor' : 'none'} /></button>
                     </div>
-                    <div className="package-body"><h3>{pkg.title}</h3><p className="package-route">{pkg.routeSummary || pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo?.startsWith('No hotel') || pkg.hotelInfo?.startsWith('Same-day') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><PackageTierPreview pkg={pkg} variant="card" /><div className="package-price"><span>{t('packagesSection.startingAt')}</span><PriceWithUsd amount={pkg.priceINR} /><small>{pkg.priceBasis || t('packagesSection.indicativeFare')}</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary">{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent">{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet">{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
+                    <div className="package-body"><h3><Link to={`/packages/${pkg.slug}`} className="package-title-link">{pkg.title}</Link></h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.tiers?.length ? 'Swift Dzire · Ertiga · Innova Tiers' : pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo?.startsWith('No hotel') || pkg.hotelInfo?.startsWith('Same-day') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><div className="package-price"><span>{t('packagesSection.startingAt')}</span><PriceWithUsd amount={pkg.priceINR} /><small>{pkg.tiers?.length ? 'Standard · Superior · Luxury options inside' : t('packagesSection.indicativeFare')}</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary">{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent">{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet">{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
                       {expandedPackage === pkg.slug && (
                         <PackageItineraryDetails
                           pkg={pkg}
@@ -542,9 +553,6 @@ export default function Home() {
               variantSlug="delhi-vrindavan-mathura-agra-2d1n"
               mode="home"
             />
-          </div>
-          <div style={{ marginTop: '2.25rem' }}>
-            <SawariyaStandardBanner compact pagePath="/#tour-packages" />
           </div>
         </div>
       </section>
@@ -720,8 +728,6 @@ export default function Home() {
         error={reviewsError}
         onRetry={reloadReviews}
       />
-
-      <AllInclusiveOneWaySection id="fixed-one-way-fares" />
 
       <section className="section section-alt"><div className="container"><SectionTitle kicker={t('faq.kicker')} title={t('faq.title')} /><div className="faq-grid">{(Array.isArray(faqItems) ? faqItems : FAQS).map((item, index) => <article className="faq-item" key={item.q}><button className="faq-trigger" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? -1 : index)}><span>{item.q}</span>{openFaq === index ? <Minus size={17} /> : <Plus size={17} />}</button><div className={`faq-body-wrap ${openFaq === index ? 'faq-open' : ''}`}><div className="faq-body">{item.a}</div></div></article>)}</div></div></section>
     </div>

@@ -348,14 +348,47 @@ export default function RouteTripBuilder({
           )}
 
           {isFixedOneWay ? (
-            <div className="route-days-box" style={{ background: '#fbf7ee', borderColor: 'rgba(200, 164, 93, 0.45)' }}>
+            <div className="route-days-box oneway-builder-terms-box" style={{ background: '#fbf7ee', borderColor: 'rgba(200, 164, 93, 0.5)' }}>
               <div className="rental-meter-head">
-                <label className="label"><ShieldCheck size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />All-Inclusive Fixed Drop Scope</label>
+                <label className="label"><ShieldCheck size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />All-Inclusive Fixed One-Way Cabs &amp; Terms ({selectedFixedRoute.route})</label>
                 <strong>No Hidden Charges</strong>
               </div>
-              <small className="rental-rate-note" style={{ marginTop: 0 }}>
-                {selectedFixedRoute.pickupScope || 'Single pickup from city limits to single drop within destination city limits.'} Includes cab fare, fuel, driver allowance, toll taxes &amp; state border taxes. Airport/railway station parking charges &amp; extra sightseeing detours excluded.
-              </small>
+              <div className="oneway-cab-tiers" style={{ marginBottom: '0.65rem' }}>
+                {[
+                  { key: 'sedan', vehicleSlug: 'swift-dzire', label: 'Sedan (Dzire / Etios)', priceINR: selectedFixedRoute.sedanINR },
+                  { key: 'suv', vehicleSlug: 'maruti-ertiga', label: 'SUV (Maruti Ertiga)', priceINR: selectedFixedRoute.suvINR },
+                  { key: 'crysta', vehicleSlug: 'innova-crysta', label: 'Innova Crysta', priceINR: selectedFixedRoute.crystaINR }
+                ].map((tier) => {
+                  const isActiveTier =
+                    tier.vehicleSlug === (activeCar?.slug || activeCar?.id) ||
+                    (tier.key === 'sedan' && ['swift-dzire', 'toyota-etios'].includes(activeCar?.slug || activeCar?.id));
+                  return (
+                    <button
+                      key={tier.key}
+                      type="button"
+                      className={`oneway-tier-btn ${isActiveTier ? 'is-active' : ''}`}
+                      onClick={() => setVehicleId(tier.vehicleSlug)}
+                    >
+                      <span className="oneway-tier-name">{tier.label}</span>
+                      <PriceWithUsd amount={tier.priceINR} className="price-dual-right" />
+                    </button>
+                  );
+                })}
+              </div>
+              <ul className="oneway-terms-list" style={{ gridTemplateColumns: '1fr', gap: '0.35rem' }}>
+                <li>
+                  <span><strong>Included:</strong> Cab fare, fuel charges, driver allowance, all toll taxes, and state border taxes.</span>
+                </li>
+                <li>
+                  <span><strong>Excluded:</strong> Airport/railway station parking charges and any extra detour or sightseeing stops.</span>
+                </li>
+                <li>
+                  <span><strong>Pickup &amp; Drop:</strong> {selectedFixedRoute.pickupScope || 'Single pickup from city limits to single drop within destination city limits.'}</span>
+                </li>
+                <li>
+                  <span><strong>Note:</strong> Rates may vary during peak seasons, long weekends, or major festivals.</span>
+                </li>
+              </ul>
             </div>
           ) : (
             <div className="route-days-box">

@@ -5,7 +5,6 @@ import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { useCatalog } from '../../context/CatalogContext';
 import { buildCustomTripUrl } from '../../utils/customTrip';
 import PriceWithUsd from '../common/PriceWithUsd';
-import PackageTierPreview from './PackageTierPreview';
 
 const parseDuration = (duration = '') => {
   const daysMatch = duration.match(/(\d+)\s*Day/i);
@@ -30,14 +29,25 @@ export default function PackageCard({ pkg }) {
   });
   const image = pkg.heroImage || pkg.images?.[0]?.src || '';
 
+  const hasTiers = Array.isArray(pkg.tiers) && pkg.tiers.length > 0;
+  const compactVehicle = hasTiers
+    ? 'Dzire / Aura / Amaze · Ertiga / Carens · Innova'
+    : pkg.vehicle;
+  const compactStay = hasTiers
+    ? '3★ / 4★ / 5★ options (open details)'
+    : pkg.hotelInfo;
+  const compactPriceNote = hasTiers
+    ? 'Standard · Superior · Luxury packages — click View Details'
+    : pkg.priceBasis;
+
   return (
     <article className="card pkg-catalog-card">
       {image && (
-        <div className="pkg-catalog-media">
+        <Link to={`/packages/${pkg.slug}`} className="pkg-catalog-media">
           <img src={image} alt={pkg.title} loading="lazy" />
           <span className="pkg-catalog-category">{pkg.category}</span>
           <span className="pkg-catalog-duration">{(pkg.duration || '').split(' / ')[0]}</span>
-        </div>
+        </Link>
       )}
       <div className="card-body">
         {!image && (
@@ -46,16 +56,15 @@ export default function PackageCard({ pkg }) {
             <span className="muted" style={{ fontSize: '0.8rem' }}>{pkg.duration}</span>
           </div>
         )}
-        <h3>{pkg.title}</h3>
-        <p className="muted">{pkg.routeSummary || `Cities: ${(pkg.cities || []).join(' • ')}`}</p>
+        <h3><Link to={`/packages/${pkg.slug}`} className="package-title-link">{pkg.title}</Link></h3>
+        <p className="muted">Cities: {(pkg.cities || []).join(' • ')}</p>
         <p style={{ fontSize: '0.86rem', margin: '0.5rem 0' }}>
-          <strong>Vehicle:</strong> {pkg.vehicle}<br />
-          <strong>Stay:</strong> {pkg.hotelInfo}
+          <strong>Vehicle:</strong> {compactVehicle}<br />
+          <strong>Stay:</strong> {compactStay}
         </p>
-        <PackageTierPreview pkg={pkg} variant="card" />
-        <div style={{ margin: '0.85rem 0', padding: '0.6rem', background: 'var(--theme-secondary)', borderRadius: 8 }}>
+        <div style={{ margin: 'auto 0 0.85rem', padding: '0.6rem', background: 'var(--theme-secondary)', borderRadius: 8 }}>
           <PriceWithUsd amount={pkg.priceINR} className="price-dual-pkgcard" />
-          <div style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>{pkg.priceBasis}</div>
+          <div style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>{compactPriceNote}</div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <Link to={`/packages/${pkg.slug}`} className="btn btn-primary">View Details</Link>

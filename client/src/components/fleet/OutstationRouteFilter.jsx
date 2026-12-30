@@ -55,11 +55,81 @@ export function sortRoutesByPreference(routes = []) {
   });
 }
 
-function matchesPickupQuery(routeFrom = '', rawQuery = '') {
+export function normalizeRouteCityKey(rawName = '') {
+  return String(rawName || '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\/|\bncr\b|\bnew\b|\bold\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+export function mergeOutstationRoutes(routes = [], oneWayFares = []) {
+  const fixedList = Array.isArray(oneWayFares) ? oneWayFares : [];
+  const consumedFixed = new Set();
+
+  const findMatchingFixed = (from = '', to = '') => {
+    const fKey = normalizeRouteCityKey(from);
+    const tKey = normalizeRouteCityKey(to);
+    return fixedList.find((fx) => {
+      const fxFrom = normalizeRouteCityKey(fx.from);
+      const fxTo = normalizeRouteCityKey(fx.to);
+      return fxFrom === fKey && fxTo === tKey;
+    }) || null;
+  };
+
+  const enrichedBase = (Array.isArray(routes) ? routes : []).map((routeItem) => {
+    const { from, to } = parseRouteEndpoints(routeItem);
+    const matchedFixed = findMatchingFixed(from, to);
+    if (matchedFixed?.slug) {
+      consumedFixed.add(matchedFixed.slug);
+    }
+    return {
+      ...routeItem,
+      from: routeItem.from || from,
+      to: routeItem.to || to,
+      fixedFareSpec: matchedFixed || null,
+      fixedRouteSlug: matchedFixed?.slug || ''
+    };
+  });
+
+  const extraFixedCards = fixedList
+    .filter((fx) => fx && fx.slug && !consumedFixed.has(fx.slug))
+    .map((fx) => {
+      const km = Number(fx.distanceKm) || 150;
+      const approxHours = Math.max(2, Math.round((km / 55) * 2) / 2);
+      return {
+        id: fx.slug,
+        slug: fx.slug,
+        fixedRouteSlug: fx.slug,
+        isFixedOnly: true,
+        from: fx.from,
+        to: fx.to,
+        route: fx.route || `${fx.from} → ${fx.to}`,
+        destinationStateSlug: fx.destinationStateSlug,
+        distanceKm: km,
+        distance: `${km} km`,
+        durationHours: approxHours,
+        duration: `~${approxHours} hrs`,
+        estimatedDuration: `~${approxHours} hrs`,
+        oneWayFareINR: Number(fx.sedanINR || 0),
+        roundTripFareINR: Math.round((Number(fx.sedanINR || 0) * 1.8) / 10) * 10,
+        fixedFareSpec: fx,
+        sortOrder: 100 + (Number(fx.sortOrder) || 0)
+      };
+    });
+
+  return [...enrichedBase, ...extraFixedCards];
+}
+
+function matchesPickupQuery(routeItem = {}, rawQuery = '') {
   const clean = String(rawQuery || '').trim().toLowerCase();
   if (!clean) return true;
 
-  const fromLower = String(routeFrom || '').trim().toLowerCase();
+  const { from, to } = parseRouteEndpoints(routeItem);
+  const fromLower = from.toLowerCase();
+  const toLower = to.toLowerCase();
+  const fullRouteLower = String(routeItem.route || `${from} -> ${to}`).toLowerCase();
   const cityToken = extractCityToken(clean);
 
   if (rawQuery.includes('—') || rawQuery.includes(' - ')) {
@@ -79,18 +149,19 @@ function matchesPickupQuery(routeFrom = '', rawQuery = '') {
     });
   }
 
-  if (fromLower.includes(cityToken) || cityToken.includes(fromLower)) return true;
-
-  return false;
+  // Match pickup OR destination OR route title when user searches freely (e.g. "Ajmer", "Meerut", "Kota", "Dehradun")
+  return (
+    fromLower.includes(cityToken) ||
+    cityToken.includes(fromLower) ||
+    toLower.includes(cityToken) ||
+    fullRouteLower.includes(cityToken)
+  );
 }
 
 export function useRouteCustomization(routes = [], pickupQuery = '') {
   return useMemo(() => {
     const orderedRoutes = sortRoutesByPreference(routes);
-    const filteredRoutes = orderedRoutes.filter((routeItem) => {
-      const { from } = parseRouteEndpoints(routeItem);
-      return matchesPickupQuery(from, pickupQuery);
-    });
+    const filteredRoutes = orderedRoutes.filter((routeItem) => matchesPickupQuery(routeItem, pickupQuery));
 
     const pickupCityToken = extractCityToken(pickupQuery);
 
@@ -152,7 +223,7 @@ export default function OutstationRouteFilter({
       <div className="route-customise-row route-customise-fields">
         <div className="route-filter-field">
           <label htmlFor={`${baseId}-pickup`}>
-            <MapPin size={13} /> Pickup City (From) — Delhi (NCR), Rajasthan, UP &amp; Haryana
+            <MapPin size={13} /> Search Route or Pickup City (From) — Delhi (NCR), Rajasthan, UP &amp; Haryana
           </label>
           <PickupCityDropdown
             id={`${baseId}-pickup`}
@@ -162,8 +233,8 @@ export default function OutstationRouteFilter({
             allowStateSelection
             displayMode="state-city"
             routeFromSet={routeFromSet}
-            placeholder="Select State → City (e.g. Rajasthan → Jaipur, Jaisalmer, Ajmer...)"
-            ariaLabel="Pickup City (From) — Delhi (NCR), Rajasthan, UP & Haryana"
+            placeholder="Search any route city or select State → City (e.g. Ajmer, Meerut, Kota, Jaipur...)"
+            ariaLabel="Search Route or Pickup City (From) — Delhi (NCR), Rajasthan, UP & Haryana"
           />
         </div>
 
