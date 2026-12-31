@@ -14,7 +14,7 @@ import { buildCustomTripUrl } from '../utils/customTrip';
 import PackageCard from '../components/packages/PackageCard';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, truncateMetaDescription, updatePageMeta } from '../utils/seo';
 
 const highlightIcons = [Compass, Hotel, CarFront, ShieldCheck];
 
@@ -82,7 +82,10 @@ export default function StateDetails() {
 
     updatePageMeta({
       title: `${state.name} Private Tours, Chauffeur Hire & Cities | Sawariya Tour and Travels`,
-      description: state.intro || state.tagline || `Plan bespoke private AC chauffeur tours across ${state.name} with curated cities, hotel options and transparent pricing.`,
+      description: truncateMetaDescription(
+        state.intro || state.tagline || `Plan bespoke private AC chauffeur tours across ${state.name} with curated cities, hotel options and transparent pricing.`,
+        158
+      ),
       canonicalPath,
       robots: 'index, follow',
       image: state.heroImage || state.cardImage,

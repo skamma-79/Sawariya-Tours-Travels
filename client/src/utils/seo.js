@@ -66,6 +66,19 @@ export function buildBreadcrumbListSchema(items = []) {
   };
 }
 
+export function syncLanguageSeoMeta(langCode = 'en') {
+  const normalized = String(langCode || 'en').toLowerCase().split('-')[0];
+  upsertMeta('property', 'og:locale', OG_LOCALE_MAP[normalized] || 'en_IN');
+}
+
+export function truncateMetaDescription(raw = '', maxLen = 158) {
+  const text = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 90 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:\s]+$/, '')}.`;
+}
+
 export function updatePageMeta({
   title,
   description,

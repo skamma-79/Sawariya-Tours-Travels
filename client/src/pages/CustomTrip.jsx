@@ -16,6 +16,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useDebouncedEstimate } from '../hooks/useDebouncedEstimate';
 import { ApiErrorState } from '../components/common/AsyncState';
+import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import PriceWithUsd from '../components/common/PriceWithUsd';
 import {
   ACCOMMODATION_STAY_OPTIONS,
@@ -470,6 +471,7 @@ export default function CustomTrip() {
   return (
     <section className="section">
       <div className="container" style={{ maxWidth: 820 }}>
+        <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Custom Trip Builder', path: '/custom-trip' }]} />
         {prefilledFrom && (
           <div className="custom-prefill-summary">
             <span className="badge">Customizing {form.destinationState} itinerary</span>

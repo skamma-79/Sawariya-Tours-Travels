@@ -6,6 +6,7 @@ import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
 import FleetCard from '../components/fleet/FleetCard';
 import FleetShowcase from '../components/fleet/FleetShowcase';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
+import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 const resolveFleetId = (param, vehicles) => {
@@ -109,6 +110,7 @@ export default function VehicleRental() {
   return (
     <section className="section">
       <div className="container">
+        <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Vehicle Rental & Fleet', path: '/fleet' }]} />
         <div className="fleet-page-hero-wrap">
           <FleetShowcase
             selectedVehicleId={selectedVehicleId}

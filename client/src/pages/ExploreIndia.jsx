@@ -5,6 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useCatalog } from '../context/CatalogContext';
 import { buildCustomTripUrl } from '../utils/customTrip';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
+import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 export default function ExploreIndia() {
@@ -49,6 +50,7 @@ export default function ExploreIndia() {
   return (
     <section className="section state-cities-section">
       <div className="container">
+        <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Explore India', path: '/explore' }]} />
         <div className="section-header">
           <div>
             <span className="section-kicker">— &nbsp; DESTINATIONS ACROSS INDIA</span>

@@ -8,6 +8,7 @@ import { buildCustomTripUrl, getAccommodationLabel } from '../utils/customTrip';
 import { useLanguage } from '../context/LanguageContext';
 import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
+import PageBreadcrumb from '../components/common/PageBreadcrumb';
 
 function MoodActionRow({ profile }) {
   const customUrl = buildCustomTripUrl({
@@ -247,6 +248,7 @@ export default function TravelByMood() {
   return (
     <section className="section">
       <div className="container">
+        <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Travel by Mood', path: '/travel-by-mood' }]} />
         <div className="mood-page-head">
           <span className="section-kicker">{t('moodsSection.kicker')}</span>
           <h1>{t('moodsSection.title')}</h1>

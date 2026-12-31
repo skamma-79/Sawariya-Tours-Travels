@@ -9,6 +9,7 @@ import PackageCard from '../components/packages/PackageCard';
 import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
 import SawariyaStandardBanner from '../components/packages/SawariyaStandardBanner';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
+import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 const MIN_BUDGET_INR = 2000;
@@ -188,6 +189,7 @@ export default function Packages() {
   return (
     <section className="section">
       <div className="container">
+        <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Tour Packages', path: '/packages' }]} />
         <h1>{t('pages.packagesTitle')}</h1>
         <p className="muted">
           {language === 'en'

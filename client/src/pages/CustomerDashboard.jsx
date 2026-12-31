@@ -215,7 +215,7 @@ export default function CustomerDashboard() {
                             {b.bookingStatus}
                           </span>
                         </div>
-                        <h3>{b.packageTitle || b.routeSlug || b.bookingType || 'Private Tour Booking'}</h3>
+                        <h2 style={{ fontSize: '1.15rem' }}>{b.packageTitle || b.routeSlug || b.bookingType || 'Private Tour Booking'}</h2>
                         <p className="muted" style={{ fontSize: '0.86rem' }}>
                           {b.vehicleName && <span>Vehicle: {b.vehicleName} · </span>}
                           {b.pickupCity && <span>Pickup: {b.pickupCity} · </span>}
@@ -268,7 +268,7 @@ export default function CustomerDashboard() {
         <div className="grid-2" style={{ marginTop: '1.75rem', alignItems: 'start' }}>
           <form className="card" onSubmit={handleCheckStatus}>
             <div className="card-body">
-              <h3><Search size={18} style={{ verticalAlign: '-3px', marginRight: 6 }} />Quick Reference Inquiry</h3>
+              <h2 style={{ fontSize: '1.15rem' }}><Search size={18} style={{ verticalAlign: '-3px', marginRight: 6 }} />Quick Reference Inquiry</h2>
               <p className="muted" style={{ fontSize: '0.86rem' }}>
                 Enter your booking or quote reference ID for an instant WhatsApp status check with our Jaipur dispatch desk.
               </p>
@@ -318,7 +318,7 @@ export default function CustomerDashboard() {
 
           <div className="card">
             <div className="card-body">
-              <h3><Heart size={18} style={{ verticalAlign: '-3px', marginRight: 6, color: 'var(--theme-accent)' }} />Saved Trips Shortlist ({savedPackages.length})</h3>
+              <h2 style={{ fontSize: '1.15rem' }}><Heart size={18} style={{ verticalAlign: '-3px', marginRight: 6, color: 'var(--theme-accent)' }} />Saved Trips Shortlist ({savedPackages.length})</h2>
               {savedPackages.length ? (
                 <div style={{ display: 'grid', gap: '0.75rem', marginTop: '0.85rem' }}>
                   {savedPackages.map((pkg) => (
@@ -358,7 +358,7 @@ export default function CustomerDashboard() {
         {isAuthenticated && (
           <form className="card" style={{ marginTop: '1.75rem' }} onSubmit={handleSubmitReview}>
             <div className="card-body">
-              <h3><Star size={17} style={{ verticalAlign: '-2px', marginRight: 6 }} />Share Guest Feedback</h3>
+              <h2 style={{ fontSize: '1.15rem' }}><Star size={17} style={{ verticalAlign: '-2px', marginRight: 6 }} />Share Guest Feedback</h2>
               <p className="muted" style={{ fontSize: '0.86rem' }}>
                 Completed a trip with Sawariya Tour and Travels? Share your review (published after admin verification).
               </p>

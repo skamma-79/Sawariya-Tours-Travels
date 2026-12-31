@@ -14,6 +14,7 @@ import {
   validateRequiredText
 } from '../utils/inquiryValidation';
 import { buildBreadcrumbListSchema, getSiteUrl, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function AboutContact() {
@@ -131,6 +132,7 @@ export default function AboutContact() {
   return (
     <section className="section about-page-section">
       <div className="container">
+        <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: isContactRoute ? 'Contact' : 'About', path: isContactRoute ? '/contact' : '/about' }]} />
         <div className="about-page-head">
           <span className="section-kicker">
             {isContactRoute
@@ -332,6 +334,21 @@ export default function AboutContact() {
             </div>
           </form>
         </div>
+
+        <aside className="city-stay-box" style={{ marginTop: '2.25rem' }}>
+          <div>
+            <span className="section-kicker">— &nbsp; WHAT HAPPENS AFTER YOU ENQUIRE</span>
+            <h2>Written Quotes, Confirmed Chauffeurs &amp; Service Standards</h2>
+            <p className="muted">
+              Submitting an inquiry carries no payment obligation. Once routes, vehicle class (Swift Dzire, Etios, Ertiga, or Innova Crysta), and optional 3★–5★ stays are finalized, guests receive written fare terms, vehicle details, and chauffeur contact coordination ahead of pickup.
+            </p>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <Link to="/policies/booking" className="btn btn-outline">Booking Policy</Link>
+            <Link to="/policies/cancellation" className="btn btn-outline">Cancellation Policy</Link>
+            <Link to="/custom-trip" className="btn btn-primary">Plan Custom Itinerary</Link>
+          </div>
+        </aside>
       </div>
     </section>
   );

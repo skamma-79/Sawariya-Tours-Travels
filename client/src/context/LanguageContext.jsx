@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SUPPORTED_LANGUAGES } from '../i18n';
+import { syncLanguageSeoMeta } from '../utils/seo';
 
 const LanguageContext = createContext(null);
 
@@ -25,6 +26,7 @@ export function LanguageProvider({ children }) {
     const meta = SUPPORTED_LANGUAGES.find((item) => item.code === language) || SUPPORTED_LANGUAGES[0];
     document.documentElement.lang = meta.code;
     document.documentElement.dir = meta.dir;
+    syncLanguageSeoMeta(meta.code);
   }, [language, i18n]);
 
   const value = useMemo(() => ({

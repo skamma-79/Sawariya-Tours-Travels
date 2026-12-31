@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { POLICIES, POLICY_META, POLICY_NAV } from '../data/policiesData';
 import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import PageBreadcrumb from '../components/common/PageBreadcrumb';
 
 function formatLeadInPoint(text) {
   const raw = String(text || '');
@@ -103,6 +104,7 @@ export default function PolicyPage() {
   return (
     <section className="section policy-page-shell">
       <div className="container policy-container">
+        <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: content.title, path: `/policies/${activeKey}` }]} />
         <header className="policy-hero-header">
           <span className="section-kicker policy-kicker">
             <ShieldCheck size={14} aria-hidden="true" />

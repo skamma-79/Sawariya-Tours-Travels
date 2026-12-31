@@ -5,6 +5,7 @@ import { useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
+import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 import PriceWithUsd from '../components/common/PriceWithUsd';
 import BookRideForm from '../components/fleet/BookRideForm';
@@ -267,6 +268,7 @@ export default function BookRide() {
     <>
       <section className="section book-ride-intro-section">
         <div className="container">
+          <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Routes & Book a Ride', path: '/book-a-ride' }]} />
           <div className="book-ride-mode-head" style={{ marginBottom: 0 }}>
             <div>
               <span className="section-kicker">{t('routesSection.kicker')}</span>
