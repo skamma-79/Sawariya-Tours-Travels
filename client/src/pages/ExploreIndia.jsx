@@ -7,6 +7,7 @@ import { buildCustomTripUrl } from '../utils/customTrip';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import './StateCityDetails.css';
 
 export default function ExploreIndia() {
   const { setActiveState } = useTheme();

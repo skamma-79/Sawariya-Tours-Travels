@@ -5,7 +5,7 @@ export const POLICY_META = {
   founder: 'Rohit Sawariya',
   effectiveDate: '1 January 2026',
   lastUpdated: '30 December 2026',
-  primaryEmail: 'info@sawariyatourstravels.in',
+  primaryEmail: 'info@sawariyatourtravel.in',
   founderEmail: 'rohit.sawariya@sawariyatourstravels.in',
   phones: ['+91 7374817474', '+91 8561997438'],
   operatingRegions: 'Delhi / NCR, Uttar Pradesh & Rajasthan, India'
@@ -191,7 +191,7 @@ export const POLICIES = {
       {
         heading: '2. How to Submit a Refund Request',
         points: [
-          'Send a written request to info@sawariyatourstravels.in (or via your registered confirmation WhatsApp thread) including your mandatory Booking Reference ID (STT-BK-... / STT-INQ-...), passenger name, reason for cancellation, and date of payment.',
+          'Send a written request to info@sawariyatourtravel.in (or via your registered confirmation WhatsApp thread) including your mandatory Booking Reference ID (STT-BK-... / STT-INQ-...), passenger name, reason for cancellation, and date of payment.',
           'Our finance desk issues a clear itemized refund calculation statement showing deposit received, applicable cancellation slab or supplier actuals, and net refundable INR sum for transparency.'
         ]
       },
@@ -281,8 +281,8 @@ export const POLICIES = {
         heading: '5. Chargebacks, Disputed Transactions & Card Security',
         points: [
           'Zero Stored Card Data: SawariyaToursTravels.in does not collect, process, or store raw credit/debit card numbers, expiry dates, CVVs, or banking passwords.',
-          'Dispute Resolution First: If you spot any billing error, write immediately to info@sawariyatourstravels.in (+91 7374817474) so we can audit and resolve discrepancies directly without delay.',
-          'Anti-Fraud Warning: Verify all bank details directly through info@sawariyatourstravels.in, rohit.sawariya@sawariyatourstravels.in, or +91 7374817474 / +91 8561997438. Do not transfer funds to unverified personal accounts.'
+          'Dispute Resolution First: If you spot any billing error, write immediately to info@sawariyatourtravel.in (+91 7374817474) so we can audit and resolve discrepancies directly without delay.',
+          'Anti-Fraud Warning: Verify all bank details directly through info@sawariyatourtravel.in, rohit.sawariya@sawariyatourstravels.in, or +91 7374817474 / +91 8561997438. Do not transfer funds to unverified personal accounts.'
         ]
       }
     ],
@@ -345,7 +345,7 @@ export const POLICIES = {
           'Applicable Law & Commencement: Our privacy governance follows the Digital Personal Data Protection Act, 2023 and the phased commencement schedule established under the DPDP Rules, 2025.',
           'Right to Access & Correction: You may view active bookings via My Bookings or request correction/updating of inaccurate personal data.',
           'Right to Withdraw Consent & Request Erasure: You may withdraw consent or request deletion of inquiry/account data at any time (subject to mandatory statutory tax/accounting retention laws). Please note withdrawing operational consent prior to travel may prevent us from executing your pickup or hotel booking.',
-          'Privacy Complaints & Contact Procedure: Write to info@sawariyatourstravels.in (marked "Privacy / DPDP Request") or call +91 7374817474 / rohit.sawariya@sawariyatourstravels.in.'
+          'Privacy Complaints & Contact Procedure: Write to info@sawariyatourtravel.in (marked "Privacy / DPDP Request") or call +91 7374817474 / rohit.sawariya@sawariyatourstravels.in.'
         ]
       }
     ],
@@ -422,7 +422,7 @@ export const POLICIES = {
       {
         heading: '9. Complaints, Dispute Resolution & Governing Law',
         points: [
-          'Good-Faith Resolution First: Any service issue should be reported promptly during the trip or in writing within 14 days of trip completion to info@sawariyatourstravels.in (or founder Rohit Sawariya at rohit.sawariya@sawariyatourstravels.in) so our team can resolve the matter fairly.',
+          'Good-Faith Resolution First: Any service issue should be reported promptly during the trip or in writing within 14 days of trip completion to info@sawariyatourtravel.in (or founder Rohit Sawariya at rohit.sawariya@sawariyatourstravels.in) so our team can resolve the matter fairly.',
           'Governing Law & Jurisdiction: These terms are governed by the laws of India, with exclusive jurisdiction for disputes before the competent courts in Jaipur, Rajasthan.'
         ]
       }

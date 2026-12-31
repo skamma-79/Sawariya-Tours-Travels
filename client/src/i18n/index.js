@@ -1,18 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
-import hi from './locales/hi.json';
-import fr from './locales/fr.json';
-import it from './locales/it.json';
-import de from './locales/de.json';
-import es from './locales/es.json';
-import ru from './locales/ru.json';
-import ja from './locales/ja.json';
-import ko from './locales/ko.json';
-import pt from './locales/pt.json';
-import nl from './locales/nl.json';
-import zh from './locales/zh.json';
-import ar from './locales/ar.json';
 
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English (IN/UK/US/AU/NZ)', dir: 'ltr' },
@@ -30,26 +18,79 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'ar', label: 'العربية (Arabic)', dir: 'rtl' }
 ];
 
-const savedLang = typeof window !== 'undefined' ? localStorage.getItem('stt_lang') : 'en';
-const initialLang = SUPPORTED_LANGUAGES.some(({ code }) => code === savedLang) ? savedLang : 'en';
+const LOCALE_LOADERS = {
+  hi: () => import('./locales/hi.json'),
+  fr: () => import('./locales/fr.json'),
+  it: () => import('./locales/it.json'),
+  de: () => import('./locales/de.json'),
+  es: () => import('./locales/es.json'),
+  ru: () => import('./locales/ru.json'),
+  ja: () => import('./locales/ja.json'),
+  ko: () => import('./locales/ko.json'),
+  pt: () => import('./locales/pt.json'),
+  nl: () => import('./locales/nl.json'),
+  zh: () => import('./locales/zh.json'),
+  ar: () => import('./locales/ar.json')
+};
+
+const pendingLocaleLoads = new Map();
+
+export function detectInitialLanguageCode() {
+  if (typeof window !== 'undefined') {
+    const seg = window.location.pathname.replace(/^\/+/, '').split('/')[0]?.toLowerCase() || '';
+    if (seg && SUPPORTED_LANGUAGES.some(({ code }) => code === seg)) return seg;
+    const queryLang = new URLSearchParams(window.location.search).get('lang');
+    if (queryLang && SUPPORTED_LANGUAGES.some(({ code }) => code === queryLang)) return queryLang;
+    try {
+      const saved = localStorage.getItem('stt_lang');
+      if (saved && SUPPORTED_LANGUAGES.some(({ code }) => code === saved)) return saved;
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+  return 'en';
+}
+
+export const INITIAL_LANGUAGE = detectInitialLanguageCode();
+
+export async function ensureLocaleLoaded(code) {
+  const valid = SUPPORTED_LANGUAGES.some((item) => item.code === code) ? code : 'en';
+  if (valid === 'en' || i18n.hasResourceBundle(valid, 'translation')) {
+    return valid;
+  }
+
+  const loader = LOCALE_LOADERS[valid];
+  if (!loader) return 'en';
+
+  if (!pendingLocaleLoads.has(valid)) {
+    pendingLocaleLoads.set(
+      valid,
+      loader()
+        .then((mod) => {
+          const bundle = mod?.default || mod;
+          if (bundle && !i18n.hasResourceBundle(valid, 'translation')) {
+            i18n.addResourceBundle(valid, 'translation', bundle, true, true);
+          }
+          return valid;
+        })
+        .catch((err) => {
+          console.error(`Unable to load locale "${valid}":`, err);
+          return 'en';
+        })
+        .finally(() => {
+          pendingLocaleLoads.delete(valid);
+        })
+    );
+  }
+
+  return pendingLocaleLoads.get(valid);
+}
 
 i18n.use(initReactI18next).init({
   resources: {
-    en: { translation: en },
-    hi: { translation: hi },
-    fr: { translation: fr },
-    it: { translation: it },
-    de: { translation: de },
-    es: { translation: es },
-    ru: { translation: ru },
-    ja: { translation: ja },
-    ko: { translation: ko },
-    pt: { translation: pt },
-    nl: { translation: nl },
-    zh: { translation: zh },
-    ar: { translation: ar }
+    en: { translation: en }
   },
-  lng: initialLang,
+  lng: INITIAL_LANGUAGE,
   fallbackLng: 'en',
   interpolation: {
     escapeValue: false

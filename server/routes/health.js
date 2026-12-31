@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const { sendSuccess } = require('../utils/apiResponse');
+const { getPublicMailConfig } = require('../config/mailer');
 
 const router = express.Router();
 const { version } = require('../package.json');
@@ -29,7 +30,8 @@ router.get('/', (_req, res) => {
     },
     integrations: {
       database,
-      translationProvider: process.env.GOOGLE_TRANSLATE_API_KEY ? 'Google Cloud Translation' : 'MyMemory'
+      translationProvider: process.env.GOOGLE_TRANSLATE_API_KEY ? 'Google Cloud Translation' : 'MyMemory',
+      emailAutomation: getPublicMailConfig().configured ? 'configured' : 'not_configured'
     },
     uptimeSeconds: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),

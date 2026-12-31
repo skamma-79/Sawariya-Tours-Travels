@@ -48,6 +48,25 @@ const bookingSchema = new mongoose.Schema({
     enum: ['Unpaid', 'Advance Paid', 'Paid in Full', 'Refund Pending', 'Refunded'],
     default: 'Unpaid'
   },
+  emailDelivery: {
+    customer: {
+      status: { type: String, enum: ['pending', 'sent', 'failed', 'skipped'], default: 'pending' },
+      recipient: { type: String, trim: true },
+      attempts: { type: Number, default: 0 },
+      messageId: { type: String, trim: true },
+      sentAt: { type: Date },
+      lastError: { type: String, trim: true }
+    },
+    business: {
+      status: { type: String, enum: ['pending', 'sent', 'failed', 'skipped'], default: 'pending' },
+      recipient: { type: String, trim: true },
+      attempts: { type: Number, default: 0 },
+      messageId: { type: String, trim: true },
+      sentAt: { type: Date },
+      lastError: { type: String, trim: true }
+    },
+    lastAttemptAt: { type: Date }
+  },
   cancelledAt: { type: Date },
   cancellationReason: { type: String, trim: true }
 }, { timestamps: true });

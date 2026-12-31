@@ -1,0 +1,493 @@
+/* Diverse Travel By Mood Layouts (/travel-by-mood) */
+.mood-page-head {
+  max-width: 720px;
+  margin-bottom: 1.25rem;
+}
+.mood-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+.mood-filter-pill {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--theme-border);
+  background: #fff;
+  color: var(--theme-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.mood-filter-pill:hover {
+  border-color: #c8a45d;
+}
+.mood-filter-pill.is-active {
+  background: #1a2238;
+  border-color: #1a2238;
+  color: #f6d989;
+}
+
+.mood-showcase-board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+.mood-feature-card {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.18fr);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 164, 93, 0.35);
+  background: linear-gradient(155deg, #141c2f 0%, #1d263e 100%);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(10, 16, 30, 0.12);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.mood-feature-card:hover {
+  border-color: rgba(214, 168, 75, 0.68);
+  box-shadow: 0 18px 38px rgba(10, 16, 30, 0.18);
+  transform: translateY(-2px);
+}
+.mood-feature-card .section-kicker {
+  color: #e4c16f;
+}
+.mood-feature-card h2 {
+  color: #fff;
+}
+.mood-feature-card .mood-tagline {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.mood-feature-media {
+  position: relative;
+  min-height: 100%;
+  background: #0f172a;
+  overflow: hidden;
+}
+.mood-feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mood-feature-media::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgba(10, 15, 26, 0.88));
+  pointer-events: none;
+}
+.mood-media-badge {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(26, 34, 56, 0.9);
+  border: 1px solid rgba(200, 164, 93, 0.45);
+  color: #f6d989;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.mood-media-meta {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0.75rem 0.7rem 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.mood-media-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.22rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.mood-feature-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.5rem;
+  gap: 0.95rem;
+}
+.mood-feature-header h2 {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 1.6rem;
+}
+.mood-tagline {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.87rem;
+  line-height: 1.48;
+}
+
+.mood-subpanel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.mood-mini-box {
+  display: grid;
+  gap: 0.14rem;
+  padding: 0.64rem 0.78rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 168, 75, 0.22);
+}
+.mood-mini-box strong {
+  font-size: 0.72rem;
+  color: #e4c16f;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.mood-mini-box span {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+.mood-route-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.mood-route-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(214, 168, 75, 0.15);
+  border: 1px solid rgba(214, 168, 75, 0.3);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f6d989;
+}
+
+.mood-moments-list {
+  display: grid;
+  gap: 0.48rem;
+}
+.mood-moment-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.56rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 168, 75, 0.22);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+.mood-time-tag {
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: #e4c16f;
+  text-transform: uppercase;
+}
+.mood-note-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.74);
+}
+.mood-note-line svg {
+  color: #e4c16f;
+}
+
+.mood-terrain-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.mood-terrain-box {
+  padding: 0.72rem 0.82rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 168, 75, 0.22);
+}
+.mood-terrain-top {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  color: #fff;
+  font-size: 0.84rem;
+}
+.mood-terrain-top svg {
+  color: #e4c16f;
+}
+.mood-terrain-box small {
+  display: block;
+  margin: 0.16rem 0 0.3rem;
+  color: #e4c16f;
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+.mood-terrain-box p {
+  margin: 0;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.42;
+}
+
+.mood-schedule-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.mood-schedule-list li {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.56rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 168, 75, 0.22);
+}
+.mood-slot-badge {
+  padding: 0.22rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(214, 168, 75, 0.2);
+  border: 1px solid rgba(214, 168, 75, 0.35);
+  color: #f6d989;
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-align: center;
+}
+.mood-schedule-list strong {
+  display: block;
+  font-size: 0.81rem;
+  color: #fff;
+}
+.mood-schedule-list p {
+  margin: 0.14rem 0 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.mood-safari-specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.mood-safari-specs > div {
+  padding: 0.62rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 168, 75, 0.22);
+}
+.mood-safari-specs dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #e4c16f;
+  text-transform: uppercase;
+}
+.mood-safari-specs dd {
+  margin: 0.14rem 0 0;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+
+.mood-concierge-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.mood-concierge-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.42rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 168, 75, 0.22);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+.mood-concierge-list svg {
+  color: #e4c16f;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mood-escapes-stack {
+  display: grid;
+  gap: 0.48rem;
+}
+.mood-escape-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.58rem 0.78rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 168, 75, 0.22);
+  border-inline-start: 3px solid #d6a84b;
+  font-size: 0.79rem;
+  color: #fff;
+}
+.mood-escape-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  color: #f6d989;
+  font-size: 0.72rem;
+}
+
+.mood-landscapes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.mood-landscape-tile {
+  padding: 0.65rem 0.72rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 168, 75, 0.22);
+}
+.mood-landscape-tag {
+  display: inline-block;
+  font-size: 0.63rem;
+  font-weight: 800;
+  color: #e4c16f;
+  text-transform: uppercase;
+}
+.mood-landscape-tile strong {
+  display: block;
+  margin: 0.14rem 0;
+  font-size: 0.8rem;
+  color: #fff;
+}
+.mood-landscape-tile p {
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.38;
+}
+
+.mood-era-strip {
+  display: grid;
+  gap: 0.48rem;
+}
+.mood-era-node {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.56rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 168, 75, 0.22);
+  font-size: 0.79rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+.mood-era-node strong {
+  font-size: 0.71rem;
+  color: #f6d989;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(214, 168, 75, 0.2);
+  border: 1px solid rgba(214, 168, 75, 0.35);
+  text-align: center;
+}
+
+.mood-convoy-tiers {
+  display: grid;
+  gap: 0.48rem;
+}
+.mood-tier-row {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.56rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 168, 75, 0.22);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+.mood-tier-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-weight: 800;
+  color: #f6d989;
+  font-size: 0.74rem;
+}
+
+.mood-card-actions {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.mood-feature-card .btn-primary {
+  background: #d6a84b;
+  color: #161e31;
+}
+.mood-feature-card .btn-primary:hover {
+  background: #e3b960;
+}
+.mood-feature-card .btn-outline {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.mood-feature-card .btn-outline:hover {
+  border-color: #d6a84b;
+  background: rgba(214, 168, 75, 0.14);
+}
+.mood-feature-card .btn-quiet {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.mood-feature-card .btn-quiet:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 980px) {
+  .mood-feature-card {
+    grid-template-columns: 1fr;
+  }
+  .mood-feature-media {
+    min-height: 230px;
+  }
+}
+@media (max-width: 680px) {
+  .mood-subpanel-grid,
+  .mood-terrain-grid,
+  .mood-safari-specs,
+  .mood-concierge-list,
+  .mood-landscapes-grid {
+    grid-template-columns: 1fr;
+  }
+  .mood-moment-row,
+  .mood-schedule-list li,
+  .mood-era-node,
+  .mood-tier-row {
+    grid-template-columns: 1fr;
+  }
+}

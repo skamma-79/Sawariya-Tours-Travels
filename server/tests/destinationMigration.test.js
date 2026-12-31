@@ -6,7 +6,6 @@ const jwt = require('jsonwebtoken');
 
 const { State, City } = require('../models');
 const { seedDestinations, statesSeed, citiesSeed } = require('../scripts/seeds/seedDestinations');
-const { runDatasetSeed } = require('../scripts/lib/migrationRunner');
 const { createApp } = require('../server');
 
 function createSeedHarness() {

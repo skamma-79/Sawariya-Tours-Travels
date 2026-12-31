@@ -5,6 +5,12 @@ const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const { sendSuccess } = require('../utils/apiResponse');
 const { toSlug } = require('../utils/slugify');
 const { estimateFareFromDb, getActivePricingConfig } = require('../services/pricingEngine');
+const {
+  isValidEmail,
+  sendBookingEmails,
+  serializeDocWithDelivery,
+  resolveOrBeginSubmission
+} = require('../services/emailService');
 
 function generateBookingNumber() {
   const year = new Date().getFullYear();
@@ -60,136 +66,178 @@ const createBooking = asyncHandler(async (req, res) => {
   const body = req.body;
   const bookingType = body.bookingType || (body.packageSlug || body.packageId ? 'package' : body.routeSlug ? 'route' : body.plannedHours ? 'rental_12h' : 'custom_trip');
 
-  let customerProfile = null;
+  const submission = await resolveOrBeginSubmission(req, 'booking', {
+    bookingType,
+    packageId: body.packageId || '',
+    packageSlug: body.packageSlug || '',
+    packageTier: body.packageTier || '',
+    routeSlug: body.routeSlug || '',
+    vehicle: body.vehicle || body.vehicleId || '',
+    pickupCity: body.pickupCity || '',
+    destinationCity: body.destinationCity || '',
+    pickupDate: body.pickupDate || '',
+    pickupTime: body.pickupTime || '',
+    customerEmail: body.customerEmail || ''
+  });
+
+  if (submission.duplicate) {
+    return sendSuccess(res, {
+      statusCode: 200,
+      data: { booking: submission.doc, deduplicated: true },
+      message: 'Booking request already received',
+      legacy: { booking: submission.doc, deduplicated: true }
+    });
+  }
+
+  let committed = false;
   try {
-    customerProfile = await User.findById(req.user.id);
-  } catch {
-    customerProfile = null;
-  }
-
-  let packageDoc = null;
-  if (bookingType === 'package' || body.packageId || body.packageSlug) {
-    packageDoc = await resolvePackageDoc({ packageId: body.packageId, packageSlug: body.packageSlug });
-    if (!packageDoc) {
-      throw AppError.notFound('Selected tour package not found.');
+    let customerProfile = null;
+    try {
+      customerProfile = await User.findById(req.user.id);
+    } catch {
+      customerProfile = null;
     }
-  }
 
-  const vehicleDoc = await resolveVehicleDoc({ vehicleId: body.vehicleId, vehicle: body.vehicle || packageDoc?.vehicle });
+    const resolvedCustomerEmail = body.customerEmail || customerProfile?.email || req.user.email;
+    if (resolvedCustomerEmail && !isValidEmail(resolvedCustomerEmail)) {
+      throw AppError.badRequest('Please provide a valid email address.', 'VALIDATION_ERROR');
+    }
 
-  let pricingBreakdown;
-  let finalAmountINR;
-
-  let selectedTier = null;
-  if (packageDoc) {
-    if (body.packageTier && Array.isArray(packageDoc.tiers) && packageDoc.tiers.length) {
-      const requestedTier = String(body.packageTier).trim().toLowerCase();
-      selectedTier = packageDoc.tiers.find(
-        (t) =>
-          String(t.key || '').toLowerCase() === requestedTier ||
-          String(t.label || '').toLowerCase() === requestedTier
-      ) || null;
-      if (!selectedTier) {
-        throw AppError.badRequest(`Requested package tier "${body.packageTier}" is not valid for this tour.`);
+    let packageDoc = null;
+    if (bookingType === 'package' || body.packageId || body.packageSlug) {
+      packageDoc = await resolvePackageDoc({ packageId: body.packageId, packageSlug: body.packageSlug });
+      if (!packageDoc) {
+        throw AppError.notFound('Selected tour package not found.');
       }
     }
-    const config = await getActivePricingConfig();
-    const baseINR = Number(selectedTier ? selectedTier.priceINR : (packageDoc.priceINR || 0));
-    const gstRatePercent = Number(config.gstRatePercent ?? 0);
-    const gstINR = Math.round(baseINR * (gstRatePercent / 100));
-    finalAmountINR = baseINR + gstINR;
-    pricingBreakdown = {
-      mode: 'package',
-      packageSlug: packageDoc.slug,
-      packageTier: selectedTier ? selectedTier.label : undefined,
-      tierVehicle: selectedTier ? selectedTier.vehicle : undefined,
-      tierHotel: selectedTier ? selectedTier.hotel : undefined,
-      baseINR,
-      driverAllowanceINR: 0,
-      extrasINR: 0,
-      discountINR: 0,
-      subtotalINR: baseINR,
-      gstRatePercent,
-      gstINR,
-      estimatedTotalINR: finalAmountINR,
-      currency: body.preferredCurrency || 'INR'
-    };
-  } else {
-    const est = await estimateFareFromDb({
-      mode: bookingType,
+
+    const vehicleDoc = await resolveVehicleDoc({ vehicleId: body.vehicleId, vehicle: body.vehicle || packageDoc?.vehicle });
+
+    let pricingBreakdown;
+    let finalAmountINR;
+
+    let selectedTier = null;
+    if (packageDoc) {
+      if (body.packageTier && Array.isArray(packageDoc.tiers) && packageDoc.tiers.length) {
+        const requestedTier = String(body.packageTier).trim().toLowerCase();
+        selectedTier = packageDoc.tiers.find(
+          (t) =>
+            String(t.key || '').toLowerCase() === requestedTier ||
+            String(t.label || '').toLowerCase() === requestedTier
+        ) || null;
+        if (!selectedTier) {
+          throw AppError.badRequest(`Requested package tier "${body.packageTier}" is not valid for this tour.`);
+        }
+      }
+      const config = await getActivePricingConfig();
+      const baseINR = Number(selectedTier ? selectedTier.priceINR : (packageDoc.priceINR || 0));
+      const gstRatePercent = Number(config.gstRatePercent ?? 0);
+      const gstINR = Math.round(baseINR * (gstRatePercent / 100));
+      finalAmountINR = baseINR + gstINR;
+      pricingBreakdown = {
+        mode: 'package',
+        packageSlug: packageDoc.slug,
+        packageTier: selectedTier ? selectedTier.label : undefined,
+        tierVehicle: selectedTier ? selectedTier.vehicle : undefined,
+        tierHotel: selectedTier ? selectedTier.hotel : undefined,
+        baseINR,
+        driverAllowanceINR: 0,
+        extrasINR: 0,
+        discountINR: 0,
+        subtotalINR: baseINR,
+        gstRatePercent,
+        gstINR,
+        estimatedTotalINR: finalAmountINR,
+        currency: body.preferredCurrency || 'INR'
+      };
+    } else {
+      const est = await estimateFareFromDb({
+        mode: bookingType,
+        routeSlug: body.routeSlug,
+        tripType: body.tripType,
+        tripDays: body.days,
+        includeOptionalStop: body.includeOptionalStop,
+        vehicle: vehicleDoc?.slug || body.vehicle,
+        withChauffeur: body.withChauffeur,
+        hours: body.plannedHours,
+        kilometers: body.plannedKilometers,
+        days: body.days,
+        nights: body.nights,
+        accommodation: body.accommodation,
+        distanceKm: body.distanceKm,
+        currency: body.preferredCurrency || 'INR'
+      });
+      finalAmountINR = est.estimatedTotalINR;
+      pricingBreakdown = {
+        mode: est.mode,
+        baseINR: est.baseINR,
+        driverAllowanceINR: est.driverAllowanceINR,
+        extrasINR: est.extrasINR,
+        discountINR: est.discountINR,
+        subtotalINR: est.subtotalINR,
+        gstRatePercent: est.gstRatePercent,
+        gstINR: est.gstINR,
+        estimatedTotalINR: est.estimatedTotalINR,
+        currency: est.currency,
+        breakdown: est.breakdown
+      };
+    }
+
+    const booking = await Booking.create({
+      bookingNumber: generateBookingNumber(),
+      customerId: req.user.id,
+      customerName: body.customerName || customerProfile?.name || req.user.name,
+      customerPhone: body.customerPhone || customerProfile?.phone,
+      customerEmail: resolvedCustomerEmail,
+      inquiryId: body.inquiryId,
+      packageId: packageDoc?._id,
+      packageSlug: packageDoc?.slug,
+      packageTitle: packageDoc?.title,
+      vehicleId: vehicleDoc?._id,
+      vehicleSlug: vehicleDoc?.slug,
+      vehicleName: selectedTier?.vehicle || vehicleDoc?.name || body.vehicle || packageDoc?.vehicle,
+      bookingType,
       routeSlug: body.routeSlug,
-      tripType: body.tripType,
-      tripDays: body.days,
-      includeOptionalStop: body.includeOptionalStop,
-      vehicle: vehicleDoc?.slug || body.vehicle,
+      pickupCity: body.pickupCity || packageDoc?.cities?.[0],
+      destinationCity: body.destinationCity || packageDoc?.cities?.[packageDoc?.cities?.length - 1],
+      pickupDate: body.pickupDate,
+      pickupTime: body.pickupTime,
+      days: body.days || packageDoc?.days,
+      nights: body.nights ?? packageDoc?.nights,
+      adults: body.adults ?? 2,
+      children: body.children ?? 0,
+      accommodation: selectedTier?.hotel || body.accommodation,
       withChauffeur: body.withChauffeur,
-      hours: body.plannedHours,
-      kilometers: body.plannedKilometers,
-      days: body.days,
-      nights: body.nights,
-      accommodation: body.accommodation,
-      distanceKm: body.distanceKm,
-      currency: body.preferredCurrency || 'INR'
+      plannedHours: body.plannedHours,
+      plannedKilometers: body.plannedKilometers,
+      includeOptionalStop: body.includeOptionalStop,
+      tripType: body.tripType,
+      specialRequests: body.specialRequests,
+      pricingBreakdown,
+      finalAmountINR,
+      preferredCurrency: body.preferredCurrency || 'INR',
+      bookingStatus: 'Pending Confirmation',
+      paymentStatus: 'Unpaid'
     });
-    finalAmountINR = est.estimatedTotalINR;
-    pricingBreakdown = {
-      mode: est.mode,
-      baseINR: est.baseINR,
-      driverAllowanceINR: est.driverAllowanceINR,
-      extrasINR: est.extrasINR,
-      discountINR: est.discountINR,
-      subtotalINR: est.subtotalINR,
-      gstRatePercent: est.gstRatePercent,
-      gstINR: est.gstINR,
-      estimatedTotalINR: est.estimatedTotalINR,
-      currency: est.currency,
-      breakdown: est.breakdown
-    };
+
+    // Separate email delivery pipeline — failures NEVER lose or roll back the saved MongoDB booking
+    const emailDelivery = await sendBookingEmails(booking, { BookingModel: Booking });
+    const responseBooking = serializeDocWithDelivery(booking, emailDelivery);
+
+    committed = true;
+    submission.commit(responseBooking);
+
+    return sendSuccess(res, {
+      statusCode: 201,
+      data: { booking: responseBooking, emailDelivery },
+      message: 'Booking request created successfully',
+      legacy: { booking: responseBooking }
+    });
+  } finally {
+    if (!committed) {
+      submission.abort();
+    }
   }
-
-  const booking = await Booking.create({
-    bookingNumber: generateBookingNumber(),
-    customerId: req.user.id,
-    customerName: body.customerName || customerProfile?.name || req.user.name,
-    customerPhone: body.customerPhone || customerProfile?.phone,
-    customerEmail: customerProfile?.email || req.user.email,
-    inquiryId: body.inquiryId,
-    packageId: packageDoc?._id,
-    packageSlug: packageDoc?.slug,
-    packageTitle: packageDoc?.title,
-    vehicleId: vehicleDoc?._id,
-    vehicleSlug: vehicleDoc?.slug,
-    vehicleName: selectedTier?.vehicle || vehicleDoc?.name || body.vehicle || packageDoc?.vehicle,
-    bookingType,
-    routeSlug: body.routeSlug,
-    pickupCity: body.pickupCity || packageDoc?.cities?.[0],
-    destinationCity: body.destinationCity || packageDoc?.cities?.[packageDoc?.cities?.length - 1],
-    pickupDate: body.pickupDate,
-    pickupTime: body.pickupTime,
-    days: body.days || packageDoc?.days,
-    nights: body.nights ?? packageDoc?.nights,
-    adults: body.adults ?? 2,
-    children: body.children ?? 0,
-    accommodation: selectedTier?.hotel || body.accommodation,
-    withChauffeur: body.withChauffeur,
-    plannedHours: body.plannedHours,
-    plannedKilometers: body.plannedKilometers,
-    includeOptionalStop: body.includeOptionalStop,
-    tripType: body.tripType,
-    specialRequests: body.specialRequests,
-    pricingBreakdown,
-    finalAmountINR,
-    preferredCurrency: body.preferredCurrency || 'INR',
-    bookingStatus: 'Pending Confirmation',
-    paymentStatus: 'Unpaid'
-  });
-
-  return sendSuccess(res, {
-    statusCode: 201,
-    data: { booking },
-    message: 'Booking request created successfully',
-    legacy: { booking }
-  });
 });
 
 const listMyBookings = asyncHandler(async (req, res) => {
@@ -302,6 +350,27 @@ const adminDeleteBooking = asyncHandler(async (req, res) => {
   });
 });
 
+const adminResendBookingEmail = asyncHandler(async (req, res) => {
+  const lookup = buildBookingLookup(req.params.id);
+  const booking = await Booking.findOne(lookup);
+  if (!booking) {
+    throw AppError.notFound('Booking not found.');
+  }
+
+  const emailDelivery = await sendBookingEmails(booking, {
+    target: req.body?.target || 'all',
+    force: Boolean(req.body?.force),
+    BookingModel: Booking
+  });
+  const responseBooking = serializeDocWithDelivery(booking, emailDelivery);
+
+  return sendSuccess(res, {
+    data: { booking: responseBooking, emailDelivery },
+    message: 'Booking email notifications processed',
+    legacy: { booking: responseBooking }
+  });
+});
+
 module.exports = {
   createBooking,
   listMyBookings,
@@ -309,5 +378,6 @@ module.exports = {
   cancelMyBooking,
   listAllBookings,
   adminUpdateBooking,
-  adminDeleteBooking
+  adminDeleteBooking,
+  adminResendBookingEmail
 };

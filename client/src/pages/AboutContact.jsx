@@ -16,6 +16,7 @@ import {
 import { buildBreadcrumbListSchema, getSiteUrl, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import './AboutContact.css';
 
 export default function AboutContact() {
   const { pathname } = useLocation();

@@ -4,7 +4,7 @@ const http = require('node:http');
 const mongoose = require('mongoose');
 
 const { validateMongoUri, maskMongoUri, resolveDbName } = require('../config/db');
-const { AppError, normalizeError, errorHandler } = require('../middleware/errorHandler');
+const { normalizeError, errorHandler } = require('../middleware/errorHandler');
 const { validateFields } = require('../middleware/validate');
 const { toSlug } = require('../utils/slugify');
 const { loadFrontendModule } = require('../scripts/lib/datasetLoader');

@@ -18,6 +18,7 @@ import { useDebouncedEstimate } from '../hooks/useDebouncedEstimate';
 import { ApiErrorState } from '../components/common/AsyncState';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import PriceWithUsd from '../components/common/PriceWithUsd';
+import './CustomTrip.css';
 import {
   ACCOMMODATION_STAY_OPTIONS,
   getAccommodationLabel,

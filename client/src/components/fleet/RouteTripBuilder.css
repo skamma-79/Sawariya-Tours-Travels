@@ -1,0 +1,366 @@
+/* Route Trip Builder (10-point Upgrade) */
+.trip-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.route-mode-btn {
+  padding: 0.52rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+.route-vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.route-car-card {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.65rem;
+  border-radius: 14px;
+  border: 1px solid var(--theme-border);
+  background: #faf8f3;
+  color: var(--theme-text);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.route-car-card:hover {
+  border-color: #c8a45d;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+.route-car-card.is-active {
+  background: #141d31;
+  border-color: #d6a84b;
+  color: #ffffff;
+  box-shadow: 0 12px 24px rgba(20, 29, 49, 0.2);
+}
+
+.route-car-thumb {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f172a;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  align-self: center;
+}
+
+.route-car-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.route-car-thumb-fallback {
+  display: grid;
+  place-items: center;
+  color: #f6d989;
+}
+
+.route-car-cat-badge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  max-width: calc(100% - 12px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.14rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #f6d989;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.route-car-card-body {
+  display: grid;
+  align-content: space-between;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.route-car-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.route-car-card-head strong {
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.route-car-selected-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #d6a84b;
+  color: #141d31;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.route-car-specs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.route-car-specs-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(20, 29, 49, 0.06);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--theme-muted);
+}
+
+.route-car-card.is-active .route-car-specs-row span {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(248, 250, 252, 0.92);
+}
+
+.route-car-fare-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.route-car-fare-row strong {
+  font-size: 0.92rem;
+  color: #8c651d;
+}
+
+.route-car-card.is-active .route-car-fare-row strong {
+  color: #f6d989;
+}
+
+.route-car-fare-row small {
+  font-size: 0.68rem;
+  color: var(--theme-muted);
+}
+
+.route-car-card.is-active .route-car-fare-row small {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.route-pickup-panel,
+.route-schedule-card,
+.route-passenger-box {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--theme-border);
+  background: #faf8f3;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.pickup-type-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pickup-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.44rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--theme-border);
+  background: #ffffff;
+  color: var(--theme-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pickup-type-pill:hover {
+  border-color: #c8a45d;
+}
+
+.pickup-type-pill.is-active {
+  background: #141d31;
+  border-color: #141d31;
+  color: #f6d989;
+}
+
+.route-return-row {
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgba(20, 29, 49, 0.14);
+}
+
+.passenger-stepper-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.passenger-count-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.passenger-count-field span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--theme-text);
+}
+
+.route-capacity-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.route-capacity-alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.phone-intl-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.phone-country-select {
+  width: 158px;
+  flex-shrink: 0;
+}
+
+.route-input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.route-input-lead-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--theme-muted);
+  pointer-events: none;
+}
+
+.route-input-with-icon {
+  padding-left: 2.15rem !important;
+  width: 100%;
+}
+
+.route-custom-trip-handoff {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #fbf7ec 0%, #f5eedb 100%);
+  border: 1px solid rgba(200, 164, 93, 0.45);
+}
+
+.route-custom-trip-handoff strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #141d31;
+}
+
+.route-custom-trip-handoff p {
+  margin: 0.2rem 0 0;
+  font-size: 0.75rem;
+  color: var(--theme-muted);
+  line-height: 1.4;
+  max-width: 52ch;
+}
+
+.route-submit-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.route-live-overview {
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.route-overview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.route-overview-row span {
+  color: rgba(255, 255, 255, 0.68);
+  flex-shrink: 0;
+}
+
+.route-overview-row strong {
+  color: #ffffff;
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.route-fee-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 780px) {
+  .route-vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .passenger-stepper-row {
+    grid-template-columns: 1fr;
+  }
+
+  .phone-intl-row {
+    flex-direction: column;
+  }
+
+  .phone-country-select {
+    width: 100%;
+  }
+
+  .route-car-card {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+}

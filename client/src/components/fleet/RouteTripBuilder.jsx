@@ -2,14 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
-  CalendarDays,
   CarFront,
   Check,
   Clock,
   Compass,
   Luggage,
   Mail,
-  MapPin,
   Navigation,
   Phone,
   Plane,
@@ -34,8 +32,9 @@ import {
   validateReturnAfterPickup
 } from '../../utils/inquiryValidation';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
-import PickupCityDropdown, { PICKUP_STATE_CITIES } from '../common/PickupCityDropdown';
+import PickupCityDropdown from '../common/PickupCityDropdown';
 import PriceWithUsd from '../common/PriceWithUsd';
+import './RouteTripBuilder.css';
 
 const PICKUP_POINT_TYPES = [
   {

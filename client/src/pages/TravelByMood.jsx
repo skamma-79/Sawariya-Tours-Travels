@@ -9,6 +9,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
+import './TravelByMood.css';
 
 function MoodActionRow({ profile }) {
   const customUrl = buildCustomTripUrl({

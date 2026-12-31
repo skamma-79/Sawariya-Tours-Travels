@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
@@ -8,12 +9,13 @@ import TopUtilityBar from './components/layout/TopUtilityBar';
 import HeaderUspMarquee from './components/layout/HeaderUspMarquee';
 import Navbar from './components/layout/Navbar';
 import SitePreloader from './components/layout/SitePreloader';
-import SawariyaPromiseModal from './components/layout/SawariyaPromiseModal';
-import CustomTripPopup from './components/layout/CustomTripPopup';
 import MobileBottomBar from './components/layout/MobileBottomBar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/layout/ScrollToTop';
 import AppRoutes from './routes/AppRoutes';
+
+const SawariyaPromiseModal = lazy(() => import('./components/layout/SawariyaPromiseModal'));
+const CustomTripPopup = lazy(() => import('./components/layout/CustomTripPopup'));
 
 export default function App() {
   return (
@@ -33,8 +35,10 @@ export default function App() {
                 <main><AppRoutes /></main>
                 <Footer />
                 <MobileBottomBar />
-                <SawariyaPromiseModal />
-                <CustomTripPopup />
+                <Suspense fallback={null}>
+                  <SawariyaPromiseModal />
+                  <CustomTripPopup />
+                </Suspense>
               </CatalogProvider>
             </LanguageProvider>
           </CurrencyProvider>

@@ -4,9 +4,9 @@ const http = require('node:http');
 const jwt = require('jsonwebtoken');
 
 const { Vehicle, Package, Mood } = require('../models');
-const { seedVehicles, vehiclesSeed } = require('../scripts/seeds/seedVehicles');
-const { seedPackages, packagesSeed } = require('../scripts/seeds/seedPackages');
-const { seedMoods, moodsSeed } = require('../scripts/seeds/seedMoods');
+const { vehiclesSeed } = require('../scripts/seeds/seedVehicles');
+const { packagesSeed } = require('../scripts/seeds/seedPackages');
+const { moodsSeed } = require('../scripts/seeds/seedMoods');
 const { runDatasetSeed } = require('../scripts/lib/migrationRunner');
 const { createApp } = require('../server');
 

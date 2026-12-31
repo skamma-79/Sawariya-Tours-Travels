@@ -2,7 +2,7 @@ export const FOUNDER_PROFILE = {
   name: 'Rohit Sawariya',
   role: 'Founder & Managing Director',
   email: 'rohit.sawariya@sawariyatourstravels.in',
-  companyEmail: 'info@sawariyatourstravels.in',
+  companyEmail: 'info@sawariyatourtravel.in',
   foundedYear: 2014,
   experienceYears: '12+',
   phones: ['7374817474', '8561997438'],

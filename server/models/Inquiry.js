@@ -57,6 +57,25 @@ const inquirySchema = new mongoose.Schema({
     type: String,
     enum: ['Inquiry Received', 'Pending Confirmation', 'Quotation Sent', 'Awaiting Advance Payment', 'Confirmed', 'Driver Assigned', 'Trip In Progress', 'Completed', 'Cancelled', 'Refund Pending', 'Refunded'],
     default: 'Inquiry Received'
+  },
+  emailDelivery: {
+    customer: {
+      status: { type: String, enum: ['pending', 'sent', 'failed', 'skipped'], default: 'pending' },
+      recipient: { type: String, trim: true },
+      attempts: { type: Number, default: 0 },
+      messageId: { type: String, trim: true },
+      sentAt: { type: Date },
+      lastError: { type: String, trim: true }
+    },
+    business: {
+      status: { type: String, enum: ['pending', 'sent', 'failed', 'skipped'], default: 'pending' },
+      recipient: { type: String, trim: true },
+      attempts: { type: Number, default: 0 },
+      messageId: { type: String, trim: true },
+      sentAt: { type: Date },
+      lastError: { type: String, trim: true }
+    },
+    lastAttemptAt: { type: Date }
   }
 }, { timestamps: true });
 

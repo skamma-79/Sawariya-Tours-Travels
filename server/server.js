@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const compression = require('compression');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const { connectDB, disconnectDB, maskMongoUri } = require('./config/db');
@@ -68,6 +69,7 @@ function createApp(options = {}) {
   app.set('trust proxy', 1);
   app.use(cors(corsOptions));
   app.options('*', cors(corsOptions));
+  app.use(compression());
   app.use(express.json({ limit: '1mb' }));
   if (options.enableRateLimit !== false) {
     app.use(

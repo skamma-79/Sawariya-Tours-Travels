@@ -1,9 +1,8 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight,
   Calendar,
-  Info,
   Mail,
   MessageCircle,
   Phone,
@@ -12,6 +11,7 @@ import {
 import { POLICIES, POLICY_META, POLICY_NAV } from '../data/policiesData';
 import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
+import './PolicyPage.css';
 
 function formatLeadInPoint(text) {
   const raw = String(text || '');
@@ -40,7 +40,7 @@ export default function PolicyPage() {
   const positioning = meta.positioning || 'Premium Private Travel Experiences Across India';
   const effectiveDate = meta.effectiveDate || '1 January 2026';
   const lastUpdated = meta.lastUpdated || '30 December 2026';
-  const primaryEmail = meta.primaryEmail || 'info@sawariyatourstravels.in';
+  const primaryEmail = meta.primaryEmail || 'info@sawariyatourtravel.in';
   const founderEmail = meta.founderEmail || 'rohit.sawariya@sawariyatourstravels.in';
   const operatingRegions = Array.isArray(meta.operatingRegions)
     ? meta.operatingRegions.join(', ')

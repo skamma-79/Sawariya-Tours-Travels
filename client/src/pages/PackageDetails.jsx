@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Compass, MapPin, PlaneLanding, PlaneTakeoff, Users } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, PlaneLanding, PlaneTakeoff, Users } from 'lucide-react';
 import { createBooking, fetchPackageBySlug } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { normalizePackage, useCatalog } from '../context/CatalogContext';

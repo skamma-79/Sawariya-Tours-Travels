@@ -14,6 +14,7 @@ const createBookingSchema = {
   bookingType: { type: 'string', enum: ['package', 'route', 'rental_12h', 'custom_trip'] },
   customerName: { type: 'string', min: 2, max: 120 },
   customerPhone: { type: 'phone' },
+  customerEmail: { type: 'email', max: 160 },
   inquiryId: { type: 'string', max: 64 },
   packageId: { type: 'string', max: 64 },
   packageSlug: { type: 'string', max: 140 },

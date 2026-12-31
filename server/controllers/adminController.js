@@ -12,6 +12,7 @@ const {
 const { asyncHandler } = require('../middleware/errorHandler');
 const { sendSuccess } = require('../utils/apiResponse');
 const { getActivePricingConfig, computeRouteFaresFromConfig } = require('../services/pricingEngine');
+const { getPublicMailConfig, verifySmtpConnection } = require('../config/mailer');
 
 function toPlain(doc) {
   return doc && typeof doc.toJSON === 'function' ? doc.toJSON() : { ...doc };
@@ -135,6 +136,20 @@ const getUploadConfig = asyncHandler(async (_req, res) => {
   });
 });
 
+const getEmailAutomationStatus = asyncHandler(async (req, res) => {
+  const config = getPublicMailConfig();
+  const shouldVerify = req.query.verify === '1' || req.query.verify === 'true';
+  const connectivity = shouldVerify ? await verifySmtpConnection() : null;
+
+  return sendSuccess(res, {
+    data: {
+      config,
+      ...(connectivity ? { connectivity } : {})
+    },
+    message: 'Email automation status fetched'
+  });
+});
+
 module.exports = {
   getAdminOverview,
   listAllVehiclesAdmin,
@@ -142,5 +157,6 @@ module.exports = {
   listAllStatesAdmin,
   listAllMoodsAdmin,
   listAllRoutesAdmin,
-  getUploadConfig
+  getUploadConfig,
+  getEmailAutomationStatus
 };

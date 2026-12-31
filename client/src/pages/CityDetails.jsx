@@ -12,6 +12,7 @@ import PackageCard from '../components/packages/PackageCard';
 import { ApiErrorState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { buildBreadcrumbListSchema, formatSeoTitle, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import './StateCityDetails.css';
 
 export default function CityDetails() {
   const { stateId, cityId } = useParams();

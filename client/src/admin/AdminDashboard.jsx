@@ -15,6 +15,7 @@ import DestinationsMoodsPanel from './panels/DestinationsMoodsPanel';
 import RoutesPricingPanel from './panels/RoutesPricingPanel';
 import InquiriesBookingsPanel from './panels/InquiriesBookingsPanel';
 import ReviewsModerationPanel from './panels/ReviewsModerationPanel';
+import './AdminDashboard.css';
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },

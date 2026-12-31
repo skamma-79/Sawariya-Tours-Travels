@@ -1,8 +1,8 @@
 const express = require('express');
 const { requireRole } = require('../middleware/auth');
 const { validateBody } = require('../middleware/validate');
-const { listInquiries, updateInquiry, deleteInquiry } = require('../controllers/inquiryController');
-const { listAllBookings, adminUpdateBooking, adminDeleteBooking } = require('../controllers/bookingController');
+const { listInquiries, updateInquiry, deleteInquiry, adminResendInquiryEmail } = require('../controllers/inquiryController');
+const { listAllBookings, adminUpdateBooking, adminDeleteBooking, adminResendBookingEmail } = require('../controllers/bookingController');
 const { listAllReviews, approveReview, deleteReview } = require('../controllers/reviewController');
 const {
   getAdminOverview,
@@ -11,7 +11,8 @@ const {
   listAllStatesAdmin,
   listAllMoodsAdmin,
   listAllRoutesAdmin,
-  getUploadConfig
+  getUploadConfig,
+  getEmailAutomationStatus
 } = require('../controllers/adminController');
 
 const router = express.Router();
@@ -47,9 +48,15 @@ const approveReviewSchema = {
   verified: { type: 'boolean', coerce: true }
 };
 
+const resendEmailSchema = {
+  target: { type: 'string', enum: ['all', 'customer', 'business'], default: 'all' },
+  force: { type: 'boolean', coerce: true, default: false }
+};
+
 // Admin Overview & Config
 router.get('/overview', getAdminOverview);
 router.get('/upload-config', getUploadConfig);
+router.get('/email-status', getEmailAutomationStatus);
 
 // Admin Catalog Listings (includes inactive & unpublished records)
 router.get('/vehicles', listAllVehiclesAdmin);
@@ -61,11 +68,13 @@ router.get('/routes', listAllRoutesAdmin);
 // Admin Inquiries
 router.get('/inquiries', listInquiries);
 router.patch('/inquiries/:id', validateBody(updateInquirySchema), updateInquiry);
+router.post('/inquiries/:id/resend-email', validateBody(resendEmailSchema), adminResendInquiryEmail);
 router.delete('/inquiries/:id', deleteInquiry);
 
 // Admin Bookings
 router.get('/bookings', listAllBookings);
 router.patch('/bookings/:id', validateBody(updateBookingSchema), adminUpdateBooking);
+router.post('/bookings/:id/resend-email', validateBody(resendEmailSchema), adminResendBookingEmail);
 router.delete('/bookings/:id', adminDeleteBooking);
 
 // Admin Reviews
