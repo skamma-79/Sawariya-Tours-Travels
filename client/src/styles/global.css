@@ -4079,7 +4079,12 @@ main {
   font-size: 0.7rem;
   font-weight: 600;
 }
-.gt-stage-overlay h3 {
+.gt-stage-overlay h3,
+.gt-stage-title {
+  font-family: var(--theme-font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   margin: 0 0 0.25rem;
   font-size: 1.25rem;
   color: #fff;
@@ -4791,7 +4796,12 @@ main {
   font-size: 0.66rem;
   color: rgba(255, 255, 255, 0.72);
 }
-.fleet-stage-overlay h3 {
+.fleet-stage-overlay h3,
+.fleet-stage-title {
+  font-family: var(--theme-font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   margin: 0 0 0.22rem;
   font-size: 1.28rem;
   color: #fff;
@@ -5032,7 +5042,8 @@ main {
     background: linear-gradient(180deg, #131c2e 0%, #0d1524 100%);
     border-top: 1px solid rgba(200, 164, 93, 0.22);
   }
-  .fleet-stage-overlay h3 {
+  .fleet-stage-overlay h3,
+  .fleet-stage-title {
     font-size: 1.24rem;
   }
 }

@@ -256,7 +256,7 @@ export default function GoldenTriangleShowcase({
               <span className="gt-stage-pill">{activeStop.step} · {activeStop.city}</span>
               <span className="gt-stage-drive"><CarFront size={13} /> {activeStop.driveInfo}</span>
             </div>
-            <h3>{activeStop.city} — {activeStop.role}</h3>
+            <div className="gt-stage-title">{activeStop.city} — {activeStop.role}</div>
             <p>{activeStop.summary}</p>
             <div className="gt-stage-landmarks">
               {activeStop.highlights.map((place) => (

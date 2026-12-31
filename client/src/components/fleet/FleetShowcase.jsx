@@ -116,7 +116,7 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
               </span>
               <span className="fleet-stage-rep">{activeVehicle.category} · {t('fleetSection.representativeImage')}</span>
             </div>
-            <h3>{activeVehicle.name}</h3>
+            <div className="fleet-stage-title">{activeVehicle.name}</div>
             <p>{activeVehicle.cabinNote}</p>
             <div className="fleet-stage-specs">
               <span><Users size={12} /> {activeVehicle.passengers}</span>
