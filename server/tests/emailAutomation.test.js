@@ -193,7 +193,7 @@ function installMockSmtp({ sentEmails, behavior = 'succeed', capturedOptions = [
           throw err;
         }
         sentEmails.push(mailOptions);
-        return { messageId: `<mock-${sentEmails.length}@sawariyatourtravel.in>` };
+        return { messageId: `<mock-${sentEmails.length}@sawariyatourtravels.in>` };
       }
     };
   });
@@ -205,9 +205,9 @@ test('Automated Booking & Inquiry Email System covers all delivery, validation, 
   process.env.SMTP_HOST = 'smtp.zoho.in';
   process.env.SMTP_PORT = '587';
   process.env.SMTP_SECURE = 'false';
-  process.env.SMTP_USER = 'info@sawariyatourtravel.in';
+  process.env.SMTP_USER = 'info@sawariyatourtravels.in';
   process.env.SMTP_PASS = 'super-secret-zoho-app-pw';
-  process.env.BUSINESS_EMAIL = 'info@sawariyatourtravel.in';
+  process.env.BUSINESS_EMAIL = 'info@sawariyatourtravels.in';
   process.env.CLIENT_ORIGIN = 'https://sawariya-tours-travels.vercel.app,http://localhost:5173';
 
   const capturedTransportOptions = [];
@@ -242,7 +242,7 @@ test('Automated Booking & Inquiry Email System covers all delivery, validation, 
     const smtpCheck = await verifySmtpConnection();
     assert.equal(smtpCheck.ok, true);
     assert.equal(smtpCheck.configured, true);
-    assert.equal(smtpCheck.businessEmail, 'info@sawariyatourtravel.in');
+    assert.equal(smtpCheck.businessEmail, 'info@sawariyatourtravels.in');
     assert.equal(capturedTransportOptions[0].requireTLS, true);
     assert.equal(capturedTransportOptions[0].tls.minVersion, 'TLSv1.2');
     assert.equal(JSON.stringify(getPublicMailConfig()).includes('super-secret-zoho-app-pw'), false);
@@ -287,14 +287,14 @@ test('Automated Booking & Inquiry Email System covers all delivery, validation, 
     assert.match(customerBkMail.html, /Delhi/);
     assert.match(customerBkMail.html, /Jaipur/);
     assert.match(customerBkMail.html, /\+91 7374817474/);
-    assert.match(customerBkMail.html, /info@sawariyatourtravel\.in/);
+    assert.match(customerBkMail.html, /info@sawariyatourtravels\.in/);
     assert.equal(customerBkMail.html.includes('<script>alert'), false);
     assert.equal(customerBkMail.html.includes('&lt;script&gt;'), true);
     assert.ok(customerBkMail.text.includes('Pending Confirmation'));
     assert.equal(customerBkMail.text.toLowerCase().includes('driver has been assigned'), false);
 
-    // Business owner booking email assertions (info@sawariyatourtravel.in + admin link)
-    assert.equal(businessBkMail.to, 'info@sawariyatourtravel.in');
+    // Business owner booking email assertions (info@sawariyatourtravels.in + admin link)
+    assert.equal(businessBkMail.to, 'info@sawariyatourtravels.in');
     assert.match(businessBkMail.subject, /New Booking/);
     assert.match(businessBkMail.html, /\+91 9811122334/);
     assert.match(businessBkMail.html, /aarav\.guest@example\.com/);
@@ -354,7 +354,7 @@ test('Automated Booking & Inquiry Email System covers all delivery, validation, 
     assert.match(customerInqMail.html, /Meera Patel/);
     assert.equal(customerInqMail.html.includes('<img src=x'), false);
 
-    assert.equal(businessInqMail.to, 'info@sawariyatourtravel.in');
+    assert.equal(businessInqMail.to, 'info@sawariyatourtravels.in');
     assert.match(businessInqMail.subject, /New Inquiry/);
     assert.match(businessInqMail.html, /meera\.patel@example\.com/);
     assert.match(businessInqMail.html, /\+91 9876501234/);

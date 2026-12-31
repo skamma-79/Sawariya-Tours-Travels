@@ -2,7 +2,7 @@ const BRAND_INFO = Object.freeze({
   name: 'Sawariya Tour and Travels',
   tagline: 'Bespoke Private Chauffeur Journeys Across India',
   phones: ['+91 7374817474', '+91 8561997438'],
-  defaultEmail: 'info@sawariyatourtravel.in',
+  defaultEmail: 'info@sawariyatourtravels.in',
   serviceRegions: 'Delhi, UP & Rajasthan, India'
 });
 

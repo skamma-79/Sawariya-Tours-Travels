@@ -40,8 +40,7 @@ export default function PolicyPage() {
   const positioning = meta.positioning || 'Premium Private Travel Experiences Across India';
   const effectiveDate = meta.effectiveDate || '1 January 2026';
   const lastUpdated = meta.lastUpdated || '30 December 2026';
-  const primaryEmail = meta.primaryEmail || 'info@sawariyatourtravel.in';
-  const founderEmail = meta.founderEmail || 'rohit.sawariya@sawariyatourstravels.in';
+  const primaryEmail = meta.primaryEmail || 'info@sawariyatourtravels.in';
   const operatingRegions = Array.isArray(meta.operatingRegions)
     ? meta.operatingRegions.join(', ')
     : meta.operatingRegions || 'Delhi / NCR, Uttar Pradesh & Rajasthan, India';
@@ -220,11 +219,8 @@ export default function PolicyPage() {
               tailored quotations, corporate GST/bank remittance instructions, or DPDP data requests.
             </p>
             <p className="policy-direct-emails">
-              Primary Reservations &amp; Grievance Desk:{' '}
+              Official Support, Grievance &amp; Privacy Email:{' '}
               <a href={`mailto:${primaryEmail}`}>{primaryEmail}</a>
-              {' · '}
-              Founder Escalation:{' '}
-              <a href={`mailto:${founderEmail}`}>{founderEmail}</a>
             </p>
           </div>
 

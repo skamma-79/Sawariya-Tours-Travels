@@ -39,7 +39,7 @@ export default function TopUtilityBar() {
         <div className="utility-contact">
           <a href="tel:7374817474"><Phone size={13} aria-hidden="true" /><span>+91 7374817474</span></a>
           <a className="utility-second-phone" href="tel:8561997438"><Phone size={13} aria-hidden="true" /><span>+91 8561997438</span></a>
-          <a className="utility-email" href="mailto:info@sawariyatourtravel.in"><Mail size={13} aria-hidden="true" /><span>info@sawariyatourtravel.in</span></a>
+          <a className="utility-email" href="mailto:info@sawariyatourtravels.in"><Mail size={13} aria-hidden="true" /><span>info@sawariyatourtravels.in</span></a>
           <span className="badge utility-support"><Headphones size={13} aria-hidden="true" />{t('utility.support')}</span>
         </div>
         <div className="utility-options">

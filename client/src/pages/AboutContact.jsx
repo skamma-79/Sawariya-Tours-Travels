@@ -192,11 +192,7 @@ export default function AboutContact() {
                 <div className="founder-contact-list">
                   <a href={`mailto:${FOUNDER_PROFILE.companyEmail}`}>
                     <Mail size={15} />
-                    <span><strong>Reservations &amp; Privacy Desk:</strong> {FOUNDER_PROFILE.companyEmail}</span>
-                  </a>
-                  <a href={`mailto:${FOUNDER_PROFILE.email}`}>
-                    <Mail size={15} />
-                    <span><strong>Founder Escalation ({FOUNDER_PROFILE.name}):</strong> {FOUNDER_PROFILE.email}</span>
+                    <span><strong>Official Email Desk:</strong> {FOUNDER_PROFILE.companyEmail}</span>
                   </a>
                   <a href={`tel:${FOUNDER_PROFILE.phones[0]}`}>
                     <Phone size={15} />
@@ -247,9 +243,9 @@ export default function AboutContact() {
                 </p>
 
                 <div className="founder-contact-list">
-                  <a href={`mailto:${FOUNDER_PROFILE.email}`}>
+                  <a href={`mailto:${FOUNDER_PROFILE.companyEmail}`}>
                     <Mail size={15} />
-                    <span><strong>Founder Email:</strong> {FOUNDER_PROFILE.email}</span>
+                    <span><strong>Email:</strong> {FOUNDER_PROFILE.companyEmail}</span>
                   </a>
                   <a href={`tel:${FOUNDER_PROFILE.phones[0]}`}>
                     <Phone size={15} />

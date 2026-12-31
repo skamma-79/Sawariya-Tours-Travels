@@ -1,7 +1,7 @@
 const crypto = require('node:crypto');
 const nodemailer = require('nodemailer');
 
-const DEFAULT_BUSINESS_EMAIL = 'info@sawariyatourtravel.in';
+const DEFAULT_BUSINESS_EMAIL = 'info@sawariyatourtravels.in';
 const DEFAULT_FROM_NAME = 'Sawariya Tour and Travels';
 const DEFAULT_SMTP_HOST = 'smtp.zoho.in';
 
