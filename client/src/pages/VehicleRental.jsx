@@ -34,22 +34,49 @@ export default function VehicleRental() {
   }, []);
 
   useEffect(() => {
-    const vehicleItems = vehicles.map((car, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      name: `${car.name} (${car.category}) — ${car.passengers || 'Private Chauffeur'}`
-    }));
+    const siteUrl = resolveAbsoluteUrl('/');
+    const offerItems = vehicles.map((car) => {
+      const baseHours = Number(car.basePackageHours) || 12;
+      const baseKm = Number(car.basePackageKm) || 80;
+      const baseFare = Number(car.rental12h80kmINR) || 0;
+      const carSlug = car.slug || car.id;
+      return {
+        '@type': 'Offer',
+        name: `${car.name} (${baseHours}h / ${baseKm} km · Driver Included)`,
+        availability: 'https://schema.org/InStock',
+        url: `${siteUrl}fleet?vehicle=${encodeURIComponent(carSlug)}`,
+        ...(baseFare > 0
+          ? {
+              priceCurrency: 'INR',
+              price: baseFare,
+              priceSpecification: {
+                '@type': 'UnitPriceSpecification',
+                price: baseFare,
+                priceCurrency: 'INR',
+                unitText: `${baseHours} hrs / ${baseKm} km`
+              }
+            }
+          : {}),
+        itemOffered: {
+          '@type': 'Product',
+          name: car.name,
+          category: car.category || 'Private Chauffeur Vehicle',
+          description: `${car.name} private AC rental (${car.passengers || '4 Pax'}, ${car.luggage || '2 Bags'}, driver included). ${car.idealFor || ''}`.trim(),
+          ...(car.heroImage ? { image: resolveAbsoluteUrl(car.heroImage) } : {})
+        }
+      };
+    });
 
     updatePageMeta({
       title: language === 'en'
-        ? 'Private Car Rental with Driver India (Dzire, Ertiga, Innova Crysta) | Sawariya Tour and Travels'
-        : `${t('pages.fleetTitle')} | Sawariya Tour and Travels`,
+        ? 'Private Car Rental with Driver India | Sawariya Travels'
+        : `${t('pages.fleetTitle')} | Sawariya Travels`,
       description: language === 'en'
-        ? 'Rent private AC chauffeur cars in India for 6h/60km, 8h/80km, 10h/100km or 12h+ packages. Compare Swift Dzire, Etios, Ertiga and Innova Crysta with driver included.'
+        ? 'Rent private AC chauffeur cars in India for 6h/60km to 12h+ packages. Compare Swift Dzire, Etios, Ertiga & Innova Crysta with driver fee included.'
         : t('pages.fleetSubtitle'),
       canonicalPath: '/fleet',
       robots: 'index, follow',
-      image: vehicles[0]?.heroImage || '/images/fleet/om0vmb98ijb08vswt0oa.webp',
+      image: vehicles[0]?.heroImage || '/images/fleet/toyota-etios-dashboard.webp',
       schema: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -66,7 +93,7 @@ export default function VehicleRental() {
             hasOfferCatalog: {
               '@type': 'OfferCatalog',
               name: 'Private AC Chauffeur Fleet',
-              itemListElement: vehicleItems
+              itemListElement: offerItems
             }
           }
         ].filter(Boolean)

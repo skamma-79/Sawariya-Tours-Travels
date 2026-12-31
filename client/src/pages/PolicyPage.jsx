@@ -62,18 +62,6 @@ export default function PolicyPage() {
     return { display, telHref };
   });
 
-  const reviewTitle =
-    typeof content.reviewNotice === 'object' && content.reviewNotice !== null
-      ? content.reviewNotice.title || content.reviewNotice.heading || 'Pending Business & Legal Approval'
-      : 'Pending Business & Legal Approval';
-  const reviewText =
-    typeof content.reviewNotice === 'string'
-      ? content.reviewNotice
-      : content.reviewNotice?.text ||
-        content.reviewNotice?.body ||
-        content.reviewNotice?.description ||
-        '';
-
   useEffect(() => {
     const policyPath = `/policies/${activeKey}`;
     updatePageMeta({
@@ -222,16 +210,6 @@ export default function PolicyPage() {
             </article>
           ))}
         </div>
-
-        {reviewText && (
-          <aside className="policy-review-note" role="note" aria-label="Business and legal review notice">
-            <div className="policy-review-title">
-              <Info size={16} aria-hidden="true" />
-              <span>{reviewTitle}</span>
-            </div>
-            <p>{reviewText}</p>
-          </aside>
-        )}
 
         <section className="policy-contact-card" aria-labelledby="policy-support-heading">
           <div className="policy-contact-copy">

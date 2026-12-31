@@ -205,12 +205,12 @@ export default function TravelByMood() {
 
     updatePageMeta({
       title: language === 'en'
-        ? 'Travel by Mood — Curated India Journeys | Sawariya Tour and Travels'
-        : `${t('moodsSection.title')} | Sawariya Tour and Travels`,
-      description: 'Explore private chauffeur journeys across India tailored by travel mood — family holidays, romantic lakes, spiritual circuits, wildlife safaris, desert adventure, and group convoys.',
+        ? 'Travel by Mood: Curated India Tours | Sawariya Travels'
+        : `${t('moodsSection.title')} | Sawariya Travels`,
+      description: 'Explore private India chauffeur tours by travel mood: family holidays, romantic lakes, spiritual circuits, wildlife safaris, desert dunes & group convoys.',
       canonicalPath: '/travel-by-mood',
       robots: 'index, follow',
-      image: moods[0]?.image || '/images/home/ezvikiqgdffpxbrb5ibh.webp',
+      image: moods[0]?.image || '/images/home/udaipur-lake-pichola.webp',
       schema: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -306,7 +306,7 @@ export default function TravelByMood() {
                   className={`mood-feature-card layout-${profile.layout}`}
                 >
                   <div className="mood-feature-media">
-                    <img src={profile.image} alt={`${label} private India tour in ${profile.state}`} loading="lazy" decoding="async" />
+                    <img src={profile.image} alt={`${label} private India tour in ${profile.state}`} width={640} height={420} loading="lazy" decoding="async" />
                     <span className="mood-media-badge">{profile.badge}</span>
                     <div className="mood-media-meta">
                       <span><Compass size={12} /> {profile.state}</span>

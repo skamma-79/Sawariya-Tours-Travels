@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { fetchMoods, fetchOneWayFares, fetchPackages, fetchReviews, fetchRoutes, fetchStates, fetchVehicles } from '../services/api';
 import { buildStateDisplayNames } from '../utils/customTrip';
+import { resolveAssetPath } from '../utils/cityImages';
 
 const CatalogContext = createContext(null);
 
@@ -9,7 +10,10 @@ export function normalizeVehicle(raw) {
   const slug = raw.slug || raw.id || '';
   const specs = raw.specs || {};
   const pricing = raw.pricing || {};
-  const heroImage = raw.heroImage || raw.gallery?.[0]?.src || '';
+  const rawGallery = Array.isArray(raw.gallery)
+    ? raw.gallery.map((g) => ({ ...g, src: resolveAssetPath(g?.src) }))
+    : [];
+  const heroImage = resolveAssetPath(raw.heroImage || rawGallery?.[0]?.src || '');
   return {
     ...raw,
     id: slug,
@@ -25,8 +29,8 @@ export function normalizeVehicle(raw) {
     ratePerKmINR: Number(raw.ratePerKmINR ?? pricing.ratePerKmINR ?? 12),
     perDayMinINR: Number(raw.perDayMinINR ?? pricing.perDayMinINR ?? 0),
     heroImage,
-    gallery: Array.isArray(raw.gallery) && raw.gallery.length
-      ? raw.gallery
+    gallery: rawGallery.length
+      ? rawGallery
       : heroImage
         ? [{ label: 'Exterior Front', src: heroImage }]
         : []
@@ -35,11 +39,22 @@ export function normalizeVehicle(raw) {
 
 export function normalizePackage(raw) {
   if (!raw) return null;
-  const images = Array.isArray(raw.images) ? raw.images : [];
-  const heroImage = raw.heroImage || images[0]?.src || '';
+  const images = Array.isArray(raw.images)
+    ? raw.images.map((img) => ({ ...img, src: resolveAssetPath(img?.src) }))
+    : [];
+  const heroImage = resolveAssetPath(raw.heroImage || images[0]?.src || '');
+  const circuitMeta = raw.circuitMeta && typeof raw.circuitMeta === 'object'
+    ? {
+        ...raw.circuitMeta,
+        gallery: Array.isArray(raw.circuitMeta.gallery)
+          ? raw.circuitMeta.gallery.map((g) => ({ ...g, src: resolveAssetPath(g?.src) }))
+          : raw.circuitMeta.gallery
+      }
+    : raw.circuitMeta;
   return {
     ...raw,
     heroImage,
+    circuitMeta,
     images: images.length ? images : heroImage ? [{ label: raw.title, src: heroImage }] : [],
     cities: Array.isArray(raw.cities) ? raw.cities : [],
     inclusions: Array.isArray(raw.inclusions) ? raw.inclusions : [],
@@ -58,6 +73,7 @@ export function normalizeMood(raw) {
   return {
     ...details,
     ...raw,
+    image: resolveAssetPath(raw.image || details.image || ''),
     name,
     mood: name,
     tagline: raw.tagline || raw.description || ''
@@ -69,6 +85,23 @@ export function normalizeCity(raw, stateFallback = null) {
   const slug = raw.slug || raw.id || '';
   const stateSlug = raw.stateSlug || stateFallback?.slug || stateFallback?.id || '';
   const stateName = raw.stateName || stateFallback?.name || '';
+  const rawAttractions = Array.isArray(raw.attractions) ? raw.attractions : [];
+  const attractionItems = rawAttractions
+    .map((item) => {
+      if (typeof item === 'string') {
+        const cleanName = item.trim();
+        return cleanName ? { name: cleanName, description: '' } : null;
+      }
+      if (item && typeof item === 'object' && item.name) {
+        return {
+          name: String(item.name).trim(),
+          description: String(item.description || '').trim()
+        };
+      }
+      return null;
+    })
+    .filter((entry) => entry && entry.name);
+
   return {
     ...raw,
     id: slug,
@@ -76,7 +109,10 @@ export function normalizeCity(raw, stateFallback = null) {
     stateSlug,
     stateId: stateSlug,
     stateName,
-    attractions: Array.isArray(raw.attractions) ? raw.attractions : [],
+    image: resolveAssetPath(raw.image || ''),
+    homeCardImage: resolveAssetPath(raw.homeCardImage || raw.image || ''),
+    attractions: attractionItems.map((entry) => entry.name),
+    attractionItems,
     highlights: Array.isArray(raw.highlights) ? raw.highlights : []
   };
 }
@@ -87,15 +123,20 @@ export function normalizeState(raw) {
   const cities = Array.isArray(raw.cities)
     ? raw.cities.map((c) => normalizeCity(c, { slug, name: raw.name })).filter(Boolean)
     : [];
+  const heroSlides = Array.isArray(raw.heroSlides)
+    ? raw.heroSlides.map((s) => ({ ...s, image: resolveAssetPath(s?.image) }))
+    : [];
   return {
     ...raw,
     id: slug,
     slug,
+    heroImage: resolveAssetPath(raw.heroImage || ''),
+    cardImage: resolveAssetPath(raw.cardImage || raw.heroImage || ''),
     highlights: Array.isArray(raw.highlights) ? raw.highlights : [],
     hotelTiers: Array.isArray(raw.hotelTiers) ? raw.hotelTiers : [],
     sampleRoute: Array.isArray(raw.sampleRoute) ? raw.sampleRoute : [],
     relatedPackageSlugs: Array.isArray(raw.relatedPackageSlugs) ? raw.relatedPackageSlugs : [],
-    heroSlides: Array.isArray(raw.heroSlides) ? raw.heroSlides : [],
+    heroSlides,
     cities
   };
 }

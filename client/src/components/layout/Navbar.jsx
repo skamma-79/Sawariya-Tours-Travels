@@ -176,63 +176,66 @@ export default function Navbar() {
                     <ChevronDown size={13} className="nav-chevron" aria-hidden="true" />
                   </Link>
 
-                  {isOpen && (
-                    <div
-                      className={`nav-dropdown nav-dropdown-${item.align || 'left'} ${item.wide ? 'nav-dropdown-wide' : 'nav-dropdown-compact'}`}
-                      role="region"
-                      aria-label={`${item.label} menu`}
-                    >
-                      <div className={`nav-dropdown-grid ${item.columns.length > 1 ? 'cols-2' : 'cols-1'}`}>
-                        {item.columns.map((column) => (
-                          <div className="nav-dropdown-col" key={column.heading}>
-                            <div className="nav-dropdown-heading">{column.heading}</div>
-                            <ul className="nav-dropdown-list">
-                              {column.items.map((subItem) => (
-                                <li key={`${column.heading}-${subItem.label}`}>
-                                  <Link
-                                    to={subItem.to}
-                                    className="nav-dropdown-link"
-                                    onClick={() => handleNavLinkClick(subItem)}
-                                  >
-                                    {subItem.image && (
-                                      <img
-                                        src={subItem.image}
-                                        alt=""
-                                        className="nav-dropdown-thumb"
-                                        loading="lazy"
-                                        fetchpriority="low"
-                                        decoding="async"
-                                        aria-hidden="true"
-                                      />
-                                    )}
-                                    <span className="nav-dropdown-copy">
-                                      <strong>{subItem.label}</strong>
-                                      {subItem.detail && <small>{subItem.detail}</small>}
-                                    </span>
-                                    <ArrowRight size={13} className="nav-dropdown-arrow" aria-hidden="true" />
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+                  <div
+                    className={`nav-dropdown nav-dropdown-${item.align || 'left'} ${item.wide ? 'nav-dropdown-wide' : 'nav-dropdown-compact'} ${isOpen ? 'is-open' : ''}`}
+                    role="region"
+                    aria-label={`${item.label} menu`}
+                    aria-hidden={!isOpen || undefined}
+                  >
+                    <div className={`nav-dropdown-grid ${item.columns.length > 1 ? 'cols-2' : 'cols-1'}`}>
+                      {item.columns.map((column) => (
+                        <div className="nav-dropdown-col" key={column.heading}>
+                          <div className="nav-dropdown-heading">{column.heading}</div>
+                          <ul className="nav-dropdown-list">
+                            {column.items.map((subItem) => (
+                              <li key={`${column.heading}-${subItem.label}`}>
+                                <Link
+                                  to={subItem.to}
+                                  className="nav-dropdown-link"
+                                  tabIndex={isOpen ? 0 : -1}
+                                  onClick={() => handleNavLinkClick(subItem)}
+                                >
+                                  {subItem.image && (
+                                    <img
+                                      src={subItem.image}
+                                      alt=""
+                                      width={46}
+                                      height={34}
+                                      className="nav-dropdown-thumb"
+                                      loading="lazy"
+                                      fetchpriority="low"
+                                      decoding="async"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                  <span className="nav-dropdown-copy">
+                                    <strong>{subItem.label}</strong>
+                                    {subItem.detail && <small>{subItem.detail}</small>}
+                                  </span>
+                                  <ArrowRight size={13} className="nav-dropdown-arrow" aria-hidden="true" />
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+
+                    {item.footerLinks?.length > 0 && (
+                      <div className="nav-dropdown-footer">
+                        {item.footerLinks.map((footerLink) => (
+                          <Link
+                            key={footerLink.label}
+                            to={footerLink.to}
+                            tabIndex={isOpen ? 0 : -1}
+                            onClick={() => handleNavLinkClick(footerLink)}
+                          >
+                            {footerLink.label} <ArrowRight size={13} aria-hidden="true" />
+                          </Link>
                         ))}
                       </div>
-
-                      {item.footerLinks?.length > 0 && (
-                        <div className="nav-dropdown-footer">
-                          {item.footerLinks.map((footerLink) => (
-                            <Link
-                              key={footerLink.label}
-                              to={footerLink.to}
-                              onClick={() => handleNavLinkClick(footerLink)}
-                            >
-                              {footerLink.label} <ArrowRight size={13} aria-hidden="true" />
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               );
             })}

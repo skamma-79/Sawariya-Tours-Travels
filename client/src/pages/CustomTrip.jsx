@@ -91,6 +91,25 @@ const removeTokenAt = (currentValue, targetToken) =>
     .filter((item) => item.toLowerCase() !== targetToken.toLowerCase())
     .join(', ');
 
+const CUSTOM_TRIP_FAQS = [
+  {
+    q: 'How is custom India tour pricing calculated?',
+    a: 'Your indicative quote combines vehicle category (Swift Dzire, Etios, Ertiga, or Innova Crysta), total calendar days, 250 km/day outstation distance allowance (or fixed multi-city route totals), and optional 3★, 4★, or 5★ hotel categories with zero obligation.'
+  },
+  {
+    q: 'Are chauffeur fees included in custom car-only itineraries?',
+    a: 'Yes. Every quote includes a vetted, uniformed AC chauffeur with zero separate driver daily surcharge billed on top of our rental or tour package estimate.'
+  },
+  {
+    q: 'Can I request pickup from Delhi Airport or customize cities across multiple states?',
+    a: 'Yes. Start from Delhi / NCR, Jaipur, Agra, Varanasi, Udaipur, or any supported hub and combine destinations across Rajasthan, Uttar Pradesh, Goa, Kerala, Kashmir, and Himachal Pradesh.'
+  },
+  {
+    q: 'When is a booking confirmed after submitting Step 8?',
+    a: 'Submitting this wizard generates a written inquiry reference with zero payment charged online. Our Delhi, UP & Rajasthan team verifies vehicle and room availability, sends an itemized INR/USD quote, and confirms your booking once you approve and remit the 25% advance.'
+  }
+];
+
 export default function CustomTrip() {
   const [searchParams] = useSearchParams();
   const { vehicles, rideStates } = useCatalog();
@@ -113,11 +132,11 @@ export default function CustomTrip() {
 
   useEffect(() => {
     updatePageMeta({
-      title: 'Customized India Tour Planner (8-Step Quote) | Sawariya Tour and Travels',
-      description: 'Design a bespoke private India itinerary across Delhi, Rajasthan, Uttar Pradesh and beyond. Select pickup city, sightseeing stops, 3★–5★ hotels or car-only service.',
+      title: 'Custom India Tour Planner & Quote | Sawariya Travels',
+      description: 'Design a bespoke private India itinerary across Delhi, Rajasthan & Uttar Pradesh with custom pickup city, sightseeing stops, 3★–5★ hotels or car-only hire.',
       canonicalPath: '/custom-trip',
       robots: 'index, follow',
-      image: '/images/home/ezvikiqgdffpxbrb5ibh.webp',
+      image: '/images/home/udaipur-lake-pichola.webp',
       schema: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -131,6 +150,17 @@ export default function CustomTrip() {
             serviceType: 'TourOperator',
             url: resolveAbsoluteUrl('/custom-trip'),
             areaServed: ['Delhi', 'Rajasthan', 'Uttar Pradesh', 'Goa', 'Kerala', 'Kashmir', 'Himachal Pradesh', 'India']
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: CUSTOM_TRIP_FAQS.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.a
+              }
+            }))
           }
         ].filter(Boolean)
       }
@@ -962,6 +992,26 @@ export default function CustomTrip() {
             <Link to="/policies/booking" className="btn btn-outline">Booking Terms</Link>
           </div>
         </aside>
+
+        <section style={{ marginTop: '2rem' }} aria-labelledby="custom-trip-faq-heading">
+          <div className="section-header" style={{ marginBottom: '1rem' }}>
+            <div>
+              <span className="section-kicker">— &nbsp; CUSTOM TRIP FAQ</span>
+              <h2 id="custom-trip-faq-heading">How Private Custom Itineraries &amp; Quotes Work</h2>
+              <p className="muted">Transparent answers on chauffeur inclusions, route pacing, currency conversion, and confirmation steps.</p>
+            </div>
+          </div>
+          <div className="grid-2" style={{ gap: '1rem' }}>
+            {CUSTOM_TRIP_FAQS.map((item) => (
+              <article className="card" key={item.q}>
+                <div className="card-body">
+                  <h3 style={{ fontSize: '1.08rem', marginBottom: '0.4rem' }}>{item.q}</h3>
+                  <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>{item.a}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
     </section>
   );

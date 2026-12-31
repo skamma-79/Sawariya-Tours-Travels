@@ -25,9 +25,9 @@ export const POLICIES = {
     key: 'booking',
     title: 'Booking Policy',
     kicker: 'CONFIRMATION WORKFLOW & QUOTATIONS',
-    seoTitle: 'Booking Policy | Sawariya Tour and Travels — Private India Tours',
+    seoTitle: 'Booking Policy — Private India Tours | Sawariya Travels',
     seoDescription:
-      'Learn how private chauffeur tours, bespoke Rajasthan & Golden Triangle packages, corporate reservations, and optional hotels are quoted and confirmed across India.',
+      'Learn how private chauffeur tours, Rajasthan & Golden Triangle packages, corporate trips, and optional 3★–5★ hotels are quoted and confirmed.',
     intro:
       'Sawariya Tour and Travels delivers bespoke private chauffeur journeys across India for international guests, families, and corporate travellers. Submitting an online enquiry or trip builder request is not a confirmed booking—every itinerary is confirmed only after availability verification, written quotation acceptance, and acknowledged payment.',
     summaryTitle: 'Pricing & Quotation Transparency Model',
@@ -103,9 +103,9 @@ export const POLICIES = {
     key: 'cancellation',
     title: 'Cancellation Policy',
     kicker: 'SLAB-BASED CANCELLATIONS & SUPPLIER RULES',
-    seoTitle: 'Cancellation Policy | Sawariya Tour and Travels — Clear India Tour Rules',
+    seoTitle: 'Cancellation Policy & Refund Slabs | Sawariya Travels',
     seoDescription:
-      'Review transparent cancellation slabs for private chauffeur tours, car rentals, hotels, desert camps, houseboats, wildlife safaris, and peak-season bookings across India.',
+      'Review clear cancellation slabs for private chauffeur tours, car rentals, hotels, Thar desert camps, houseboats, wildlife safaris, and peak seasons.',
     intro:
       'We publish clear, fair cancellation terms so international and domestic travellers understand every financial consequence before placing a deposit. Notice must be sent in writing from your booking email or registered WhatsApp number referencing your Booking ID.',
     summaryTitle: 'Standard Vehicle & Tour Booking Advance Cancellation Slabs',
@@ -114,7 +114,7 @@ export const POLICIES = {
       ['15 calendar days or more before trip start', '0% cancellation deduction', '100% of eligible vehicle/tour advance refunded (excluding non-refundable issued third-party permits)'],
       ['7 to 14 calendar days before trip start', '25% of vehicle/tour booking advance', '75% of eligible vehicle/tour advance refunded'],
       ['3 to 6 calendar days (72+ hours) before trip start', '50% of vehicle/tour booking advance', '50% of eligible vehicle/tour advance refunded'],
-      ['48 hours to 72 hours (2–3 days) — Proposed Rule [Pending Business Approval]', 'Proposed: 75% cancellation deduction on booking advance', 'This specific 48–72 hour bridge window is flagged for formal owner sign-off; until finalized, exact terms are confirmed on your written quote'],
+      ['48 hours to 72 hours (2–3 days)', '75% cancellation deduction on booking advance', '75% of the refundable vehicle/tour advance is deducted; the exact remaining refund is confirmed in the written booking confirmation'],
       ['Within 48 hours of pickup or guest No-Show', '100% of vehicle advance / min. 1-day vehicle tariff', 'Non-refundable once chauffeur & vehicle have been dispatched or reserved within final 48-hour window']
     ],
     sections: [
@@ -161,17 +161,16 @@ export const POLICIES = {
         ]
       }
     ],
-    reviewNotice:
-      'Business Approval Item: While existing slabs cover 15+ days, 7–14 days, 3–6 days, and within 48 hours, the intermediate 48–72 hour window (proposed 75% advance deduction) is highlighted for formal owner approval and reflected explicitly on pre-confirmation quotes.'
+    reviewNotice: ''
   },
 
   refund: {
     key: 'refund',
     title: 'Refund Policy',
     kicker: 'REFUND TIMELINES, FX & PROCESSING TRANSPARENCY',
-    seoTitle: 'Refund Policy | Sawariya Tour and Travels — Processing & Payout Rules',
+    seoTitle: 'Refund Policy & Payout Timelines | Sawariya Travels',
     seoDescription:
-      'Clear refund eligibility, booking reference requirements, original payment method return, duplicate payment reversals, and international FX/bank fee disclosures.',
+      'Read transparent refund timelines, original payment method return, duplicate payment reversals, and international bank settlement rules for India tours.',
     intro:
       'Eligible refunds following verified cancellations, mutually agreed curtailments, or duplicate/excess payments are processed transparently without hidden administrative fees beyond the disclosed cancellation slab and actual supplier retention.',
     summaryTitle: 'Refund Processing Summary',
@@ -225,17 +224,16 @@ export const POLICIES = {
         ]
       }
     ],
-    reviewNotice:
-      '*Target Processing Window Notice: The 5–7 working day company initiation SLA is retained from existing company terms pending formal treasury/payment-partner SLA confirmation; international SWIFT reversals may require extra correspondent banking days.'
+    reviewNotice: ''
   },
 
   payment: {
     key: 'payment',
     title: 'Payment Policy',
     kicker: 'PRIMARY INR SETTLEMENT & VERIFIED METHODS',
-    seoTitle: 'Payment Policy | Sawariya Tour and Travels — Safe Payment Methods & Corporate Invoicing',
+    seoTitle: 'Payment Policy & Accepted Methods | Sawariya Travels',
     seoDescription:
-      'Transparent payment schedules, INR primary settlement, accepted UPI and NEFT/IMPS bank transfers, tax disclosure, corporate invoicing, and anti-fraud guidance.',
+      'Transparent INR payment milestones, accepted UPI & NEFT/IMPS transfers, SWIFT international wires, tax disclosures, and corporate GST invoicing details.',
     intro:
       'Sawariya Tour and Travels maintains strict honesty around how payments work today. We never advertise payment options that are not live, never store raw card credentials on our website, and issue verified settlement instructions solely after written quotation agreement.',
     summaryTitle: 'Currently Operational Payment Channels (Live Status)',
@@ -296,9 +294,9 @@ export const POLICIES = {
     key: 'privacy',
     title: 'Privacy Policy',
     kicker: 'DPDP ACT 2023 · INTERNATIONAL TRAVELLER PRIVACY',
-    seoTitle: 'Privacy Policy | Sawariya Tour and Travels — Data Protection & DPDP Compliance',
+    seoTitle: 'Privacy Policy & DPDP Act Rights | Sawariya Travels',
     seoDescription:
-      'Understand what traveller, corporate, passport, flight, and browser storage data Sawariya Tour and Travels collects, how it is shared to deliver your India trip, and your rights under India’s DPDP Act 2023.',
+      'Learn what traveller, flight, and booking data Sawariya Tour and Travels collects, how data is protected under India’s DPDP Act 2023, and your rights.',
     intro:
       'Sawariya Tour and Travels respects your privacy and handles personal data strictly under purpose-limitation and transparency principles aligned with India’s Digital Personal Data Protection Act, 2023 (DPDP Act) and notified Digital Personal Data Protection Rules, 2025.',
     summaryTitle: 'Data Minimisation & Browser Storage Overview',
@@ -359,9 +357,9 @@ export const POLICIES = {
     key: 'terms',
     title: 'Terms & Conditions',
     kicker: 'SERVICE SCOPE, TRAVELLER DUTIES & GOVERNANCE',
-    seoTitle: 'Terms & Conditions | Sawariya Tour and Travels — Bespoke Private India Tours',
+    seoTitle: 'Terms & Conditions — India Tours | Sawariya Travels',
     seoDescription:
-      'Read transparent service scope, private vehicle assignment rules, luggage limits, chauffeur conduct, corporate agreements, liability limits, and Indian governing law.',
+      'Read transparent service scope, private vehicle assignment, luggage limits, chauffeur guidelines, corporate travel terms, and Indian governing law.',
     intro:
       'These Terms & Conditions govern all bespoke private chauffeur tours, intercity cab transfers, multi-day packages, corporate travel services, and optional accommodation bookings arranged through Sawariya Tour and Travels (SawariyaToursTravels.in).',
     sections: [
@@ -425,11 +423,10 @@ export const POLICIES = {
         heading: '9. Complaints, Dispute Resolution & Governing Law',
         points: [
           'Good-Faith Resolution First: Any service issue should be reported promptly during the trip or in writing within 14 days of trip completion to info@sawariyatourstravels.in (or founder Rohit Sawariya at rohit.sawariya@sawariyatourstravels.in) so our team can resolve the matter fairly.',
-          'Governing Law & Jurisdiction [Pending Business & Legal Confirmation]: These terms are governed by the laws of India. Replacing prior conflicting references across Delhi, Uttar Pradesh, and Rajasthan, we recommend specifying ONE single exclusive court jurisdiction—either Jaipur, Rajasthan OR New Delhi (Delhi)—aligned strictly with your verified registered business address and GST registration.'
+          'Governing Law & Jurisdiction: These terms are governed by the laws of India, with exclusive jurisdiction for disputes before the competent courts in Jaipur, Rajasthan.'
         ]
       }
     ],
-    reviewNotice:
-      'Legal & Business Review Flag: Confirm your single registered business address/entity status and ratify exact court jurisdiction (Jaipur, Rajasthan OR New Delhi) plus the contractual liability-cap language with Indian legal counsel before publishing final binding agreements.'
+    reviewNotice: ''
   }
 };

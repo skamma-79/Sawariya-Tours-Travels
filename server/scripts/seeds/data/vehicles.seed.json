@@ -19,12 +19,12 @@
       "ratePerKmINR": 12,
       "perDayMinINR": 2400
     },
-    "heroImage": "/images/home/mpo9xevxtcen5u2lr9py.webp",
+    "heroImage": "/images/home/maruti-swift-dzire-exterior.webp",
     "gallery": [
-      { "label": "Exterior Front", "src": "/images/home/mpo9xevxtcen5u2lr9py.webp" },
-      { "label": "Dashboard Cockpit", "src": "/images/fleet/m6oupfjlt1degnilv6ka.webp" },
-      { "label": "Rear Cabin", "src": "/images/fleet/imscfmvywmaqhfijpsfl.webp" },
-      { "label": "Side & Rear View", "src": "/images/fleet/gnc7krgggnioyhtn6rdg.webp" }
+      { "label": "Exterior Front", "src": "/images/home/maruti-swift-dzire-exterior.webp" },
+      { "label": "Dashboard Cockpit", "src": "/images/fleet/swift-dzire-dashboard.webp" },
+      { "label": "Rear Cabin", "src": "/images/fleet/swift-dzire-rear-cabin.webp" },
+      { "label": "Side & Rear View", "src": "/images/fleet/swift-dzire-side-rear.webp" }
     ],
     "idealFor": "Solo, Couple, Small Family",
     "cabinNote": "Compact boot fits 2 medium suitcases comfortably for flexible hourly & local city hire.",
@@ -53,10 +53,10 @@
       "ratePerKmINR": 12,
       "perDayMinINR": 2500
     },
-    "heroImage": "/images/home/zznqmqbcp93msj8ds7qq.webp",
+    "heroImage": "/images/home/toyota-etios-exterior.webp",
     "gallery": [
-      { "label": "Exterior Front", "src": "/images/home/zznqmqbcp93msj8ds7qq.webp" },
-      { "label": "Dashboard Cockpit", "src": "/images/fleet/om0vmb98ijb08vswt0oa.webp" },
+      { "label": "Exterior Front", "src": "/images/home/toyota-etios-exterior.webp" },
+      { "label": "Dashboard Cockpit", "src": "/images/fleet/toyota-etios-dashboard.webp" },
       { "label": "Sedan Profile", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Etios_1.5_XLS_Sedan_2019.jpg?width=1200" },
       { "label": "Saloon View", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Etios_saloon,_Jakarta.jpg?width=1200" }
     ],
@@ -87,9 +87,9 @@
       "ratePerKmINR": 15,
       "perDayMinINR": 3000
     },
-    "heroImage": "/images/home/da1gszdhainqiyegqiqb.webp",
+    "heroImage": "/images/home/maruti-ertiga-exterior.webp",
     "gallery": [
-      { "label": "Exterior Front", "src": "/images/home/da1gszdhainqiyegqiqb.webp" },
+      { "label": "Exterior Front", "src": "/images/home/maruti-ertiga-exterior.webp" },
       { "label": "Dashboard Interior", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_Suzuki_Ertiga_Interior.jpg?width=1200" },
       { "label": "Passenger Cabin", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Suzuki_Ertiga_1.5_manual_white_interior_view_in_Brunei.jpg?width=1200" },
       { "label": "Side & Rear View", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2020_Suzuki_Ertiga_GX_(Rear).jpg?width=1200" }
@@ -121,9 +121,9 @@
       "ratePerKmINR": 19,
       "perDayMinINR": 4200
     },
-    "heroImage": "/images/home/k9fjyam6po5mtykkgfhr.webp",
+    "heroImage": "/images/home/toyota-innova-crysta-exterior.webp",
     "gallery": [
-      { "label": "Exterior Front", "src": "/images/home/k9fjyam6po5mtykkgfhr.webp" },
+      { "label": "Exterior Front", "src": "/images/home/toyota-innova-crysta-exterior.webp" },
       { "label": "Dashboard Interior", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Toyota_Innova_2.4G_diesel_6AT_grey_interior_view_in_Brunei.jpg?width=1200" },
       { "label": "Passenger Cabin", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_Toyota_Innova_2.0_G_(74).jpg?width=1200" },
       { "label": "Side & Rear View", "src": "https://commons.wikimedia.org/wiki/Special:FilePath/2017_Toyota_Kijang_Innova_2.4_V_(rear),_West_Surabaya.jpg?width=1200" }

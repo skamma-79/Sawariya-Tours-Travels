@@ -20,6 +20,7 @@ import FleetCard from '../components/fleet/FleetCard';
 import OutstationRouteFilter, { mergeOutstationRoutes, useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
 import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
 import PackageItineraryDetails from '../components/packages/PackageItineraryDetails';
+import { CircuitCardMedia, PackageCardMedia } from '../components/home/RotatingCardMedia';
 import WhyTravelWithUs from '../components/home/WhyTravelWithUs';
 import GuestReviewsSection from '../components/reviews/GuestReviewsSection';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
@@ -111,8 +112,11 @@ export default function Home() {
     pickupCityToken: filteredPickupCity
   } = useRouteCustomization(unifiedRoutes, routePickupFilter);
   const [circuitProgress, setCircuitProgress] = useState(0);
-  const [circuitPhotoTick, setCircuitPhotoTick] = useState(0);
-  const [packagePhotoTick, setPackagePhotoTick] = useState(0);
+  const [isMobileMarquee, setIsMobileMarquee] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(max-width: 680px)').matches
+      : false
+  ));
   const [savedTrips, setSavedTrips] = useLocalList('stt_wishlist', []);
   const [selectedRentalVehicleId, setSelectedRentalVehicleId] = useState('');
   const [rentalLiveSummary, setRentalLiveSummary] = useState(null);
@@ -230,23 +234,34 @@ export default function Home() {
       '@id': `${siteUrl}/#travelagency`,
       name: 'Sawariya Tour and Travels',
       url: siteUrl,
-      image: `${siteUrl}/images/home/udxjcriflkl0xxxpvusx.webp`,
+      logo: `${siteUrl}/images/og-sawariya-india-tours.jpg`,
+      image: `${siteUrl}/images/og-sawariya-india-tours.jpg`,
       description: 'Private chauffeur-driven car tours, Golden Triangle circuits, Rajasthan itineraries and transparent outstation cab services across India since 2014.',
+      priceRange: '₹₹–₹₹₹',
       foundingDate: String(FOUNDER_PROFILE.foundedYear),
       founder: {
         '@type': 'Person',
         name: FOUNDER_PROFILE.name,
         email: FOUNDER_PROFILE.email
       },
-      email: FOUNDER_PROFILE.email,
+      email: FOUNDER_PROFILE.companyEmail,
       telephone: ['+91-7374817474', '+91-8561997438'],
       areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Jaipur',
         addressRegion: 'Rajasthan',
+        postalCode: '302001',
         addressCountry: 'IN'
       },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59'
+        }
+      ],
       ...(avgRating && validReviews.length > 0
         ? {
             aggregateRating: {
@@ -282,14 +297,15 @@ export default function Home() {
 
     updatePageMeta({
       title: language === 'en'
-        ? 'Private Chauffeur Service India & Custom Tours | Sawariya Tour and Travels'
-        : `${t('hero.title')} | Sawariya Tour and Travels`,
+        ? 'Private Chauffeur Service & India Tours | Sawariya Travels'
+        : `${t('hero.title')} | Sawariya Travels`,
       description: language === 'en'
-        ? 'Explore India with vetted English-speaking chauffeurs, private AC cars and transparent pricing across Delhi, Agra, Jaipur, Rajasthan and Uttar Pradesh.'
+        ? 'Explore India with vetted English-speaking chauffeurs, private AC cars & transparent pricing across Delhi, Agra, Jaipur, Rajasthan & Uttar Pradesh.'
         : t('hero.subtitle'),
       canonicalPath: '/',
       robots: 'index, follow',
-      image: '/images/home/udxjcriflkl0xxxpvusx.webp',
+      image: '/images/og-sawariya-india-tours.jpg',
+      imageAlt: 'Private chauffeur-driven India tours by Sawariya Tour and Travels',
       schema: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -301,6 +317,19 @@ export default function Home() {
       }
     });
   }, [faqItems, reviews, language, t]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(max-width: 680px)');
+    const syncViewport = (event) => setIsMobileMarquee(Boolean(event.matches));
+    setIsMobileMarquee(Boolean(mq.matches));
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', syncViewport);
+      return () => mq.removeEventListener('change', syncViewport);
+    }
+    mq.addListener(syncViewport);
+    return () => mq.removeListener(syncViewport);
+  }, []);
 
   useEffect(() => {
     if (slideCount <= 1) return undefined;
@@ -316,20 +345,6 @@ export default function Home() {
   useEffect(() => {
     setHeroSlideState({ index: 0, prev: null });
   }, [activeState]);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setCircuitPhotoTick((tick) => tick + 1);
-    }, 2500);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setPackagePhotoTick((tick) => tick + 1);
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -380,11 +395,19 @@ export default function Home() {
             <div
               key={`${activeState}-${slide.image}-${index}`}
               className={slideClass}
-              role={isActive ? 'img' : undefined}
-              aria-label={isActive ? (slide.caption || `Featured ${activeState} landmark`) : undefined}
               aria-hidden={!isActive || undefined}
-              style={{ backgroundImage: `linear-gradient(90deg, rgba(10,16,27,.82), rgba(10,16,27,.20)), linear-gradient(0deg, rgba(10,16,27,.64), transparent 55%), url("${slide.image}")` }}
-            />
+            >
+              <img
+                src={slide.image}
+                alt={isActive ? (slide.caption || `Featured ${activeState} landmark`) : ''}
+                width={1280}
+                height={720}
+                className="hero-slide-img"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchpriority={index === 0 ? 'high' : 'low'}
+                decoding="async"
+              />
+            </div>
           );
         })}
         <div className="container hero-content">
@@ -428,12 +451,25 @@ export default function Home() {
             <ApiErrorState message={statesError} onRetry={reloadStates} />
           ) : destinations.length ? (
             <div className="destination-grid">
-              {destinations.map((destination) => (
-                <Link className="destination-card" to={destination.to} key={destination.key} style={{ backgroundImage: `linear-gradient(0deg, rgba(8,15,25,.75), transparent 80%), url("${destination.image}")` }}>
-                  <span><strong>{t(`destinations.items.${destination.key}.title`, destination.fallbackTitle)}</strong><small>{t(`destinations.items.${destination.key}.subtitle`, destination.fallbackSubtitle)}</small></span>
-                  <ArrowRight size={18} />
-                </Link>
-              ))}
+              {destinations.map((destination) => {
+                const title = t(`destinations.items.${destination.key}.title`, destination.fallbackTitle);
+                const subtitle = t(`destinations.items.${destination.key}.subtitle`, destination.fallbackSubtitle);
+                return (
+                  <Link className="destination-card" to={destination.to} key={destination.key}>
+                    <img
+                      src={destination.image}
+                      alt={`${title} private chauffeur tours — ${subtitle}`}
+                      width={640}
+                      height={360}
+                      className="destination-card-img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span><strong>{title}</strong><small>{subtitle}</small></span>
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                );
+              })}
             </div>
           ) : (
             <EmptyCatalogState title="No destinations available right now" />
@@ -531,38 +567,24 @@ export default function Home() {
           ) : circuits.length ? (
             <>
               <div className="circuit-track" ref={circuitsRef} onScroll={(event) => { const el = event.currentTarget; setCircuitProgress(el.scrollWidth > el.clientWidth ? el.scrollLeft / (el.scrollWidth - el.clientWidth) : 0); }}>{circuits.map((circuit, index) => {
-                const gallery = circuit.gallery?.length ? circuit.gallery : [{ label: circuit.title, src: '/images/home/kex3kcdk0qyf5p9xh8ez.webp' }];
-                const activePhotoIndex = circuitPhotoTick % gallery.length;
-                const activePhoto = gallery[activePhotoIndex];
+                const gallery = circuit.gallery?.length ? circuit.gallery : [{ label: circuit.title, src: '/images/home/agra-taj-mahal.webp' }];
                 return (
                   <article className="circuit-card" key={circuit.slug || circuit.title}>
-                    {gallery.map((photo, photoIdx) => (
-                      <img
-                        key={`${circuit.title}-${photo.label}`}
-                        src={photo.src}
-                        alt={`${circuit.title} — ${photo.label}`}
-                        className={`circuit-slide-img ${photoIdx === activePhotoIndex ? 'is-active' : ''}`}
-                        loading="lazy"
-                        fetchpriority={photoIdx === activePhotoIndex ? undefined : 'low'}
-                        decoding="async"
-                      />
-                    ))}
-                    <span className="circuit-number">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="duration-chip">{circuit.days}</span>
-                    <div className="circuit-content">
-                      <div className="circuit-slide-meta">
-                        <span className="circuit-place-tag">{activePhoto.label}</span>
-                        <span className="circuit-dots" aria-hidden="true">
-                          {gallery.map((photo, dotIdx) => (
-                            <i key={photo.label} className={dotIdx === activePhotoIndex ? 'is-active' : ''} />
-                          ))}
-                        </span>
-                      </div>
-                      <h3>{circuit.title}</h3>
-                      <p>{circuit.desc}</p>
-                      <PriceWithUsd amount={circuit.priceINR} prefix={`${t('circuitsSection.from')} `} className="price-dual-circuit" />
-                      <Link to={`/packages/${circuit.slug}`} aria-label={`Plan ${circuit.title}`}><ArrowRight size={17} /></Link>
-                    </div>
+                    <CircuitCardMedia
+                      gallery={gallery}
+                      index={index}
+                      circuit={{
+                        ...circuit,
+                        __contentSlot: (
+                          <>
+                            <h3>{circuit.title}</h3>
+                            <p>{circuit.desc}</p>
+                            <PriceWithUsd amount={circuit.priceINR} prefix={`${t('circuitsSection.from')} `} className="price-dual-circuit" />
+                            <Link to={`/packages/${circuit.slug}`} aria-label={`Plan ${circuit.title}`}><ArrowRight size={17} /></Link>
+                          </>
+                        )
+                      }}
+                    />
                   </article>
                 );
               })}</div>
@@ -585,42 +607,16 @@ export default function Home() {
             <div className="package-grid" ref={packagesRef}><aside className="custom-promo"><span className="promo-icon"><Compass /></span><div className="section-kicker">{t('packagesSection.promoKicker')}</div><h3>{t('packagesSection.promoTitle')}</h3><p>{t('packagesSection.promoDesc')}</p><ul>{(Array.isArray(promoBullets) ? promoBullets : []).map((bullet) => <li key={bullet}><Check size={15} /> {bullet}</li>)}</ul><Link to="/custom-trip" className="btn btn-accent">{t('packagesSection.promoCta')} <ArrowRight size={15} /></Link></aside>
               {visiblePackages.length ? visiblePackages.map((pkg) => {
                 const pkgGallery = resolvePackageCitySlides(pkg, allCities);
-                const activePkgPhotoIdx = pkgGallery.length ? packagePhotoTick % pkgGallery.length : 0;
-                const activePkgPhoto = pkgGallery[activePkgPhotoIdx] || { city: pkg.title, src: pkg.heroImage || '/images/home/kex3kcdk0qyf5p9xh8ez.webp', alt: pkg.title };
                 return (
                   <article className="package-card" key={pkg.slug}>
-                    <div className="package-image">
-                      <Link to={`/packages/${pkg.slug}`} className="package-image-link" aria-label={`View details for ${pkg.title}`} data-active-city={activePkgPhoto.city} data-slide-count={pkgGallery.length}>
-                        {pkgGallery.map((photo, photoIdx) => (
-                          <img
-                            key={`${pkg.slug}-${photo.city}-${photoIdx}`}
-                            src={photo.src}
-                            alt={photo.alt}
-                            className={`package-slide-img ${photoIdx === activePkgPhotoIdx ? 'is-active' : ''}`}
-                            data-city={photo.city}
-                            loading="lazy"
-                            fetchpriority={photoIdx === activePkgPhotoIdx ? undefined : 'low'}
-                            decoding="async"
-                          />
-                        ))}
-                      </Link>
-                      <span className="package-category">{t(`packagesSection.tabs.${pkg.category}`, pkg.category)}</span>
-                      <span className="duration-chip">{(pkg.duration || '').split(' / ')[0]}</span>
-                      <div className="package-slide-meta">
-                        <span className="circuit-place-tag">
-                          {activePkgPhoto.city}
-                          {pkgGallery.length > 1 ? ` · ${activePkgPhotoIdx + 1}/${pkgGallery.length}` : ''}
-                        </span>
-                        {pkgGallery.length > 1 && (
-                          <span className="circuit-dots" aria-hidden="true">
-                            {pkgGallery.map((photo, dotIdx) => (
-                              <i key={`${photo.city}-${dotIdx}`} className={dotIdx === activePkgPhotoIdx ? 'is-active' : ''} />
-                            ))}
-                          </span>
-                        )}
-                      </div>
+                    <PackageCardMedia
+                      pkg={pkg}
+                      slides={pkgGallery}
+                      variant="home"
+                      categoryLabel={t(`packagesSection.tabs.${pkg.category}`, pkg.category)}
+                    >
                       <button className={`wishlist-toggle ${savedTrips.includes(pkg.slug) ? 'is-saved' : ''}`} aria-label={savedTrips.includes(pkg.slug) ? `Remove ${pkg.title} from saved trips` : `Save ${pkg.title}`} onClick={() => toggleSavedTrip(pkg.slug)}><Heart size={18} fill={savedTrips.includes(pkg.slug) ? 'currentColor' : 'none'} /></button>
-                    </div>
+                    </PackageCardMedia>
                     <div className="package-body"><h3><Link to={`/packages/${pkg.slug}`} className="package-title-link">{pkg.title}</Link></h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.tiers?.length ? 'Std: Dzire · Sup: Ertiga · Lux: Crysta / Hycross' : pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo?.startsWith('No hotel') || pkg.hotelInfo?.startsWith('Same-day') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><div className="package-price"><span>{t('packagesSection.startingAt')}</span><PriceWithUsd amount={pkg.priceINR} /><small>{pkg.tiers?.length ? 'Standard · Superior · Luxury options inside' : t('packagesSection.indicativeFare')}</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary" aria-label={`${t('packagesSection.viewDetails')} — ${pkg.title}`}>{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent" aria-label={`${t('packagesSection.bookNow')} — ${pkg.title}`}>{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet" aria-label={`${t('packagesSection.customizeTrip')} — ${pkg.title}`}>{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" aria-label={`${t('packagesSection.getQuote')} — ${pkg.title}`} href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
                       {expandedPackage === pkg.slug && (
                         <PackageItineraryDetails
@@ -662,40 +658,58 @@ export default function Home() {
         ) : statesError && cityCards.length === 0 ? (
           <div className="container"><ApiErrorState message={statesError} onRetry={reloadStates} /></div>
         ) : cityCards.length ? (() => {
-          const renderCityTile = (city, keyPrefix, index, arrowSize = 18) => (
+          const renderCityTile = (city, keyPrefix, index, isClone = false, arrowSize = 18) => (
             <Link
               key={`${keyPrefix}-${city.name}-${index}`}
               to={city.to}
               className="city-tile"
-              style={{ backgroundImage: `linear-gradient(0deg, rgba(8,15,25,.8) 0%, rgba(8,15,25,.24) 55%, transparent 85%), url("${city.image}")` }}
+              aria-hidden={isClone || undefined}
+              tabIndex={isClone ? -1 : undefined}
             >
+              <img
+                src={city.image}
+                alt={isClone ? '' : `${city.name} — ${city.subtitle}`}
+                width={420}
+                height={560}
+                className="city-tile-img"
+                loading="lazy"
+                decoding="async"
+              />
               <span className="city-tile-label">
                 <strong>{city.name}</strong>
                 <small>{city.subtitle}</small>
               </span>
-              <span className="city-arrow"><ArrowRight size={arrowSize} /></span>
+              <span className="city-arrow" aria-hidden="true"><ArrowRight size={arrowSize} /></span>
             </Link>
           );
-          return (
-            <>
-              <div className="city-marquee city-marquee-desktop">
-                <div className="city-track">
-                  {[...cityCards, ...cityCards].map((city, idx) => renderCityTile(city, 'desk', idx, 18))}
-                </div>
-              </div>
+          if (isMobileMarquee) {
+            return (
               <div className="city-marquee-mobile">
                 <div className="city-marquee">
                   <div className="city-track city-track-row1">
-                    {[...cityCardsRowTop, ...cityCardsRowTop].map((city, idx) => renderCityTile(city, 'top', idx, 14))}
+                    {[...cityCardsRowTop, ...cityCardsRowTop].map((city, idx) =>
+                      renderCityTile(city, 'top', idx, idx >= cityCardsRowTop.length, 14)
+                    )}
                   </div>
                 </div>
                 <div className="city-marquee">
                   <div className="city-track city-track-row2">
-                    {[...cityCardsRowBottom, ...cityCardsRowBottom].map((city, idx) => renderCityTile(city, 'bot', idx, 14))}
+                    {[...cityCardsRowBottom, ...cityCardsRowBottom].map((city, idx) =>
+                      renderCityTile(city, 'bot', idx, idx >= cityCardsRowBottom.length, 14)
+                    )}
                   </div>
                 </div>
               </div>
-            </>
+            );
+          }
+          return (
+            <div className="city-marquee city-marquee-desktop">
+              <div className="city-track">
+                {[...cityCards, ...cityCards].map((city, idx) =>
+                  renderCityTile(city, 'desk', idx, idx >= cityCards.length, 18)
+                )}
+              </div>
+            </div>
           );
         })() : (
           <div className="container"><EmptyCatalogState title="No featured cities published yet" /></div>
@@ -710,10 +724,24 @@ export default function Home() {
         ) : moods.length ? (
           <div className="mood-marquee"><div className="mood-track">{[...moods, ...moods].map((item, index) => {
             const label = item.name || item.mood;
+            const isClone = index >= moods.length;
             return (
-              <Link key={`${item.slug || label}-${index}`} to={`/travel-by-mood?mood=${encodeURIComponent(label)}`} className="mood-card">
-                <img src={item.image || '/images/home/ezvikiqgdffpxbrb5ibh.webp'} alt={item.tagline ? `${label} — ${item.tagline}` : `${label} private journey in India`} loading="lazy" decoding="async" />
-                <span>{t(`moodsSection.items.${label}`, label)}<ArrowRight size={14} /></span>
+              <Link
+                key={`${item.slug || label}-${index}`}
+                to={`/travel-by-mood?mood=${encodeURIComponent(label)}`}
+                className="mood-card"
+                aria-hidden={isClone || undefined}
+                tabIndex={isClone ? -1 : undefined}
+              >
+                <img
+                  src={item.image || '/images/home/udaipur-lake-pichola.webp'}
+                  alt={isClone ? '' : (item.tagline ? `${label} — ${item.tagline}` : `${label} private journey in India`)}
+                  width={54}
+                  height={54}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{t(`moodsSection.items.${label}`, label)}<ArrowRight size={14} aria-hidden="true" /></span>
               </Link>
             );
           })}</div></div>

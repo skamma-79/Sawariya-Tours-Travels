@@ -21,11 +21,11 @@ export default function ExploreIndia() {
     }));
 
     updatePageMeta({
-      title: 'Explore India Destinations by State | Sawariya Tour and Travels',
-      description: 'Discover Rajasthan, Delhi, Uttar Pradesh, Goa, Kerala, Kashmir and Himachal Pradesh with private chauffeur tours, multi-city routes and optional hotel stays.',
+      title: 'Explore India Destinations by State | Sawariya Travels',
+      description: 'Discover Rajasthan, Delhi, Uttar Pradesh, Goa, Kerala, Kashmir & Himachal Pradesh with private chauffeur tours, multi-city routes and optional hotel stays.',
       canonicalPath: '/explore',
       robots: 'index, follow',
-      image: '/images/home/hdd8b9bsyrsefrzqkgan.webp',
+      image: '/images/home/jaipur-hawa-mahal.webp',
       schema: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -88,7 +88,7 @@ export default function ExploreIndia() {
                     className="state-city-media"
                     onClick={() => setActiveState(st.slug)}
                   >
-                    <img src={st.heroImage || st.cardImage} alt={`${st.name} private car travel guide and landmarks`} loading="lazy" decoding="async" />
+                    <img src={st.heroImage || st.cardImage} alt={`${st.name} private car travel guide and landmarks`} width={640} height={360} loading="lazy" decoding="async" />
                     <span className="state-city-stay-pill">{st.themeName || st.name}</span>
                   </Link>
                   <div className="state-city-body">

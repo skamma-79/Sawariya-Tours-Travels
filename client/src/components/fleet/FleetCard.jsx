@@ -21,7 +21,7 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
     return (
       <article className={`fleet-card ${isSelected ? 'is-selected-car' : ''}`} id={vehicleSlug}>
         <div className="fleet-photo">
-          {cardImage && <img src={cardImage} alt={`${vehicle.name} ${vehicle.category} private chauffeur car`} loading="lazy" decoding="async" />}
+          {cardImage && <img src={cardImage} alt={`${vehicle.name} ${vehicle.category} private chauffeur car`} width={640} height={360} loading="lazy" decoding="async" />}
           <span className="availability">{t('fleetSection.available')}</span>
           <span className="representative-tag">{t('fleetSection.representativeImage')}</span>
         </div>
@@ -64,7 +64,7 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
     <article className={`card fleet-catalog-card ${isSelected ? 'is-selected-car' : ''}`} id={vehicleSlug}>
       {cardImage && (
         <div className="fleet-catalog-media">
-          <img src={cardImage} alt={`${vehicle.name} ${vehicle.category} private chauffeur car`} loading="lazy" decoding="async" />
+          <img src={cardImage} alt={`${vehicle.name} ${vehicle.category} private chauffeur car`} width={640} height={360} loading="lazy" decoding="async" />
           <span className="fleet-catalog-badge">{vehicle.category}</span>
           <span className="availability">{t('fleetSection.available')}</span>
           <span className="representative-tag">{t('fleetSection.representativeImage')}</span>

@@ -52,11 +52,11 @@ const GOLDEN_TRIANGLE_CONFIG = {
       driveInfo: 'Starting Point · Hotel Pickup',
       summary: 'Explore Mughal walled-city lanes in Old Delhi alongside wide imperial boulevards and UNESCO monuments in New & South Delhi.',
       highlights: ['India Gate', 'Red Fort', 'Humayun’s Tomb', 'Qutub Minar'],
-      image: '/images/home/udxjcriflkl0xxxpvusx.webp',
+      image: '/images/home/new-delhi-india-gate.webp',
       alt: 'India Gate in New Delhi — Stop 1 of the Golden Triangle',
       secondaryImages: [
-        { src: '/images/cities/xqibsk7bizmgmszjliqn.webp', caption: 'Red Fort, Old Delhi' },
-        { src: '/images/cities/uebrnu0idgwx9jfyjphq.webp', caption: 'Qutub Minar, South Delhi' }
+        { src: '/images/cities/red-fort-old-delhi.webp', caption: 'Red Fort, Old Delhi' },
+        { src: '/images/cities/qutub-minar-south-delhi.webp', caption: 'Qutub Minar, South Delhi' }
       ]
     },
     {
@@ -68,11 +68,11 @@ const GOLDEN_TRIANGLE_CONFIG = {
       driveInfo: '~230 km · 3.5 hrs via Yamuna Expressway',
       summary: 'Witness the ivory marble Taj Mahal at sunrise, explore red-sandstone Agra Fort, and enjoy sunset views across the Yamuna River.',
       highlights: ['Taj Mahal Sunrise', 'Agra Fort', 'Mehtab Bagh', 'Marble Craft Quarter'],
-      image: '/images/home/kex3kcdk0qyf5p9xh8ez.webp',
+      image: '/images/home/agra-taj-mahal.webp',
       alt: 'Taj Mahal in Agra — Stop 2 of the Golden Triangle',
       secondaryImages: [
         { src: '/images/cities/mathura-prem-mandir.webp', caption: 'Braj En-route Heritage' },
-        { src: '/images/home/kex3kcdk0qyf5p9xh8ez.webp', caption: 'Taj Mahal Reflection Grounds' }
+        { src: '/images/home/agra-taj-mahal.webp', caption: 'Taj Mahal Reflection Grounds' }
       ]
     },
     {
@@ -84,11 +84,11 @@ const GOLDEN_TRIANGLE_CONFIG = {
       driveInfo: '~240 km · 4.5 hrs via Fatehpur Sikri',
       summary: 'Ascend hilltop Amber Fort, admire the honeycomb facade of Hawa Mahal, tour royal City Palace courtyards, and browse colourful bazaars.',
       highlights: ['Amber Fort', 'Hawa Mahal', 'City Palace', 'Jal Mahal'],
-      image: '/images/home/hdd8b9bsyrsefrzqkgan.webp',
+      image: '/images/home/jaipur-hawa-mahal.webp',
       alt: 'Hawa Mahal in Jaipur — Stop 3 of the Golden Triangle',
       secondaryImages: [
-        { src: '/images/home/po71el3cayjwxmtjszgb.webp', caption: 'Amber Fort, Jaipur' },
-        { src: '/images/home/hdd8b9bsyrsefrzqkgan.webp', caption: 'Hawa Mahal Old City' }
+        { src: '/images/home/jaipur-amber-fort.webp', caption: 'Amber Fort, Jaipur' },
+        { src: '/images/home/jaipur-hawa-mahal.webp', caption: 'Hawa Mahal Old City' }
       ]
     }
   ]
@@ -136,11 +136,11 @@ const VRINDAVAN_AGRA_CONFIG = {
       driveInfo: 'Custom Delhi Pickup · ~2.5 hrs to Vrindavan',
       summary: 'Your private AC chauffeur picks you up from your home, hotel, or airport in Delhi around 7:00–8:00 AM for a smooth morning drive into Braj Bhumi, arriving by ~10:00 AM — with final return drop around 9:00–10:00 PM on Day 2.',
       highlights: ['7:00–8:00 AM Pickup', 'Yamuna / NH-19 Drive', '10:00 AM Mathura Arrival', '9:00–10:00 PM Final Drop'],
-      image: '/images/home/udxjcriflkl0xxxpvusx.webp',
+      image: '/images/home/new-delhi-india-gate.webp',
       alt: 'New Delhi pickup starting point for Vrindavan, Mathura & Agra tour',
       secondaryImages: [
-        { src: '/images/cities/xqibsk7bizmgmszjliqn.webp', caption: 'Delhi Departure Point' },
-        { src: '/images/cities/uebrnu0idgwx9jfyjphq.webp', caption: 'Private AC Chauffeur Pickup' }
+        { src: '/images/cities/red-fort-old-delhi.webp', caption: 'Delhi Departure Point' },
+        { src: '/images/cities/qutub-minar-south-delhi.webp', caption: 'Private AC Chauffeur Pickup' }
       ]
     },
     {
@@ -156,7 +156,7 @@ const VRINDAVAN_AGRA_CONFIG = {
       alt: 'Prem Mandir in Vrindavan & Mathura — Stop 2 of 2D/1N Spiritual & Taj Tour',
       secondaryImages: [
         { src: '/images/cities/mathura-prem-mandir.webp', caption: 'Prem Mandir Evening Lights' },
-        { src: '/images/home/kex3kcdk0qyf5p9xh8ez.webp', caption: 'Evening 1-hr Drive to Agra' }
+        { src: '/images/home/agra-taj-mahal.webp', caption: 'Evening 1-hr Drive to Agra' }
       ]
     },
     {
@@ -168,7 +168,7 @@ const VRINDAVAN_AGRA_CONFIG = {
       driveInfo: '1-Night Stay · Morning Taj & Fort → Return Delhi',
       summary: 'Check in at Agra for a peaceful 1-night stay. Wake up fresh for the Taj Mahal, Agra Fort, and 1–2 nearby heritage spots (Itimad-ud-Daulah / Mehtab Bagh), depart Agra around 5:00–6:00 PM, and reach your Delhi drop point by 9:00–10:00 PM.',
       highlights: ['1-Night Agra Stay', 'Taj Mahal Morning', 'Agra Fort', '5–6 PM Return → Delhi'],
-      image: '/images/home/kex3kcdk0qyf5p9xh8ez.webp',
+      image: '/images/home/agra-taj-mahal.webp',
       alt: 'Taj Mahal & Agra Fort — Day 2 of 2D/1N Tour before evening Delhi drop',
       secondaryImages: [
         { src: '/images/cities/agra-fort.webp', caption: 'Agra Fort Red Sandstone Citadel' },
@@ -247,6 +247,8 @@ export default function GoldenTriangleShowcase({
           <img
             src={activeStop.image}
             alt={activeStop.alt}
+            width={960}
+            height={540}
             fetchpriority={isPage ? 'high' : undefined}
             loading={isPage ? 'eager' : 'lazy'}
             decoding="async"
@@ -274,7 +276,7 @@ export default function GoldenTriangleShowcase({
               className={`gt-thumb-card ${activeStop.id === stop.id ? 'is-active' : ''}`}
               onClick={() => setActiveStopId(stop.id)}
             >
-              <img src={stop.image} alt={`${stop.city} stop on tour`} loading="lazy" decoding="async" />
+              <img src={stop.image} alt={`${stop.city} stop on tour`} width={240} height={135} loading="lazy" decoding="async" />
               <div className="gt-thumb-caption">
                 <span>{stop.step} · {stop.days}</span>
                 <strong>{stop.city}</strong>
@@ -287,7 +289,7 @@ export default function GoldenTriangleShowcase({
           <div className="gt-extra-gallery">
             {activeStop.secondaryImages.map((item) => (
               <figure className="gt-extra-photo" key={item.caption}>
-                <img src={item.src} alt={item.caption} loading="lazy" />
+                <img src={item.src} alt={item.caption} width={480} height={270} loading="lazy" decoding="async" />
                 <figcaption>{item.caption}</figcaption>
               </figure>
             ))}

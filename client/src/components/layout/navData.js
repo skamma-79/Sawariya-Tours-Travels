@@ -1,13 +1,13 @@
 import { findDestinationCity } from '../../utils/customTrip';
 
 const PACKAGE_CATEGORIES = [
-  { label: 'All Tour Packages', detail: 'Full catalog & filters', to: '/packages', image: '/images/home/po71el3cayjwxmtjszgb.webp' },
-  { label: 'Golden Triangle', detail: 'Delhi · Agra · Jaipur', to: '/packages?category=Golden%20Triangle', image: '/images/cities/xqibsk7bizmgmszjliqn.webp' },
-  { label: 'Same-Day Tours', detail: 'Jaipur, Delhi & Agra', to: '/packages?category=Same-Day%20Tours', image: '/images/cities/uebrnu0idgwx9jfyjphq.webp' },
-  { label: 'Rajasthan Tours', detail: 'Forts, lakes & desert', to: '/packages?category=Rajasthan', image: '/images/home/nanakwn53zxbnvn6fgik.webp' },
+  { label: 'All Tour Packages', detail: 'Full catalog & filters', to: '/packages', image: '/images/home/jaipur-amber-fort.webp' },
+  { label: 'Golden Triangle', detail: 'Delhi · Agra · Jaipur', to: '/packages?category=Golden%20Triangle', image: '/images/cities/red-fort-old-delhi.webp' },
+  { label: 'Same-Day Tours', detail: 'Jaipur, Delhi & Agra', to: '/packages?category=Same-Day%20Tours', image: '/images/cities/qutub-minar-south-delhi.webp' },
+  { label: 'Rajasthan Tours', detail: 'Forts, lakes & desert', to: '/packages?category=Rajasthan', image: '/images/home/jaisalmer-thar-sand-dunes.webp' },
   { label: 'Delhi & UP Spiritual', detail: 'Varanasi, Ayodhya & Prayagraj', to: '/packages?category=Delhi%20%26%20UP', image: '/images/cities/mathura-prem-mandir.webp' },
-  { label: 'Multi-Day Heritage', detail: 'Private palace circuits', to: '/packages?category=Multi-Day%20Heritage', image: '/images/home/ezvikiqgdffpxbrb5ibh.webp' },
-  { label: 'Pan-India Escapes', detail: 'Himachal & Kerala', to: '/packages?category=Pan-India', image: '/images/cities/pnjll99kezijugudivy7.webp' }
+  { label: 'Multi-Day Heritage', detail: 'Private palace circuits', to: '/packages?category=Multi-Day%20Heritage', image: '/images/home/udaipur-lake-pichola.webp' },
+  { label: 'Pan-India Escapes', detail: 'Himachal & Kerala', to: '/packages?category=Pan-India', image: '/images/cities/munnar-tea-estates.webp' }
 ];
 
 const parseRoute = (route) => {
@@ -145,10 +145,10 @@ export const buildNavItems = (
         {
           heading: t('nav.rentalOptions'),
           items: [
-            { label: 'Flexible Rental Packs', detail: '6h/60km, 8h/80km, 10h/100km & 12h/80km', to: '/fleet#car-rental-builder', image: '/images/fleet/gnc7krgggnioyhtn6rdg.webp' },
-            { label: 'Private Chauffeur Included', detail: 'Driver included in package price · Free ($0 USD)', to: '/fleet#car-rental-builder', image: '/images/fleet/m6oupfjlt1degnilv6ka.webp' },
-            { label: 'Delhi & NCR Pickups', detail: 'Primary starting hub + Jaipur & Pan-India', to: '/book-a-ride', image: '/images/fleet/om0vmb98ijb08vswt0oa.webp' },
-            { label: 'Compare Full Rental Fleet', detail: 'Dzire, Etios, Ertiga & Innova Crysta', to: '/fleet', image: '/images/fleet/imscfmvywmaqhfijpsfl.webp' }
+            { label: 'Flexible Rental Packs', detail: '6h/60km, 8h/80km, 10h/100km & 12h/80km', to: '/fleet#car-rental-builder', image: '/images/fleet/swift-dzire-side-rear.webp' },
+            { label: 'Private Chauffeur Included', detail: 'Driver included in package price · Free ($0 USD)', to: '/fleet#car-rental-builder', image: '/images/fleet/swift-dzire-dashboard.webp' },
+            { label: 'Delhi & NCR Pickups', detail: 'Primary starting hub + Jaipur & Pan-India', to: '/book-a-ride', image: '/images/fleet/toyota-etios-dashboard.webp' },
+            { label: 'Compare Full Rental Fleet', detail: 'Dzire, Etios, Ertiga & Innova Crysta', to: '/fleet', image: '/images/fleet/swift-dzire-rear-cabin.webp' }
           ]
         }
       ],

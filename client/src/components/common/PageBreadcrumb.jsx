@@ -11,9 +11,11 @@ export default function PageBreadcrumb({ items = [], className = 'pkg-breadcrumb
           const isLast = idx === cleanItems.length - 1;
           return (
             <li key={`${item.path}-${item.name}`}>
-              <Link to={item.path} aria-current={isLast ? 'page' : undefined}>
-                {item.name}
-              </Link>
+              {isLast ? (
+                <span aria-current="page">{item.name}</span>
+              ) : (
+                <Link to={item.path}>{item.name}</Link>
+              )}
             </li>
           );
         })}

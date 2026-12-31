@@ -184,7 +184,7 @@ export default function DestinationsMoodsPanel({ uploadConfig, onNotify, onReque
                       <div className="admin-row-actions">
                         <button type="button" className="btn btn-outline" style={{ padding: '0.3rem 0.65rem', fontSize: '0.78rem' }} onClick={() => {
                           setEditCityId(c._id || c.slug);
-                          setCityForm({ name: c.name || '', stateSlug: c.stateSlug || 'rajasthan', subtitle: c.subtitle || '', description: c.description || '', image: c.image || '', attractionsText: (c.attractions || []).join(', '), isFeaturedHome: Boolean(c.isFeaturedHome) });
+                          setCityForm({ name: c.name || '', stateSlug: c.stateSlug || 'rajasthan', subtitle: c.subtitle || '', description: c.description || '', image: c.image || '', attractionsText: (c.attractions || []).map((a) => (typeof a === 'string' ? a : a?.name || '')).filter(Boolean).join(', '), isFeaturedHome: Boolean(c.isFeaturedHome) });
                         }}><Pencil size={13} /> Edit</button>
                         <button type="button" className="btn btn-outline" style={{ padding: '0.3rem 0.65rem', fontSize: '0.78rem', color: '#991b1b' }} onClick={() => onRequestConfirm({
                           title: `Delete city ${c.name}?`,

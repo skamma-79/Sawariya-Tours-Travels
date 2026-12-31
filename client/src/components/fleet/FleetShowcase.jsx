@@ -104,6 +104,8 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
             <img
               src={activeAngle.src}
               alt={`${activeVehicle.name} — ${activeAngle.label}`}
+              width={960}
+              height={540}
               fetchpriority="high"
               decoding="async"
               onError={(e) => {
@@ -144,6 +146,8 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
                 <img
                   src={angle.src}
                   alt={`${activeVehicle.name} ${angle.label}`}
+                  width={160}
+                  height={90}
                   loading="lazy"
                   fetchpriority="low"
                   decoding="async"

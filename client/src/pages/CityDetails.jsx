@@ -11,7 +11,7 @@ import { buildCustomTripUrl } from '../utils/customTrip';
 import PackageCard from '../components/packages/PackageCard';
 import { ApiErrorState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, formatSeoTitle, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 export default function CityDetails() {
   const { stateId, cityId } = useParams();
@@ -65,17 +65,20 @@ export default function CityDetails() {
     if (loading || error) return;
     if (notFound || !state || !city) {
       updatePageMeta({
-        title: 'City Travel Guide Not Found | Sawariya Tour and Travels',
+        title: 'City Travel Guide Not Found | Sawariya Travels',
         description: 'The requested city travel guide could not be found. Browse India destinations, cities and private chauffeur sightseeing tours on Sawariya Tour and Travels.',
-        canonicalPath: stateId ? `/explore/${stateId}` : '/explore',
+        canonicalPath: null,
         robots: 'noindex, follow'
       });
       return;
     }
     setActiveState(state.slug);
     const cityPath = `/explore/${state.slug}/${city.slug}`;
+    const attractionList = Array.isArray(city.attractionItems) && city.attractionItems.length
+      ? city.attractionItems
+      : (city.attractions || []).map((item) => (typeof item === 'string' ? { name: item, description: '' } : item));
     updatePageMeta({
-      title: `${city.name}, ${state.name} Private Car Sightseeing & Tour Guide | Sawariya Tour and Travels`,
+      title: formatSeoTitle(`${city.name}, ${state.name} Car Tours`, { fallback: `${city.name} Private Car Tours` }),
       description: city.description || `Explore ${city.name}, ${state.name} by private AC chauffeur car with sightseeing stops, local travel tips and optional hotel stays.`,
       canonicalPath: cityPath,
       robots: 'index, follow',
@@ -95,9 +98,10 @@ export default function CityDetails() {
             description: city.description || city.subtitle,
             url: resolveAbsoluteUrl(cityPath),
             image: (city.image || state.heroImage) ? resolveAbsoluteUrl(city.image || state.heroImage) : undefined,
-            includesAttraction: (city.attractions || []).map((attraction) => ({
+            includesAttraction: attractionList.map((attraction) => ({
               '@type': 'TouristAttraction',
-              name: attraction
+              name: attraction.name,
+              ...(attraction.description ? { description: attraction.description } : {})
             }))
           }
         ].filter(Boolean)
@@ -145,6 +149,9 @@ export default function CityDetails() {
   const description = city.description || `Explore ${city.name} in ${state.name} with a private AC car, flexible sightseeing stops, and optional hotel stay arrangements.`;
   const idealStay = city.idealStay || '1–2 nights';
   const hotelNote = city.hotelNote || 'Optional 3★ / 4★ / 5★ hotel stays can be added to your itinerary.';
+  const cityAttractions = Array.isArray(city.attractionItems) && city.attractionItems.length
+    ? city.attractionItems
+    : (city.attractions || []).map((item) => (typeof item === 'string' ? { name: item, description: '' } : item));
 
   const customCityUrl = buildCustomTripUrl({
     state: displayName,
@@ -186,23 +193,25 @@ export default function CityDetails() {
             <li><Link to="/">Home</Link></li>
             <li><Link to="/explore">India</Link></li>
             <li><Link to={`/explore/${state.slug}`}>{state.name}</Link></li>
-            <li><Link to={`/explore/${state.slug}/${city.slug}`} aria-current="page">{city.name}</Link></li>
+            <li><span aria-current="page">{city.name}</span></li>
           </ol>
         </div>
       </nav>
 
-      <section
-        className="state-hero city-hero"
-        style={{
-          backgroundImage: `linear-gradient(90deg, rgba(12,19,31,.88), rgba(12,19,31,.52) 58%, rgba(12,19,31,.2)), url('${heroImage}')`
-        }}
-      >
+      <section className="state-hero city-hero">
+        <img
+          src={heroImage}
+          alt={`${city.name}, ${state.name} private chauffeur sightseeing — ${city.subtitle || description}`}
+          width={1280}
+          height={720}
+          className="state-hero-img"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
         <div className="container state-hero-content">
-          <span className="sr-only">
-            Featured view of {city.name}, {state.name}: {city.subtitle || description}
-          </span>
           <span className="state-eyebrow"><Sparkles size={14} /> {(city.subtitle || state.themeName || state.name).toUpperCase()}</span>
-          <h1>{city.name}</h1>
+          <h1>{city.name} Private Car Sightseeing &amp; Tour Guide</h1>
           <p>{description}</p>
           <div className="state-hero-meta">
             <span className="state-season"><Clock size={16} /> Recommended stay: {idealStay}</span>
@@ -232,14 +241,12 @@ export default function CityDetails() {
             </div>
           </div>
           <div className="grid-3">
-            {city.attractions.map((attraction, idx) => (
-              <article className="state-highlight-card" key={attraction}>
+            {cityAttractions.map((attraction) => (
+              <article className="state-highlight-card" key={attraction.name}>
                 <span className="state-highlight-icon"><MapPin size={18} /></span>
-                <h3>{attraction}</h3>
+                <h3>{attraction.name}</h3>
                 <p>
-                  {idx % 2 === 0
-                    ? `Stop ${idx + 1} on private ${city.name} (${state.name}) chauffeur routes with flexible photo breaks and local drop-offs.`
-                    : `Included in same-day ${city.name} sightseeing drives and bespoke multi-city ${state.name} private tours (${idealStay} pace).`}
+                  {attraction.description || `${attraction.name} in ${city.name} (${state.name}) — covered in flexible private AC car itineraries with doorstep hotel pickup.`}
                 </p>
               </article>
             ))}
@@ -248,7 +255,7 @@ export default function CityDetails() {
           <div className="city-stay-box">
             <div>
               <span className="section-kicker"><Hotel size={14} /> STAY &amp; COMFORT</span>
-              <h3>Hotel Stay Options in {city.name}</h3>
+              <h2>Hotel Stay Options in {city.name}</h2>
               <p className="muted">{hotelNote}</p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -284,7 +291,7 @@ export default function CityDetails() {
             <div className="city-stay-box">
               <div>
                 <span className="section-kicker">— &nbsp; CUSTOM {city.name.toUpperCase()} ITINERARY</span>
-                <h3>Private Sightseeing &amp; Multi-City {city.name} Tours</h3>
+                <h2>Private Sightseeing &amp; Multi-City {city.name} Tours</h2>
                 <p className="muted">
                   Explore {city.name} with a dedicated private AC chauffeur, flexible sightseeing timings, and optional hotel stays tailored around your schedule.
                 </p>

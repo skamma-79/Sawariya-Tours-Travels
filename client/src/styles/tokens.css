@@ -8,7 +8,7 @@
   --theme-muted: #5C534B;
   --theme-border: rgba(26, 22, 20, 0.1);
   --theme-hero-gradient: linear-gradient(135deg, #1B1410 0%, #3E2114 52%, #74411E 100%);
-  --theme-font-heading: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --theme-font-heading: 'Playfair Display', Georgia, serif;
   --theme-font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
   --radius-sm: 10px;

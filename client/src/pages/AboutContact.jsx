@@ -38,6 +38,10 @@ export default function AboutContact() {
       '@type': 'TravelAgency',
       '@id': `${siteUrl}/#travelagency`,
       name: 'Sawariya Tour and Travels',
+      url: siteUrl,
+      logo: resolveAbsoluteUrl('/images/og-sawariya-india-tours.jpg'),
+      image: resolveAbsoluteUrl('/images/og-sawariya-india-tours.jpg'),
+      priceRange: '₹₹–₹₹₹',
       foundingDate: String(FOUNDER_PROFILE.foundedYear),
       founder: {
         '@type': 'Person',
@@ -47,6 +51,21 @@ export default function AboutContact() {
       email: FOUNDER_PROFILE.companyEmail,
       telephone: ['+91-7374817474', '+91-8561997438'],
       areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Jaipur',
+        addressRegion: 'Rajasthan',
+        postalCode: '302001',
+        addressCountry: 'IN'
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59'
+        }
+      ],
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: '+91-7374817474',
@@ -73,14 +92,14 @@ export default function AboutContact() {
 
     updatePageMeta({
       title: isContactRoute
-        ? 'Contact Sawariya Tour and Travels | Private Tour & Cab Inquiry Desk'
-        : `About Sawariya Tour and Travels | Founder ${FOUNDER_PROFILE.name} (Since ${FOUNDER_PROFILE.foundedYear})`,
+        ? 'Contact & Private Cab Inquiry Desk | Sawariya Travels'
+        : `About Us — Private Tours Since ${FOUNDER_PROFILE.foundedYear} | Sawariya Travels`,
       description: isContactRoute
-        ? 'Contact Sawariya Tour and Travels via phone (+91 7374817474), WhatsApp or email for private India tour quotes, outstation cabs and corporate bookings.'
+        ? 'Contact Sawariya Tour and Travels by phone (+91 7374817474), WhatsApp or email for private India tour quotes, outstation cabs & corporate billing.'
         : `Founded in ${FOUNDER_PROFILE.foundedYear} by ${FOUNDER_PROFILE.name} (${FOUNDER_PROFILE.experienceYears} years experience), Sawariya Tour and Travels provides private chauffeur tours across India.`,
       canonicalPath: activePath,
       robots: 'index, follow',
-      image: '/images/home/udxjcriflkl0xxxpvusx.webp',
+      image: '/images/og-sawariya-india-tours.jpg',
       schema: {
         '@context': 'https://schema.org',
         '@graph': [

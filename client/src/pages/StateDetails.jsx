@@ -14,7 +14,7 @@ import { buildCustomTripUrl } from '../utils/customTrip';
 import PackageCard from '../components/packages/PackageCard';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, truncateMetaDescription, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, formatSeoTitle, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 const highlightIcons = [Compass, Hotel, CarFront, ShieldCheck];
 
@@ -64,9 +64,9 @@ export default function StateDetails() {
     if (loading || error) return;
     if (notFound || !state) {
       updatePageMeta({
-        title: 'Destination State Not Found | Sawariya Tour and Travels',
+        title: 'Destination State Not Found | Sawariya Travels',
         description: 'The requested destination guide could not be found. Explore Rajasthan, Delhi, Uttar Pradesh, Goa, Kerala, Kashmir and Himachal Pradesh private tours.',
-        canonicalPath: '/explore',
+        canonicalPath: null,
         robots: 'noindex, follow'
       });
       return;
@@ -80,12 +80,11 @@ export default function StateDetails() {
       url: resolveAbsoluteUrl(`/explore/${state.slug === 'jaipur' ? 'rajasthan' : state.slug}/${c.slug}`)
     }));
 
+    const topCities = (state.cities || []).slice(0, 4).map((c) => c.name).join(', ');
+    const stateDesc = `Plan ${state.name} private chauffeur tours${topCities ? ` across ${topCities}` : ''} (${state.idealDuration || '4–6 Days'}) with AC cars, optional 3★–5★ stays & transparent pricing.`;
     updatePageMeta({
-      title: `${state.name} Private Tours, Chauffeur Hire & Cities | Sawariya Tour and Travels`,
-      description: truncateMetaDescription(
-        state.intro || state.tagline || `Plan bespoke private AC chauffeur tours across ${state.name} with curated cities, hotel options and transparent pricing.`,
-        158
-      ),
+      title: formatSeoTitle(`${state.name} Private Chauffeur Tours`, { fallback: `${state.name} Private Tours` }),
+      description: stateDesc.length <= 155 ? stateDesc : (state.tagline || state.intro || stateDesc),
       canonicalPath,
       robots: 'index, follow',
       image: state.heroImage || state.cardImage,
@@ -195,23 +194,25 @@ export default function StateDetails() {
           <ol className="breadcrumb-list">
             <li><Link to="/">Home</Link></li>
             <li><Link to="/explore">India</Link></li>
-            <li><Link to={`/explore/${state.slug}`} aria-current="page">{state.name}</Link></li>
+            <li><span aria-current="page">{state.name}</span></li>
           </ol>
         </div>
       </nav>
 
-      <section
-        className="state-hero"
-        style={{
-          backgroundImage: `linear-gradient(90deg, rgba(12,19,31,.9), rgba(12,19,31,.58) 56%, rgba(12,19,31,.24)), linear-gradient(0deg, rgba(12,19,31,.38), transparent 55%), url('${state.heroImage}')`
-        }}
-      >
+      <section className="state-hero">
+        <img
+          src={state.heroImage}
+          alt={`${state.name} private chauffeur tours — ${state.heroSlides?.[0]?.caption || state.tagline}`}
+          width={1280}
+          height={720}
+          className="state-hero-img"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
         <div className="container state-hero-content">
-          <span className="sr-only">
-            Featured {state.name} destination view: {state.heroSlides?.[0]?.caption || state.tagline}
-          </span>
           <span className="state-eyebrow"><Sparkles size={14} />{state.eyebrow || `${state.themeName || state.name} · PRIVATE TOURS`}</span>
-          <h1>{state.name}</h1>
+          <h1>{state.name} Private Chauffeur Tours</h1>
           <p>{state.intro || state.tagline}</p>
           <div className="state-hero-meta">
             <span className="state-season"><CalendarDays size={16} /> Best time: {state.bestTime}</span>
@@ -356,7 +357,7 @@ export default function StateDetails() {
               return (
                 <article className="state-city-card" key={city.slug}>
                   <Link to={`/explore/${state.slug}/${city.slug}`} className="state-city-media">
-                    <img src={city.image} alt={`${city.name} sightseeing landmarks and heritage in ${state.name}`} loading="lazy" decoding="async" />
+                    <img src={city.image} alt={`${city.name} sightseeing landmarks and heritage in ${state.name}`} width={640} height={360} loading="lazy" decoding="async" />
                     <span className="state-city-stay-pill"><Clock size={12} /> {city.idealStay}</span>
                   </Link>
                   <div className="state-city-body">

@@ -9,11 +9,11 @@ export default function NotFound() {
 
   useEffect(() => {
     updatePageMeta({
-      title: language === 'en' ? 'Page Not Found (404) | Sawariya Tour and Travels' : `${t('pages.notFoundTitle')} | Sawariya Tour and Travels`,
+      title: language === 'en' ? 'Page Not Found (404) | Sawariya Travels' : `${t('pages.notFoundTitle')} | Sawariya Travels`,
       description: language === 'en'
         ? 'The requested page could not be found. Browse India destinations, tour packages, private car rentals and outstation rides on Sawariya Tour and Travels.'
         : t('pages.notFoundDesc'),
-      canonicalPath: '/',
+      canonicalPath: null,
       robots: 'noindex, follow'
     });
   }, [language, t]);

@@ -1,40 +1,84 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SUPPORTED_LANGUAGES } from '../i18n';
-import { syncLanguageSeoMeta } from '../utils/seo';
+import { extractLocaleFromPathname, syncLanguageSeoMeta } from '../utils/seo';
 
 const LanguageContext = createContext(null);
 
+function detectSavedOrQueryLanguage(i18nLang) {
+  if (typeof window !== 'undefined') {
+    const queryLang = new URLSearchParams(window.location.search).get('lang');
+    if (queryLang && SUPPORTED_LANGUAGES.some(({ code }) => code === queryLang)) {
+      return queryLang;
+    }
+  }
+  const saved = (typeof localStorage !== 'undefined' ? localStorage.getItem('stt_lang') : '') || i18nLang || 'en';
+  return SUPPORTED_LANGUAGES.some(({ code }) => code === saved) ? saved : 'en';
+}
+
+function detectInitialLanguage(i18nLang) {
+  if (typeof window !== 'undefined') {
+    const { locale: pathLocale } = extractLocaleFromPathname(window.location.pathname);
+    if (pathLocale && SUPPORTED_LANGUAGES.some(({ code }) => code === pathLocale)) {
+      return pathLocale;
+    }
+  }
+  return detectSavedOrQueryLanguage(i18nLang);
+}
+
 export function LanguageProvider({ children }) {
   const { t, i18n } = useTranslation();
-  const [language, setLanguageState] = useState(() => {
-    const saved = localStorage.getItem('stt_lang') || i18n.language || 'en';
-    return SUPPORTED_LANGUAGES.some(({ code }) => code === saved) ? saved : 'en';
+  const [language, setLanguageState] = useState(() => detectInitialLanguage(i18n.language));
+  const [routeOverride, setRouteOverrideState] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return extractLocaleFromPathname(window.location.pathname).locale || '';
   });
 
-  const setLanguage = useCallback((nextCode) => {
+  const setLanguage = useCallback((nextCode, { persist = true } = {}) => {
     const valid = SUPPORTED_LANGUAGES.some(({ code }) => code === nextCode) ? nextCode : 'en';
-    setLanguageState(valid);
-    i18n.changeLanguage(valid);
+    if (persist) {
+      setRouteOverrideState('');
+      try {
+        localStorage.setItem('stt_lang', valid);
+      } catch {
+        // Ignore storage restrictions
+      }
+      setLanguageState(valid);
+      i18n.changeLanguage(valid);
+    } else {
+      setRouteOverrideState(valid);
+      i18n.changeLanguage(valid);
+    }
   }, [i18n]);
 
-  useEffect(() => {
-    localStorage.setItem('stt_lang', language);
-    if (i18n.language !== language) {
-      i18n.changeLanguage(language);
+  const clearRouteLanguage = useCallback(() => {
+    setRouteOverrideState('');
+    const saved = detectSavedOrQueryLanguage(i18n.language);
+    setLanguageState(saved);
+    if (i18n.language !== saved) {
+      i18n.changeLanguage(saved);
     }
-    const meta = SUPPORTED_LANGUAGES.find((item) => item.code === language) || SUPPORTED_LANGUAGES[0];
+  }, [i18n]);
+
+  const activeLanguage = routeOverride || language;
+
+  useEffect(() => {
+    if (i18n.language !== activeLanguage) {
+      i18n.changeLanguage(activeLanguage);
+    }
+    const meta = SUPPORTED_LANGUAGES.find((item) => item.code === activeLanguage) || SUPPORTED_LANGUAGES[0];
     document.documentElement.lang = meta.code;
     document.documentElement.dir = meta.dir;
     syncLanguageSeoMeta(meta.code);
-  }, [language, i18n]);
+  }, [activeLanguage, i18n]);
 
   const value = useMemo(() => ({
-    language,
+    language: activeLanguage,
     setLanguage,
+    clearRouteLanguage,
     languages: SUPPORTED_LANGUAGES,
     t
-  }), [language, setLanguage, t]);
+  }), [activeLanguage, setLanguage, clearRouteLanguage, t]);
 
   return (
     <LanguageContext.Provider value={value}>

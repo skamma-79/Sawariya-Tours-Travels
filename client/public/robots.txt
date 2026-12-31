@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
 
 Sitemap: https://sawariyatourstravels.in/sitemap.xml

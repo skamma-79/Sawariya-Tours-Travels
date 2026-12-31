@@ -39,11 +39,15 @@ export default function Footer() {
           <div>
             <h2 className="footer-heading">{t('footer.topDestinations')}</h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 6, fontSize: '0.88rem' }}>
+              <li><Link to="/explore">Explore All India States</Link></li>
               <li><Link to="/explore/rajasthan">{t('footer.rajasthanTours')}</Link></li>
               <li><Link to="/explore/rajasthan/jaipur">{t('footer.jaipurSightseeing')}</Link></li>
               <li><Link to="/explore/delhi">{t('footer.delhiGateway')}</Link></li>
               <li><Link to="/explore/uttar-pradesh">{t('footer.upHeritage')}</Link></li>
+              <li><Link to="/explore/goa">Goa Coastal Tours</Link></li>
               <li><Link to="/explore/kerala">{t('footer.keralaBackwaters')}</Link></li>
+              <li><Link to="/explore/kashmir">Kashmir Valley Tours</Link></li>
+              <li><Link to="/explore/himachal-pradesh">Himachal Mountain Tours</Link></li>
             </ul>
           </div>
           <div>
@@ -53,6 +57,10 @@ export default function Footer() {
               <li><Link to="/custom-trip">{t('footer.customTripBuilder')}</Link></li>
               <li><Link to="/fleet">{t('footer.vehicleRental')}</Link></li>
               <li><Link to="/book-a-ride">{t('footer.outstationRides')}</Link></li>
+              <li><Link to="/travel-by-mood">{t('nav.travelByMood')}</Link></li>
+              <li><Link to="/stories">India Travel Guides</Link></li>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/contact">Contact Desk</Link></li>
               <li><Link to="/my-bookings">{t('footer.myBookings')}</Link></li>
             </ul>
           </div>

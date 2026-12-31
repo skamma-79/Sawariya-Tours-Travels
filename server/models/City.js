@@ -9,7 +9,7 @@ const citySchema = new mongoose.Schema({
   description: { type: String, trim: true },
   image: { type: String, trim: true },
   homeCardImage: { type: String, trim: true },
-  attractions: { type: [String], default: [] },
+  attractions: { type: [mongoose.Schema.Types.Mixed], default: [] },
   highlights: { type: [String], default: [] },
   idealStay: { type: String, trim: true },
   hotelNote: { type: String, trim: true },

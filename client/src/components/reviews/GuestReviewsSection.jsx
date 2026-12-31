@@ -24,8 +24,11 @@ function ReviewerAvatar({ name, avatar }) {
     <img
       src={avatar}
       alt={name}
+      width={44}
+      height={44}
       className="review-avatar"
       loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
     />
   );

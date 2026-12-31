@@ -121,7 +121,7 @@ dialog.promise-dialog[open]:where(:not([data-closing]))::backdrop {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url('/images/home/hdd8b9bsyrsefrzqkgan.webp');
+  background-image: url('/images/home/jaipur-hawa-mahal.webp');
   background-size: cover;
   background-position: center 42%;
   opacity: 0.16;

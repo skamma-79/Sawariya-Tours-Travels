@@ -16,11 +16,11 @@ const POPUP_TRIPS = [
     days: 5,
     nights: 4,
     vehicle: 'Toyota Innova Crysta',
-    heroImage: '/images/home/kex3kcdk0qyf5p9xh8ez.webp',
+    heroImage: '/images/home/agra-taj-mahal.webp',
     gallery: [
-      { label: 'Delhi', src: '/images/home/udxjcriflkl0xxxpvusx.webp' },
-      { label: 'Agra', src: '/images/home/kex3kcdk0qyf5p9xh8ez.webp' },
-      { label: 'Jaipur', src: '/images/home/hdd8b9bsyrsefrzqkgan.webp' }
+      { label: 'Delhi', src: '/images/home/new-delhi-india-gate.webp' },
+      { label: 'Agra', src: '/images/home/agra-taj-mahal.webp' },
+      { label: 'Jaipur', src: '/images/home/jaipur-hawa-mahal.webp' }
     ]
   },
   {
@@ -33,11 +33,11 @@ const POPUP_TRIPS = [
     days: 7,
     nights: 6,
     vehicle: 'Toyota Innova Crysta',
-    heroImage: '/images/home/po71el3cayjwxmtjszgb.webp',
+    heroImage: '/images/home/jaipur-amber-fort.webp',
     gallery: [
-      { label: 'Jaipur', src: '/images/home/hdd8b9bsyrsefrzqkgan.webp' },
-      { label: 'Udaipur', src: '/images/home/ezvikiqgdffpxbrb5ibh.webp' },
-      { label: 'Jaisalmer', src: '/images/home/nanakwn53zxbnvn6fgik.webp' }
+      { label: 'Jaipur', src: '/images/home/jaipur-hawa-mahal.webp' },
+      { label: 'Udaipur', src: '/images/home/udaipur-lake-pichola.webp' },
+      { label: 'Jaisalmer', src: '/images/home/jaisalmer-thar-sand-dunes.webp' }
     ]
   },
   {
@@ -50,11 +50,11 @@ const POPUP_TRIPS = [
     days: 5,
     nights: 4,
     vehicle: 'Maruti Suzuki Ertiga',
-    heroImage: '/images/home/wuinhpvqjkib8cupbfdr.webp',
+    heroImage: '/images/home/varanasi-ganges-ghats.webp',
     gallery: [
-      { label: 'Varanasi', src: '/images/home/wuinhpvqjkib8cupbfdr.webp' },
+      { label: 'Varanasi', src: '/images/home/varanasi-ganges-ghats.webp' },
       { label: 'Ayodhya', src: '/images/cities/ayodhya-ram-mandir.webp' },
-      { label: 'Agra', src: '/images/home/kex3kcdk0qyf5p9xh8ez.webp' }
+      { label: 'Agra', src: '/images/home/agra-taj-mahal.webp' }
     ]
   },
   {
@@ -67,11 +67,11 @@ const POPUP_TRIPS = [
     days: 3,
     nights: 2,
     vehicle: 'Maruti Suzuki Swift Dzire',
-    heroImage: '/images/home/udxjcriflkl0xxxpvusx.webp',
+    heroImage: '/images/home/new-delhi-india-gate.webp',
     gallery: [
-      { label: 'New Delhi', src: '/images/home/udxjcriflkl0xxxpvusx.webp' },
-      { label: 'Old Delhi', src: '/images/cities/xqibsk7bizmgmszjliqn.webp' },
-      { label: 'South Delhi', src: '/images/cities/uebrnu0idgwx9jfyjphq.webp' }
+      { label: 'New Delhi', src: '/images/home/new-delhi-india-gate.webp' },
+      { label: 'Old Delhi', src: '/images/cities/red-fort-old-delhi.webp' },
+      { label: 'South Delhi', src: '/images/cities/qutub-minar-south-delhi.webp' }
     ]
   },
   {
@@ -84,11 +84,11 @@ const POPUP_TRIPS = [
     days: 4,
     nights: 3,
     vehicle: 'Maruti Suzuki Ertiga',
-    heroImage: '/images/home/e7v2hxxtut0cbvlsmiej.webp',
+    heroImage: '/images/home/south-goa-palolem-beach.webp',
     gallery: [
-      { label: 'South Goa', src: '/images/home/e7v2hxxtut0cbvlsmiej.webp' },
-      { label: 'Aguada', src: '/images/cities/bkhovelk3i2ue4soag7m.webp' },
-      { label: 'Old Goa', src: '/images/cities/zf7va5tab2o9vmz8gtjy.webp' }
+      { label: 'South Goa', src: '/images/home/south-goa-palolem-beach.webp' },
+      { label: 'Aguada', src: '/images/cities/fort-aguada-north-goa.webp' },
+      { label: 'Old Goa', src: '/images/cities/old-goa-heritage-churches.webp' }
     ]
   },
   {
@@ -101,10 +101,10 @@ const POPUP_TRIPS = [
     days: 5,
     nights: 4,
     vehicle: 'Toyota Innova Crysta',
-    heroImage: '/images/home/yvc8uxuvifvpvl0kd1yy.webp',
+    heroImage: '/images/home/alleppey-backwaters-kerala.webp',
     gallery: [
-      { label: 'Alleppey', src: '/images/home/yvc8uxuvifvpvl0kd1yy.webp' },
-      { label: 'Munnar', src: '/images/cities/pnjll99kezijugudivy7.webp' },
+      { label: 'Alleppey', src: '/images/home/alleppey-backwaters-kerala.webp' },
+      { label: 'Munnar', src: '/images/cities/munnar-tea-estates.webp' },
       { label: 'Fort Kochi', src: '/images/cities/fort-kochi.webp' }
     ]
   }

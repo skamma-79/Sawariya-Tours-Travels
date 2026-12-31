@@ -1,6 +1,10 @@
+import { SUPPORTED_LANGUAGES } from '../i18n';
+
 const DEFAULT_SITE_URL = 'https://sawariyatourstravels.in';
 const DEFAULT_SITE_NAME = 'Sawariya Tour and Travels';
-const DEFAULT_OG_IMAGE = '/images/home/udxjcriflkl0xxxpvusx.webp';
+const DEFAULT_OG_IMAGE = '/images/og-sawariya-india-tours.jpg';
+const DEFAULT_OG_ALT = 'Private chauffeur-driven India tours by Sawariya Tour and Travels';
+
 const OG_LOCALE_MAP = {
   en: 'en_IN',
   hi: 'hi_IN',
@@ -16,6 +20,8 @@ const OG_LOCALE_MAP = {
   zh: 'zh_CN',
   ar: 'ar_SA'
 };
+
+const ALL_LANG_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
 
 export function getSiteUrl() {
   const configured = import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL;
@@ -34,6 +40,25 @@ export function resolveAbsoluteUrl(pathOrUrl = '/') {
   const siteUrl = getSiteUrl();
   const normalizedPath = raw.startsWith('/') ? raw : `/${raw}`;
   return `${siteUrl}${normalizedPath}`;
+}
+
+export function extractLocaleFromPathname(pathname = '/') {
+  const clean = `/${String(pathname || '/').replace(/^\/+/, '')}`;
+  const seg = clean.split('/').filter(Boolean)[0]?.toLowerCase() || '';
+  if (seg && ALL_LANG_CODES.includes(seg)) {
+    const remainder = clean.slice(seg.length + 1) || '/';
+    return { locale: seg, basePath: remainder.startsWith('/') ? remainder : `/${remainder}` };
+  }
+  return { locale: null, basePath: clean === '//' ? '/' : clean };
+}
+
+export function buildLocalizedPath(basePath = '/', langCode = 'en') {
+  const normalizedBase = basePath === '/'
+    ? '/'
+    : `/${String(basePath || '').replace(/^\/+/, '').replace(/\/+$/, '')}`;
+  const cleanLang = String(langCode || 'en').toLowerCase();
+  if (!cleanLang || cleanLang === 'en') return normalizedBase;
+  return normalizedBase === '/' ? `/${cleanLang}` : `/${cleanLang}${normalizedBase}`;
 }
 
 function upsertMeta(attrName, attrValue, content) {
@@ -66,17 +91,66 @@ export function buildBreadcrumbListSchema(items = []) {
   };
 }
 
+export function syncHreflangAlternates(basePath = '/') {
+  if (typeof document === 'undefined') return;
+  document.querySelectorAll('link[rel="alternate"][data-stt-hreflang="true"]').forEach((node) => node.remove());
+  if (!basePath) return;
+
+  const normalizedBase = basePath === '/'
+    ? '/'
+    : `/${String(basePath || '').replace(/^\/+/, '').replace(/\/+$/, '')}`;
+
+  const entries = [
+    ...ALL_LANG_CODES.map((code) => ({
+      hreflang: code,
+      href: resolveAbsoluteUrl(buildLocalizedPath(normalizedBase, code))
+    })),
+    {
+      hreflang: 'x-default',
+      href: resolveAbsoluteUrl(buildLocalizedPath(normalizedBase, 'en'))
+    }
+  ];
+
+  entries.forEach(({ hreflang, href }) => {
+    const link = document.createElement('link');
+    link.setAttribute('rel', 'alternate');
+    link.setAttribute('hreflang', hreflang);
+    link.setAttribute('href', href);
+    link.setAttribute('data-stt-hreflang', 'true');
+    document.head.appendChild(link);
+  });
+}
+
 export function syncLanguageSeoMeta(langCode = 'en') {
   const normalized = String(langCode || 'en').toLowerCase().split('-')[0];
   upsertMeta('property', 'og:locale', OG_LOCALE_MAP[normalized] || 'en_IN');
 }
 
-export function truncateMetaDescription(raw = '', maxLen = 158) {
+export function truncateMetaDescription(raw = '', maxLen = 155) {
   const text = String(raw || '').replace(/\s+/g, ' ').trim();
   if (text.length <= maxLen) return text;
   const sliced = text.slice(0, maxLen - 1);
   const lastSpace = sliced.lastIndexOf(' ');
-  return `${(lastSpace > 90 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:\s]+$/, '')}.`;
+  return `${(lastSpace > 85 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:\s]+$/, '')}.`;
+}
+
+export function formatSeoTitle(primary, { brand = 'Sawariya Travels', maxLen = 60, fallback = '' } = {}) {
+  const suffix = ` | ${brand}`;
+  const full = `${String(primary || '').trim()}${suffix}`;
+  if (full.length <= maxLen) return full;
+  if (fallback) {
+    const fb = `${String(fallback).trim()}${suffix}`;
+    if (fb.length <= maxLen) return fb;
+  }
+  const strippedParen = String(primary || '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  if (`${strippedParen}${suffix}`.length <= maxLen) {
+    return `${strippedParen}${suffix}`;
+  }
+  const budget = maxLen - suffix.length;
+  const trimmed = strippedParen.slice(0, budget);
+  const space = trimmed.lastIndexOf(' ');
+  const cleanHead = (space > 18 ? trimmed.slice(0, space) : trimmed).replace(/[\s–—:|,\-(]+$/, '');
+  return `${cleanHead}${suffix}`;
 }
 
 export function updatePageMeta({
@@ -86,20 +160,32 @@ export function updatePageMeta({
   robots = 'index, follow',
   ogType = 'website',
   image = DEFAULT_OG_IMAGE,
+  imageAlt = '',
   schema = null
 } = {}) {
-  const normalizedPath = canonicalPath === '/'
-    ? '/'
-    : `/${String(canonicalPath || '').replace(/^\/+/, '').replace(/\/+$/, '')}`;
-  const canonicalUrl = resolveAbsoluteUrl(normalizedPath);
+  const hasCanonical = canonicalPath !== null && canonicalPath !== false && canonicalPath !== '';
+  const currentPathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const { locale: urlLocale } = extractLocaleFromPathname(currentPathname);
+  const baseCanonical = hasCanonical
+    ? (canonicalPath === '/' ? '/' : `/${String(canonicalPath).replace(/^\/+/, '').replace(/\/+$/, '')}`)
+    : null;
+  const effectiveCanonicalPath = hasCanonical
+    ? buildLocalizedPath(baseCanonical, urlLocale || 'en')
+    : null;
+  const canonicalUrl = effectiveCanonicalPath
+    ? resolveAbsoluteUrl(effectiveCanonicalPath)
+    : resolveAbsoluteUrl(currentPathname || '/');
+
+  const safeDescription = description ? truncateMetaDescription(description, 155) : '';
   const ogImageUrl = resolveAbsoluteUrl(image || DEFAULT_OG_IMAGE);
+  const effectiveImageAlt = imageAlt || (title ? `${title} — ${DEFAULT_SITE_NAME}` : DEFAULT_OG_ALT);
 
   if (title) {
     document.title = title;
   }
 
-  if (description) {
-    upsertMeta('name', 'description', description);
+  if (safeDescription) {
+    upsertMeta('name', 'description', safeDescription);
   }
 
   if (robots) {
@@ -108,31 +194,39 @@ export function updatePageMeta({
     removeMeta('name', 'robots');
   }
 
-  let canonical = document.querySelector('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonical);
+  const existingCanonical = document.querySelector('link[rel="canonical"]');
+  if (effectiveCanonicalPath) {
+    const link = existingCanonical || document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    link.setAttribute('href', canonicalUrl);
+    if (!existingCanonical) document.head.appendChild(link);
+    syncHreflangAlternates(baseCanonical);
+  } else {
+    if (existingCanonical) existingCanonical.remove();
+    syncHreflangAlternates(null);
   }
-  canonical.setAttribute('href', canonicalUrl);
 
   const activeLang = (typeof document !== 'undefined' && document.documentElement?.lang) || 'en';
   upsertMeta('property', 'og:type', ogType);
   upsertMeta('property', 'og:site_name', DEFAULT_SITE_NAME);
   upsertMeta('property', 'og:locale', OG_LOCALE_MAP[activeLang] || 'en_IN');
   upsertMeta('property', 'og:title', title || document.title);
-  if (description) {
-    upsertMeta('property', 'og:description', description);
+  if (safeDescription) {
+    upsertMeta('property', 'og:description', safeDescription);
   }
   upsertMeta('property', 'og:url', canonicalUrl);
   upsertMeta('property', 'og:image', ogImageUrl);
+  upsertMeta('property', 'og:image:width', '1200');
+  upsertMeta('property', 'og:image:height', '630');
+  upsertMeta('property', 'og:image:alt', effectiveImageAlt);
 
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', title || document.title);
-  if (description) {
-    upsertMeta('name', 'twitter:description', description);
+  if (safeDescription) {
+    upsertMeta('name', 'twitter:description', safeDescription);
   }
   upsertMeta('name', 'twitter:image', ogImageUrl);
+  upsertMeta('name', 'twitter:image:alt', effectiveImageAlt);
 
   const scriptId = 'stt-jsonld';
   const existingScript = document.getElementById(scriptId);

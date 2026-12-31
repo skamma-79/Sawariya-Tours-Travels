@@ -15,7 +15,7 @@ import SawariyaStandardBanner from '../components/packages/SawariyaStandardBanne
 import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { ApiErrorState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PriceWithUsd from '../components/common/PriceWithUsd';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, formatSeoTitle, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 const resolveAccommodationPreset = (hotel = '') => {
   const lower = String(hotel).toLowerCase();
@@ -92,9 +92,9 @@ export default function PackageDetails() {
     if (loading) return;
     if (notFound || !pkg) {
       updatePageMeta({
-        title: 'Tour Package Not Found | Sawariya Tour and Travels',
+        title: 'Tour Package Not Found | Sawariya Travels',
         description: 'This tour package could not be found. Explore verified Golden Triangle, Rajasthan, UP spiritual and Pan-India chauffeur tours.',
-        canonicalPath: '/packages',
+        canonicalPath: null,
         robots: 'noindex, follow'
       });
       return;
@@ -102,7 +102,7 @@ export default function PackageDetails() {
 
     const pkgUrlPath = `/packages/${pkg.slug}`;
     const pkgStateName = stateDisplayNames[pkg.state] || pkg.state;
-    const pkgImage = pkg.heroImage || pkg.images?.[0]?.src || '/images/home/kex3kcdk0qyf5p9xh8ez.webp';
+    const pkgImage = pkg.heroImage || pkg.images?.[0]?.src || '/images/home/agra-taj-mahal.webp';
     const citiesText = (pkg.cities || []).join(', ');
     const tierPrices = Array.isArray(pkg.tiers) && pkg.tiers.length
       ? pkg.tiers.map((t) => Number(t.priceINR)).filter((n) => Number.isFinite(n) && n > 0)
@@ -135,9 +135,11 @@ export default function PackageDetails() {
       { name: pkg.title, path: pkgUrlPath }
     ];
 
+    const shortDuration = String(pkg.duration || '').split('(')[0].trim();
+    const shortTitle = String(pkg.title || '').replace(/\s*\([^)]*\)\s*$/, '').trim() || pkg.title;
     updatePageMeta({
-      title: `${pkg.title} (${pkg.duration}) | Sawariya Tour and Travels`,
-      description: `Book ${pkg.title}${citiesText ? ` covering ${citiesText}` : ''}. Includes private AC ${pkg.vehicle || 'chauffeur car'}, fuel and tolls${basePrice > 0 ? ` from ₹${basePrice.toLocaleString('en-IN')}` : ''}.`,
+      title: formatSeoTitle(`${shortTitle}${shortDuration ? ` (${shortDuration})` : ''}`, { fallback: shortTitle }),
+      description: `Book ${shortTitle}${shortDuration ? ` (${shortDuration})` : ''}${citiesText ? ` covering ${citiesText}` : ''} with private AC car, chauffeur & fuel${basePrice > 0 ? ` from ₹${basePrice.toLocaleString('en-IN')}` : ''}.`,
       canonicalPath: pkgUrlPath,
       robots: 'index, follow',
       image: pkgImage,
@@ -285,7 +287,7 @@ export default function PackageDetails() {
             {pkg.state && (
               <li><Link to={`/explore/${pkg.state}`}>{stateDisplayNames[pkg.state] || pkg.state}</Link></li>
             )}
-            <li><Link to={`/packages/${pkg.slug}`} aria-current="page">{pkg.title}</Link></li>
+            <li><span aria-current="page">{pkg.title}</span></li>
           </ol>
         </nav>
 
@@ -306,6 +308,8 @@ export default function PackageDetails() {
                 <img
                   src={heroImage}
                   alt={`${pkg.title}${pkg.cities?.length ? ` — ${pkg.cities.slice(0, 3).join(', ')} private chauffeur tour` : ''}`}
+                  width={800}
+                  height={450}
                   fetchpriority="high"
                   decoding="async"
                 />

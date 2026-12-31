@@ -6,7 +6,7 @@ export const STATE_THEMES = {
     tagline: 'Discover royal India at your own pace',
     heroGradient: 'linear-gradient(135deg, #0F172A 0%, #17243A 55%, #34445B 100%)',
     colors: { primary: '#0F172A', secondary: '#F3EFE6', accent: '#C8A45D', bg: '#FAF8F3', surface: '#FFFFFF', text: '#1A1A18', muted: '#615E58' },
-    fonts: { heading: "'Cormorant Garamond', 'Playfair Display', Georgia, serif", body: "'Inter', system-ui, sans-serif" }
+    fonts: { heading: "'Playfair Display', Georgia, serif", body: "'Inter', system-ui, sans-serif" }
   },
   rajasthan: {
     id: 'rajasthan',
@@ -15,7 +15,7 @@ export const STATE_THEMES = {
     tagline: 'Forts, Havelis, Desert Landscapes & Chauffeur-Driven Royal Circuits',
     heroGradient: 'linear-gradient(135deg, #1E120C 0%, #5A2B14 55%, #8B451F 100%)',
     colors: { primary: '#8B451F', secondary: '#F4E5C5', accent: '#D6A84B', bg: '#FAF7F2', surface: '#FFFFFF', text: '#1A1614', muted: '#5C534B' },
-    fonts: { heading: "'Cormorant Garamond', 'Playfair Display', Georgia, serif", body: "'Inter', system-ui, sans-serif" }
+    fonts: { heading: "'Playfair Display', Georgia, serif", body: "'Inter', system-ui, sans-serif" }
   },
   jaipur: {
     id: 'jaipur',
@@ -24,7 +24,7 @@ export const STATE_THEMES = {
     tagline: 'Discover Jaipur — the Pink City',
     heroGradient: 'linear-gradient(135deg, #3B1821 0%, #762E3C 55%, #A94E5D 100%)',
     colors: { primary: '#762E3C', secondary: '#F6E6E4', accent: '#E78B82', bg: '#FCF7F5', surface: '#FFFFFF', text: '#281A1A', muted: '#685455' },
-    fonts: { heading: "'Cormorant Garamond', 'Playfair Display', Georgia, serif", body: "'Inter', system-ui, sans-serif" }
+    fonts: { heading: "'Playfair Display', Georgia, serif", body: "'Inter', system-ui, sans-serif" }
   },
   delhi: {
     id: 'delhi',
@@ -33,7 +33,7 @@ export const STATE_THEMES = {
     tagline: 'Heritage Monuments & Golden Triangle Start',
     heroGradient: 'linear-gradient(135deg, #191314 0%, #4E181A 55%, #7A2021 100%)',
     colors: { primary: '#7A2021', secondary: '#F3ECE4', accent: '#C89B3C', bg: '#FAF7F4', surface: '#FFFFFF', text: '#1C1917', muted: '#57534E' },
-    fonts: { heading: "'Cormorant Garamond', Georgia, serif", body: "'Inter', system-ui, sans-serif" }
+    fonts: { heading: "'Playfair Display', Georgia, serif", body: "'Inter', system-ui, sans-serif" }
   },
   'uttar-pradesh': {
     id: 'uttar-pradesh',
@@ -69,7 +69,7 @@ export const STATE_THEMES = {
     tagline: 'Alpine Lakes, Snow Peaks & Peaceful Valleys',
     heroGradient: 'linear-gradient(135deg, #0E1B26 0%, #1E374C 55%, #3B698A 100%)',
     colors: { primary: '#263F55', secondary: '#E0EEF5', accent: '#A8D5E8', bg: '#EAF3F7', surface: '#FFFFFF', text: '#13202B', muted: '#485E70' },
-    fonts: { heading: "'Cormorant Garamond', Georgia, serif", body: "'Inter', system-ui, sans-serif" }
+    fonts: { heading: "'Playfair Display', Georgia, serif", body: "'Inter', system-ui, sans-serif" }
   },
   'himachal-pradesh': {
     id: 'himachal-pradesh',

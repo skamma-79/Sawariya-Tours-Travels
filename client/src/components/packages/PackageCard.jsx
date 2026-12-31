@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -6,6 +6,7 @@ import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import { useCatalog } from '../../context/CatalogContext';
 import { buildCustomTripUrl } from '../../utils/customTrip';
 import { resolvePackageCitySlides } from '../../utils/cityImages';
+import { PackageCardMedia } from '../home/RotatingCardMedia';
 import PriceWithUsd from '../common/PriceWithUsd';
 
 const parseDuration = (duration = '') => {
@@ -34,22 +35,6 @@ export default function PackageCard({ pkg }) {
     () => resolvePackageCitySlides(pkg, allCities),
     [pkg, allCities]
   );
-  const [slideIndex, setSlideIndex] = useState(0);
-
-  useEffect(() => {
-    setSlideIndex(0);
-  }, [pkg.slug, slides.length]);
-
-  useEffect(() => {
-    if (slides.length <= 1) return undefined;
-    const timer = window.setInterval(() => {
-      setSlideIndex((prev) => (prev + 1) % slides.length);
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
-  const activeIndex = slides.length ? slideIndex % slides.length : 0;
-  const activeSlide = slides[activeIndex] || null;
 
   const hasTiers = Array.isArray(pkg.tiers) && pkg.tiers.length > 0;
   const compactVehicle = hasTiers
@@ -65,46 +50,7 @@ export default function PackageCard({ pkg }) {
   return (
     <article className="card pkg-catalog-card">
       {slides.length > 0 && (
-        <Link
-          to={`/packages/${pkg.slug}`}
-          className="pkg-catalog-media"
-          aria-label={`View ${pkg.title}${activeSlide?.city ? ` — ${activeSlide.city}` : ''}`}
-          data-active-city={activeSlide?.city || ''}
-          data-slide-count={slides.length}
-        >
-          {slides.map((slide, idx) => (
-            <img
-              key={`${pkg.slug}-${slide.city}-${idx}`}
-              src={slide.src}
-              alt={slide.alt}
-              className={`pkg-slide-img ${idx === activeIndex ? 'is-active' : ''}`}
-              data-city={slide.city}
-              loading="lazy"
-              fetchpriority={idx === activeIndex ? undefined : 'low'}
-              decoding="async"
-            />
-          ))}
-          <span className="pkg-catalog-category">{pkg.category}</span>
-          <span className="pkg-catalog-duration">{(pkg.duration || '').split(' / ')[0]}</span>
-          {activeSlide && (
-            <div className="package-slide-meta pkg-catalog-slide-meta">
-              <span className="circuit-place-tag">
-                {activeSlide.city}
-                {slides.length > 1 ? ` · ${activeIndex + 1}/${slides.length}` : ''}
-              </span>
-              {slides.length > 1 && (
-                <span className="circuit-dots" aria-hidden="true">
-                  {slides.map((slide, dotIdx) => (
-                    <i
-                      key={`${slide.city}-${dotIdx}`}
-                      className={dotIdx === activeIndex ? 'is-active' : ''}
-                    />
-                  ))}
-                </span>
-              )}
-            </div>
-          )}
-        </Link>
+        <PackageCardMedia pkg={pkg} slides={slides} variant="catalog" />
       )}
       <div className="card-body">
         {!slides.length && (

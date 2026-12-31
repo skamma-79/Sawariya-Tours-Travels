@@ -10,7 +10,7 @@ import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcas
 import SawariyaStandardBanner from '../components/packages/SawariyaStandardBanner';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, formatSeoTitle, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 const MIN_BUDGET_INR = 2000;
 const MAX_BUDGET_INR = 100000;
@@ -37,25 +37,25 @@ export default function Packages() {
       ? `${category} Private Tour Packages`
       : stateFilter && stateFilter !== 'all'
         ? `${activeStateLabel} Private Tour Packages`
-        : 'India Private Tour Packages (INR & USD)';
+        : 'India Private Tour Packages & Fares';
 
     const sourceList = (items.length ? items : allCatalogPackages).slice(0, 15);
     const activeDescription = category && category !== 'All'
-      ? `Browse private ${category} chauffeur tour packages in India${stateFilter !== 'all' ? ` covering ${activeStateLabel}` : ''}. Transparent INR & USD starting fares with optional 3★–5★ hotel stays.`
+      ? `Browse private ${category} chauffeur tour packages in India${stateFilter !== 'all' ? ` covering ${activeStateLabel}` : ''}. Transparent INR & USD starting fares with 3★–5★ hotels.`
       : stateFilter && stateFilter !== 'all'
-        ? `Compare curated ${activeStateLabel} private car tour packages with experienced chauffeurs, clear day-wise itineraries, and flexible car-only or 3★–5★ stay tiers.`
-        : 'Compare curated Golden Triangle, Rajasthan, Uttar Pradesh spiritual and Pan-India private chauffeur tour packages with transparent starting fares and optional 3★–5★ hotels.';
+        ? `Compare curated ${activeStateLabel} private car tour packages with vetted chauffeurs, day-wise itineraries, and flexible car-only or 3★–5★ stay tiers.`
+        : 'Compare curated Golden Triangle, Rajasthan & Uttar Pradesh private chauffeur packages with transparent starting fares and optional 3★–5★ hotel stays.';
 
     updatePageMeta({
       title: language === 'en'
-        ? `${titlePrefix} | Sawariya Tour and Travels`
-        : `${t('pages.packagesTitle')} | Sawariya Tour and Travels`,
+        ? formatSeoTitle(titlePrefix, { fallback: 'India Private Tour Packages' })
+        : formatSeoTitle(t('pages.packagesTitle')),
       description: language === 'en'
         ? activeDescription
         : t('pages.packagesSubtitle'),
       canonicalPath: '/packages',
       robots: 'index, follow',
-      image: '/images/home/kex3kcdk0qyf5p9xh8ez.webp',
+      image: '/images/home/agra-taj-mahal.webp',
       schema: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -215,15 +215,15 @@ export default function Packages() {
             </div>
             <div className="gt-packages-strip-photos">
               <Link to="/packages/golden-triangle-classic" className="gt-strip-tile">
-                <img src="/images/home/udxjcriflkl0xxxpvusx.webp" alt="New Delhi — India Gate" loading="lazy" />
+                <img src="/images/home/new-delhi-india-gate.webp" alt="New Delhi — India Gate" width={480} height={300} loading="lazy" />
                 <span>01 · Delhi</span>
               </Link>
               <Link to="/packages/golden-triangle-classic" className="gt-strip-tile">
-                <img src="/images/home/kex3kcdk0qyf5p9xh8ez.webp" alt="Agra — Taj Mahal" loading="lazy" />
+                <img src="/images/home/agra-taj-mahal.webp" alt="Agra — Taj Mahal" width={480} height={300} loading="lazy" />
                 <span>02 · Agra</span>
               </Link>
               <Link to="/packages/golden-triangle-classic" className="gt-strip-tile">
-                <img src="/images/home/hdd8b9bsyrsefrzqkgan.webp" alt="Jaipur — Hawa Mahal" loading="lazy" />
+                <img src="/images/home/jaipur-hawa-mahal.webp" alt="Jaipur — Hawa Mahal" width={480} height={300} loading="lazy" />
                 <span>03 · Jaipur</span>
               </Link>
             </div>
