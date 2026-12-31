@@ -5,16 +5,18 @@ import { useLanguage } from '../context/LanguageContext';
 import { updatePageMeta } from '../utils/seo';
 
 export default function NotFound() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   useEffect(() => {
     updatePageMeta({
-      title: 'Page Not Found (404) | Sawariya Tour and Travels',
-      description: 'The requested page could not be found. Browse India destinations, tour packages, private car rentals and outstation rides on Sawariya Tour and Travels.',
+      title: language === 'en' ? 'Page Not Found (404) | Sawariya Tour and Travels' : `${t('pages.notFoundTitle')} | Sawariya Tour and Travels`,
+      description: language === 'en'
+        ? 'The requested page could not be found. Browse India destinations, tour packages, private car rentals and outstation rides on Sawariya Tour and Travels.'
+        : t('pages.notFoundDesc'),
       canonicalPath: '/',
       robots: 'noindex, follow'
     });
-  }, []);
+  }, [language, t]);
 
   return (
     <section className="section">

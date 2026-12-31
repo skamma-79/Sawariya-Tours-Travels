@@ -37,7 +37,7 @@ export default function Footer() {
             <p style={{ fontSize: '0.8rem', opacity: 0.75 }}>{t('footer.currencyDisclaimer')}</p>
           </div>
           <div>
-            <h4>{t('footer.topDestinations')}</h4>
+            <h2 className="footer-heading">{t('footer.topDestinations')}</h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 6, fontSize: '0.88rem' }}>
               <li><Link to="/explore/rajasthan">{t('footer.rajasthanTours')}</Link></li>
               <li><Link to="/explore/rajasthan/jaipur">{t('footer.jaipurSightseeing')}</Link></li>
@@ -47,7 +47,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>{t('footer.coreServices')}</h4>
+            <h2 className="footer-heading">{t('footer.coreServices')}</h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 6, fontSize: '0.88rem' }}>
               <li><Link to="/packages">{t('footer.fixedPackages')}</Link></li>
               <li><Link to="/custom-trip">{t('footer.customTripBuilder')}</Link></li>
@@ -57,7 +57,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>{t('footer.policiesSupport')}</h4>
+            <h2 className="footer-heading">{t('footer.policiesSupport')}</h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 6, fontSize: '0.88rem' }}>
               <li><Link to="/policies/terms">{t('footer.terms')}</Link></li>
               <li><Link to="/policies/privacy">{t('footer.privacy')}</Link></li>

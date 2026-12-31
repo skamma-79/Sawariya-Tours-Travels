@@ -1,6 +1,21 @@
 const DEFAULT_SITE_URL = 'https://sawariyatourstravels.in';
 const DEFAULT_SITE_NAME = 'Sawariya Tour and Travels';
 const DEFAULT_OG_IMAGE = '/images/home/udxjcriflkl0xxxpvusx.webp';
+const OG_LOCALE_MAP = {
+  en: 'en_IN',
+  hi: 'hi_IN',
+  fr: 'fr_FR',
+  it: 'it_IT',
+  de: 'de_DE',
+  es: 'es_ES',
+  ru: 'ru_RU',
+  ja: 'ja_JP',
+  ko: 'ko_KR',
+  pt: 'pt_PT',
+  nl: 'nl_NL',
+  zh: 'zh_CN',
+  ar: 'ar_SA'
+};
 
 export function getSiteUrl() {
   const configured = import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL;
@@ -82,8 +97,10 @@ export function updatePageMeta({
   }
   canonical.setAttribute('href', canonicalUrl);
 
+  const activeLang = (typeof document !== 'undefined' && document.documentElement?.lang) || 'en';
   upsertMeta('property', 'og:type', ogType);
   upsertMeta('property', 'og:site_name', DEFAULT_SITE_NAME);
+  upsertMeta('property', 'og:locale', OG_LOCALE_MAP[activeLang] || 'en_IN');
   upsertMeta('property', 'og:title', title || document.title);
   if (description) {
     upsertMeta('property', 'og:description', description);

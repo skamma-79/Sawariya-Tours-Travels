@@ -124,13 +124,14 @@ export default function PackageCard({ pkg }) {
           <div style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>{compactPriceNote}</div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          <Link to={`/packages/${pkg.slug}`} className="btn btn-primary">View Details</Link>
-          <Link to={customUrl} className="btn btn-outline">Customize</Link>
+          <Link to={`/packages/${pkg.slug}`} className="btn btn-primary" aria-label={`View Details for ${pkg.title}`}>View Details</Link>
+          <Link to={customUrl} className="btn btn-outline" aria-label={`Customize ${pkg.title}`}>Customize</Link>
           <a
             href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })}
             target="_blank"
             rel="noreferrer"
             className="btn btn-whatsapp"
+            aria-label={`Quote for ${pkg.title} on WhatsApp`}
           >
             Quote
           </a>

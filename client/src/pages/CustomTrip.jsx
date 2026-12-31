@@ -813,7 +813,7 @@ export default function CustomTrip() {
           {step === 6 && <div className="form-group"><label className="label">6. Additional Preferences</label><textarea className="textarea" rows="4" value={form.preferences} onChange={(e) => setForm({ ...form, preferences: e.target.value })} placeholder="Sightseeing, hotel category, food, extra stops, special requests..." /></div>}
           {step === 7 && (
             <div>
-              <h3>7. Trip Summary</h3>
+              <h2 style={{ fontSize: '1.17rem' }}>7. Trip Summary</h2>
               <p><strong>Pickup:</strong> {pickupSummary}</p>
               <p><strong>Destination:</strong> {form.destinationState} ({form.cities}) • {form.days}D/{form.nights}N • {form.adults} Adults, {form.children} Children • {form.vehicle} • {getAccommodationLabel(form.accommodation)}</p>
               {estimateError ? (
@@ -872,7 +872,7 @@ export default function CustomTrip() {
           )}
           {step === 8 && (
             <div>
-              <h3>8. Submit Inquiry</h3>
+              <h2 style={{ fontSize: '1.17rem' }}>8. Submit Inquiry</h2>
               <div className="form-group">
                 <label className="label" htmlFor="ct-name">Full Name *</label>
                 <input

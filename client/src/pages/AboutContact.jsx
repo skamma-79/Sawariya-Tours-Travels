@@ -34,7 +34,7 @@ export default function AboutContact() {
     const siteUrl = getSiteUrl();
     updatePageMeta({
       title: isContactRoute
-        ? 'Contact Sawariya Tour and Travels | Private Chauffeur Inquiry Desk'
+        ? 'Contact Us — About Sawariya Tour and Travels | Inquiry & Support'
         : `About Sawariya Tour and Travels | Founder ${FOUNDER_PROFILE.name} (Since ${FOUNDER_PROFILE.foundedYear})`,
       description: isContactRoute
         ? 'Contact Sawariya Tour and Travels via phone (+91 7374817474), WhatsApp or email for private India tour quotes, outstation cabs and corporate bookings.'
@@ -47,11 +47,11 @@ export default function AboutContact() {
         '@graph': [
           buildBreadcrumbListSchema([
             { name: 'Home', path: '/' },
-            { name: isContactRoute ? 'Contact' : 'About', path: '/about' }
+            { name: 'About', path: '/about' }
           ]),
           {
-            '@type': isContactRoute ? 'ContactPage' : 'AboutPage',
-            name: isContactRoute ? 'Contact Sawariya Tour and Travels' : 'About Sawariya Tour and Travels',
+            '@type': 'AboutPage',
+            name: 'About Sawariya Tour and Travels',
             url: resolveAbsoluteUrl('/about'),
             mainEntity: {
               '@type': 'TravelAgency',
@@ -65,7 +65,13 @@ export default function AboutContact() {
               },
               email: FOUNDER_PROFILE.email,
               telephone: ['+91-7374817474', '+91-8561997438'],
-              areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India']
+              areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
+              contactPoint: {
+                '@type': 'ContactPoint',
+                telephone: '+91-7374817474',
+                email: FOUNDER_PROFILE.email,
+                contactType: 'customer service'
+              }
             }
           }
         ].filter(Boolean)

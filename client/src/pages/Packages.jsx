@@ -18,7 +18,7 @@ export default function Packages() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { packages: allCatalogPackages, stateDisplayNames } = useCatalog();
   const { currency, currencies, formatPrice, formatUsd } = useCurrency();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   const [category, setCategory] = useState(() => searchParams.get('category') || 'All');
   const [stateFilter, setStateFilter] = useState(() => searchParams.get('state') || 'all');
@@ -40,8 +40,12 @@ export default function Packages() {
 
     const sourceList = (items.length ? items : allCatalogPackages).slice(0, 15);
     updatePageMeta({
-      title: `${titlePrefix} | Sawariya Tour and Travels`,
-      description: 'Compare curated Golden Triangle, Rajasthan, Uttar Pradesh spiritual and Pan-India private chauffeur tour packages with transparent starting fares and optional 3★–5★ hotels.',
+      title: language === 'en'
+        ? `${titlePrefix} | Sawariya Tour and Travels`
+        : `${t('pages.packagesTitle')} | Sawariya Tour and Travels`,
+      description: language === 'en'
+        ? 'Compare curated Golden Triangle, Rajasthan, Uttar Pradesh spiritual and Pan-India private chauffeur tour packages with transparent starting fares and optional 3★–5★ hotels.'
+        : t('pages.packagesSubtitle'),
       canonicalPath: '/packages',
       robots: 'index, follow',
       image: '/images/home/kex3kcdk0qyf5p9xh8ez.webp',
@@ -69,7 +73,7 @@ export default function Packages() {
         ].filter(Boolean)
       }
     });
-  }, [category, stateFilter, stateDisplayNames, items, allCatalogPackages]);
+  }, [category, stateFilter, stateDisplayNames, items, allCatalogPackages, language, t]);
 
   useEffect(() => {
     setCategory(searchParams.get('category') || 'All');

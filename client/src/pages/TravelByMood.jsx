@@ -184,7 +184,7 @@ function MoodUniqueBody({ profile }) {
 }
 
 export default function TravelByMood() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const { moods, moodsLoading, moodsError, reloadMoods } = useCatalog();
   const [searchParams, setSearchParams] = useSearchParams();
   const activeMood = searchParams.get('mood') || 'all';
@@ -198,7 +198,9 @@ export default function TravelByMood() {
     }));
 
     updatePageMeta({
-      title: 'Travel by Mood — Curated India Journeys | Sawariya Tour and Travels',
+      title: language === 'en'
+        ? 'Travel by Mood — Curated India Journeys | Sawariya Tour and Travels'
+        : `${t('moodsSection.title')} | Sawariya Tour and Travels`,
       description: 'Explore private chauffeur journeys across India tailored by travel mood — family holidays, romantic lakes, spiritual circuits, wildlife safaris, desert adventure, and group convoys.',
       canonicalPath: '/travel-by-mood',
       robots: 'index, follow',
@@ -222,7 +224,7 @@ export default function TravelByMood() {
         ].filter(Boolean)
       }
     });
-  }, [moods]);
+  }, [moods, language, t]);
 
   const visibleProfiles = activeMood === 'all'
     ? moods

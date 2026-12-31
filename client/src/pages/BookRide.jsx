@@ -36,7 +36,7 @@ export default function BookRide() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { routes, routesLoading, routesError, reloadRoutes, oneWayFares } = useCatalog();
   const { formatPrice } = useCurrency();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const builderRef = useRef(null);
   const lastAppliedQueryRef = useRef('');
 
@@ -77,8 +77,12 @@ export default function BookRide() {
     }));
 
     updatePageMeta({
-      title: 'Outstation Cab Booking & One-Way Taxi Fares | Sawariya Tour and Travels',
-      description: 'Book private outstation cabs and fixed one-way drops from Delhi NCR and Jaipur to Agra, Udaipur, Jodhpur, Varanasi and beyond with transparent tariffs and GST invoices.',
+      title: language === 'en'
+        ? 'Outstation Cab Booking & One-Way Taxi Fares | Sawariya Tour and Travels'
+        : `${mode === 'routes' ? t('routesSection.title') : t('pages.bookRideTitle')} | Sawariya Tour and Travels`,
+      description: language === 'en'
+        ? 'Book private outstation cabs and fixed one-way drops from Delhi NCR and Jaipur to Agra, Udaipur, Jodhpur, Varanasi and beyond with transparent tariffs and GST invoices.'
+        : 'Book private outstation cabs and fixed one-way drops across Delhi, Rajasthan and Uttar Pradesh.',
       canonicalPath: '/book-a-ride',
       robots: 'index, follow',
       image: '/images/fleet/om0vmb98ijb08vswt0oa.webp',
@@ -104,7 +108,7 @@ export default function BookRide() {
         ].filter(Boolean)
       }
     });
-  }, [routes]);
+  }, [routes, language, mode, t]);
 
   useEffect(() => {
     if (paramFixedRoute && !oneWayFares.length) {

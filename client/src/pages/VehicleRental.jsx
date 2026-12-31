@@ -20,7 +20,7 @@ const resolveFleetId = (param, vehicles) => {
 };
 
 export default function VehicleRental() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const { vehicles, vehiclesLoading, vehiclesError, reloadVehicles } = useCatalog();
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedVehicleId, setSelectedVehicleId] = useState('');
@@ -40,8 +40,12 @@ export default function VehicleRental() {
     }));
 
     updatePageMeta({
-      title: 'Private Car Rental with Driver India (Dzire, Ertiga, Innova Crysta) | Sawariya Tour and Travels',
-      description: 'Rent private AC chauffeur cars in India for 6h/60km, 8h/80km, 10h/100km or 12h+ packages. Compare Swift Dzire, Etios, Ertiga and Innova Crysta with driver included.',
+      title: language === 'en'
+        ? 'Private Car Rental with Driver India (Dzire, Ertiga, Innova Crysta) | Sawariya Tour and Travels'
+        : `${t('pages.fleetTitle')} | Sawariya Tour and Travels`,
+      description: language === 'en'
+        ? 'Rent private AC chauffeur cars in India for 6h/60km, 8h/80km, 10h/100km or 12h+ packages. Compare Swift Dzire, Etios, Ertiga and Innova Crysta with driver included.'
+        : t('pages.fleetSubtitle'),
       canonicalPath: '/fleet',
       robots: 'index, follow',
       image: vehicles[0]?.heroImage || '/images/fleet/om0vmb98ijb08vswt0oa.webp',
@@ -67,7 +71,7 @@ export default function VehicleRental() {
         ].filter(Boolean)
       }
     });
-  }, [vehicles]);
+  }, [vehicles, language, t]);
 
   const searchKey = searchParams.toString();
 

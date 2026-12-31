@@ -281,8 +281,12 @@ export default function Home() {
       : null;
 
     updatePageMeta({
-      title: 'Private Chauffeur Service India & Custom Tours | Sawariya Tour and Travels',
-      description: 'Explore India with vetted English-speaking chauffeurs, private AC cars and transparent pricing across Delhi, Agra, Jaipur, Rajasthan and Uttar Pradesh.',
+      title: language === 'en'
+        ? 'Private Chauffeur Service India & Custom Tours | Sawariya Tour and Travels'
+        : `${t('hero.title')} | Sawariya Tour and Travels`,
+      description: language === 'en'
+        ? 'Explore India with vetted English-speaking chauffeurs, private AC cars and transparent pricing across Delhi, Agra, Jaipur, Rajasthan and Uttar Pradesh.'
+        : t('hero.subtitle'),
       canonicalPath: '/',
       robots: 'index, follow',
       image: '/images/home/udxjcriflkl0xxxpvusx.webp',
@@ -296,7 +300,7 @@ export default function Home() {
         ].filter(Boolean)
       }
     });
-  }, [faqItems, reviews]);
+  }, [faqItems, reviews, language, t]);
 
   useEffect(() => {
     if (slideCount <= 1) return undefined;
@@ -535,7 +539,7 @@ export default function Home() {
                         src={photo.src}
                         alt={`${circuit.title} — ${photo.label}`}
                         className={`circuit-slide-img ${photoIdx === activePhotoIndex ? 'is-active' : ''}`}
-                        loading={photoIdx === activePhotoIndex ? 'lazy' : 'lazy'}
+                        loading="lazy"
                         fetchpriority={photoIdx === activePhotoIndex ? undefined : 'low'}
                         decoding="async"
                       />
@@ -614,7 +618,7 @@ export default function Home() {
                       </div>
                       <button className={`wishlist-toggle ${savedTrips.includes(pkg.slug) ? 'is-saved' : ''}`} aria-label={savedTrips.includes(pkg.slug) ? `Remove ${pkg.title} from saved trips` : `Save ${pkg.title}`} onClick={() => toggleSavedTrip(pkg.slug)}><Heart size={18} fill={savedTrips.includes(pkg.slug) ? 'currentColor' : 'none'} /></button>
                     </div>
-                    <div className="package-body"><h3><Link to={`/packages/${pkg.slug}`} className="package-title-link">{pkg.title}</Link></h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.tiers?.length ? 'Std: Dzire · Sup: Ertiga · Lux: Crysta / Hycross' : pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo?.startsWith('No hotel') || pkg.hotelInfo?.startsWith('Same-day') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><div className="package-price"><span>{t('packagesSection.startingAt')}</span><PriceWithUsd amount={pkg.priceINR} /><small>{pkg.tiers?.length ? 'Standard · Superior · Luxury options inside' : t('packagesSection.indicativeFare')}</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary">{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent">{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet">{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
+                    <div className="package-body"><h3><Link to={`/packages/${pkg.slug}`} className="package-title-link">{pkg.title}</Link></h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.tiers?.length ? 'Std: Dzire · Sup: Ertiga · Lux: Crysta / Hycross' : pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo?.startsWith('No hotel') || pkg.hotelInfo?.startsWith('Same-day') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><div className="package-price"><span>{t('packagesSection.startingAt')}</span><PriceWithUsd amount={pkg.priceINR} /><small>{pkg.tiers?.length ? 'Standard · Superior · Luxury options inside' : t('packagesSection.indicativeFare')}</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary" aria-label={`${t('packagesSection.viewDetails')} — ${pkg.title}`}>{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent" aria-label={`${t('packagesSection.bookNow')} — ${pkg.title}`}>{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet" aria-label={`${t('packagesSection.customizeTrip')} — ${pkg.title}`}>{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" aria-label={`${t('packagesSection.getQuote')} — ${pkg.title}`} href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
                       {expandedPackage === pkg.slug && (
                         <PackageItineraryDetails
                           pkg={pkg}
