@@ -1,7 +1,6 @@
 /* =====================================================================
-   The Sawariya Promise — Compact Luxury Modal
-   Strictly Dark Navy (#121b2e), Warm Gold (#c8a45d), & Cream (#fcf9f2)
-   Native Top-Layer <dialog> with Subtle Blurred Backdrop
+   The Sawariya Promise — Compact Frosted Glass Luxury Modal
+   Adapted UI architecture with Sawariya's Dark Navy, Warm Gold & Cream Palette
    ===================================================================== */
 
 :root:has(dialog.promise-dialog[open]) {
@@ -17,37 +16,37 @@ dialog.promise-dialog[open] {
   inset: 0;
   margin: auto;
   padding: 0;
-  width: min(510px, calc(100vw - 28px));
-  width: min(510px, calc(100dvw - 28px));
+  width: min(505px, calc(100vw - 28px));
+  width: min(505px, calc(100dvw - 28px));
   height: fit-content;
   max-width: none;
   max-height: 75vh;
   max-height: 75dvh;
   overflow: hidden;
   overscroll-behavior: contain;
-  border-radius: 18px;
-  border: 1px solid rgba(200, 164, 93, 0.48);
-  background: #fcf9f2;
-  color: #141d31;
+  border-radius: 20px;
+  border: 1px solid rgba(214, 168, 75, 0.34);
+  background: #11192b;
+  color: #faf7f0;
   box-shadow:
-    0 26px 68px rgba(6, 10, 22, 0.48),
-    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
-  animation: promiseFadeScaleIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    0 28px 72px rgba(4, 8, 18, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  animation: promiseGlassFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 dialog.promise-dialog::backdrop {
-  background: rgba(8, 13, 24, 0.68);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(6, 10, 20, 0.72);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
   overscroll-behavior: contain;
-  animation: promiseBackdropIn 0.24s ease-out both;
+  animation: promiseBackdropFade 0.25s ease-out both;
 }
 
 @supports (transition-behavior: allow-discrete) {
   dialog.promise-dialog {
     transition:
       opacity 0.24s ease,
-      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
       overlay 0.24s allow-discrete,
       display 0.24s allow-discrete;
   }
@@ -55,7 +54,7 @@ dialog.promise-dialog::backdrop {
   @starting-style {
     dialog.promise-dialog[open] {
       opacity: 0;
-      transform: scale(0.96) translateY(8px);
+      transform: scale(0.95) translateY(10px);
     }
 
     dialog.promise-dialog[open]::backdrop {
@@ -64,10 +63,10 @@ dialog.promise-dialog::backdrop {
   }
 }
 
-@keyframes promiseFadeScaleIn {
+@keyframes promiseGlassFadeIn {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(8px);
+    transform: scale(0.95) translateY(10px);
   }
   to {
     opacity: 1;
@@ -75,16 +74,12 @@ dialog.promise-dialog::backdrop {
   }
 }
 
-@keyframes promiseBackdropIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+@keyframes promiseBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-@keyframes promiseRowFade {
+@keyframes promiseRowRise {
   from {
     opacity: 0;
     transform: translateY(5px);
@@ -97,22 +92,54 @@ dialog.promise-dialog::backdrop {
 
 .promise-shell {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  overflow: hidden;
   min-width: 0;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 0%, rgba(214, 168, 75, 0.14), transparent 70%),
+    linear-gradient(165deg, rgba(16, 24, 42, 0.94) 0%, rgba(18, 28, 49, 0.9) 55%, rgba(12, 19, 34, 0.96) 100%);
 }
 
+/* Diffused atmospheric heritage photo veil inspired by reference glass backdrop */
+.promise-bg-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/images/home/hdd8b9bsyrsefrzqkgan.webp');
+  background-size: cover;
+  background-position: center 42%;
+  opacity: 0.16;
+  filter: blur(2px) saturate(0.85);
+  pointer-events: none;
+}
+
+.promise-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 20, 36, 0.72) 0%,
+    rgba(16, 25, 44, 0.62) 48%,
+    rgba(11, 17, 30, 0.84) 100%
+  );
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+/* Minimal translucent corner close icon */
 .promise-close-btn {
   position: absolute;
-  top: 0.72rem;
-  right: 0.72rem;
+  top: 0.82rem;
+  right: 0.86rem;
   z-index: 3;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 1px solid rgba(200, 164, 93, 0.42);
-  background: rgba(15, 23, 42, 0.55);
-  color: #f3d999;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(248, 244, 236, 0.72);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -120,177 +147,198 @@ dialog.promise-dialog::backdrop {
 }
 
 .promise-close-btn:hover {
-  background: rgba(200, 164, 93, 0.2);
-  border-color: #e6c677;
-  color: #ffffff;
+  background: rgba(214, 168, 75, 0.18);
+  border-color: rgba(214, 168, 75, 0.45);
+  color: #f9e6b3;
   transform: scale(1.06);
 }
 
 .promise-close-btn:focus-visible {
-  outline: 2px solid #e6c677;
+  outline: 2px solid #d6a84b;
   outline-offset: 2px;
   color: #ffffff;
 }
 
-/* Minimal Dark Navy & Gold Header Band */
+.promise-content {
+  position: relative;
+  z-index: 1;
+  padding: 1.45rem 1.75rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.68rem;
+}
+
+/* Centered Typography Hierarchy */
 .promise-header {
-  padding: 1.05rem 2.75rem 0.92rem 1.35rem;
-  background: linear-gradient(150deg, #10182b 0%, #162139 100%);
-  border-bottom: 1.5px solid rgba(200, 164, 93, 0.48);
-  color: #fcf9f2;
+  display: grid;
+  gap: 0.26rem;
+  justify-items: center;
+  padding: 0 1.35rem;
 }
 
 .promise-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.34rem;
-  font-size: 0.63rem;
+  gap: 0.36rem;
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #d6a84b;
-  margin-bottom: 0.28rem;
+  color: #e2b85b;
 }
 
 .promise-header h2 {
-  margin: 0 0 0.22rem;
+  margin: 0;
   font-family: var(--theme-font-heading, 'Cormorant Garamond', Georgia, serif);
-  font-size: clamp(1.36rem, 1.18rem + 0.8vw, 1.68rem);
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.88rem);
   font-weight: 700;
   line-height: 1.12;
   color: #fcf9f2;
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 .promise-subheading {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  color: #ead39c;
+  color: #f0d794;
   line-height: 1.35;
-}
-
-/* Compact Warm Cream Body */
-.promise-body {
-  padding: 0.98rem 1.35rem 1.08rem;
-  background: #fcf9f2;
-  display: grid;
-  gap: 0.78rem;
 }
 
 .promise-lead {
   margin: 0;
-  font-size: 0.83rem;
-  line-height: 1.48;
-  color: #4b473f;
+  max-width: 44ch;
+  font-size: 0.8rem;
+  line-height: 1.46;
+  color: rgba(248, 244, 236, 0.82);
   text-wrap: pretty;
+}
+
+/* Frosted Inner Glass Panel for the 5 Compact Trust Highlights */
+.promise-trust-panel {
+  width: 100%;
+  padding: 0.42rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(214, 168, 75, 0.26);
+  box-shadow: 0 4px 18px rgba(4, 8, 18, 0.18) inset;
+  text-align: left;
 }
 
 .promise-trust-list {
   list-style: none;
   margin: 0;
-  padding: 0.1rem 0;
-  border-top: 1px solid rgba(200, 164, 93, 0.24);
-  border-bottom: 1px solid rgba(200, 164, 93, 0.24);
+  padding: 0;
   display: grid;
 }
 
 .promise-trust-row {
   display: flex;
   align-items: center;
-  gap: 0.62rem;
-  padding: 0.44rem 0.15rem;
+  gap: 0.56rem;
+  padding: 0.34rem 0;
   min-width: 0;
 }
 
 .promise-trust-row + .promise-trust-row {
-  border-top: 1px solid rgba(200, 164, 93, 0.16);
+  border-top: 1px solid rgba(214, 168, 75, 0.14);
 }
 
 .promise-trust-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  background: #141d31;
-  border: 1px solid rgba(200, 164, 93, 0.45);
-  color: #e6c677;
+  background: rgba(214, 168, 75, 0.16);
+  border: 1px solid rgba(214, 168, 75, 0.38);
+  color: #f3d78a;
 }
 
 .promise-trust-copy {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.15rem 0.38rem;
-  font-size: 0.81rem;
-  line-height: 1.32;
+  gap: 0.1rem 0.34rem;
+  font-size: 0.78rem;
+  line-height: 1.3;
   min-width: 0;
 }
 
 .promise-trust-copy strong {
   font-weight: 700;
-  color: #141d31;
+  color: #faf7f0;
   white-space: nowrap;
 }
 
 .promise-trust-sep {
-  color: #c8a45d;
+  color: #d6a84b;
   font-weight: 700;
 }
 
 .promise-trust-copy small {
-  font-size: 0.77rem;
-  color: #5b554b;
+  font-size: 0.74rem;
+  color: rgba(248, 244, 236, 0.74);
   font-weight: 400;
 }
 
-/* Minimal Closing Footer */
-.promise-footer {
+/* Primary Warm Gold Glow CTA */
+.promise-cta-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem 0.85rem;
-  padding-top: 0.08rem;
-}
-
-.promise-closing {
-  margin: 0;
-  font-family: var(--theme-font-heading, 'Cormorant Garamond', Georgia, serif);
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: #141d31;
-  letter-spacing: -0.01em;
+  justify-content: center;
+  margin-top: 0.1rem;
 }
 
 .promise-cta-btn {
-  background: #141d31;
-  border: 1px solid rgba(200, 164, 93, 0.62);
-  color: #f3d999;
-  border-radius: 999px;
-  padding: 0.48rem 1.08rem;
-  font-size: 0.78rem;
+  background: linear-gradient(135deg, #d8ad54 0%, #c4973e 100%);
+  border: 1px solid rgba(249, 230, 179, 0.55);
+  color: #10182b;
+  border-radius: 10px;
+  padding: 0.56rem 1.45rem;
+  font-size: 0.82rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 8px 24px rgba(214, 168, 75, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .promise-cta-btn:hover,
 .promise-cta-btn:focus-visible {
-  background: #1e2a45;
-  border-color: #e6c677;
-  color: #ffffff;
+  filter: brightness(1.06);
+  box-shadow: 0 10px 28px rgba(214, 168, 75, 0.4);
   transform: translateY(-1px);
-  outline: 2px solid #c8a45d;
+  outline: 2px solid #f6df9d;
   outline-offset: 2px;
+}
+
+/* Fine Divider & Centered Trust Signature */
+.promise-footer {
+  width: 100%;
+  padding-top: 0.56rem;
+  border-top: 1px solid rgba(214, 168, 75, 0.2);
+}
+
+.promise-closing {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: #f0d794;
+  letter-spacing: 0.01em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.promise-dialog[open] .promise-trust-row {
-    animation: promiseRowFade 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: promiseRowRise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--promise-stagger, 0ms);
   }
 }
@@ -306,73 +354,76 @@ dialog.promise-dialog::backdrop {
 
 @media (pointer: coarse) {
   .promise-close-btn {
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 34px;
+    min-height: 34px;
   }
   .promise-cta-btn {
     min-height: 40px;
   }
 }
 
-/* Mobile Responsive Compact Modal */
-@media (max-width: 600px) {
+/* Compact Mobile Fit */
+@media (max-width: 560px) {
   dialog.promise-dialog[open] {
-    width: min(390px, calc(100vw - 24px));
-    width: min(390px, calc(100dvw - 24px));
+    width: min(378px, calc(100vw - 24px));
+    width: min(378px, calc(100dvw - 24px));
     max-height: 82vh;
     max-height: 82dvh;
-    border-radius: 16px;
+    border-radius: 17px;
   }
 
   .promise-close-btn {
-    top: 0.62rem;
-    right: 0.62rem;
-    width: 30px;
-    height: 30px;
+    top: 0.65rem;
+    right: 0.65rem;
+    width: 28px;
+    height: 28px;
+  }
+
+  .promise-content {
+    padding: 1.15rem 1.05rem 0.95rem;
+    gap: 0.54rem;
   }
 
   .promise-header {
-    padding: 0.88rem 2.4rem 0.76rem 1.05rem;
+    padding: 0 1.4rem;
+    gap: 0.2rem;
   }
 
   .promise-eyebrow {
     font-size: 0.58rem;
-    margin-bottom: 0.22rem;
   }
 
   .promise-header h2 {
-    font-size: 1.28rem;
-    margin-bottom: 0.18rem;
+    font-size: 1.32rem;
   }
 
   .promise-subheading {
     font-size: 0.77rem;
   }
 
-  .promise-body {
-    padding: 0.78rem 1.05rem 0.88rem;
-    gap: 0.58rem;
+  .promise-lead {
+    font-size: 0.75rem;
+    line-height: 1.4;
   }
 
-  .promise-lead {
-    font-size: 0.77rem;
-    line-height: 1.42;
+  .promise-trust-panel {
+    padding: 0.36rem 0.68rem;
+    border-radius: 10px;
   }
 
   .promise-trust-row {
-    padding: 0.36rem 0.08rem;
-    gap: 0.52rem;
+    padding: 0.28rem 0;
+    gap: 0.48rem;
   }
 
   .promise-trust-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
+    width: 20px;
+    height: 20px;
   }
 
   .promise-trust-copy {
     flex-direction: column;
-    gap: 0.04rem;
+    gap: 0.02rem;
   }
 
   .promise-trust-sep {
@@ -380,32 +431,32 @@ dialog.promise-dialog::backdrop {
   }
 
   .promise-trust-copy strong {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
   }
 
   .promise-trust-copy small {
-    font-size: 0.71rem;
-    line-height: 1.3;
+    font-size: 0.69rem;
+    line-height: 1.25;
   }
 
-  .promise-footer {
-    flex-direction: column;
-    align-items: stretch;
-    text-align: center;
-    gap: 0.45rem;
-  }
-
-  .promise-closing {
-    font-size: 0.94rem;
+  .promise-cta-row {
+    width: 100%;
   }
 
   .promise-cta-btn {
     width: 100%;
-    padding: 0.48rem 1rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .promise-footer {
+    padding-top: 0.45rem;
+  }
+
+  .promise-closing {
+    font-size: 0.73rem;
   }
 }
 
-/* Fallback only for ultra-short viewports where height < 520px */
 @media (max-height: 540px) {
   dialog.promise-dialog[open] {
     max-height: calc(100dvh - 20px);

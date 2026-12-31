@@ -29,7 +29,7 @@ const PROMISE_PILLARS = [
   {
     id: 'quality',
     title: 'Quality Without Compromise',
-    detail: 'Clean, inspected AC private vehicles',
+    detail: 'Inspected AC private fleet',
     Icon: Award,
   },
   {
@@ -41,19 +41,19 @@ const PROMISE_PILLARS = [
   {
     id: 'honesty',
     title: 'Honesty Always',
-    detail: 'Upfront written fares with zero hidden charges',
+    detail: 'Upfront fares, zero hidden fees',
     Icon: Scale,
   },
   {
     id: 'safety',
     title: 'Your Safety First',
-    detail: 'Verified highway drivers & direct desk support',
+    detail: 'Verified highway drivers & desk support',
     Icon: ShieldCheck,
   },
   {
     id: 'attention',
     title: 'Personal Attention',
-    detail: 'Flexible pacing from arrival to departure drop',
+    detail: 'Flexible pace from arrival to drop-off',
     Icon: Compass,
   },
 ];
@@ -252,6 +252,7 @@ export default function SawariyaPromiseModal() {
       aria-describedby="promise-modal-sub promise-modal-lead"
     >
       <div className="promise-shell">
+        <div className="promise-bg-veil" aria-hidden="true" />
         <button
           ref={closeBtnRef}
           type="button"
@@ -259,51 +260,50 @@ export default function SawariyaPromiseModal() {
           onClick={dismissModal}
           aria-label="Close The Sawariya Promise dialog"
         >
-          <X size={18} aria-hidden="true" />
+          <X size={16} aria-hidden="true" />
         </button>
 
-        <header className="promise-header">
-          <span className="promise-eyebrow">
-            <Sparkles size={13} aria-hidden="true" />
-            <span>THE SAWARIYA PROMISE</span>
-          </span>
-          <h2 id="promise-modal-title">Your Journey. Our Responsibility.</h2>
-          <p id="promise-modal-sub" className="promise-subheading">
-            We never compromise on quality, safety or your comfort.
-          </p>
-        </header>
-
-        <div className="promise-body">
-          <p id="promise-modal-lead" className="promise-lead">
-            Every journey begins with trust. We honour yours with spotless private vehicles, clear pricing, and attentive chauffeurs across India.
-          </p>
-
-          <ul className="promise-trust-list" aria-label="The five Sawariya service commitments">
-            {PROMISE_PILLARS.map((pillar, idx) => {
-              const Icon = pillar.Icon;
-              return (
-                <li
-                  key={pillar.id}
-                  className="promise-trust-row"
-                  style={{ '--promise-stagger': `${idx * 45 + 70}ms` }}
-                >
-                  <span className="promise-trust-icon" aria-hidden="true">
-                    <Icon size={14} strokeWidth={2} />
-                  </span>
-                  <span className="promise-trust-copy">
-                    <strong>{pillar.title}</strong>
-                    <span className="promise-trust-sep" aria-hidden="true">·</span>
-                    <small>{pillar.detail}</small>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-
-          <footer className="promise-footer">
-            <p className="promise-closing">
-              Travel with Confidence. Travel with Sawariya.
+        <div className="promise-content">
+          <header className="promise-header">
+            <span className="promise-eyebrow">
+              <Sparkles size={12} aria-hidden="true" />
+              <span>THE SAWARIYA PROMISE</span>
+            </span>
+            <h2 id="promise-modal-title">Your Journey. Our Responsibility.</h2>
+            <p id="promise-modal-sub" className="promise-subheading">
+              We never compromise on quality, safety or your comfort.
             </p>
+          </header>
+
+          <p id="promise-modal-lead" className="promise-lead">
+            Every traveller welcomes India with trust — we honour yours with inspected private vehicles, transparent pricing, and attentive chauffeurs.
+          </p>
+
+          <div className="promise-trust-panel">
+            <ul className="promise-trust-list" aria-label="The five Sawariya service commitments">
+              {PROMISE_PILLARS.map((pillar, idx) => {
+                const Icon = pillar.Icon;
+                return (
+                  <li
+                    key={pillar.id}
+                    className="promise-trust-row"
+                    style={{ '--promise-stagger': `${idx * 40 + 70}ms` }}
+                  >
+                    <span className="promise-trust-icon" aria-hidden="true">
+                      <Icon size={13} strokeWidth={2.1} />
+                    </span>
+                    <span className="promise-trust-copy">
+                      <strong>{pillar.title}</strong>
+                      <span className="promise-trust-sep" aria-hidden="true">·</span>
+                      <small>{pillar.detail}</small>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="promise-cta-row">
             <button
               type="button"
               className="promise-cta-btn"
@@ -311,6 +311,13 @@ export default function SawariyaPromiseModal() {
             >
               Continue Exploring
             </button>
+          </div>
+
+          <footer className="promise-footer">
+            <p className="promise-closing">
+              <Sparkles size={12} aria-hidden="true" />
+              <span>Travel with Confidence. Travel with Sawariya.</span>
+            </p>
           </footer>
         </div>
       </div>
