@@ -7,6 +7,26 @@ const PROMISE_DELAY_MS = 12000;
 const PROMISE_SCROLL_THRESHOLD = 0.5;
 
 let memoryPromiseSeen = false;
+let supportsDisplayTransition;
+
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (typeof window === 'undefined' || !window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return typeof window !== 'undefined' && Boolean(window.CSS?.supports?.('overlay', 'auto')) && canTransitionDisplay();
+}
 
 function hasSeenPromiseSession() {
   if (memoryPromiseSeen) return true;
@@ -66,23 +86,17 @@ export default function SawariyaPromiseModal() {
   const timerRef = useRef(null);
   const deferTimerRef = useRef(null);
   const loadedAtRef = useRef(null);
+  const isClosingRef = useRef(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  const dismissModal = useCallback(() => {
+  const finalizeCloseState = useCallback(() => {
+    isClosingRef.current = false;
     markPromiseSeenSession();
     if (typeof window !== 'undefined') {
       window.__SAWARIYA_PROMISE_PENDING__ = false;
       window.dispatchEvent(new CustomEvent('sawariya:promise-closed'));
     }
     setIsOpen(false);
-    const dialog = dialogRef.current;
-    if (dialog?.open) {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-      }
-    }
     const prev = previousFocusRef.current;
     if (prev && typeof prev.focus === 'function' && document.contains(prev)) {
       window.setTimeout(() => prev.focus(), 0);
@@ -90,11 +104,51 @@ export default function SawariyaPromiseModal() {
     previousFocusRef.current = null;
   }, []);
 
+  const dismissModal = useCallback(async () => {
+    const dialog = dialogRef.current;
+    if (isClosingRef.current) return;
+
+    if (!dialog || !dialog.open) {
+      finalizeCloseState();
+      return;
+    }
+
+    isClosingRef.current = true;
+    markPromiseSeenSession();
+
+    if (!supportsTopLayerExit() && typeof dialog.getAnimations === 'function') {
+      dialog.setAttribute('data-closing', '');
+      const animations = dialog.getAnimations({ subtree: true });
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => setTimeout(r, 400)),
+        ]);
+      }
+      if (!dialog.hasAttribute('data-closing')) {
+        isClosingRef.current = false;
+        return;
+      }
+      dialog.removeAttribute('data-closing');
+    }
+
+    if (dialog.open) {
+      if (typeof dialog.close === 'function') {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+    }
+    finalizeCloseState();
+  }, [finalizeCloseState]);
+
   // Allow opening "The Sawariya Promise" manually anytime (e.g., from Footer) even after session dismiss
   useEffect(() => {
     const handleManualOpen = () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
       if (deferTimerRef.current) window.clearTimeout(deferTimerRef.current);
+      isClosingRef.current = false;
+      dialogRef.current?.removeAttribute('data-closing');
       window.__SAWARIYA_PROMISE_PENDING__ = false;
       markPromiseSeenSession();
       const otherOpen = document.querySelector('dialog[open]:not(.promise-dialog)');
@@ -269,33 +323,27 @@ export default function SawariyaPromiseModal() {
     };
   }, []);
 
-  // Open/close native modal <dialog> & manage focus, Escape, and outside backdrop click
+  // Open native modal <dialog> & focus close icon cleanly (closes smoothly via dismissModal)
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return undefined;
+    if (!dialog || !isOpen) return undefined;
 
-    if (isOpen) {
-      if (!dialog.open) {
-        try {
-          if (dialog.isConnected && typeof dialog.showModal === 'function') {
-            dialog.showModal();
-          } else {
-            dialog.setAttribute('open', '');
-          }
-        } catch {
+    isClosingRef.current = false;
+    dialog.removeAttribute('data-closing');
+    if (!dialog.open) {
+      try {
+        if (dialog.isConnected && typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
           dialog.setAttribute('open', '');
         }
-      }
-      window.requestAnimationFrame(() => {
-        closeBtnRef.current?.focus({ preventScroll: true });
-      });
-    } else if (dialog.open) {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
+      } catch {
+        dialog.setAttribute('open', '');
       }
     }
+    window.requestAnimationFrame(() => {
+      closeBtnRef.current?.focus({ preventScroll: true });
+    });
 
     return undefined;
   }, [isOpen]);
@@ -304,7 +352,14 @@ export default function SawariyaPromiseModal() {
     const dialog = dialogRef.current;
     if (!dialog) return undefined;
 
-    const onCloseOrCancel = () => {
+    const onClose = () => {
+      if (!isClosingRef.current) {
+        finalizeCloseState();
+      }
+    };
+
+    const onCancel = (event) => {
+      event.preventDefault();
       dismissModal();
     };
 
@@ -330,18 +385,18 @@ export default function SawariyaPromiseModal() {
       pressedOutside = false;
     };
 
-    dialog.addEventListener('close', onCloseOrCancel);
-    dialog.addEventListener('cancel', onCloseOrCancel);
+    dialog.addEventListener('close', onClose);
+    dialog.addEventListener('cancel', onCancel);
     dialog.addEventListener('pointerdown', onPointerDown);
     dialog.addEventListener('pointerup', onPointerUp);
 
     return () => {
-      dialog.removeEventListener('close', onCloseOrCancel);
-      dialog.removeEventListener('cancel', onCloseOrCancel);
+      dialog.removeEventListener('close', onClose);
+      dialog.removeEventListener('cancel', onCancel);
       dialog.removeEventListener('pointerdown', onPointerDown);
       dialog.removeEventListener('pointerup', onPointerUp);
     };
-  }, [dismissModal]);
+  }, [dismissModal, finalizeCloseState]);
 
   return (
     <dialog

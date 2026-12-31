@@ -3,15 +3,9 @@
    Adapted UI architecture with Sawariya's Dark Navy, Warm Gold & Cream Palette
    ===================================================================== */
 
-:root:has(dialog.promise-dialog[open]) {
-  overflow: hidden;
-}
-
-dialog.promise-dialog:not([open]) {
-  display: none;
-}
-
-dialog.promise-dialog[open] {
+/* Base modal geometry stays constant in both [open] and closing states so the
+   box never snaps back to browser UA <dialog> dimensions or white fill on exit. */
+dialog.promise-dialog {
   position: fixed;
   inset: 0;
   margin: auto;
@@ -31,52 +25,75 @@ dialog.promise-dialog[open] {
   box-shadow:
     0 28px 72px rgba(4, 8, 18, 0.65),
     0 0 0 1px rgba(255, 255, 255, 0.08) inset;
-  animation: promiseGlassFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 0;
+  pointer-events: none;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.18s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
 }
 
+/* Only animate GPU-composited opacity on ::backdrop (never animate blur radius
+   which stalls full-viewport compositing on close). */
 dialog.promise-dialog::backdrop {
   background: rgba(6, 10, 20, 0.72);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   overscroll-behavior: contain;
-  animation: promiseBackdropFade 0.25s ease-out both;
+  opacity: 0;
+  pointer-events: none;
+  transition-property: opacity, display, overlay;
+  transition-duration: 0.18s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
 }
 
-@supports (transition-behavior: allow-discrete) {
+dialog.promise-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+dialog.promise-dialog[open]:where(:not([data-closing]))::backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Flat top-level @starting-style blocks so Vite/esbuild preserves valid CSS syntax */
+@starting-style {
+  dialog.promise-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+
+  dialog.promise-dialog[open]:where(:not([data-closing]))::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
   dialog.promise-dialog {
-    transition:
-      opacity 0.24s ease,
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      overlay 0.24s allow-discrete,
-      display 0.24s allow-discrete;
+    transform: scale(0.96) translateY(8px);
+  }
+
+  dialog.promise-dialog[open]:where(:not([data-closing])) {
+    transform: scale(1) translateY(0);
   }
 
   @starting-style {
-    dialog.promise-dialog[open] {
-      opacity: 0;
+    dialog.promise-dialog[open]:where(:not([data-closing])) {
       transform: scale(0.95) translateY(10px);
     }
-
-    dialog.promise-dialog[open]::backdrop {
-      opacity: 0;
-    }
   }
 }
 
-@keyframes promiseGlassFadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(10px);
+@media (prefers-reduced-motion: reduce) {
+  dialog.promise-dialog,
+  dialog.promise-dialog::backdrop {
+    transition-duration: 0.1s;
   }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
 
-@keyframes promiseBackdropFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  .promise-trust-row {
+    animation: none !important;
+  }
 }
 
 @keyframes promiseRowRise {
@@ -337,18 +354,9 @@ dialog.promise-dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  dialog.promise-dialog[open] .promise-trust-row {
+  dialog.promise-dialog[open]:where(:not([data-closing])) .promise-trust-row {
     animation: promiseRowRise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--promise-stagger, 0ms);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  dialog.promise-dialog[open],
-  dialog.promise-dialog::backdrop,
-  .promise-trust-row {
-    animation: none !important;
-    transition: none !important;
   }
 }
 
@@ -362,9 +370,9 @@ dialog.promise-dialog::backdrop {
   }
 }
 
-/* Compact Mobile Fit */
+/* Compact Mobile Fit — applied to base selector so closing never resizes */
 @media (max-width: 560px) {
-  dialog.promise-dialog[open] {
+  dialog.promise-dialog {
     width: min(378px, calc(100vw - 24px));
     width: min(378px, calc(100dvw - 24px));
     max-height: 82vh;
@@ -458,7 +466,7 @@ dialog.promise-dialog::backdrop {
 }
 
 @media (max-height: 540px) {
-  dialog.promise-dialog[open] {
+  dialog.promise-dialog {
     max-height: calc(100dvh - 20px);
     overflow-y: auto;
   }
