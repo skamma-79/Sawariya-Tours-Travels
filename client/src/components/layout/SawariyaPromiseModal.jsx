@@ -3,7 +3,8 @@ import { Award, Compass, HeartHandshake, Scale, ShieldCheck, Sparkles, X } from 
 import './SawariyaPromiseModal.css';
 
 const PROMISE_STORAGE_KEY = 'sawariya_promise_shown_v1';
-const PROMISE_DELAY_MS = 4500;
+const PROMISE_DELAY_MS = 12000;
+const PROMISE_SCROLL_THRESHOLD = 0.5;
 
 let memoryPromiseSeen = false;
 
@@ -64,6 +65,7 @@ export default function SawariyaPromiseModal() {
   const previousFocusRef = useRef(null);
   const timerRef = useRef(null);
   const deferTimerRef = useRef(null);
+  const loadedAtRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
 
   const dismissModal = useCallback(() => {
@@ -109,64 +111,161 @@ export default function SawariyaPromiseModal() {
     };
   }, []);
 
-  // Show once per session ~5-7s after initial load / preloader completes
+  // Show once per session only after BOTH: (1) full website load + 12s (10-15s window) AND (2) >= 50% page scroll
   useEffect(() => {
     if (hasSeenPromiseSession()) {
       window.__SAWARIYA_PROMISE_PENDING__ = false;
       return undefined;
     }
 
-    window.__SAWARIYA_PROMISE_PENDING__ = true;
-    let scheduled = false;
+    let cancelled = false;
+    let timeReady = false;
+    let scrollReady = false;
+    let latchedHeight = 0;
+    let latchedPath = '';
+    let rafId = null;
 
-    const tryOpen = () => {
-      if (hasSeenPromiseSession()) return;
-      const anyOpenDialog = document.querySelector('dialog[open]');
-      if (anyOpenDialog) {
-        // Wait briefly if another dialog happens to be open right now
-        deferTimerRef.current = window.setTimeout(tryOpen, 800);
+    const getScrollMetrics = () => {
+      const docEl = document.documentElement;
+      const body = document.body;
+      const scrollTop = window.scrollY ?? window.pageYOffset ?? docEl?.scrollTop ?? body?.scrollTop ?? 0;
+      const viewportHeight = window.innerHeight || docEl?.clientHeight || 0;
+      const scrollHeight = Math.max(docEl?.scrollHeight || 0, body?.scrollHeight || 0);
+      const maxScrollable = Math.max(0, scrollHeight - viewportHeight);
+      return { scrollTop, scrollHeight, maxScrollable };
+    };
+
+    const evaluateScroll = () => {
+      if (loadedAtRef.current === null) return false;
+      const currentPath = window.location.pathname;
+      if (scrollReady && latchedPath !== currentPath) {
+        scrollReady = false;
+        latchedHeight = 0;
+        latchedPath = '';
+      }
+      const { scrollTop, scrollHeight, maxScrollable } = getScrollMetrics();
+      if (scrollReady && latchedHeight > 0 && scrollHeight > latchedHeight * 1.5) {
+        scrollReady = false;
+        latchedHeight = 0;
+      }
+      if (!scrollReady && maxScrollable > 80 && scrollTop > 0 && scrollTop >= maxScrollable * PROMISE_SCROLL_THRESHOLD) {
+        scrollReady = true;
+        latchedHeight = scrollHeight;
+        latchedPath = currentPath;
+      }
+      return scrollReady;
+    };
+
+    const cleanupListeners = () => {
+      window.removeEventListener('load', handleLoadOrPreloader);
+      window.removeEventListener('sawariya:preloader-complete', handleLoadOrPreloader);
+      window.removeEventListener('scroll', scheduleScrollCheck);
+      window.removeEventListener('scrollend', handleScrollEnd);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const attemptOpen = () => {
+      if (cancelled || hasSeenPromiseSession()) {
+        cleanupListeners();
         return;
       }
+      if (!timeReady || !evaluateScroll()) return;
+
+      const anyOpenDialog = document.querySelector('dialog[open]');
+      if (anyOpenDialog) {
+        window.__SAWARIYA_PROMISE_PENDING__ = true;
+        if (deferTimerRef.current) window.clearTimeout(deferTimerRef.current);
+        deferTimerRef.current = window.setTimeout(attemptOpen, 1000);
+        return;
+      }
+
+      cleanupListeners();
       markPromiseSeenSession();
+      window.__SAWARIYA_PROMISE_PENDING__ = false;
       previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setIsOpen(true);
     };
 
-    const scheduleTimer = (delayMs) => {
-      if (scheduled || hasSeenPromiseSession()) return;
-      scheduled = true;
-      timerRef.current = window.setTimeout(tryOpen, delayMs);
-    };
-
-    const handlePreloaderComplete = () => {
-      scheduleTimer(PROMISE_DELAY_MS);
-    };
-
-    const preloaderEl = document.getElementById('site-preloader');
-    const isPreloaderDone = Boolean(
-      window.__SAWARIYA_PRELOADER_DONE__ ||
-      !preloaderEl ||
-      preloaderEl.dataset.state === 'done'
-    );
-
-    if (isPreloaderDone) {
-      const doneAt = window.__SAWARIYA_PRELOADER_DONE_AT__;
-      const elapsed = typeof doneAt === 'number'
-        ? Math.max(0, performance.now() - doneAt)
-        : 0;
-      const remainingDelay = elapsed >= PROMISE_DELAY_MS
-        ? 0
-        : Math.max(0, PROMISE_DELAY_MS - elapsed);
-      scheduleTimer(remainingDelay);
-    } else {
-      window.addEventListener('sawariya:preloader-complete', handlePreloaderComplete, { once: true });
+    function scheduleScrollCheck() {
+      if (cancelled || rafId !== null || hasSeenPromiseSession()) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        if (cancelled) return;
+        evaluateScroll();
+        if (timeReady && scrollReady) {
+          attemptOpen();
+        }
+      });
     }
 
+    function handleScrollEnd() {
+      if (cancelled || hasSeenPromiseSession()) return;
+      evaluateScroll();
+      if (timeReady && scrollReady) {
+        attemptOpen();
+      }
+    }
+
+    const startDelayIfLoaded = () => {
+      if (cancelled || timerRef.current || timeReady) return;
+
+      const preloaderEl = document.getElementById('site-preloader');
+      const isPreloaderDone = Boolean(
+        window.__SAWARIYA_PRELOADER_DONE__ ||
+        !preloaderEl ||
+        preloaderEl.dataset.state === 'done'
+      );
+      const isDocumentLoaded = document.readyState === 'complete';
+
+      if (!isDocumentLoaded || !isPreloaderDone) return;
+
+      if (loadedAtRef.current === null) {
+        loadedAtRef.current = performance.now();
+      }
+
+      const elapsed = Math.max(0, performance.now() - loadedAtRef.current);
+      const remainingDelay = Math.max(0, PROMISE_DELAY_MS - elapsed);
+
+      window.removeEventListener('load', handleLoadOrPreloader);
+      window.removeEventListener('sawariya:preloader-complete', handleLoadOrPreloader);
+
+      timerRef.current = window.setTimeout(() => {
+        timerRef.current = null;
+        timeReady = true;
+        evaluateScroll();
+        attemptOpen();
+      }, remainingDelay);
+    };
+
+    function handleLoadOrPreloader() {
+      startDelayIfLoaded();
+    }
+
+    window.addEventListener('scroll', scheduleScrollCheck, { passive: true });
+    window.addEventListener('scrollend', handleScrollEnd, { passive: true });
+
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', handleLoadOrPreloader, { once: true });
+    }
+    window.addEventListener('sawariya:preloader-complete', handleLoadOrPreloader, { once: true });
+
+    startDelayIfLoaded();
+
     return () => {
-      window.removeEventListener('sawariya:preloader-complete', handlePreloaderComplete);
+      cancelled = true;
+      cleanupListeners();
       window.__SAWARIYA_PROMISE_PENDING__ = false;
-      if (timerRef.current) window.clearTimeout(timerRef.current);
-      if (deferTimerRef.current) window.clearTimeout(deferTimerRef.current);
+      if (timerRef.current) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      if (deferTimerRef.current) {
+        window.clearTimeout(deferTimerRef.current);
+        deferTimerRef.current = null;
+      }
     };
   }, []);
 
