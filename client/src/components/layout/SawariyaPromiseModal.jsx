@@ -29,33 +29,32 @@ const PROMISE_PILLARS = [
   {
     id: 'quality',
     title: 'Quality Without Compromise',
-    copy: 'Spotless, air-conditioned private sedans, MPVs & luxury coaches inspected before every highway departure.',
+    detail: 'Clean, inspected AC private vehicles',
     Icon: Award,
   },
   {
     id: 'respect',
     title: 'Respect Every Traveller',
-    copy: 'Courteous, culturally considerate chauffeurs welcoming solo guests, families, seniors & global visitors.',
+    detail: 'Courteous, culturally considerate chauffeurs',
     Icon: HeartHandshake,
   },
   {
     id: 'honesty',
     title: 'Honesty Always',
-    copy: 'Upfront written quotations itemizing vehicle fare, tolls, permits & inclusions with zero hidden demands.',
+    detail: 'Upfront written fares with zero hidden charges',
     Icon: Scale,
   },
   {
     id: 'safety',
     title: 'Your Safety First',
-    copy: 'Vetted, ID-verified highway drivers, steady daytime travel pacing & direct operations desk support.',
+    detail: 'Verified highway drivers & direct desk support',
     Icon: ShieldCheck,
   },
   {
     id: 'attention',
     title: 'Personal Attention',
-    copy: 'Flexible sightseeing rhythm and attentive coordination from your arrival gate to your final hotel or flight drop.',
+    detail: 'Flexible pacing from arrival to departure drop',
     Icon: Compass,
-    wide: true,
   },
 ];
 
@@ -276,25 +275,26 @@ export default function SawariyaPromiseModal() {
 
         <div className="promise-body">
           <p id="promise-modal-lead" className="promise-lead">
-            Every traveller welcomes India with trust and high expectations. From your first inquiry to your final airport farewell, we honour every commitment with inspected private vehicles, transparent fair pricing, and respectful chauffeurs dedicated to a safe, unhurried journey.
+            Every journey begins with trust. We honour yours with spotless private vehicles, clear pricing, and attentive chauffeurs across India.
           </p>
 
-          <ul className="promise-pillars-grid" aria-label="The five Sawariya service commitments">
+          <ul className="promise-trust-list" aria-label="The five Sawariya service commitments">
             {PROMISE_PILLARS.map((pillar, idx) => {
               const Icon = pillar.Icon;
               return (
                 <li
                   key={pillar.id}
-                  className={`promise-pillar-card ${pillar.wide ? 'is-wide' : ''}`}
-                  style={{ '--promise-stagger': `${idx * 55 + 90}ms` }}
+                  className="promise-trust-row"
+                  style={{ '--promise-stagger': `${idx * 45 + 70}ms` }}
                 >
-                  <span className="promise-pillar-icon" aria-hidden="true">
-                    <Icon size={17} />
+                  <span className="promise-trust-icon" aria-hidden="true">
+                    <Icon size={14} strokeWidth={2} />
                   </span>
-                  <div className="promise-pillar-text">
+                  <span className="promise-trust-copy">
                     <strong>{pillar.title}</strong>
-                    <p>{pillar.copy}</p>
-                  </div>
+                    <span className="promise-trust-sep" aria-hidden="true">·</span>
+                    <small>{pillar.detail}</small>
+                  </span>
                 </li>
               );
             })}
@@ -306,7 +306,7 @@ export default function SawariyaPromiseModal() {
             </p>
             <button
               type="button"
-              className="btn promise-cta-btn"
+              className="promise-cta-btn"
               onClick={dismissModal}
             >
               Continue Exploring
