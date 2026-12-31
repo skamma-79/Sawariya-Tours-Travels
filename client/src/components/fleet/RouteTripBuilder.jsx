@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -113,6 +113,7 @@ export default function RouteTripBuilder({
   selectedRoute = null,
   selectedFixedRoute = null,
   preferredVehicleSlug = '',
+  onVehicleChange,
   tripType: controlledTripType,
   onTripTypeChange,
   customPickupOverride,
@@ -131,7 +132,8 @@ export default function RouteTripBuilder({
   } = useCatalog();
 
   const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
-  const selectableVehicles = vehicles.slice(0, 4);
+  const selectableVehicles = useMemo(() => vehicles.slice(0, 4), [vehicles]);
+  const lastPreferredVehicleRef = useRef(preferredVehicleSlug);
 
   const [vehicleSlug, setVehicleSlug] = useState(
     preferredVehicleSlug || selectableVehicles[0]?.slug || 'swift-dzire'
@@ -181,14 +183,22 @@ export default function RouteTripBuilder({
 
   useEffect(() => {
     if (!selectableVehicles.length) return;
-    if (preferredVehicleSlug && selectableVehicles.some((v) => v.slug === preferredVehicleSlug)) {
-      setVehicleSlug(preferredVehicleSlug);
-      return;
+    if (preferredVehicleSlug && preferredVehicleSlug !== lastPreferredVehicleRef.current) {
+      if (selectableVehicles.some((v) => v.slug === preferredVehicleSlug)) {
+        lastPreferredVehicleRef.current = preferredVehicleSlug;
+        setVehicleSlug(preferredVehicleSlug);
+        return;
+      }
     }
-    if (!selectableVehicles.some((v) => v.slug === vehicleSlug)) {
-      setVehicleSlug(selectableVehicles[0].slug);
-    }
-  }, [preferredVehicleSlug, selectableVehicles, vehicleSlug]);
+    setVehicleSlug((current) => {
+      if (selectableVehicles.some((v) => v.slug === current)) return current;
+      const fallback =
+        preferredVehicleSlug && selectableVehicles.some((v) => v.slug === preferredVehicleSlug)
+          ? preferredVehicleSlug
+          : selectableVehicles[0].slug;
+      return fallback;
+    });
+  }, [preferredVehicleSlug, selectableVehicles]);
 
   useEffect(() => {
     if (selectedRoute) {
@@ -573,7 +583,12 @@ export default function RouteTripBuilder({
                     role="radio"
                     aria-checked={active}
                     className={`route-car-card ${active ? 'is-active' : ''}`}
-                    onClick={() => setVehicleSlug(car.slug)}
+                    style={{ touchAction: 'manipulation' }}
+                    onClick={() => {
+                      lastPreferredVehicleRef.current = car.slug;
+                      setVehicleSlug(car.slug);
+                      onVehicleChange?.(car.slug);
+                    }}
                   >
                     {carImg ? (
                       <div className="route-car-thumb">

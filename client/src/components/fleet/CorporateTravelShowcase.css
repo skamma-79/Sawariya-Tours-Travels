@@ -1,6 +1,6 @@
 /* =====================================================================
-   Corporate Travel Showcase — Executive Titanium & Emerald-Gold Circuit
-   Displayed exclusively on the Outstation Routes (/book-a-ride) page.
+   Corporate Travel Showcase — Imperial Navy, Burgundy & Antique Gold Circuit
+   Matched to Sawariya brand theme, displayed exclusively on Routes (/book-a-ride).
    ===================================================================== */
 .book-ride-intro-section {
   padding: 2.15rem 0 1.65rem;
@@ -14,26 +14,26 @@
   position: relative;
   padding: clamp(2.4rem, 4vw, 3.35rem) 0 clamp(2.6rem, 4.2vw, 3.55rem);
   background:
-    radial-gradient(ellipse 65% 55% at 12% 0%, rgba(45, 212, 191, 0.14), transparent 62%),
-    radial-gradient(ellipse 55% 50% at 88% 100%, rgba(214, 168, 75, 0.14), transparent 64%),
-    linear-gradient(180deg, #091318 0%, #0e1c24 55%, #12242e 100%);
-  color: #f1f5f9;
-  border-top: 1px solid rgba(45, 212, 191, 0.25);
-  border-bottom: 1px solid rgba(214, 168, 75, 0.22);
+    radial-gradient(ellipse 68% 58% at 12% 0%, rgba(122, 32, 33, 0.28), transparent 62%),
+    radial-gradient(ellipse 58% 52% at 88% 100%, rgba(214, 168, 75, 0.16), transparent 64%),
+    linear-gradient(180deg, #0d1526 0%, #131d33 55%, #18233c 100%);
+  color: #f8f3e8;
+  border-top: 1px solid rgba(214, 168, 75, 0.3);
+  border-bottom: 1px solid rgba(122, 32, 33, 0.45);
   overflow: clip;
 }
 
-/* Precision isometric circuit backdrop */
+/* Subtle architectural isometric grid backdrop in Antique Brass tint */
 .corp-grid-backdrop {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(214, 168, 75, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214, 168, 75, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.15) 75%, transparent 100%);
-  opacity: 0.55;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.14) 75%, transparent 100%);
+  opacity: 0.52;
 }
 
 .corp-stage-container {
@@ -58,31 +58,33 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.28rem 0.78rem;
+  padding: 0.3rem 0.78rem;
   border-radius: 6px;
-  background: rgba(45, 212, 191, 0.12);
-  border: 1px solid rgba(45, 212, 191, 0.34);
-  color: #5eead4;
+  background: rgba(122, 32, 33, 0.34);
+  border: 1px solid rgba(214, 168, 75, 0.44);
+  color: #f6df9d;
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 0.55rem;
 }
 
 .corp-title-block h2 {
   margin: 0 0 0.4rem;
-  font-size: clamp(1.8rem, 3.1vw, 2.55rem);
+  font-size: clamp(1.6rem, 3vw, 2.55rem);
   line-height: 1.12;
-  color: #f8fafc;
+  color: #fcf7ec;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .corp-subtitle {
   margin: 0;
   max-width: 650px;
-  font-size: 0.94rem;
-  color: rgba(226, 232, 240, 0.78);
+  font-size: clamp(0.88rem, 0.84rem + 0.2vw, 0.94rem);
+  color: rgba(244, 237, 222, 0.78);
+  text-wrap: pretty;
 }
 
 .corp-controls {
@@ -97,22 +99,22 @@
   gap: 0.45rem;
   padding: 0.38rem 0.85rem;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(45, 212, 191, 0.3);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(214, 168, 75, 0.34);
   font-size: 0.75rem;
-  color: rgba(226, 232, 240, 0.8);
+  color: rgba(248, 243, 232, 0.82);
 }
 
 .corp-signal-led {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2dd4bf;
-  box-shadow: 0 0 8px rgba(45, 212, 191, 0.95);
+  background: #e9c676;
+  box-shadow: 0 0 8px rgba(233, 198, 118, 0.95);
 }
 
 .corp-telemetry-pill strong {
-  color: #5eead4;
+  color: #f6df9d;
   font-weight: 800;
 }
 
@@ -120,11 +122,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.38rem;
-  padding: 0.4rem 0.85rem;
+  padding: 0.4rem 0.88rem;
   border-radius: 8px;
-  background: rgba(45, 212, 191, 0.14);
-  border: 1px solid rgba(45, 212, 191, 0.38);
-  color: #99f6e4;
+  background: rgba(122, 32, 33, 0.36);
+  border: 1px solid rgba(214, 168, 75, 0.42);
+  color: #fae6ac;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -133,18 +135,18 @@
 
 .corp-motion-toggle:hover,
 .corp-motion-toggle:focus-visible {
-  background: rgba(45, 212, 191, 0.25);
-  border-color: #5eead4;
+  background: rgba(122, 32, 33, 0.56);
+  border-color: #f3d280;
   transform: translateY(-1px);
 }
 
-/* Horizontal Dual-Rail Optical Bus */
+/* Horizontal Dual-Rail Executive Bus on Desktop */
 .corp-track-scroll {
   width: 100%;
   overflow-x: auto;
   overflow-y: visible;
   scrollbar-width: thin;
-  scrollbar-color: rgba(45, 212, 191, 0.42) transparent;
+  scrollbar-color: rgba(214, 168, 75, 0.42) transparent;
   padding-top: 0.45rem;
   padding-bottom: 0.5rem;
 }
@@ -173,21 +175,21 @@
 .corp-rail-bg {
   background: linear-gradient(
     90deg,
-    rgba(45, 212, 191, 0.16),
-    rgba(226, 232, 240, 0.16) 50%,
-    rgba(214, 168, 75, 0.18)
+    rgba(122, 32, 33, 0.35),
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(214, 168, 75, 0.24)
   );
   z-index: 0;
 }
 
 .corp-rail-beam {
   z-index: 1;
-  background: linear-gradient(90deg, #0d9488 0%, #2dd4bf 55%, #f3d280 100%);
+  background: linear-gradient(90deg, #7a2021 0%, #c8a45d 55%, #f8e3a1 100%);
   transform-origin: left center;
   transform: scaleX(var(--corp-progress, 0));
   box-shadow:
-    0 0 14px rgba(45, 212, 191, 0.65),
-    0 0 26px rgba(45, 212, 191, 0.25);
+    0 0 14px rgba(214, 168, 75, 0.65),
+    0 0 26px rgba(122, 32, 33, 0.35);
   will-change: transform;
 }
 
@@ -211,11 +213,11 @@
   width: 14px;
   height: 8px;
   border-radius: 4px;
-  background: #f0fdfa;
+  background: #fff7db;
   transform: translate(-50%, -50%);
   box-shadow:
-    0 0 12px 2px rgba(94, 234, 212, 0.95),
-    0 0 24px 4px rgba(45, 212, 191, 0.7);
+    0 0 12px 2px rgba(246, 217, 137, 0.95),
+    0 0 24px 4px rgba(200, 164, 93, 0.72);
 }
 
 .corp-timeline-grid {
@@ -247,7 +249,7 @@
   color: inherit;
 }
 
-/* Top Diamond / Squircle Hub Node */
+/* Top Squircle Checkpoint Node */
 .corp-node-slot {
   position: relative;
   width: 44px;
@@ -261,8 +263,8 @@
   position: absolute;
   inset: -4px;
   border-radius: 14px;
-  border: 1.5px solid rgba(45, 212, 191, 0.75);
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.36) 0%, transparent 72%);
+  border: 1.5px solid rgba(244, 214, 140, 0.78);
+  background: radial-gradient(circle, rgba(214, 168, 75, 0.36) 0%, transparent 72%);
   opacity: 0;
   transform: scale(0.8);
   pointer-events: none;
@@ -276,9 +278,9 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: #102029;
-  border: 1.5px solid rgba(148, 163, 184, 0.28);
-  color: rgba(226, 232, 240, 0.75);
+  background: #141d31;
+  border: 1.5px solid rgba(214, 168, 75, 0.25);
+  color: rgba(248, 243, 232, 0.75);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -292,22 +294,22 @@
 }
 
 .corp-step-item.is-passed .corp-node-squircle {
-  background: #132c37;
-  border-color: rgba(45, 212, 191, 0.7);
-  color: #5eead4;
+  background: #23192c;
+  border-color: rgba(214, 168, 75, 0.72);
+  color: #f3d280;
 }
 
 .corp-step-item.is-current .corp-node-squircle {
-  background: linear-gradient(135deg, #14b8a6, #f3d280);
-  border-color: #ecfeff;
-  color: #081318;
+  background: linear-gradient(135deg, #c8a45d, #f7df99);
+  border-color: #fff6d9;
+  color: #0e1628;
   transform: scale(1.18);
   box-shadow:
-    0 0 22px rgba(45, 212, 191, 0.68),
+    0 0 22px rgba(214, 168, 75, 0.68),
     0 6px 18px rgba(0, 0, 0, 0.42);
 }
 
-/* Executive Brushed Titanium Card Div */
+/* Executive Brushed Navy & Gold Card Div */
 .corp-card {
   position: relative;
   width: 100%;
@@ -318,13 +320,13 @@
   background: linear-gradient(
     165deg,
     rgba(255, 255, 255, 0.065) 0%,
-    rgba(15, 31, 38, 0.72) 100%
+    rgba(16, 25, 44, 0.78) 100%
   );
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(214, 168, 75, 0.2);
   backdrop-filter: blur(12px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 14px 28px rgba(2, 8, 14, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 14px 28px rgba(4, 8, 18, 0.4);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -338,7 +340,7 @@
     background 0.28s ease;
 }
 
-/* Vertical Optical Laser Scan Sweeping Inside Active Card */
+/* Vertical Optical Scan Sweeping Inside Active Card (Gold + Burgundy Aura) */
 .corp-card-laser-scan {
   position: absolute;
   left: 0;
@@ -347,9 +349,9 @@
   height: 44px;
   background: linear-gradient(
     180deg,
-    rgba(45, 212, 191, 0) 0%,
-    rgba(45, 212, 191, 0.24) 52%,
-    rgba(243, 210, 128, 0.18) 85%,
+    rgba(214, 168, 75, 0) 0%,
+    rgba(214, 168, 75, 0.26) 52%,
+    rgba(122, 32, 33, 0.24) 85%,
     transparent 100%
   );
   transform: translateY(-100%);
@@ -358,31 +360,31 @@
 }
 
 .corp-step-item.is-passed .corp-card {
-  border-color: rgba(45, 212, 191, 0.34);
+  border-color: rgba(214, 168, 75, 0.36);
   background: linear-gradient(
     165deg,
-    rgba(45, 212, 191, 0.08) 0%,
-    rgba(13, 27, 34, 0.85) 100%
+    rgba(214, 168, 75, 0.085) 0%,
+    rgba(19, 28, 49, 0.88) 100%
   );
 }
 
 .corp-step-item.is-current .corp-card {
   background: linear-gradient(
     165deg,
-    rgba(45, 212, 191, 0.18) 0%,
-    rgba(14, 30, 38, 0.94) 72%
+    rgba(122, 32, 33, 0.26) 0%,
+    rgba(22, 32, 56, 0.95) 68%
   );
-  border-color: rgba(94, 234, 212, 0.85);
+  border-color: rgba(244, 214, 140, 0.88);
   transform: translateY(-6px);
   box-shadow:
-    inset 0 1px 0 rgba(153, 246, 228, 0.3),
-    0 18px 36px rgba(2, 8, 14, 0.56),
-    0 0 24px rgba(45, 212, 191, 0.2);
+    inset 0 1px 0 rgba(255, 243, 200, 0.28),
+    0 18px 36px rgba(4, 8, 18, 0.56),
+    0 0 24px rgba(214, 168, 75, 0.2);
 }
 
 .corp-step-trigger:hover .corp-card,
 .corp-step-trigger:focus-visible .corp-card {
-  border-color: rgba(94, 234, 212, 0.72);
+  border-color: rgba(244, 214, 140, 0.72);
   transform: translateY(-4px);
 }
 
@@ -402,24 +404,24 @@
   display: grid;
   place-items: center;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(45, 212, 191, 0.3);
-  color: #5eead4;
+  border: 1px solid rgba(214, 168, 75, 0.32);
+  color: #e9c676;
   transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .corp-step-item.is-current .corp-icon-squircle {
-  background: linear-gradient(135deg, rgba(45, 212, 191, 0.32), rgba(214, 168, 75, 0.25));
-  border-color: #99f6e4;
-  color: #ffffff;
+  background: linear-gradient(135deg, rgba(122, 32, 33, 0.65), rgba(214, 168, 75, 0.35));
+  border-color: #f6df9d;
+  color: #fff8e1;
 }
 
-/* Equalizer 3-bar telemetry inside every corporate card */
+/* Equalizer 3-bar telemetry inside every corporate card (Brass Gold gradient) */
 .corp-eq-bars {
   display: inline-flex;
   align-items: flex-end;
   gap: 2.5px;
   height: 16px;
-  opacity: 0.45;
+  opacity: 0.48;
   transition: opacity 0.25s ease;
 }
 
@@ -432,7 +434,7 @@
   width: 3px;
   height: 14px;
   border-radius: 2px;
-  background: linear-gradient(180deg, #5eead4, #f3d280);
+  background: linear-gradient(180deg, #fae39c, #c8a45d);
   transform-origin: bottom center;
   transform: scaleY(0.35);
 }
@@ -445,13 +447,31 @@
   transform: scaleY(0.45);
 }
 
+.corp-card-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
 .corp-card-title {
   position: relative;
   z-index: 1;
   font-size: 0.92rem;
   line-height: 1.32;
   font-weight: 700;
-  color: #f8fafc;
+  color: #fcf7ec;
+  text-wrap: balance;
+}
+
+.corp-mobile-detail {
+  display: none;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: rgba(244, 237, 222, 0.8);
+  text-wrap: pretty;
 }
 
 .corp-card-meta-badge {
@@ -461,27 +481,27 @@
   display: inline-flex;
   align-items: center;
   gap: 0.34rem;
-  padding: 0.22rem 0.56rem;
+  padding: 0.24rem 0.58rem;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  color: rgba(226, 232, 240, 0.78);
+  border: 1px solid rgba(214, 168, 75, 0.2);
+  color: rgba(244, 237, 222, 0.8);
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .corp-step-item.is-current .corp-card-meta-badge {
-  background: rgba(45, 212, 191, 0.18);
-  border-color: rgba(94, 234, 212, 0.5);
-  color: #ccfbf1;
+  background: rgba(122, 32, 33, 0.42);
+  border-color: rgba(244, 214, 140, 0.55);
+  color: #fcecb8;
 }
 
 .corp-badge-pip {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #2dd4bf;
+  background: #d6a84b;
 }
 
 .corp-card-bottom-track {
@@ -497,7 +517,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #14b8a6, #f3d280);
+  background: linear-gradient(90deg, #7a2021, #d6a84b, #f7df99);
   transform-origin: left center;
   transform: scaleX(0);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -513,8 +533,8 @@
   margin-top: 1.25rem;
   padding: 0.95rem 1.3rem;
   border-radius: 12px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.055), rgba(45, 212, 191, 0.065));
-  border: 1px solid rgba(45, 212, 191, 0.28);
+  background: linear-gradient(90deg, rgba(122, 32, 33, 0.18), rgba(214, 168, 75, 0.08));
+  border: 1px solid rgba(214, 168, 75, 0.3);
   backdrop-filter: blur(10px);
   display: flex;
   flex-wrap: wrap;
@@ -535,15 +555,15 @@
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  background: linear-gradient(135deg, #2dd4bf, #f3d280);
-  color: #081318;
+  background: linear-gradient(135deg, #c8a45d, #f6dc8e);
+  color: #0e1628;
   font-size: 0.72rem;
   font-weight: 800;
 }
 
 .corp-brief-badge strong {
   font-size: 0.98rem;
-  color: #f8fafc;
+  color: #fcf7ec;
 }
 
 .corp-brief-bar p {
@@ -551,7 +571,8 @@
   flex: 1 1 340px;
   font-size: 0.88rem;
   line-height: 1.55;
-  color: rgba(226, 232, 240, 0.86);
+  color: rgba(244, 237, 222, 0.86);
+  text-wrap: pretty;
 }
 
 /* Compositor Keyframes */
@@ -664,25 +685,42 @@
   }
 }
 
+@media (pointer: coarse) {
+  .corp-motion-toggle,
+  .corp-telemetry-pill {
+    min-block-size: 42px;
+  }
+}
+
+/* Tablet (681px - 1120px): 3x2 balanced responsive grid, zero sideways clipping */
 @media (max-width: 1120px) {
-  .corp-track-canvas {
-    width: max-content;
-    min-width: 100%;
+  .corp-track-scroll {
+    overflow: visible;
+    padding: 0;
   }
 
-  .corp-timeline-grid {
-    grid-template-columns: repeat(6, 206px);
-    gap: 0.85rem;
+  .corp-track-canvas {
+    width: 100%;
+    min-width: 0;
   }
 
   .corp-rail-bg,
   .corp-rail-beam,
   .corp-packet-track {
-    left: 103px;
-    right: 103px;
+    display: none;
+  }
+
+  .corp-timeline-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem 0.85rem;
+  }
+
+  .corp-node-slot {
+    margin-bottom: 0.65rem;
   }
 }
 
+/* Mobile (<= 680px): Vertical illuminated timeline spine on left + full-width stacked cards */
 @media (max-width: 680px) {
   .book-ride-intro-section {
     padding: 1.6rem 0 1.25rem;
@@ -693,32 +731,167 @@
   }
 
   .corp-showcase-section {
-    padding: 2rem 0 2.2rem;
+    padding: 2rem 0 2.25rem;
   }
 
-  .corp-timeline-grid {
-    grid-template-columns: repeat(6, 188px);
-    gap: 0.68rem;
+  .corp-stage-container {
+    max-width: 100%;
+    padding: 0 1rem;
+  }
+
+  .corp-head {
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+    gap: 0.85rem;
+  }
+
+  .corp-kicker {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    padding: 0.28rem 0.68rem;
+    line-height: 1.35;
+  }
+
+  .corp-controls {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .corp-track-canvas {
+    width: 100%;
+    min-width: 0;
   }
 
   .corp-rail-bg,
   .corp-rail-beam,
   .corp-packet-track {
-    left: 94px;
-    right: 94px;
+    display: block;
+    left: 17px;
+    right: auto;
+    top: 70px;
+    bottom: 70px;
+    width: 3px;
+    height: auto;
+  }
+
+  .corp-rail-bg {
+    background: linear-gradient(
+      180deg,
+      rgba(122, 32, 33, 0.35),
+      rgba(255, 255, 255, 0.16) 50%,
+      rgba(214, 168, 75, 0.24)
+    );
+  }
+
+  .corp-rail-beam {
+    background: linear-gradient(180deg, #7a2021 0%, #c8a45d 55%, #f8e3a1 100%);
+    transform-origin: center top;
+    transform: scaleY(var(--corp-progress, 0));
+  }
+
+  .corp-packet-carrier {
+    width: 100%;
+    height: 100%;
+    transform: translateY(calc(var(--corp-progress, 0) * 100%));
+  }
+
+  .corp-packet-core {
+    top: 0;
+    left: 50%;
+    width: 8px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+  }
+
+  .corp-timeline-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.72rem;
+  }
+
+  .corp-step-trigger {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  .corp-node-slot {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 0;
+    align-self: center;
+  }
+
+  .corp-node-squircle {
+    width: 32px;
+    height: 32px;
+    font-size: 0.68rem;
+  }
+
+  .corp-step-item.is-current .corp-node-squircle {
+    transform: scale(1.12);
   }
 
   .corp-card {
-    min-height: 158px;
-    padding: 0.9rem 0.78rem;
+    min-height: 0;
+    padding: 0.85rem 0.9rem 0.9rem;
+    gap: 0.48rem;
+  }
+
+  .corp-icon-squircle {
+    width: 34px;
+    height: 34px;
   }
 
   .corp-card-title {
-    font-size: 0.86rem;
+    font-size: 0.88rem;
+    line-height: 1.28;
+  }
+
+  .corp-mobile-detail {
+    display: block;
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  .corp-step-item:not(.is-current) .corp-mobile-detail {
+    color: rgba(244, 237, 222, 0.65);
+  }
+
+  .corp-card-meta-badge {
+    margin-top: 0.15rem;
+  }
+
+  .corp-step-item.is-current .corp-card {
+    transform: translateY(0) translateX(2px);
+  }
+
+  .corp-step-trigger:hover .corp-card,
+  .corp-step-trigger:focus-visible .corp-card {
+    transform: none;
   }
 
   .corp-brief-bar {
-    padding: 0.85rem 1rem;
-    gap: 0.45rem;
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .corp-stage-container {
+    padding: 0 0.75rem;
+  }
+
+  .corp-step-trigger {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .corp-rail-bg,
+  .corp-rail-beam,
+  .corp-packet-track {
+    left: 15px;
   }
 }

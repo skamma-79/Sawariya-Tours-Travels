@@ -8,6 +8,7 @@ import TopUtilityBar from './components/layout/TopUtilityBar';
 import HeaderUspMarquee from './components/layout/HeaderUspMarquee';
 import Navbar from './components/layout/Navbar';
 import SitePreloader from './components/layout/SitePreloader';
+import SawariyaPromiseModal from './components/layout/SawariyaPromiseModal';
 import CustomTripPopup from './components/layout/CustomTripPopup';
 import MobileBottomBar from './components/layout/MobileBottomBar';
 import Footer from './components/layout/Footer';
@@ -32,6 +33,7 @@ export default function App() {
                 <main><AppRoutes /></main>
                 <Footer />
                 <MobileBottomBar />
+                <SawariyaPromiseModal />
                 <CustomTripPopup />
               </CatalogProvider>
             </LanguageProvider>

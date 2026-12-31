@@ -165,11 +165,12 @@ export default function WhyTravelWithUs() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPaused]);
 
-  // Keep mobile/tablet horizontal rail framed neatly as beam travels horizontally (until user swipes)
+  // Keep horizontal rail framed cleanly on large desktop screens only if ever overflowing
   useEffect(() => {
     const container = scrollRef.current;
     const gridEl = gridRef.current;
     if (!container || !gridEl || userTouchedRef.current || isPaused) return;
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) return;
     if (container.scrollWidth <= container.clientWidth + 4) return;
     const targetCard = gridEl.children[activeIndex];
     if (!targetCard) return;
@@ -280,7 +281,10 @@ export default function WhyTravelWithUs() {
                           </span>
                         </div>
 
-                        <strong className="why-step-title">{item.title}</strong>
+                        <div className="why-step-copy">
+                          <strong className="why-step-title">{item.title}</strong>
+                          <p className="why-mobile-detail">{item.detail}</p>
+                        </div>
 
                         <span className="why-card-tag">
                           <span className="why-card-tag-dot" aria-hidden="true" />

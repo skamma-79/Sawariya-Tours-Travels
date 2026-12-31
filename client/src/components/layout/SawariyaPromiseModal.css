@@ -1,0 +1,438 @@
+/* =====================================================================
+   The Sawariya Promise Modal — Royal Navy, Burgundy, Parchment & Gold
+   Native Top-Layer <dialog> with Blurred Backdrop & Responsive Scaling
+   ===================================================================== */
+
+:root:has(dialog.promise-dialog[open]) {
+  overflow: hidden;
+}
+
+dialog.promise-dialog:not([open]) {
+  display: none;
+}
+
+dialog.promise-dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(690px, calc(100vw - 28px));
+  width: min(690px, calc(100dvw - 28px));
+  max-width: none;
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 20px;
+  border: 1px solid rgba(200, 164, 93, 0.52);
+  background: #faf8f3;
+  color: var(--theme-text, #1a1a18);
+  box-shadow:
+    0 32px 80px rgba(6, 10, 22, 0.52),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  animation: promiseModalFadeScale 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+dialog.promise-dialog::backdrop {
+  background: rgba(8, 13, 24, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overscroll-behavior: contain;
+  animation: promiseBackdropFade 0.28s ease-out both;
+}
+
+@supports (transition-behavior: allow-discrete) {
+  dialog.promise-dialog {
+    transition:
+      opacity 0.28s ease,
+      transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 0.28s allow-discrete,
+      display 0.28s allow-discrete;
+  }
+
+  @starting-style {
+    dialog.promise-dialog[open] {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+    }
+
+    dialog.promise-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes promiseModalFadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes promiseBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes promisePillarRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.promise-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.promise-close-btn {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 168, 75, 0.45);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f9e6b3;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.promise-close-btn:hover {
+  background: #7a2021;
+  border-color: #f6d989;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+.promise-close-btn:focus-visible {
+  background: #141d31;
+  border-color: #f6d989;
+  color: #ffffff;
+  outline: 2px solid #f6d989;
+  outline-offset: 2px;
+}
+
+/* Top Navy-Gold-Burgundy Header */
+.promise-header {
+  position: relative;
+  padding: 1.45rem 3.25rem 1.25rem 1.65rem;
+  background:
+    radial-gradient(ellipse 75% 75% at 100% 0%, rgba(122, 32, 33, 0.34), transparent 65%),
+    radial-gradient(ellipse 65% 65% at 0% 100%, rgba(214, 168, 75, 0.16), transparent 65%),
+    linear-gradient(145deg, #10182b 0%, #162139 58%, #1c2844 100%);
+  border-bottom: 2px solid rgba(200, 164, 93, 0.55);
+  color: #fcf7ec;
+}
+
+.promise-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(122, 32, 33, 0.55);
+  border: 1px solid rgba(214, 168, 75, 0.52);
+  color: #f6df9d;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.52rem;
+}
+
+.promise-header h2 {
+  margin: 0 0 0.34rem;
+  font-family: var(--theme-font-heading, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.5rem, 1.25rem + 1.4vw, 2.08rem);
+  line-height: 1.1;
+  color: #fcf7ec;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.promise-subheading {
+  margin: 0;
+  font-size: clamp(0.86rem, 0.82rem + 0.25vw, 0.96rem);
+  font-weight: 600;
+  color: #f3d78a;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* Warm Cream Parchment Content Area */
+.promise-body {
+  padding: 1.25rem 1.65rem 1.45rem;
+  background: linear-gradient(180deg, #fffdf8 0%, #faf5ea 100%);
+  display: grid;
+  gap: 1.05rem;
+}
+
+.promise-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--theme-muted, #57534e);
+  text-wrap: pretty;
+}
+
+.promise-pillars-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.68rem;
+}
+
+.promise-pillar-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.72rem;
+  padding: 0.8rem 0.88rem;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid rgba(200, 164, 93, 0.34);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.045);
+  min-width: 0;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.promise-pillar-card:hover {
+  border-color: #c8a45d;
+  box-shadow: 0 10px 22px rgba(20, 29, 49, 0.08);
+  transform: translateY(-1px);
+}
+
+.promise-pillar-card.is-wide {
+  grid-column: 1 / -1;
+  background: linear-gradient(90deg, #ffffff 0%, #fbf5e7 100%);
+  border-color: rgba(200, 164, 93, 0.48);
+}
+
+.promise-pillar-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #141d31 0%, #1d2742 100%);
+  border: 1px solid rgba(214, 168, 75, 0.48);
+  color: #f6d989;
+}
+
+.promise-pillar-text {
+  display: grid;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.promise-pillar-text strong {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: #141d31;
+  line-height: 1.25;
+}
+
+.promise-pillar-text p {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.44;
+  color: var(--theme-muted, #5c534b);
+  text-wrap: pretty;
+}
+
+.promise-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(200, 164, 93, 0.34);
+}
+
+.promise-closing {
+  margin: 0;
+  font-family: var(--theme-font-heading, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.06rem, 0.95rem + 0.45vw, 1.25rem);
+  font-weight: 700;
+  color: #7a2021;
+  letter-spacing: -0.01em;
+}
+
+.promise-cta-btn {
+  background: linear-gradient(135deg, #141d31 0%, #1f2b49 100%);
+  border: 1px solid rgba(214, 168, 75, 0.6);
+  color: #f9e3a8;
+  border-radius: 999px;
+  padding: 0.58rem 1.25rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.promise-cta-btn:hover,
+.promise-cta-btn:focus-visible {
+  background: #7a2021;
+  border-color: #f6d989;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(122, 32, 33, 0.24);
+  outline: 2px solid #c8a45d;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.promise-dialog[open] .promise-pillar-card {
+    animation: promisePillarRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--promise-stagger, 0ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.promise-dialog[open],
+  dialog.promise-dialog::backdrop,
+  .promise-pillar-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .promise-close-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .promise-cta-btn {
+    min-height: 44px;
+  }
+}
+
+/* Tablet & Mobile Responsive Adaptations */
+@media (max-width: 680px) {
+  dialog.promise-dialog[open] {
+    width: calc(100vw - 20px);
+    width: calc(100dvw - 20px);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 16px;
+  }
+
+  .promise-close-btn {
+    top: 0.62rem;
+    right: 0.62rem;
+    width: 34px;
+    height: 34px;
+  }
+
+  .promise-header {
+    padding: 0.92rem 2.85rem 0.78rem 1rem;
+  }
+
+  .promise-eyebrow {
+    font-size: 0.59rem;
+    padding: 0.18rem 0.52rem;
+    margin-bottom: 0.34rem;
+  }
+
+  .promise-header h2 {
+    font-size: clamp(1.3rem, 1.1rem + 1.2vw, 1.54rem);
+    margin-bottom: 0.24rem;
+  }
+
+  .promise-subheading {
+    font-size: 0.81rem;
+  }
+
+  .promise-body {
+    padding: 0.78rem 0.98rem 0.88rem;
+    gap: 0.56rem;
+  }
+
+  .promise-lead {
+    font-size: 0.77rem;
+    line-height: 1.42;
+  }
+
+  .promise-pillars-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .promise-pillar-card {
+    padding: 0.52rem 0.66rem;
+    gap: 0.55rem;
+    border-radius: 10px;
+  }
+
+  .promise-pillar-card.is-wide {
+    grid-column: auto;
+  }
+
+  .promise-pillar-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .promise-pillar-text strong {
+    font-size: 0.8rem;
+  }
+
+  .promise-pillar-text p {
+    font-size: 0.71rem;
+    line-height: 1.32;
+  }
+
+  .promise-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 0.48rem;
+    padding-top: 0.56rem;
+  }
+
+  .promise-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 359px) {
+  dialog.promise-dialog[open] {
+    width: calc(100vw - 14px);
+    width: calc(100dvw - 14px);
+  }
+
+  .promise-header {
+    padding: 1rem 2.9rem 0.88rem 0.9rem;
+  }
+
+  .promise-body {
+    padding: 0.85rem 0.9rem 0.95rem;
+  }
+}

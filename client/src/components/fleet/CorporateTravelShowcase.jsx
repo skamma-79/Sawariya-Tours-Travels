@@ -142,11 +142,12 @@ export default function CorporateTravelShowcase() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPaused]);
 
-  // Smooth horizontal focus tracking on mobile/tablet horizontal rail until touched
+  // Smooth horizontal focus tracking on desktop rail only when overflowing
   useEffect(() => {
     const container = scrollRef.current;
     const gridEl = gridRef.current;
     if (!container || !gridEl || userTouchedRef.current || isPaused) return;
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) return;
     if (container.scrollWidth <= container.clientWidth + 4) return;
     const targetCard = gridEl.children[activeIndex];
     if (!targetCard) return;
@@ -261,7 +262,10 @@ export default function CorporateTravelShowcase() {
                           </span>
                         </div>
 
-                        <strong className="corp-card-title">{item.title}</strong>
+                        <div className="corp-card-copy">
+                          <strong className="corp-card-title">{item.title}</strong>
+                          <p className="corp-mobile-detail">{item.detail}</p>
+                        </div>
 
                         <span className="corp-card-meta-badge">
                           <span className="corp-badge-pip" aria-hidden="true" />

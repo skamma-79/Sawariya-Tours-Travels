@@ -123,7 +123,9 @@ export default function BookRide() {
         from: selectedFixedRoute.from,
         to: selectedFixedRoute.to,
         distanceKm: selectedFixedRoute.distanceKm,
-        duration: selectedRoute?.duration
+        duration: selectedRoute?.duration || selectedFixedRoute.durationLabel,
+        durationLabel: selectedFixedRoute.durationLabel || selectedRoute?.durationLabel || selectedRoute?.duration,
+        estimatedDuration: selectedFixedRoute.durationLabel || selectedRoute?.estimatedDuration || selectedRoute?.durationLabel
       }
     : selectedRoute;
 
@@ -199,6 +201,16 @@ export default function BookRide() {
       const nextParams = new URLSearchParams(searchParams);
       nextParams.delete('fixedRoute');
       nextParams.delete('vehicle');
+      lastAppliedQueryRef.current = nextParams.toString();
+      setSearchParams(nextParams, { replace: true });
+    }
+  };
+
+  const handleVehicleChange = (nextVehicleSlug) => {
+    setSelectedVehicleSlug(nextVehicleSlug);
+    if (selectedFixedSlug) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.set('vehicle', nextVehicleSlug);
       lastAppliedQueryRef.current = nextParams.toString();
       setSearchParams(nextParams, { replace: true });
     }
@@ -367,6 +379,7 @@ export default function BookRide() {
                   selectedRoute={routeBuilderRoute}
                   selectedFixedRoute={selectedFixedRoute}
                   preferredVehicleSlug={selectedVehicleSlug}
+                  onVehicleChange={handleVehicleChange}
                   tripType={tripType}
                   onTripTypeChange={handleTripTypeChange}
                   customPickupOverride={filteredRoutes.length === 0 ? pickupCityToken : (unmatchedOverrides.pickup || undefined)}

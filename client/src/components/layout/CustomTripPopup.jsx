@@ -159,18 +159,31 @@ export default function CustomTripPopup() {
     if (handledVisitRef.current || pathname.startsWith('/custom-trip')) return undefined;
 
     let timerId = null;
+    let deferredTimerId = null;
     let started = false;
+
+    const tryOpen = () => {
+      if (handledVisitRef.current || pathnameRef.current.startsWith('/custom-trip')) return;
+      if (window.__SAWARIYA_PROMISE_PENDING__ || document.querySelector('dialog[open]')) {
+        return;
+      }
+      handledVisitRef.current = true;
+      setIsOpen(true);
+    };
+
+    const handlePromiseClosed = () => {
+      if (handledVisitRef.current || pathnameRef.current.startsWith('/custom-trip')) return;
+      if (deferredTimerId) window.clearTimeout(deferredTimerId);
+      deferredTimerId = window.setTimeout(tryOpen, 2500);
+    };
 
     const schedulePopup = (delayMs) => {
       if (started || handledVisitRef.current) return;
       started = true;
-      timerId = window.setTimeout(() => {
-        if (!handledVisitRef.current && !pathnameRef.current.startsWith('/custom-trip')) {
-          handledVisitRef.current = true;
-          setIsOpen(true);
-        }
-      }, delayMs);
+      timerId = window.setTimeout(tryOpen, delayMs);
     };
+
+    window.addEventListener('sawariya:promise-closed', handlePromiseClosed, { once: true });
 
     const handlePreloaderComplete = () => {
       schedulePopup(POPUP_DELAY_AFTER_PRELOADER_MS);
@@ -198,7 +211,9 @@ export default function CustomTripPopup() {
 
     return () => {
       window.removeEventListener('sawariya:preloader-complete', handlePreloaderComplete);
+      window.removeEventListener('sawariya:promise-closed', handlePromiseClosed);
       if (timerId) window.clearTimeout(timerId);
+      if (deferredTimerId) window.clearTimeout(deferredTimerId);
     };
   }, [pathname]);
 
