@@ -240,7 +240,7 @@ export default function PackageDetails() {
               </h2>
               <p className="muted">{activeTier ? `${activeTier.guestScope} · ${activeTier.vehicle}` : pkg.priceBasis}</p>
               <div className="pkg-waived-line">
-                Chauffeur Highway Allowance ({pkgDays}D): <del>{formatPrice(waivedBataINR)}</del>{' '}
+                Chauffeur ({pkgDays}D): <del>{formatPrice(waivedBataINR)}</del>{' '}
                 <strong>Free ({formatPrice(0)})</strong>{' '}
                 <span className="pkg-waived-usd">(<del>{formatUsd(waivedBataINR)}</del> · {formatUsd(0)})</span>
               </div>

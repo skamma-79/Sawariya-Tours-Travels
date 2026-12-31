@@ -338,7 +338,7 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
 
     const vehicleDistanceFareINR = basePackageFareINR - includedAllowanceINR;
     const waivedChauffeurAllowanceINR = includedAllowanceINR + extraDaysAllowanceINR;
-    // Roll chauffeur highway allowance cleanly into top main base fare so customers see ₹0 separate bata
+    // Roll chauffeur allowance cleanly into top main base fare so customers see ₹0 separate charge
     const allInclusiveBaseRouteFareINR = vehicleDistanceFareINR + waivedChauffeurAllowanceINR;
 
     const routeStop = routeDoc?.optionalStops?.[0] || routeDoc?.optionalStop || null;
@@ -386,7 +386,7 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
         waivedChauffeurAllowanceINR,
         chauffeurAllowanceIncludedInBase: true
       },
-      note: 'Intercity route base fare includes private chauffeur highway allowance at ₹0 separate bata; FASTag tolls, border permits & parking apply at actuals.'
+      note: 'Intercity route base fare includes private chauffeur at ₹0 extra charge; FASTag tolls, border permits & parking apply at actuals.'
     };
   }
 

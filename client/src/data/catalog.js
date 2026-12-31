@@ -8,7 +8,7 @@ export const FAQS = [
     a: 'Both options are available. Many guests hire only our private AC vehicle with a chauffeur and book stays on their own, while families and international visitors can request curated 3★, 4★, 5★ hotels, heritage havelis, Thar desert camps, or Kerala houseboats directly in their custom quote.'
   },
   {
-    q: 'Are fuel, tolls, state permits, parking, and driver allowance (bata) clearly disclosed?',
+    q: 'Are fuel, tolls, state permits, parking, and chauffeur charges clearly disclosed?',
     a: 'Yes — transparency is our core promise. Highway journeys use a standard 250 km per calendar day minimum (or an agreed point-to-point / multi-day package fare). Your written quotation clearly separates base vehicle charges, driver daily allowance, highway tolls, state border permits, and parking with zero surprise bills at trip end.'
   },
   {

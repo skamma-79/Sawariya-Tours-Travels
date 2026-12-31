@@ -375,7 +375,7 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
                     <strong>Matched Corridor:</strong> {matchedRoute.route} ({matchedRoute.distanceKm} km · {matchedRoute.estimatedDuration || matchedRoute.duration})
                     {routeEstimate && (
                       <span style={{ display: 'block', fontSize: '0.78rem', color: 'var(--theme-muted)', marginTop: 2 }}>
-                        Chauffeur Highway Allowance: <del>{formatPrice(routeEstimate.breakdown?.waivedChauffeurAllowanceINR ?? 300)}</del> <strong>Free ({formatPrice(0)})</strong>
+                        Chauffeur: <del>{formatPrice(routeEstimate.breakdown?.waivedChauffeurAllowanceINR ?? 300)}</del> <strong>Free ({formatPrice(0)})</strong>
                       </span>
                     )}
                   </span>

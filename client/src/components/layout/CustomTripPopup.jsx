@@ -500,7 +500,7 @@ export default function CustomTripPopup() {
               <>
                 <PriceWithUsd amount={estimate.estimatedTotalINR} />
                 <span className="pkg-waived-line">
-                  Chauffeur Bata: <del>{formatPrice(estimate.breakdown?.waivedChauffeurAllowanceINR ?? (days * 300))}</del> <strong>Free ({formatPrice(0)})</strong>
+                  Chauffeur: <del>{formatPrice(estimate.breakdown?.waivedChauffeurAllowanceINR ?? (days * 300))}</del> <strong>Free ({formatPrice(0)})</strong>
                 </span>
               </>
             )}

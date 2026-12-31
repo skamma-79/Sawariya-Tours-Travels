@@ -126,7 +126,7 @@ export default function RoutesPricingPanel({ onNotify, onRequestConfirm, onDataC
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: '1rem' }}>
           <div>
             <h3>Centralized Pricing Rules (`PricingConfig`)</h3>
-            <p className="muted" style={{ fontSize: '0.84rem', margin: 0 }}>Controls backend highway bata, GST %, minimum daily km, rental base thresholds, and custom trip defaults.</p>
+            <p className="muted" style={{ fontSize: '0.84rem', margin: 0 }}>Controls backend chauffeur rate, GST %, minimum daily km, rental base thresholds, and custom trip defaults.</p>
           </div>
           <button type="submit" className="btn btn-primary" disabled={savingCfg}>
             <Save size={15} /> {savingCfg ? 'Saving…' : 'Save Pricing Config'}
@@ -134,7 +134,7 @@ export default function RoutesPricingPanel({ onNotify, onRequestConfirm, onDataC
         </div>
 
         <div className="grid-4" style={{ gap: '0.75rem' }}>
-          <div className="form-group"><label className="label" htmlFor="cfg-bata">Driver Bata / Day (INR)</label><input id="cfg-bata" type="number" min="0" className="input" value={cfgForm.driverAllowancePerDayINR} onChange={(e) => setCfgForm({ ...cfgForm, driverAllowancePerDayINR: e.target.value })} /></div>
+          <div className="form-group"><label className="label" htmlFor="cfg-bata">Chauffeur Rate / Day (INR)</label><input id="cfg-bata" type="number" min="0" className="input" value={cfgForm.driverAllowancePerDayINR} onChange={(e) => setCfgForm({ ...cfgForm, driverAllowancePerDayINR: e.target.value })} /></div>
           <div className="form-group"><label className="label" htmlFor="cfg-gst">GST Rate (%)</label><input id="cfg-gst" type="number" step="0.5" min="0" max="50" className="input" value={cfgForm.gstRatePercent} onChange={(e) => setCfgForm({ ...cfgForm, gstRatePercent: e.target.value })} /></div>
           <div className="form-group"><label className="label" htmlFor="cfg-minkm">Minimum Daily Km</label><input id="cfg-minkm" type="number" min="50" className="input" value={cfgForm.minimumDailyKm} onChange={(e) => setCfgForm({ ...cfgForm, minimumDailyKm: e.target.value })} /></div>
           <div className="form-group"><label className="label" htmlFor="cfg-rt">Round-Trip Multiplier</label><input id="cfg-rt" type="number" step="0.05" min="1" max="3" className="input" value={cfgForm.roundTripMultiplier} onChange={(e) => setCfgForm({ ...cfgForm, roundTripMultiplier: e.target.value })} /></div>

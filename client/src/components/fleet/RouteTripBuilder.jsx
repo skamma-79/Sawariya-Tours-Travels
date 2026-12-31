@@ -1074,8 +1074,8 @@ export default function RouteTripBuilder({
 
             <div>
               <dt>
-                Chauffeur Highway Allowance
-                <small>Driver allowance included — zero separate bata</small>
+                Chauffeur
+                <small>Private chauffeur included — ₹0 extra charge</small>
               </dt>
               <dd>
                 <div className="rental-waived-stack">

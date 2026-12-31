@@ -237,7 +237,7 @@ export default function AdminDashboard() {
                     <div className="card-body">
                       <h3><MapPin size={17} style={{ verticalAlign: '-3px', marginRight: 6 }} />Routes &amp; Pricing</h3>
                       <p className="muted" style={{ fontSize: '0.86rem' }}>
-                        Manage {stats.totalRoutes} corridors, highway driver bata, GST %, and custom itinerary rates.
+                        Manage {stats.totalRoutes} corridors, chauffeur daily rate, GST %, and custom itinerary rates.
                       </p>
                       <button type="button" className="btn btn-primary" onClick={() => setActiveTab('routes')}>Configure Rates</button>
                     </div>

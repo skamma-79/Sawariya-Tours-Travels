@@ -318,7 +318,7 @@ export default function GoldenTriangleShowcase({
           <PriceWithUsd amount={priceINR} />
           <small>{metaText}</small>
           <div className="pkg-waived-line">
-            Chauffeur Allowance ({pkgDays}D): <del>{formatPrice(waivedBataINR)}</del>{' '}
+            Chauffeur ({pkgDays}D): <del>{formatPrice(waivedBataINR)}</del>{' '}
             <strong>Free ({formatPrice(0)})</strong>{' '}
             <span className="pkg-waived-usd">(<del>{formatUsd(waivedBataINR)}</del>)</span>
           </div>

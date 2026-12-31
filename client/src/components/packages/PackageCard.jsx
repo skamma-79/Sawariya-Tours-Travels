@@ -122,7 +122,7 @@ export default function PackageCard({ pkg }) {
           <PriceWithUsd amount={pkg.priceINR} className="price-dual-pkgcard" />
           <div style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>{compactPriceNote}</div>
           <div className="pkg-waived-line">
-            Chauffeur Allowance: <del>{formatPrice(waivedBataINR)}</del> <strong>Free ({formatPrice(0)})</strong>{' '}
+            Chauffeur: <del>{formatPrice(waivedBataINR)}</del> <strong>Free ({formatPrice(0)})</strong>{' '}
             <span className="pkg-waived-usd">(<del>{formatUsd(waivedBataINR)}</del>)</span>
           </div>
         </div>

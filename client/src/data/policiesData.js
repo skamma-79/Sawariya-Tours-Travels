@@ -34,7 +34,7 @@ export const POLICIES = {
     tableHeaders: ['Booking Format', 'Pricing Basis', 'Mandatory Written Disclosures Before Deposit'],
     tableRows: [
       ['Private Chauffeur Car-Only Rental', 'Per-vehicle (fixed city package or 250 km/calendar day outstation minimum)', 'Vehicle category, seating/luggage cap, extra km/hour tariff, tolls, parking, permits & driver allowance'],
-      ['Fixed One-Way Intercity Transfer', 'All-inclusive fixed point-to-point fare by cab category', 'Cab fare, fuel, driver bata, highway tolls & state border taxes included; station/airport parking & detours excluded'],
+      ['Fixed One-Way Intercity Transfer', 'All-inclusive fixed point-to-point fare by cab category', 'Cab fare, fuel, chauffeur, highway tolls & state border taxes included; station/airport parking & detours excluded'],
       ['Private Tour Package (Car-Only Option)', 'Per-group / per-vehicle starting rate (no hotel)', 'Cities covered, duration, vehicle type, sightseeing scope, excluded monuments, meals & optional hotel add-on note'],
       ['Bespoke Tiered Package (Car + Hotel)', 'Total package rate (e.g., 1–2 Guests | 1 Room + Breakfast)', 'Selected tier (Standard 3★ / Superior 4★ / Luxury 5★), exact car model range, meal basis, inclusions & exclusions']
     ],

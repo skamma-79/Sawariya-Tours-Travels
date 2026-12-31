@@ -803,7 +803,7 @@ export default function CustomTrip() {
                   </h4>
                   {estimate && (
                     <p className="muted pkg-waived-line is-light" style={{ marginTop: 6 }}>
-                      Chauffeur Highway Allowance ({form.days}D):{' '}
+                      Chauffeur ({form.days}D):{' '}
                       <del>{formatPrice(estimate.breakdown?.waivedChauffeurAllowanceINR ?? ((Number(form.days) || 1) * 300))}</del>{' '}
                       <strong>Free ({formatPrice(0)})</strong>{' '}
                       <span className="pkg-waived-usd">(<del>{formatUsd(estimate.breakdown?.waivedChauffeurAllowanceINR ?? ((Number(form.days) || 1) * 300))}</del> · {formatUsd(0)})</span>
