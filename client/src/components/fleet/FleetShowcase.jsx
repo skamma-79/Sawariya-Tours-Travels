@@ -99,6 +99,8 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
             <img
               src={activeAngle.src}
               alt={`${activeVehicle.name} — ${activeAngle.label}`}
+              fetchpriority="high"
+              decoding="async"
               onError={(e) => {
                 if (fallbackImage && e.currentTarget.getAttribute('src') !== fallbackImage) {
                   e.currentTarget.src = fallbackImage;
@@ -138,6 +140,8 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
                   src={angle.src}
                   alt={`${activeVehicle.name} ${angle.label}`}
                   loading="lazy"
+                  fetchpriority="low"
+                  decoding="async"
                   onError={(e) => {
                     if (fallbackImage && e.currentTarget.getAttribute('src') !== fallbackImage) {
                       e.currentTarget.src = fallbackImage;

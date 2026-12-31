@@ -6,7 +6,7 @@ import {
 import { useCatalog } from '../context/CatalogContext';
 import { buildCustomTripUrl, getAccommodationLabel } from '../utils/customTrip';
 import { useLanguage } from '../context/LanguageContext';
-import { updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 
 function MoodActionRow({ profile }) {
@@ -31,6 +31,9 @@ function MoodActionRow({ profile }) {
           Sample Itinerary
         </Link>
       )}
+      <Link to={`/packages?mood=${encodeURIComponent(profile.mood)}`} className="btn btn-quiet">
+        Matching Packages
+      </Link>
       <Link to={rideUrl} className="btn btn-quiet">
         Book Car
       </Link>
@@ -187,12 +190,39 @@ export default function TravelByMood() {
   const activeMood = searchParams.get('mood') || 'all';
 
   useEffect(() => {
+    const moodItems = moods.map((m, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: m.mood || m.name,
+      url: resolveAbsoluteUrl(`/travel-by-mood?mood=${encodeURIComponent(m.mood || m.name)}`)
+    }));
+
     updatePageMeta({
       title: 'Travel by Mood — Curated India Journeys | Sawariya Tour and Travels',
       description: 'Explore private chauffeur journeys across India tailored by travel mood — family holidays, romantic lakes, spiritual circuits, wildlife safaris, desert adventure, and group convoys.',
-      canonicalPath: '/travel-by-mood'
+      canonicalPath: '/travel-by-mood',
+      robots: 'index, follow',
+      image: moods[0]?.image || '/images/home/ezvikiqgdffpxbrb5ibh.webp',
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbListSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Travel by Mood', path: '/travel-by-mood' }
+          ]),
+          {
+            '@type': 'CollectionPage',
+            name: 'India Tours by Travel Mood & Style',
+            url: resolveAbsoluteUrl('/travel-by-mood'),
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: moodItems
+            }
+          }
+        ].filter(Boolean)
+      }
     });
-  }, []);
+  }, [moods]);
 
   const visibleProfiles = activeMood === 'all'
     ? moods
@@ -262,7 +292,7 @@ export default function TravelByMood() {
                   className={`mood-feature-card layout-${profile.layout}`}
                 >
                   <div className="mood-feature-media">
-                    <img src={profile.image} alt={label} loading="lazy" />
+                    <img src={profile.image} alt={`${label} private India tour in ${profile.state}`} loading="lazy" decoding="async" />
                     <span className="mood-media-badge">{profile.badge}</span>
                     <div className="mood-media-meta">
                       <span><Compass size={12} /> {profile.state}</span>

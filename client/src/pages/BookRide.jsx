@@ -5,6 +5,7 @@ import { useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 import PriceWithUsd from '../components/common/PriceWithUsd';
 import BookRideForm from '../components/fleet/BookRideForm';
 import CorporateTravelShowcase from '../components/fleet/CorporateTravelShowcase';
@@ -65,6 +66,45 @@ export default function BookRide() {
   } = useRouteCustomization(unifiedRoutes, pickupFilter);
 
   const searchKey = searchParams.toString();
+
+  useEffect(() => {
+    const sampleRoutes = (routes || []).slice(0, 10).map((item, idx) => ({
+      '@type': 'Offer',
+      position: idx + 1,
+      name: item.route,
+      priceCurrency: 'INR',
+      price: item.oneWayFareINR ?? item.fareINR ?? undefined
+    }));
+
+    updatePageMeta({
+      title: 'Outstation Cab Booking & One-Way Taxi Fares | Sawariya Tour and Travels',
+      description: 'Book private outstation cabs and fixed one-way drops from Delhi NCR and Jaipur to Agra, Udaipur, Jodhpur, Varanasi and beyond with transparent tariffs and GST invoices.',
+      canonicalPath: '/book-a-ride',
+      robots: 'index, follow',
+      image: '/images/fleet/om0vmb98ijb08vswt0oa.webp',
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbListSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Routes & Book a Ride', path: '/book-a-ride' }
+          ]),
+          {
+            '@type': 'Service',
+            name: 'Intercity & Outstation Private Cab Service India',
+            serviceType: 'TaxiService',
+            url: resolveAbsoluteUrl('/book-a-ride'),
+            areaServed: ['Delhi / NCR', 'Uttar Pradesh', 'Rajasthan', 'Haryana', 'India'],
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: 'Popular Outstation & One-Way Routes',
+              itemListElement: sampleRoutes
+            }
+          }
+        ].filter(Boolean)
+      }
+    });
+  }, [routes]);
 
   useEffect(() => {
     if (paramFixedRoute && !oneWayFares.length) {

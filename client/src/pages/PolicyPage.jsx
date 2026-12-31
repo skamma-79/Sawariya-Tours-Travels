@@ -10,7 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { POLICIES, POLICY_META, POLICY_NAV } from '../data/policiesData';
-import { updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 function formatLeadInPoint(text) {
   const raw = String(text || '');
@@ -74,17 +74,28 @@ export default function PolicyPage() {
         '';
 
   useEffect(() => {
+    const policyPath = `/policies/${activeKey}`;
     updatePageMeta({
       title: content.seoTitle || `${content.title} | ${brandName}`,
       description: content.seoDescription || content.intro,
-      canonicalPath: `/policies/${activeKey}`,
-      schema: null,
+      canonicalPath: policyPath,
+      robots: 'index, follow',
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbListSchema([
+            { name: 'Home', path: '/' },
+            { name: content.title, path: policyPath }
+          ]),
+          {
+            '@type': 'WebPage',
+            name: content.title,
+            description: content.seoDescription || content.intro,
+            url: resolveAbsoluteUrl(policyPath)
+          }
+        ].filter(Boolean)
+      }
     });
-
-    const staleJsonLd = document.getElementById('stt-jsonld');
-    if (staleJsonLd) {
-      staleJsonLd.remove();
-    }
 
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [activeKey, brandName, content]);

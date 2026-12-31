@@ -1,32 +1,114 @@
-export function updatePageMeta({ title, description, canonicalPath = '/', schema = null }) {
-  const siteUrl = import.meta.env.VITE_SITE_URL || 'https://SawariyaToursTravels.in';
-  document.title = title;
+const DEFAULT_SITE_URL = 'https://sawariyatourstravels.in';
+const DEFAULT_SITE_NAME = 'Sawariya Tour and Travels';
+const DEFAULT_OG_IMAGE = '/images/home/udxjcriflkl0xxxpvusx.webp';
 
-  let descTag = document.querySelector('meta[name="description"]');
-  if (!descTag) {
-    descTag = document.createElement('meta');
-    descTag.name = 'description';
-    document.head.appendChild(descTag);
+export function getSiteUrl() {
+  const configured = import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL;
+  return String(configured).trim().replace(/\/+$/, '');
+}
+
+export function resolveAbsoluteUrl(pathOrUrl = '/') {
+  const raw = String(pathOrUrl || '/').trim();
+  if (/^https?:\/\//i.test(raw)) return raw;
+  const siteUrl = getSiteUrl();
+  const normalizedPath = raw.startsWith('/') ? raw : `/${raw}`;
+  return `${siteUrl}${normalizedPath}`;
+}
+
+function upsertMeta(attrName, attrValue, content) {
+  if (!content) return;
+  let el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
   }
-  descTag.content = description;
+  el.setAttribute('content', String(content));
+}
 
-  let canonTag = document.querySelector('link[rel="canonical"]');
-  if (!canonTag) {
-    canonTag = document.createElement('link');
-    canonTag.rel = 'canonical';
-    document.head.appendChild(canonTag);
+function removeMeta(attrName, attrValue) {
+  const el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (el) el.remove();
+}
+
+export function buildBreadcrumbListSchema(items = []) {
+  const cleanItems = (Array.isArray(items) ? items : []).filter((item) => item && item.name && item.path);
+  if (!cleanItems.length) return null;
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: cleanItems.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: resolveAbsoluteUrl(item.path)
+    }))
+  };
+}
+
+export function updatePageMeta({
+  title,
+  description,
+  canonicalPath = '/',
+  robots = 'index, follow',
+  ogType = 'website',
+  image = DEFAULT_OG_IMAGE,
+  schema = null
+} = {}) {
+  const normalizedPath = canonicalPath === '/'
+    ? '/'
+    : `/${String(canonicalPath || '').replace(/^\/+/, '').replace(/\/+$/, '')}`;
+  const canonicalUrl = resolveAbsoluteUrl(normalizedPath);
+  const ogImageUrl = resolveAbsoluteUrl(image || DEFAULT_OG_IMAGE);
+
+  if (title) {
+    document.title = title;
   }
-  canonTag.href = `${siteUrl}${canonicalPath}`;
 
-  const schemaId = 'stt-jsonld';
-  let scriptTag = document.getElementById(schemaId);
+  if (description) {
+    upsertMeta('name', 'description', description);
+  }
+
+  if (robots) {
+    upsertMeta('name', 'robots', robots);
+  } else {
+    removeMeta('name', 'robots');
+  }
+
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
+  }
+  canonical.setAttribute('href', canonicalUrl);
+
+  upsertMeta('property', 'og:type', ogType);
+  upsertMeta('property', 'og:site_name', DEFAULT_SITE_NAME);
+  upsertMeta('property', 'og:title', title || document.title);
+  if (description) {
+    upsertMeta('property', 'og:description', description);
+  }
+  upsertMeta('property', 'og:url', canonicalUrl);
+  upsertMeta('property', 'og:image', ogImageUrl);
+
+  upsertMeta('name', 'twitter:card', 'summary_large_image');
+  upsertMeta('name', 'twitter:title', title || document.title);
+  if (description) {
+    upsertMeta('name', 'twitter:description', description);
+  }
+  upsertMeta('name', 'twitter:image', ogImageUrl);
+
+  const scriptId = 'stt-jsonld';
+  const existingScript = document.getElementById(scriptId);
   if (schema) {
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
+    const script = existingScript || document.createElement('script');
+    script.id = scriptId;
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(schema);
+    if (!existingScript) {
+      document.head.appendChild(script);
     }
-    scriptTag.textContent = JSON.stringify(schema);
+  } else if (existingScript) {
+    existingScript.remove();
   }
 }

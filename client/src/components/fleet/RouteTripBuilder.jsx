@@ -592,7 +592,7 @@ export default function RouteTripBuilder({
                   >
                     {carImg ? (
                       <div className="route-car-thumb">
-                        <img src={carImg} alt={car.name} />
+                        <img src={carImg} alt={`${car.name} (${car.category}) outstation cab`} loading="lazy" decoding="async" />
                         <span className="route-car-cat-badge">{car.category}</span>
                       </div>
                     ) : (

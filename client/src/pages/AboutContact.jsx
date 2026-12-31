@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Award, Briefcase, Calendar, Mail, MapPin, Phone } from 'lucide-react';
 import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { FOUNDER_PROFILE } from '../data/brand';
@@ -12,10 +13,12 @@ import {
   validatePhoneField,
   validateRequiredText
 } from '../utils/inquiryValidation';
-import { updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, getSiteUrl, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function AboutContact() {
+  const { pathname } = useLocation();
+  const isContactRoute = pathname === '/contact';
   const { currency } = useCurrency();
   const { language } = useLanguage();
   const [status, setStatus] = useState('');
@@ -28,12 +31,47 @@ export default function AboutContact() {
   };
 
   useEffect(() => {
+    const siteUrl = getSiteUrl();
     updatePageMeta({
-      title: `About Us & Founder ${FOUNDER_PROFILE.name} | Sawariya Tour and Travels`,
-      description: `Founded in ${FOUNDER_PROFILE.foundedYear} by ${FOUNDER_PROFILE.name} (${FOUNDER_PROFILE.experienceYears} years experience), Sawariya Tour and Travels provides private chauffeur tours across India.`,
-      canonicalPath: '/about'
+      title: isContactRoute
+        ? 'Contact Sawariya Tour and Travels | Private Chauffeur Inquiry Desk'
+        : `About Sawariya Tour and Travels | Founder ${FOUNDER_PROFILE.name} (Since ${FOUNDER_PROFILE.foundedYear})`,
+      description: isContactRoute
+        ? 'Contact Sawariya Tour and Travels via phone (+91 7374817474), WhatsApp or email for private India tour quotes, outstation cabs and corporate bookings.'
+        : `Founded in ${FOUNDER_PROFILE.foundedYear} by ${FOUNDER_PROFILE.name} (${FOUNDER_PROFILE.experienceYears} years experience), Sawariya Tour and Travels provides private chauffeur tours across India.`,
+      canonicalPath: '/about',
+      robots: 'index, follow',
+      image: '/images/home/udxjcriflkl0xxxpvusx.webp',
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbListSchema([
+            { name: 'Home', path: '/' },
+            { name: isContactRoute ? 'Contact' : 'About', path: '/about' }
+          ]),
+          {
+            '@type': isContactRoute ? 'ContactPage' : 'AboutPage',
+            name: isContactRoute ? 'Contact Sawariya Tour and Travels' : 'About Sawariya Tour and Travels',
+            url: resolveAbsoluteUrl('/about'),
+            mainEntity: {
+              '@type': 'TravelAgency',
+              '@id': `${siteUrl}/#travelagency`,
+              name: 'Sawariya Tour and Travels',
+              foundingDate: String(FOUNDER_PROFILE.foundedYear),
+              founder: {
+                '@type': 'Person',
+                name: FOUNDER_PROFILE.name,
+                email: FOUNDER_PROFILE.email
+              },
+              email: FOUNDER_PROFILE.email,
+              telephone: ['+91-7374817474', '+91-8561997438'],
+              areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India']
+            }
+          }
+        ].filter(Boolean)
+      }
     });
-  }, []);
+  }, [isContactRoute]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -71,7 +109,7 @@ export default function AboutContact() {
       <div className="container">
         <div className="about-page-head">
           <span className="section-kicker">— &nbsp; SINCE {FOUNDER_PROFILE.foundedYear} · {FOUNDER_PROFILE.baseCity.toUpperCase()}</span>
-          <h1>About Sawariya Tour and Travels</h1>
+          <h1>{isContactRoute ? 'Contact Sawariya Tour and Travels' : 'About Sawariya Tour and Travels'}</h1>
           <p className="muted">
             Established in {FOUNDER_PROFILE.foundedYear}, delivering private AC chauffeur tours, curated multi-city journeys, and transparent car rentals across India.
           </p>

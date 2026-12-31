@@ -41,7 +41,8 @@ export default function AdminDashboard() {
     updatePageMeta({
       title: 'Admin Operations Dashboard | Sawariya Tour and Travels',
       description: 'Protected admin dashboard for managing vehicles, packages, destinations, routes, pricing, bookings, inquiries, and reviews.',
-      canonicalPath: '/admin'
+      canonicalPath: '/admin',
+      robots: 'noindex, nofollow'
     });
   }, []);
 

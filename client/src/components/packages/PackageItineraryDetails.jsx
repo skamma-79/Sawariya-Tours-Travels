@@ -125,6 +125,8 @@ export default function PackageItineraryDetails({
     );
   }
 
+  const SectionHeading = variant === 'page' ? 'h2' : 'h3';
+
   return (
     <div
       ref={containerRef}
@@ -136,7 +138,7 @@ export default function PackageItineraryDetails({
         <div className="card-body">
           <div className="pkg-panel-head">
             <div>
-              <h3>Day-Wise Itinerary</h3>
+              <SectionHeading>Day-Wise Itinerary</SectionHeading>
               <span className="pkg-panel-sub">Click any stop to inspect its route leg</span>
             </div>
             <button
@@ -195,7 +197,7 @@ export default function PackageItineraryDetails({
       <div className="card pkg-panel-card">
         <div className="card-body">
           <div className="pkg-inc-exc-block">
-            <h3>{includedLabel}</h3>
+            <SectionHeading>{includedLabel}</SectionHeading>
             <ul className="pkg-check-list is-included">
               {(pkg.inclusions || []).map((item, idx) => (
                 <li key={item} style={{ '--item-delay': `${idx * 0.09 + 0.12}s` }}>
@@ -207,7 +209,7 @@ export default function PackageItineraryDetails({
           </div>
 
           <div className="pkg-inc-exc-block" style={{ marginTop: '1.35rem' }}>
-            <h3>{excludedLabel}</h3>
+            <SectionHeading>{excludedLabel}</SectionHeading>
             <ul className="pkg-check-list is-excluded">
               {(pkg.exclusions || []).map((item, idx) => (
                 <li key={item} style={{ '--item-delay': `${idx * 0.09 + 0.28}s` }}>
@@ -220,7 +222,7 @@ export default function PackageItineraryDetails({
 
           {Array.isArray(pkg.goodToKnow) && pkg.goodToKnow.length > 0 && (
             <div className="pkg-inc-exc-block pkg-good-to-know" style={{ marginTop: '1.35rem' }}>
-              <h3>Good to Know</h3>
+              <SectionHeading>Good to Know</SectionHeading>
               <ul className="pkg-check-list is-notes">
                 {pkg.goodToKnow.map((item, idx) => (
                   <li key={item} style={{ '--item-delay': `${idx * 0.08 + 0.35}s` }}>

@@ -9,6 +9,7 @@ import PackageCard from '../components/packages/PackageCard';
 import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
 import SawariyaStandardBanner from '../components/packages/SawariyaStandardBanner';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 const MIN_BUDGET_INR = 2000;
 const MAX_BUDGET_INR = 100000;
@@ -27,6 +28,48 @@ export default function Packages() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const activeCatLabel = category && category !== 'All' ? category : 'All Categories';
+    const activeStateLabel = stateFilter && stateFilter !== 'all' ? (stateDisplayNames[stateFilter] || stateFilter) : 'India';
+    const titlePrefix = category && category !== 'All'
+      ? `${category} Private Tour Packages`
+      : stateFilter && stateFilter !== 'all'
+        ? `${activeStateLabel} Private Tour Packages`
+        : 'India Private Tour Packages (INR & USD)';
+
+    const sourceList = (items.length ? items : allCatalogPackages).slice(0, 15);
+    updatePageMeta({
+      title: `${titlePrefix} | Sawariya Tour and Travels`,
+      description: 'Compare curated Golden Triangle, Rajasthan, Uttar Pradesh spiritual and Pan-India private chauffeur tour packages with transparent starting fares and optional 3★–5★ hotels.',
+      canonicalPath: '/packages',
+      robots: 'index, follow',
+      image: '/images/home/kex3kcdk0qyf5p9xh8ez.webp',
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbListSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Tour Packages', path: '/packages' }
+          ]),
+          {
+            '@type': 'CollectionPage',
+            name: `${titlePrefix} (${activeCatLabel})`,
+            url: resolveAbsoluteUrl('/packages'),
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: sourceList.map((p, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: p.title,
+                url: resolveAbsoluteUrl(`/packages/${p.slug}`)
+              }))
+            }
+          }
+        ].filter(Boolean)
+      }
+    });
+  }, [category, stateFilter, stateDisplayNames, items, allCatalogPackages]);
 
   useEffect(() => {
     setCategory(searchParams.get('category') || 'All');

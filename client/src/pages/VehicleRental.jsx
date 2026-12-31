@@ -6,6 +6,7 @@ import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
 import FleetCard from '../components/fleet/FleetCard';
 import FleetShowcase from '../components/fleet/FleetShowcase';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 const resolveFleetId = (param, vehicles) => {
   if (!param || !vehicles.length) return null;
@@ -30,6 +31,43 @@ export default function VehicleRental() {
   const handleRentalSummaryChange = useCallback((summary) => {
     setRentalLiveSummary(summary);
   }, []);
+
+  useEffect(() => {
+    const vehicleItems = vehicles.map((car, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: `${car.name} (${car.category}) — ${car.passengers || 'Private Chauffeur'}`
+    }));
+
+    updatePageMeta({
+      title: 'Private Car Rental with Driver India (Dzire, Ertiga, Innova Crysta) | Sawariya Tour and Travels',
+      description: 'Rent private AC chauffeur cars in India for 6h/60km, 8h/80km, 10h/100km or 12h+ packages. Compare Swift Dzire, Etios, Ertiga and Innova Crysta with driver included.',
+      canonicalPath: '/fleet',
+      robots: 'index, follow',
+      image: vehicles[0]?.heroImage || '/images/fleet/om0vmb98ijb08vswt0oa.webp',
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbListSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Vehicle Rental & Fleet', path: '/fleet' }
+          ]),
+          {
+            '@type': 'Service',
+            name: 'Private Chauffeur-Driven Car Rental in India',
+            serviceType: 'AutoRental',
+            url: resolveAbsoluteUrl('/fleet'),
+            areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: 'Private AC Chauffeur Fleet',
+              itemListElement: vehicleItems
+            }
+          }
+        ].filter(Boolean)
+      }
+    });
+  }, [vehicles]);
 
   const searchKey = searchParams.toString();
 
@@ -67,6 +105,12 @@ export default function VehicleRental() {
   return (
     <section className="section">
       <div className="container">
+        {(vehiclesLoading || vehiclesError || !vehicles.length) && (
+          <div style={{ marginBottom: '1rem' }}>
+            <span className="section-kicker">FLEXIBLE CAR RENTAL · NO FIXED TOUR REQUIRED</span>
+            <h1>{t('pages.fleetTitle')}</h1>
+          </div>
+        )}
         <div className="fleet-page-hero-wrap">
           <FleetShowcase
             selectedVehicleId={selectedVehicleId}

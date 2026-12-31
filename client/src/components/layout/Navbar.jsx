@@ -199,6 +199,9 @@ export default function Navbar() {
                                         src={subItem.image}
                                         alt=""
                                         className="nav-dropdown-thumb"
+                                        loading="lazy"
+                                        fetchpriority="low"
+                                        decoding="async"
                                         aria-hidden="true"
                                       />
                                     )}
@@ -343,6 +346,8 @@ export default function Navbar() {
                                     alt=""
                                     className="drawer-submenu-thumb"
                                     loading="lazy"
+                                    fetchpriority="low"
+                                    decoding="async"
                                     aria-hidden="true"
                                   />
                                 )}

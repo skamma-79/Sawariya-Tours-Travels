@@ -1,9 +1,21 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { updatePageMeta } from '../utils/seo';
 
 export default function NotFound() {
   const { t } = useLanguage();
+
+  useEffect(() => {
+    updatePageMeta({
+      title: 'Page Not Found (404) | Sawariya Tour and Travels',
+      description: 'The requested page could not be found. Browse India destinations, tour packages, private car rentals and outstation rides on Sawariya Tour and Travels.',
+      canonicalPath: '/',
+      robots: 'noindex, follow'
+    });
+  }, []);
+
   return (
     <section className="section">
       <div className="container" style={{ maxWidth: 640, textAlign: 'center', padding: '2rem 1rem' }}>

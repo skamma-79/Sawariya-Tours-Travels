@@ -27,7 +27,8 @@ export default function AuthPage({ initialMode = 'login' }) {
     updatePageMeta({
       title: `${mode === 'register' ? 'Create Account' : 'Sign In'} | Sawariya Tour and Travels`,
       description: 'Sign in or create a customer account to track bookings, quotations, and trip feedback with Sawariya Tour and Travels.',
-      canonicalPath: mode === 'register' ? '/register' : '/login'
+      canonicalPath: mode === 'register' ? '/register' : '/login',
+      robots: 'noindex, follow'
     });
   }, [mode]);
 

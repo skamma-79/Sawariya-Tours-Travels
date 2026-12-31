@@ -5,19 +5,46 @@ import { useTheme } from '../context/ThemeContext';
 import { useCatalog } from '../context/CatalogContext';
 import { buildCustomTripUrl } from '../utils/customTrip';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
-import { updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 export default function ExploreIndia() {
   const { setActiveState } = useTheme();
   const { exploreStates, statesLoading, statesError, reloadStates } = useCatalog();
 
   useEffect(() => {
+    const stateListItems = exploreStates.map((st, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: st.name,
+      url: resolveAbsoluteUrl(`/explore/${st.slug}`)
+    }));
+
     updatePageMeta({
-      title: 'Explore India by State | Sawariya Tour and Travels',
-      description: 'Discover Rajasthan, Delhi, Uttar Pradesh, Goa, Kerala, Kashmir & Himachal Pradesh with multi-city tours, optional hotel stays and custom trip planning.',
-      canonicalPath: '/explore'
+      title: 'Explore India Destinations by State | Sawariya Tour and Travels',
+      description: 'Discover Rajasthan, Delhi, Uttar Pradesh, Goa, Kerala, Kashmir and Himachal Pradesh with private chauffeur tours, multi-city routes and optional hotel stays.',
+      canonicalPath: '/explore',
+      robots: 'index, follow',
+      image: '/images/home/hdd8b9bsyrsefrzqkgan.webp',
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbListSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Explore India', path: '/explore' }
+          ]),
+          {
+            '@type': 'CollectionPage',
+            name: 'Explore India Destinations by State',
+            url: resolveAbsoluteUrl('/explore'),
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: stateListItems
+            }
+          }
+        ].filter(Boolean)
+      }
     });
-  }, []);
+  }, [exploreStates]);
 
   return (
     <section className="section state-cities-section">
@@ -59,11 +86,11 @@ export default function ExploreIndia() {
                     className="state-city-media"
                     onClick={() => setActiveState(st.slug)}
                   >
-                    <img src={st.heroImage || st.cardImage} alt={`${st.name} travel guide`} loading="lazy" />
+                    <img src={st.heroImage || st.cardImage} alt={`${st.name} private car travel guide and landmarks`} loading="lazy" decoding="async" />
                     <span className="state-city-stay-pill">{st.themeName || st.name}</span>
                   </Link>
                   <div className="state-city-body">
-                    <h3><Link to={`/explore/${st.slug}`} onClick={() => setActiveState(st.slug)}>{st.name}</Link></h3>
+                    <h2><Link to={`/explore/${st.slug}`} onClick={() => setActiveState(st.slug)}>{st.name}</Link></h2>
                     <p>{st.tagline || st.intro}</p>
                     <div className="state-tags">
                       {stateCities.slice(0, 4).map((c) => <span key={c.slug || c.id}>{c.name}</span>)}
@@ -92,6 +119,20 @@ export default function ExploreIndia() {
             })}
           </div>
         )}
+
+        <aside className="city-stay-box" style={{ marginTop: '2.25rem' }}>
+          <div>
+            <span className="section-kicker">— &nbsp; MULTI-STATE ROUTE PLANNING</span>
+            <h2>Connecting Delhi, Rajasthan &amp; Uttar Pradesh Seamlessly</h2>
+            <p className="muted">
+              Most international itineraries begin at Delhi Airport (IGI) and continue overland by private AC sedan or Innova Crysta through Agra, Jaipur, Udaipur, or Varanasi. Pick an individual state above or compare ready packages and outstation fares.
+            </p>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <Link to="/packages" className="btn btn-primary">Compare Tour Packages <ArrowRight size={15} /></Link>
+            <Link to="/book-a-ride" className="btn btn-outline">Check Intercity Cab Fares</Link>
+          </div>
+        </aside>
       </div>
     </section>
   );

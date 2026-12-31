@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Check, MapPin, Navigation, Plus, Search, X } from 'lucide-react';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 import { submitInquiry } from '../services/api';
 import {
   collectValidationErrors,
@@ -108,6 +109,32 @@ export default function CustomTrip() {
       return (a.name || '').localeCompare(b.name || '');
     });
   }, [rideStates]);
+
+  useEffect(() => {
+    updatePageMeta({
+      title: 'Customized India Tour Planner (8-Step Quote) | Sawariya Tour and Travels',
+      description: 'Design a bespoke private India itinerary across Delhi, Rajasthan, Uttar Pradesh and beyond. Select pickup city, sightseeing stops, 3★–5★ hotels or car-only service.',
+      canonicalPath: '/custom-trip',
+      robots: 'index, follow',
+      image: '/images/home/ezvikiqgdffpxbrb5ibh.webp',
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbListSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Custom Trip Builder', path: '/custom-trip' }
+          ]),
+          {
+            '@type': 'Service',
+            name: 'Customized Private India Tour Itinerary Planning',
+            serviceType: 'TourOperator',
+            url: resolveAbsoluteUrl('/custom-trip'),
+            areaServed: ['Delhi', 'Rajasthan', 'Uttar Pradesh', 'Goa', 'Kerala', 'Kashmir', 'Himachal Pradesh', 'India']
+          }
+        ].filter(Boolean)
+      }
+    });
+  }, []);
 
   const pickupStateOptions = useMemo(() => {
     if (orderedStates.length) return orderedStates.map((st) => st.name);
@@ -919,6 +946,20 @@ export default function CustomTrip() {
             <p style={{ marginTop: 12, fontWeight: 600 }}>{status}</p>
           )}
         </div></form>
+
+        <aside className="city-stay-box" style={{ marginTop: '2.25rem' }}>
+          <div>
+            <span className="section-kicker">— &nbsp; HOW CUSTOM PLANNING WORKS</span>
+            <h2>Car-Only or Hotel-Included — Tailored in Writing</h2>
+            <p className="muted">
+              Requesting an estimate carries zero obligation. Choose a private AC sedan, Ertiga or Innova Crysta with an English-speaking chauffeur, add optional 3★, 4★ or 5★ heritage stays, and compare ready routes before confirming.
+            </p>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <Link to="/packages" className="btn btn-outline">Browse Fixed Packages</Link>
+            <Link to="/policies/booking" className="btn btn-outline">Booking Terms</Link>
+          </div>
+        </aside>
       </div>
     </section>
   );

@@ -14,7 +14,7 @@ import { buildCustomTripUrl } from '../utils/customTrip';
 import PackageCard from '../components/packages/PackageCard';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 const highlightIcons = [Compass, Hotel, CarFront, ShieldCheck];
 
@@ -63,10 +63,38 @@ export default function StateDetails() {
   useEffect(() => {
     if (!state) return;
     setActiveState(state.slug);
+    const canonicalPath = state.slug === 'jaipur' ? '/explore/rajasthan/jaipur' : `/explore/${state.slug}`;
+    const cityAttractions = (state.cities || []).map((c) => ({
+      '@type': 'TouristAttraction',
+      name: c.name,
+      description: c.description || c.subtitle || `${c.name} in ${state.name}`,
+      url: resolveAbsoluteUrl(`/explore/${state.slug === 'jaipur' ? 'rajasthan' : state.slug}/${c.slug}`)
+    }));
+
     updatePageMeta({
-      title: `${state.name} Tours, Hotel Stays & Custom Trips | Sawariya Tour and Travels`,
-      description: state.intro || state.tagline,
-      canonicalPath: `/explore/${state.slug}`
+      title: `${state.name} Private Tours, Chauffeur Hire & Cities | Sawariya Tour and Travels`,
+      description: state.intro || state.tagline || `Plan bespoke private AC chauffeur tours across ${state.name} with curated cities, hotel options and transparent pricing.`,
+      canonicalPath,
+      robots: 'index, follow',
+      image: state.heroImage || state.cardImage,
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbListSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Explore India', path: '/explore' },
+            { name: state.name, path: canonicalPath }
+          ]),
+          {
+            '@type': 'TouristDestination',
+            name: `${state.name}, India`,
+            description: state.intro || state.tagline,
+            url: resolveAbsoluteUrl(canonicalPath),
+            image: state.heroImage ? resolveAbsoluteUrl(state.heroImage) : undefined,
+            includesAttraction: cityAttractions
+          }
+        ].filter(Boolean)
+      }
     });
   }, [state, setActiveState]);
 
@@ -141,15 +169,15 @@ export default function StateDetails() {
 
   return (
     <div className="state-page">
-      <div className="state-breadcrumb">
+      <nav className="state-breadcrumb" aria-label="Breadcrumbs">
         <div className="container">
-          <Link to="/">Home</Link>
-          <span>/</span>
-          <Link to="/explore">India</Link>
-          <span>/</span>
-          <span>{state.name}</span>
+          <ol className="breadcrumb-list">
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/explore">India</Link></li>
+            <li><Link to={`/explore/${state.slug}`} aria-current="page">{state.name}</Link></li>
+          </ol>
         </div>
-      </div>
+      </nav>
 
       <section
         className="state-hero"
@@ -300,7 +328,7 @@ export default function StateDetails() {
               return (
                 <article className="state-city-card" key={city.slug}>
                   <Link to={`/explore/${state.slug}/${city.slug}`} className="state-city-media">
-                    <img src={city.image} alt={`${city.name}, ${state.name}`} loading="lazy" />
+                    <img src={city.image} alt={`${city.name} sightseeing landmarks and heritage in ${state.name}`} loading="lazy" decoding="async" />
                     <span className="state-city-stay-pill"><Clock size={12} /> {city.idealStay}</span>
                   </Link>
                   <div className="state-city-body">
@@ -345,6 +373,9 @@ export default function StateDetails() {
               <div className="state-hero-actions">
                 <Link className="btn btn-accent" to={stateCustomUrl}>
                   Start {state.name} Custom Trip <ArrowRight size={16} />
+                </Link>
+                <Link className="btn btn-ghost-light" to={`/book-a-ride?state=${encodeURIComponent(state.slug)}`}>
+                  Outstation Cab Fares
                 </Link>
                 <a className="btn btn-ghost-light" href={whatsappUrl} target="_blank" rel="noreferrer">
                   <WhatsAppIcon size={17} /> Ask on WhatsApp

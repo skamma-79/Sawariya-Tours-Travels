@@ -15,6 +15,7 @@ import SawariyaStandardBanner from '../components/packages/SawariyaStandardBanne
 import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { ApiErrorState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PriceWithUsd from '../components/common/PriceWithUsd';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 
 const resolveAccommodationPreset = (hotel = '') => {
   const lower = String(hotel).toLowerCase();
@@ -86,6 +87,85 @@ export default function PackageDetails() {
       setSelectedTierKey('');
     }
   }, [pkg, searchParams]);
+
+  useEffect(() => {
+    if (loading) return;
+    if (notFound || !pkg) {
+      updatePageMeta({
+        title: 'Tour Package Not Found | Sawariya Tour and Travels',
+        description: 'This tour package could not be found. Explore verified Golden Triangle, Rajasthan, UP spiritual and Pan-India chauffeur tours.',
+        canonicalPath: '/packages',
+        robots: 'noindex, follow'
+      });
+      return;
+    }
+
+    const pkgUrlPath = `/packages/${pkg.slug}`;
+    const pkgStateName = stateDisplayNames[pkg.state] || pkg.state;
+    const pkgImage = pkg.heroImage || pkg.images?.[0]?.src || '/images/home/kex3kcdk0qyf5p9xh8ez.webp';
+    const citiesText = (pkg.cities || []).join(', ');
+    const tierPrices = Array.isArray(pkg.tiers) && pkg.tiers.length
+      ? pkg.tiers.map((t) => Number(t.priceINR)).filter((n) => Number.isFinite(n) && n > 0)
+      : [];
+    const basePrice = Number(pkg.priceINR) || 0;
+    const offerSchema = tierPrices.length > 1
+      ? {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'INR',
+          lowPrice: Math.min(...tierPrices),
+          highPrice: Math.max(...tierPrices),
+          offerCount: tierPrices.length,
+          availability: 'https://schema.org/InStock',
+          url: resolveAbsoluteUrl(pkgUrlPath)
+        }
+      : basePrice > 0
+        ? {
+            '@type': 'Offer',
+            priceCurrency: 'INR',
+            price: basePrice,
+            availability: 'https://schema.org/InStock',
+            url: resolveAbsoluteUrl(pkgUrlPath)
+          }
+        : undefined;
+
+    const breadcrumbItems = [
+      { name: 'Home', path: '/' },
+      { name: 'Packages', path: '/packages' },
+      ...(pkg.state ? [{ name: pkgStateName, path: `/explore/${pkg.state}` }] : []),
+      { name: pkg.title, path: pkgUrlPath }
+    ];
+
+    updatePageMeta({
+      title: `${pkg.title} (${pkg.duration}) | Sawariya Tour and Travels`,
+      description: `Book ${pkg.title}${citiesText ? ` covering ${citiesText}` : ''}. Includes private AC ${pkg.vehicle || 'chauffeur car'}, fuel and tolls${basePrice > 0 ? ` from ₹${basePrice.toLocaleString('en-IN')}` : ''}.`,
+      canonicalPath: pkgUrlPath,
+      robots: 'index, follow',
+      image: pkgImage,
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          buildBreadcrumbListSchema(breadcrumbItems),
+          {
+            '@type': 'TouristTrip',
+            name: pkg.title,
+            description: `${pkg.title} (${pkg.duration}) — ${pkg.routeSummary || citiesText}. ${pkg.hotelInfo || ''}`.trim(),
+            url: resolveAbsoluteUrl(pkgUrlPath),
+            image: resolveAbsoluteUrl(pkgImage),
+            touristType: pkg.category || 'Private Tour',
+            itinerary: {
+              '@type': 'ItemList',
+              itemListElement: (pkg.cities || []).map((cityName, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: cityName
+              }))
+            },
+            ...(offerSchema ? { offers: offerSchema } : {})
+          }
+        ].filter(Boolean)
+      }
+    });
+  }, [loading, notFound, pkg, stateDisplayNames]);
 
   if (loading) {
     return (
@@ -182,9 +262,16 @@ export default function PackageDetails() {
   return (
     <section className="section">
       <div className="container">
-        <div style={{ marginBottom: '1rem', fontSize: '0.82rem', color: 'var(--theme-muted)' }}>
-          <Link to="/packages">Packages</Link> / <span>{pkg.title}</span>
-        </div>
+        <nav className="pkg-breadcrumb" aria-label="Breadcrumbs">
+          <ol className="breadcrumb-list">
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/packages">Packages</Link></li>
+            {pkg.state && (
+              <li><Link to={`/explore/${pkg.state}`}>{stateDisplayNames[pkg.state] || pkg.state}</Link></li>
+            )}
+            <li><Link to={`/packages/${pkg.slug}`} aria-current="page">{pkg.title}</Link></li>
+          </ol>
+        </nav>
 
         {isInteractiveShowcase ? (
           <div className="gt-page-hero-wrap">
@@ -200,7 +287,12 @@ export default function PackageDetails() {
           <div className="pkg-detail-hero">
             {heroImage && (
               <div className="pkg-detail-photo">
-                <img src={heroImage} alt={pkg.title} />
+                <img
+                  src={heroImage}
+                  alt={`${pkg.title}${pkg.cities?.length ? ` — ${pkg.cities.slice(0, 3).join(', ')} private chauffeur tour` : ''}`}
+                  fetchpriority="high"
+                  decoding="async"
+                />
               </div>
             )}
             <div className="pkg-detail-summary">
@@ -232,10 +324,10 @@ export default function PackageDetails() {
               />
 
               <p className="muted">{activeHotelLabel}</p>
-              <h2 style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '0.4rem' }}>
+              <div className="pkg-fare-heading" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '0.4rem' }}>
                 <span>{activeTier ? `${activeTier.label} Total Fare:` : 'Indicative Starting Fare:'}</span>
                 <PriceWithUsd amount={activePriceINR} className="price-dual-heading" />
-              </h2>
+              </div>
               <p className="muted">{activeTier ? `${activeTier.guestScope} · ${activeTier.vehicle}` : pkg.priceBasis}</p>
 
               {pkg.groupUpgrade && (

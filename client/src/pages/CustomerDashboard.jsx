@@ -10,6 +10,7 @@ import { cancelBooking, createBooking, fetchMyBookings, submitReview } from '../
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PriceWithUsd from '../components/common/PriceWithUsd';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { updatePageMeta } from '../utils/seo';
 
 export default function CustomerDashboard() {
   const navigate = useNavigate();
@@ -31,6 +32,15 @@ export default function CustomerDashboard() {
 
   const [reviewForm, setReviewForm] = useState({ trip: '', location: '', rating: 5, reviewText: '' });
   const [reviewStatus, setReviewStatus] = useState('');
+
+  useEffect(() => {
+    updatePageMeta({
+      title: 'My Bookings & Shortlist | Sawariya Tour and Travels',
+      description: 'Track your confirmed chauffeur bookings, check quote status, and submit verified guest reviews.',
+      canonicalPath: '/my-bookings',
+      robots: 'noindex, nofollow'
+    });
+  }, []);
 
   const loadBookings = useCallback(async () => {
     if (!isAuthenticated) {

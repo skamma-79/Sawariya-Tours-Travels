@@ -244,7 +244,13 @@ export default function GoldenTriangleShowcase({
         </div>
 
         <div className="gt-stage-frame">
-          <img src={activeStop.image} alt={activeStop.alt} />
+          <img
+            src={activeStop.image}
+            alt={activeStop.alt}
+            fetchpriority={isPage ? 'high' : undefined}
+            loading={isPage ? 'eager' : 'lazy'}
+            decoding="async"
+          />
           <div className="gt-stage-overlay">
             <div className="gt-stage-badges">
               <span className="gt-stage-pill">{activeStop.step} · {activeStop.city}</span>
@@ -268,7 +274,7 @@ export default function GoldenTriangleShowcase({
               className={`gt-thumb-card ${activeStop.id === stop.id ? 'is-active' : ''}`}
               onClick={() => setActiveStopId(stop.id)}
             >
-              <img src={stop.image} alt={stop.city} loading="lazy" />
+              <img src={stop.image} alt={`${stop.city} stop on tour`} loading="lazy" decoding="async" />
               <div className="gt-thumb-caption">
                 <span>{stop.step} · {stop.days}</span>
                 <strong>{stop.city}</strong>

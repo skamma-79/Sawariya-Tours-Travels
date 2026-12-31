@@ -79,6 +79,8 @@ export default function PackageCard({ pkg }) {
               alt={slide.alt}
               className={`pkg-slide-img ${idx === activeIndex ? 'is-active' : ''}`}
               data-city={slide.city}
+              loading="lazy"
+              fetchpriority={idx === activeIndex ? undefined : 'low'}
               decoding="async"
             />
           ))}

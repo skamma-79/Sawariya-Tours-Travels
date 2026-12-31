@@ -14,7 +14,7 @@ import { FOUNDER_PROFILE } from '../data/brand';
 import { findDestinationCity } from '../utils/customTrip';
 import { resolvePackageCitySlides } from '../utils/cityImages';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, getSiteUrl, updatePageMeta } from '../utils/seo';
 import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
 import FleetCard from '../components/fleet/FleetCard';
 import OutstationRouteFilter, { mergeOutstationRoutes, useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
@@ -218,22 +218,85 @@ export default function Home() {
   }, [setActiveState]);
 
   useEffect(() => {
+    const siteUrl = getSiteUrl();
+    const resolvedFaqs = Array.isArray(faqItems) && faqItems.length ? faqItems : FAQS;
+    const validReviews = Array.isArray(reviews) ? reviews.filter((r) => r && (r.reviewText || r.text || r.comment)) : [];
+    const avgRating = validReviews.length
+      ? (validReviews.reduce((acc, item) => acc + (Number(item.rating) || 5), 0) / validReviews.length).toFixed(1)
+      : null;
+
+    const travelAgencySchema = {
+      '@type': 'TravelAgency',
+      '@id': `${siteUrl}/#travelagency`,
+      name: 'Sawariya Tour and Travels',
+      url: siteUrl,
+      image: `${siteUrl}/images/home/udxjcriflkl0xxxpvusx.webp`,
+      description: 'Private chauffeur-driven car tours, Golden Triangle circuits, Rajasthan itineraries and transparent outstation cab services across India since 2014.',
+      foundingDate: String(FOUNDER_PROFILE.foundedYear),
+      founder: {
+        '@type': 'Person',
+        name: FOUNDER_PROFILE.name,
+        email: FOUNDER_PROFILE.email
+      },
+      email: FOUNDER_PROFILE.email,
+      telephone: ['+91-7374817474', '+91-8561997438'],
+      areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Jaipur',
+        addressRegion: 'Rajasthan',
+        addressCountry: 'IN'
+      },
+      ...(avgRating && validReviews.length > 0
+        ? {
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: avgRating,
+              reviewCount: String(validReviews.length)
+            }
+          }
+        : {})
+    };
+
+    const websiteSchema = {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: 'Sawariya Tour and Travels',
+      url: siteUrl,
+      publisher: { '@id': `${siteUrl}/#travelagency` }
+    };
+
+    const faqSchema = resolvedFaqs.length
+      ? {
+          '@type': 'FAQPage',
+          mainEntity: resolvedFaqs.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a
+            }
+          }))
+        }
+      : null;
+
     updatePageMeta({
-      title: 'Sawariya Tour and Travels | Private Chauffeur Journeys Across India',
-      description: 'Explore private chauffeur tours, curated India packages, and transparent outstation fares with Sawariya Tour and Travels.',
+      title: 'Private Chauffeur Service India & Custom Tours | Sawariya Tour and Travels',
+      description: 'Explore India with vetted English-speaking chauffeurs, private AC cars and transparent pricing across Delhi, Agra, Jaipur, Rajasthan and Uttar Pradesh.',
       canonicalPath: '/',
+      robots: 'index, follow',
+      image: '/images/home/udxjcriflkl0xxxpvusx.webp',
       schema: {
         '@context': 'https://schema.org',
-        '@type': 'TravelAgency',
-        name: 'Sawariya Tour and Travels',
-        url: 'https://SawariyaToursTravels.in',
-        foundingDate: String(FOUNDER_PROFILE.foundedYear),
-        founder: { '@type': 'Person', name: FOUNDER_PROFILE.name, email: FOUNDER_PROFILE.email },
-        telephone: ['+91-7374817474', '+91-8561997438'],
-        address: { '@type': 'PostalAddress', addressLocality: 'Jaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' }
+        '@graph': [
+          travelAgencySchema,
+          websiteSchema,
+          buildBreadcrumbListSchema([{ name: 'Home', path: '/' }]),
+          ...(faqSchema ? [faqSchema] : [])
+        ].filter(Boolean)
       }
     });
-  }, []);
+  }, [faqItems, reviews]);
 
   useEffect(() => {
     if (slideCount <= 1) return undefined;
@@ -472,6 +535,8 @@ export default function Home() {
                         src={photo.src}
                         alt={`${circuit.title} — ${photo.label}`}
                         className={`circuit-slide-img ${photoIdx === activePhotoIndex ? 'is-active' : ''}`}
+                        loading={photoIdx === activePhotoIndex ? 'lazy' : 'lazy'}
+                        fetchpriority={photoIdx === activePhotoIndex ? undefined : 'low'}
                         decoding="async"
                       />
                     ))}
@@ -526,6 +591,8 @@ export default function Home() {
                             alt={photo.alt}
                             className={`package-slide-img ${photoIdx === activePkgPhotoIdx ? 'is-active' : ''}`}
                             data-city={photo.city}
+                            loading="lazy"
+                            fetchpriority={photoIdx === activePkgPhotoIdx ? undefined : 'low'}
                             decoding="async"
                           />
                         ))}

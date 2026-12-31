@@ -375,6 +375,9 @@ export default function CustomTripPopup() {
           src={displayImage}
           alt={`${activeTrip.label} custom tour view`}
           className="ctp-hero-img"
+          loading="lazy"
+          fetchpriority="low"
+          decoding="async"
         />
         <div className="ctp-media-overlay">
           <div className="ctp-media-copy">
@@ -397,7 +400,7 @@ export default function CustomTripPopup() {
                 onClick={() => setPreviewSrc(pic.src)}
                 aria-label={`Preview ${pic.label}`}
               >
-                <img src={pic.src} alt={pic.label} />
+                <img src={pic.src} alt={pic.label} loading="lazy" fetchpriority="low" />
                 <span>{pic.label}</span>
               </button>
             ))}
@@ -408,7 +411,7 @@ export default function CustomTripPopup() {
       <div className="ctp-form-col">
         <div className="ctp-head">
           <span className="section-kicker">— &nbsp; CUSTOM INDIA PLANNER</span>
-          <h1 id="ctp-heading">Plan &amp; Convert to Custom Trip</h1>
+          <h2 id="ctp-heading">Plan &amp; Convert to Custom Trip</h2>
         </div>
 
         <div className="ctp-section">
@@ -425,7 +428,7 @@ export default function CustomTripPopup() {
                   aria-pressed={isSelected}
                   onClick={() => handlePickRegion(trip)}
                 >
-                  <img src={trip.heroImage} alt="" aria-hidden="true" />
+                  <img src={trip.heroImage} alt="" loading="lazy" fetchpriority="low" aria-hidden="true" />
                   <span>{trip.label}</span>
                 </button>
               );
