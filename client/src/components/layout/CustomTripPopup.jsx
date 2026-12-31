@@ -497,7 +497,12 @@ export default function CustomTripPopup() {
             ) : estimateLoading || !estimate ? (
               <strong>Calculating…</strong>
             ) : (
-              <PriceWithUsd amount={estimate.estimatedTotalINR} />
+              <>
+                <PriceWithUsd amount={estimate.estimatedTotalINR} />
+                <span className="pkg-waived-line">
+                  Chauffeur Bata: <del>{formatPrice(estimate.breakdown?.waivedChauffeurAllowanceINR ?? (days * 300))}</del> <strong>Free ({formatPrice(0)})</strong>
+                </span>
+              </>
             )}
           </div>
           <button type="button" className="btn btn-primary ctp-convert-btn" onClick={handleConvert}>

@@ -92,7 +92,7 @@ const removeTokenAt = (currentValue, targetToken) =>
 export default function CustomTrip() {
   const [searchParams] = useSearchParams();
   const { vehicles, rideStates } = useCatalog();
-  const { formatPrice, currency } = useCurrency();
+  const { formatPrice, formatUsd, currency } = useCurrency();
   const { language } = useLanguage();
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState('');
@@ -792,14 +792,24 @@ export default function CustomTrip() {
               {estimateError ? (
                 <ApiErrorState message={estimateError} onRetry={reloadEstimate} />
               ) : (
-                <h4 style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '0.45rem' }}>
-                  <span>Indicative Quotation Estimate:</span>
-                  {estimateLoading || !estimate ? (
-                    'Calculating…'
-                  ) : (
-                    <PriceWithUsd amount={estimate.estimatedTotalINR} className="price-dual-heading" />
+                <>
+                  <h4 style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '0.45rem' }}>
+                    <span>Indicative Quotation Estimate:</span>
+                    {estimateLoading || !estimate ? (
+                      'Calculating…'
+                    ) : (
+                      <PriceWithUsd amount={estimate.estimatedTotalINR} className="price-dual-heading" />
+                    )}
+                  </h4>
+                  {estimate && (
+                    <p className="muted pkg-waived-line is-light" style={{ marginTop: 6 }}>
+                      Chauffeur Highway Allowance ({form.days}D):{' '}
+                      <del>{formatPrice(estimate.breakdown?.waivedChauffeurAllowanceINR ?? ((Number(form.days) || 1) * 300))}</del>{' '}
+                      <strong>Free ({formatPrice(0)})</strong>{' '}
+                      <span className="pkg-waived-usd">(<del>{formatUsd(estimate.breakdown?.waivedChauffeurAllowanceINR ?? ((Number(form.days) || 1) * 300))}</del> · {formatUsd(0)})</span>
+                    </p>
                   )}
-                </h4>
+                </>
               )}
             </div>
           )}

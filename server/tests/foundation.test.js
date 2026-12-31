@@ -59,6 +59,15 @@ test('validateFields checks required fields, types, ranges, and strips unknown f
   const phonePlainTen = validateFields({ name: 'Aarav', phone: '9876543210' }, schema);
   assert.equal(phonePlainTen.valid, true);
 
+  const phoneUkIntl = validateFields({ name: 'Oliver', phone: '+44 7700 900123' }, schema);
+  assert.equal(phoneUkIntl.valid, true);
+
+  const phoneUsIntl = validateFields({ name: 'claire', phone: '+1 212 555 0198' }, schema);
+  assert.equal(phoneUsIntl.valid, true);
+
+  const phoneTooShortIntl = validateFields({ name: 'Liam', phone: '+44 123' }, schema);
+  assert.equal(phoneTooShortIntl.valid, false);
+
   const valid = validateFields({ name: '  Aarav  ', phone: '+91 9876543210', days: '5', injected: true }, schema);
   assert.equal(valid.valid, true);
   assert.deepEqual(valid.data, { name: 'Aarav', phone: '+91 9876543210', days: 5 });

@@ -7,6 +7,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PriceWithUsd from '../components/common/PriceWithUsd';
 import BookRideForm from '../components/fleet/BookRideForm';
+import CorporateTravelShowcase from '../components/fleet/CorporateTravelShowcase';
 import OutstationRouteFilter, { mergeOutstationRoutes, useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
 import RouteTripBuilder from '../components/fleet/RouteTripBuilder';
 
@@ -204,41 +205,48 @@ export default function BookRide() {
   };
 
   return (
-    <section className="section">
-      <div className="container">
-        <div className="book-ride-mode-head">
-          <div>
-            <span className="section-kicker">{t('routesSection.kicker')}</span>
-            <h1>{mode === 'routes' ? t('routesSection.title') : t('pages.bookRideTitle')}</h1>
-            <p className="muted">
-              {mode === 'routes'
-                ? 'Choose trip type and pickup/destination city below to filter routes and customize your intercity journey.'
-                : 'Select your state and city to request a custom point-to-point city transfer.'}
-            </p>
-          </div>
-          <div className="book-ride-mode-switch" role="tablist" aria-label="Choose route or city booking mode">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'routes'}
-              className={mode === 'routes' ? 'is-active' : ''}
-              onClick={() => setMode('routes')}
-            >
-              <Navigation size={15} /> {t('routesSection.title')}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'city'}
-              className={mode === 'city' ? 'is-active' : ''}
-              onClick={() => setMode('city')}
-            >
-              <MapPin size={15} /> City / State Transfer
-            </button>
+    <>
+      <section className="section book-ride-intro-section">
+        <div className="container">
+          <div className="book-ride-mode-head" style={{ marginBottom: 0 }}>
+            <div>
+              <span className="section-kicker">{t('routesSection.kicker')}</span>
+              <h1>{mode === 'routes' ? t('routesSection.title') : t('pages.bookRideTitle')}</h1>
+              <p className="muted">
+                {mode === 'routes'
+                  ? 'Choose trip type and pickup/destination city below to filter routes and customize your intercity journey.'
+                  : 'Select your state and city to request a custom point-to-point city transfer.'}
+              </p>
+            </div>
+            <div className="book-ride-mode-switch" role="tablist" aria-label="Choose route or city booking mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'routes'}
+                className={mode === 'routes' ? 'is-active' : ''}
+                onClick={() => setMode('routes')}
+              >
+                <Navigation size={15} /> {t('routesSection.title')}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'city'}
+                className={mode === 'city' ? 'is-active' : ''}
+                onClick={() => setMode('city')}
+              >
+                <MapPin size={15} /> City / State Transfer
+              </button>
+            </div>
           </div>
         </div>
+      </section>
 
-        {mode === 'routes' ? (
+      <CorporateTravelShowcase />
+
+      <section className="section book-ride-routes-body">
+        <div className="container">
+          {mode === 'routes' ? (
           routesLoading && routes.length === 0 ? (
             <LoadingSkeletonGrid count={6} columns={3} compact />
           ) : routesError && routes.length === 0 ? (
@@ -371,7 +379,8 @@ export default function BookRide() {
         ) : (
           <BookRideForm sourcePage="/book-a-ride" />
         )}
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }

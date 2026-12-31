@@ -204,55 +204,27 @@ export default function StateDetails() {
         </div>
       </section>
 
-      <section className="section state-cities-section">
+      <section className="section state-packages-section" id="state-packages">
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="section-kicker">— &nbsp; PLACES &amp; CITIES TO EXPLORE</span>
-              <h2>Where we take you in {state.name}</h2>
-              <p className="muted">Every destination opens its own detailed guide with top attractions, stay suggestions and tailored trip options.</p>
+              <span className="section-kicker">— &nbsp; CURATED {state.name.toUpperCase()} PACKAGES</span>
+              <h2>Popular {state.name} packages</h2>
+              <p className="muted">Ready-made private-car itineraries you can book as-is or tailor with extra cities and hotel stays.</p>
             </div>
-            <Link className="text-link" to={stateCustomUrl}>
-              Combine multiple cities <ArrowRight size={15} />
-            </Link>
+            <Link className="text-link" to="/packages">View all packages <ArrowRight size={15} /></Link>
           </div>
-          <div className="state-city-grid">
-            {cities.map((city) => {
-              const cityCustomUrl = buildCustomTripUrl({
-                state: displayName,
-                cities: city.name,
-                days: 2,
-                nights: 1,
-                accommodation: state.defaultAccommodation,
-                vehicle: state.recommendedVehicle
-              });
-              return (
-                <article className="state-city-card" key={city.slug}>
-                  <Link to={`/explore/${state.slug}/${city.slug}`} className="state-city-media">
-                    <img src={city.image} alt={`${city.name}, ${state.name}`} loading="lazy" />
-                    <span className="state-city-stay-pill"><Clock size={12} /> {city.idealStay}</span>
-                  </Link>
-                  <div className="state-city-body">
-                    <h3><Link to={`/explore/${state.slug}/${city.slug}`}>{city.name}</Link></h3>
-                    <span className="state-city-subtitle">{city.subtitle}</span>
-                    <p>{city.description}</p>
-                    <div className="state-tags">
-                      {city.highlights.map((item) => <span key={item}>{item}</span>)}
-                    </div>
-                    <p className="state-city-hotel"><Hotel size={14} /> {city.hotelNote}</p>
-                    <div className="state-city-actions">
-                      <Link to={`/explore/${state.slug}/${city.slug}`} className="state-city-link">
-                        Explore guide <ArrowRight size={15} />
-                      </Link>
-                      <Link to={cityCustomUrl} className="state-city-custom">
-                        Customize {city.name}
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          {packagesLoading ? (
+            <LoadingSkeletonGrid count={3} columns={3} />
+          ) : packagesError ? (
+            <ApiErrorState message={packagesError} onRetry={reloadPackages} />
+          ) : packages.length ? (
+            <div className="grid-3">
+              {packages.map((pkg) => <PackageCard key={pkg.slug} pkg={pkg} />)}
+            </div>
+          ) : (
+            <EmptyCatalogState title={`No packages listed for ${state.name} yet`} />
+          )}
         </div>
       </section>
 
@@ -303,27 +275,55 @@ export default function StateDetails() {
         </div>
       </section>
 
-      <section className="section state-packages-section" id="state-packages">
+      <section className="section state-cities-section">
         <div className="container">
           <div className="section-header">
             <div>
-              <span className="section-kicker">— &nbsp; CURATED {state.name.toUpperCase()} PACKAGES</span>
-              <h2>Popular {state.name} packages</h2>
-              <p className="muted">Ready-made private-car itineraries you can book as-is or tailor with extra cities and hotel stays.</p>
+              <span className="section-kicker">— &nbsp; PLACES &amp; CITIES TO EXPLORE</span>
+              <h2>Where we take you in {state.name}</h2>
+              <p className="muted">Every destination opens its own detailed guide with top attractions, stay suggestions and tailored trip options.</p>
             </div>
-            <Link className="text-link" to="/packages">View all packages <ArrowRight size={15} /></Link>
+            <Link className="text-link" to={stateCustomUrl}>
+              Combine multiple cities <ArrowRight size={15} />
+            </Link>
           </div>
-          {packagesLoading ? (
-            <LoadingSkeletonGrid count={3} columns={3} />
-          ) : packagesError ? (
-            <ApiErrorState message={packagesError} onRetry={reloadPackages} />
-          ) : packages.length ? (
-            <div className="grid-3">
-              {packages.map((pkg) => <PackageCard key={pkg.slug} pkg={pkg} />)}
-            </div>
-          ) : (
-            <EmptyCatalogState title={`No packages listed for ${state.name} yet`} />
-          )}
+          <div className="state-city-grid">
+            {cities.map((city) => {
+              const cityCustomUrl = buildCustomTripUrl({
+                state: displayName,
+                cities: city.name,
+                days: 2,
+                nights: 1,
+                accommodation: state.defaultAccommodation,
+                vehicle: state.recommendedVehicle
+              });
+              return (
+                <article className="state-city-card" key={city.slug}>
+                  <Link to={`/explore/${state.slug}/${city.slug}`} className="state-city-media">
+                    <img src={city.image} alt={`${city.name}, ${state.name}`} loading="lazy" />
+                    <span className="state-city-stay-pill"><Clock size={12} /> {city.idealStay}</span>
+                  </Link>
+                  <div className="state-city-body">
+                    <h3><Link to={`/explore/${state.slug}/${city.slug}`}>{city.name}</Link></h3>
+                    <span className="state-city-subtitle">{city.subtitle}</span>
+                    <p>{city.description}</p>
+                    <div className="state-tags">
+                      {city.highlights.map((item) => <span key={item}>{item}</span>)}
+                    </div>
+                    <p className="state-city-hotel"><Hotel size={14} /> {city.hotelNote}</p>
+                    <div className="state-city-actions">
+                      <Link to={`/explore/${state.slug}/${city.slug}`} className="state-city-link">
+                        Explore guide <ArrowRight size={15} />
+                      </Link>
+                      <Link to={cityCustomUrl} className="state-city-custom">
+                        Customize {city.name}
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 

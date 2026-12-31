@@ -9,6 +9,9 @@ function isValidStrictPhone(rawValue) {
   const clean = rawValue.trim();
   if (!clean || /[A-Za-z]/.test(clean) || !PHONE_CHARS_RE.test(clean)) return false;
   const digits = clean.replace(/\D/g, '');
+  if (clean.startsWith('+') && !digits.startsWith('91')) {
+    return digits.length >= 7 && digits.length <= 15 && !/^0+$/.test(digits);
+  }
   const localDigits = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
   return localDigits.length === 10 && !/^0{10}$/.test(localDigits);
 }

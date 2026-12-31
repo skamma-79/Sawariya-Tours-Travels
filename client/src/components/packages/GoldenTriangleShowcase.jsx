@@ -110,7 +110,7 @@ const VRINDAVAN_AGRA_CONFIG = {
   supportBadge: 'Mathura 8–9 hrs Darshan + 1N Agra Stay',
   detailsUrl: '/packages/delhi-vrindavan-mathura-agra-2d1n',
   customizeLabel: 'Customize 2D/1N Tour',
-  customizeUrl: '/custom-trip?pickupState=Delhi+%2F+NCR&pickup=New+Delhi&state=Uttar+Pradesh&cities=Vrindavan%2C%20Mathura%2C%20Agra&days=2&nights=1&accommodation=Standard%20Stay&vehicle=Swift%20Dzire',
+  customizeUrl: '/custom-trip?pickupState=Delhi+%2F+NCR&pickup=New+Delhi&state=Uttar+Pradesh&cities=Vrindavan%2C%20Mathura%2C%20Agra&days=2&nights=1&accommodation=Standard%20Stay&vehicle=Toyota%20Innova%20Crysta',
   bookUrl: '/book-a-ride?route=delhi-to-agra&state=uttar-pradesh&tripCategory=Agra&pickup=Delhi&destination=Agra&tripType=Round%20trip',
   journeySteps: [
     {
@@ -191,7 +191,7 @@ export default function GoldenTriangleShowcase({
   bookingBusy = false,
   bookingStatus = ''
 }) {
-  const { formatPrice, currency } = useCurrency();
+  const { formatPrice, formatUsd, currency } = useCurrency();
   const { language, t } = useLanguage();
 
   const resolvedSlug = variantSlug || pkg?.slug || 'golden-triangle-classic';
@@ -206,6 +206,9 @@ export default function GoldenTriangleShowcase({
   const isPage = mode === 'page';
   const priceINR = pkg?.priceINR ?? cfg.fallbackPriceINR;
   const durationLabel = pkg?.duration || cfg.fallbackDuration;
+  const durMatch = String(durationLabel).match(/(\d+)\s*Day/i);
+  const pkgDays = Math.max(1, Number(pkg?.days || (durMatch ? durMatch[1] : 5)));
+  const waivedBataINR = pkgDays * 300;
   const whatsappHref = buildWhatsAppUrl({
     page: isPage ? `/packages/${pkg?.slug || cfg.slug}` : '/',
     item: pkg?.title || cfg.fallbackTitle,
@@ -314,6 +317,11 @@ export default function GoldenTriangleShowcase({
           <span>{t('flagship.startingFrom')}</span>
           <PriceWithUsd amount={priceINR} />
           <small>{metaText}</small>
+          <div className="pkg-waived-line">
+            Chauffeur Allowance ({pkgDays}D): <del>{formatPrice(waivedBataINR)}</del>{' '}
+            <strong>Free ({formatPrice(0)})</strong>{' '}
+            <span className="pkg-waived-usd">(<del>{formatUsd(waivedBataINR)}</del>)</span>
+          </div>
         </div>
 
         <div className="quick-links">

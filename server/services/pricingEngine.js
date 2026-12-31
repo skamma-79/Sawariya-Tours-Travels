@@ -337,7 +337,9 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
     const extraDaysAllowanceINR = extraDays * driverAllowancePerDayINR;
 
     const vehicleDistanceFareINR = basePackageFareINR - includedAllowanceINR;
-    const chauffeurAllowanceINR = includedAllowanceINR + extraDaysAllowanceINR;
+    const waivedChauffeurAllowanceINR = includedAllowanceINR + extraDaysAllowanceINR;
+    // Roll chauffeur highway allowance cleanly into top main base fare so customers see ₹0 separate bata
+    const allInclusiveBaseRouteFareINR = vehicleDistanceFareINR + waivedChauffeurAllowanceINR;
 
     const routeStop = routeDoc?.optionalStops?.[0] || routeDoc?.optionalStop || null;
     const stopoverKm = payload.includeOptionalStop && routeStop
@@ -352,8 +354,8 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
     const extrasINR = stopoverCostINR + tollINR + parkingINR + permitsINR;
 
     const money = buildCurrencySummary({
-      baseINR: vehicleDistanceFareINR,
-      driverAllowanceINR: chauffeurAllowanceINR,
+      baseINR: allInclusiveBaseRouteFareINR,
+      driverAllowanceINR: 0,
       extrasINR,
       discountINR,
       gstRatePercent,
@@ -364,7 +366,7 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
     return {
       mode: 'route',
       ...money,
-      distanceCharge: vehicleDistanceFareINR,
+      distanceCharge: allInclusiveBaseRouteFareINR,
       breakdown: {
         routeSlug: routeDoc?.slug || null,
         routeLabel: routeDoc?.route || null,
@@ -380,9 +382,11 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
         stopoverKm,
         stopoverCostINR,
         vehicleDistanceFareINR,
-        chauffeurAllowanceINR
+        chauffeurAllowanceINR: 0,
+        waivedChauffeurAllowanceINR,
+        chauffeurAllowanceIncludedInBase: true
       },
-      note: 'Intercity route billing by highway distance and driver days; FASTag tolls, border permits & parking apply at actuals.'
+      note: 'Intercity route base fare includes private chauffeur highway allowance at ₹0 separate bata; FASTag tolls, border permits & parking apply at actuals.'
     };
   }
 
@@ -418,9 +422,12 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
         accommodation,
         dailyVehicleINR,
         nightlyHotelINR,
-        hotelCostINR
+        hotelCostINR,
+        driverAllowancePerDayINR,
+        waivedChauffeurAllowanceINR: days * driverAllowancePerDayINR,
+        chauffeurAllowanceIncludedInBase: true
       },
-      note: 'Indicative custom itinerary estimate; final quotation confirmed by our Jaipur travel desk.'
+      note: 'Indicative custom itinerary estimate (chauffeur highway allowance included at ₹0 extra); final quotation confirmed by our travel desk.'
     };
   }
 
@@ -439,13 +446,14 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
     ? Math.max(safeDistanceKm, safeDays * minimumDailyKm)
     : safeDistanceKm;
 
-  const baseINR = billableKm * vehicleInfo.ratePerKmINR;
-  const driverAllowanceINR = safeDays * driverAllowancePerDayINR;
+  const waivedChauffeurAllowanceINR = safeDays * driverAllowancePerDayINR;
+  const distanceFareINR = billableKm * vehicleInfo.ratePerKmINR;
+  const baseINR = distanceFareINR + waivedChauffeurAllowanceINR;
   const extrasINR = tollINR + parkingINR + permitsINR + accommodationINR + additionalServicesINR;
 
   const money = buildCurrencySummary({
     baseINR,
-    driverAllowanceINR,
+    driverAllowanceINR: 0,
     extrasINR,
     discountINR,
     gstRatePercent,
@@ -462,6 +470,9 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
       vehicleName: vehicleInfo.name,
       ratePerKmINR: vehicleInfo.ratePerKmINR,
       driverAllowancePerDayINR,
+      waivedChauffeurAllowanceINR,
+      chauffeurAllowanceIncludedInBase: true,
+      distanceFareINR,
       minimumDailyKm,
       billableKm,
       days: safeDays,

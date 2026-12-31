@@ -208,8 +208,10 @@ test('Routes API, centralized pricing engine (all modes), and Inquiry anti-tampe
     });
     const routeEst = await routeEstRes.json();
     assert.equal(routeEstRes.status, 200);
-    assert.equal(routeEst.data.base, 280 * 15);
-    assert.equal(routeEst.data.driverAllowance, 300);
+    assert.equal(routeEst.data.base, 280 * 15 + 300);
+    assert.equal(routeEst.data.driverAllowance, 0);
+    assert.equal(routeEst.data.breakdown.waivedChauffeurAllowanceINR, 300);
+    assert.equal(routeEst.data.breakdown.chauffeurAllowanceIncludedInBase, true);
     assert.equal(routeEst.data.extras, 30 * 15);
     assert.equal(routeEst.data.subtotal, 4950);
     assert.equal(routeEst.data.gst, 0);
@@ -307,6 +309,8 @@ test('Routes API, centralized pricing engine (all modes), and Inquiry anti-tampe
     const roundTripJson = await roundTripRes.json();
     assert.equal(roundTripRes.status, 200);
     assert.equal(roundTripJson.data.breakdown.totalBillableKm, 560);
+    assert.equal(roundTripJson.data.driverAllowance, 0);
+    assert.equal(roundTripJson.data.breakdown.waivedChauffeurAllowanceINR, Math.round(300 * 1.8));
     assert.equal(roundTripJson.data.estimatedTotalINR, Math.round((280 * 12 + 300) * 1.8));
 
     // 4. POST /api/pricing/estimate (custom_trip mode)

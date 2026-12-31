@@ -65,7 +65,7 @@ function findMatch(store, filter) {
 
 test('seed snapshots contain complete real frontend counts and valid schema shapes', () => {
   assert.equal(vehiclesSeed.length, 4);
-  assert.equal(packagesSeed.length, 18);
+  assert.equal(packagesSeed.length, 20);
   assert.equal(packagesSeed.filter((p) => p.isCircuit).length, 6);
   assert.equal(moodsSeed.length, 10);
 
@@ -104,7 +104,7 @@ test('vehicles, packages, and moods seeders are idempotent and preserve admin ed
   const pRes1 = await runDatasetSeed({ name: 'packages', Model: FakePackage, items: packagesSeed, getFilter: (d) => ({ slug: d.slug }) });
   const mRes1 = await runDatasetSeed({ name: 'moods', Model: FakeMood, items: moodsSeed, getFilter: (d) => ({ slug: d.slug }) });
   assert.equal(vRes1.inserted, 4);
-  assert.equal(pRes1.inserted, 18);
+  assert.equal(pRes1.inserted, 20);
   assert.equal(mRes1.inserted, 10);
 
   // Admin edits price in DB directly
@@ -117,7 +117,7 @@ test('vehicles, packages, and moods seeders are idempotent and preserve admin ed
   assert.equal(vRes2.inserted, 0);
   assert.equal(vRes2.skipped, 4);
   assert.equal(pRes2.inserted, 0);
-  assert.equal(pRes2.skipped, 18);
+  assert.equal(pRes2.skipped, 20);
   assert.equal(mRes2.inserted, 0);
   assert.equal(mRes2.skipped, 10);
   assert.equal(pStore.get('golden-triangle-classic').priceINR, 22999);

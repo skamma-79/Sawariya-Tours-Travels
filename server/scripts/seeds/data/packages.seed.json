@@ -10,7 +10,7 @@
     "category": "Golden Triangle",
     "mood": "Heritage Experience",
     "moodSlugs": ["heritage-experience", "luxury-travel"],
-    "vehicle": "Toyota Innova Crysta / Dzire",
+    "vehicle": "Innova Hycross / Innova Crysta",
     "priceINR": 26000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Optional Hotel Add-on (3★ / 4★ / 5★ Heritage) on request",
@@ -65,7 +65,7 @@
     "category": "Same-Day Tours",
     "mood": "Family Holiday",
     "moodSlugs": ["family-holiday", "heritage-experience"],
-    "vehicle": "Swift Dzire / Etios / Ertiga",
+    "vehicle": "Swift Dzire / Toyota Etios",
     "priceINR": 3500,
     "priceBasis": "Indicative per-vehicle starting fare",
     "hotelInfo": "No hotel required (same-day return)",
@@ -110,7 +110,7 @@
     "category": "Delhi & UP",
     "mood": "Spiritual Travel",
     "moodSlugs": ["spiritual-travel", "family-holiday"],
-    "vehicle": "Maruti Ertiga / Innova Crysta",
+    "vehicle": "Innova Hycross / Innova Crysta",
     "priceINR": 25000,
     "priceBasis": "Indicative per-vehicle starting fare",
     "hotelInfo": "Partner hotel arrangement available on request",
@@ -164,7 +164,7 @@
     "category": "Rajasthan",
     "mood": "Heritage Experience",
     "moodSlugs": ["heritage-experience", "family-holiday", "wildlife"],
-    "vehicle": "Toyota Innova Crysta / Ertiga",
+    "vehicle": "Innova Hycross / Innova Crysta",
     "priceINR": 38000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Optional heritage hotel stays on request",
@@ -221,7 +221,7 @@
     "category": "Same-Day Tours",
     "mood": "Heritage Experience",
     "moodSlugs": ["heritage-experience"],
-    "vehicle": "Swift Dzire / Etios / Ertiga",
+    "vehicle": "Swift Dzire / Toyota Etios",
     "priceINR": 3500,
     "priceBasis": "Indicative per-vehicle starting fare",
     "hotelInfo": "No hotel required (same-day return)",
@@ -265,7 +265,7 @@
     "category": "Same-Day Tours",
     "mood": "Romantic Escape",
     "moodSlugs": ["romantic-escape", "weekend-getaway"],
-    "vehicle": "Swift Dzire / Etios / Ertiga",
+    "vehicle": "Swift Dzire / Toyota Etios",
     "priceINR": 6500,
     "priceBasis": "Indicative per-vehicle starting fare",
     "hotelInfo": "No hotel required (same-day return)",
@@ -309,7 +309,7 @@
     "category": "Multi-Day Heritage",
     "mood": "Romantic Escape",
     "moodSlugs": ["romantic-escape"],
-    "vehicle": "Toyota Etios / Ertiga / Innova Crysta",
+    "vehicle": "Innova Hycross / Innova Crysta",
     "priceINR": 23000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Optional lakeside hotel add-on on request",
@@ -352,7 +352,7 @@
     "category": "Rajasthan",
     "mood": "Adventure",
     "moodSlugs": ["adventure", "group-trip"],
-    "vehicle": "Toyota Ertiga / Innova Crysta",
+    "vehicle": "Innova Hycross / Innova Crysta",
     "priceINR": 32000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Desert camp and hotel options available on request",
@@ -408,7 +408,7 @@
     "category": "Pan-India",
     "mood": "Nature Retreat",
     "moodSlugs": ["nature-retreat", "adventure"],
-    "vehicle": "Toyota Ertiga / Innova Crysta",
+    "vehicle": "Innova Hycross / Innova Crysta",
     "priceINR": 29000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Mountain-view hotel arrangements available on request",
@@ -464,7 +464,7 @@
     "category": "Pan-India",
     "mood": "Nature Retreat",
     "moodSlugs": ["nature-retreat"],
-    "vehicle": "Toyota Ertiga / Innova Crysta",
+    "vehicle": "Innova Hycross / Innova Crysta",
     "priceINR": 29000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Houseboat and hotel stays available on request",
@@ -520,7 +520,7 @@
     "category": "Pan-India",
     "mood": "Weekend Getaway",
     "moodSlugs": ["weekend-getaway"],
-    "vehicle": "Swift Dzire / Toyota Etios / Ertiga",
+    "vehicle": "Swift Dzire / Toyota Etios",
     "priceINR": 18000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Optional beach resort & boutique hotel stays (3★ / 4★ / 5★) on request",
@@ -563,7 +563,7 @@
     "category": "Pan-India",
     "mood": "Nature Retreat",
     "moodSlugs": ["nature-retreat", "adventure"],
-    "vehicle": "Toyota Etios / Ertiga / Innova Crysta",
+    "vehicle": "Innova Hycross / Innova Crysta",
     "priceINR": 26000,
     "priceBasis": "Indicative per-group car starting fare (car-only option)",
     "hotelInfo": "Optional Dal Lake houseboat & valley hotel stays on request",
@@ -607,7 +607,7 @@
     "category": "Delhi & UP",
     "mood": "Spiritual Travel",
     "moodSlugs": ["spiritual-travel", "weekend-getaway", "family-holiday"],
-    "vehicle": "Swift Dzire / Toyota Etios / Ertiga / Innova Crysta",
+    "vehicle": "Innova Hycross / Innova Crysta",
     "priceINR": 17000,
     "priceBasis": "Indicative per-vehicle starting fare (car-only / optional Agra 1-night hotel add-on)",
     "hotelInfo": "1-Night Agra hotel stay available on request (3★ / 4★ / 5★) or car-only option",
@@ -1082,5 +1082,184 @@
     "featured": false,
     "published": true,
     "sortOrder": 6
+  },
+  {
+    "slug": "sacred-ganga-divine-heartland-tour",
+    "title": "Sacred Ganga & Divine Heartland Tour",
+    "state": "uttar-pradesh",
+    "cities": ["Varanasi", "Sarnath", "Ayodhya", "Prayagraj"],
+    "duration": "5 Days / 4 Nights",
+    "days": 5,
+    "nights": 4,
+    "arrival": "Varanasi (Airport / Railway Station / Hotel)",
+    "departure": "Varanasi (Lucknow drop available at extra cost)",
+    "routeSummary": "Varanasi -> Sarnath -> Ayodhya -> Prayagraj -> Varanasi",
+    "highlights": [
+      "Ganga Aarti, Kashi Vishwanath darshan & Sarnath Buddhist heritage",
+      "Shri Ram Janmabhoomi Mandir & Hanuman Garhi (Ayodhya)",
+      "Triveni Sangam boat ride (Prayagraj) with English-speaking assistance",
+      "Dress code, temple timings & VIP darshan rules as applicable"
+    ],
+    "category": "Delhi & UP",
+    "mood": "Spiritual Travel",
+    "moodSlugs": ["spiritual-travel", "heritage-experience", "family-holiday"],
+    "vehicle": "Swift Dzire · Maruti Ertiga · Innova Crysta",
+    "priceINR": 31000,
+    "priceBasis": "Total for 1–2 Guests (1 Room + Breakfast) · Standard ₹31,000 ($330 approx.) · Superior ₹48,500 ($517 approx.) · Luxury ₹78,000 ($832 approx.)",
+    "hotelInfo": "Standard (3-Star Hotel) · Superior (4-Star Hotel) · Luxury (5-Star Hotel)",
+    "tiers": [
+      {
+        "key": "standard",
+        "label": "Standard",
+        "vehicle": "Swift Dzire",
+        "hotel": "3-Star Hotel",
+        "priceINR": 31000,
+        "referenceUsd": 330,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "superior",
+        "label": "Superior",
+        "vehicle": "Maruti Ertiga",
+        "hotel": "4-Star Hotel",
+        "priceINR": 48500,
+        "referenceUsd": 517,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "luxury",
+        "label": "Luxury",
+        "vehicle": "Innova Crysta",
+        "hotel": "5-Star Hotel",
+        "priceINR": 78000,
+        "referenceUsd": 832,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      }
+    ],
+    "groupUpgrade": "3–4 Guests: Maruti Ertiga / Innova Crysta · 5–7 Guests: Innova Crysta / Force Urbania · 8–16 Guests: Luxury Tempo Traveller (12–17 seater) · 17–35+ Guests: Mini Coach / Executive Tourist Coach (Custom Quote on WhatsApp)",
+    "goodToKnow": [
+      "5% GST extra | USD rates are approximate and billed at the prevailing exchange rate",
+      "Booking Terms: 25% advance to confirm, balance on arrival | Peak season supplements may apply",
+      "Lucknow drop available at extra cost; temple dress code, timings & VIP darshan rules apply"
+    ],
+    "inclusions": [
+      "Private AC car + English-speaking assistance & experienced chauffeur",
+      "Fuel, tolls, parking, inter-state permits & driver allowance included",
+      "Hotel stay (3-Star / 4-Star / 5-Star tier) + daily breakfast (1 Room for 1–2 Guests)",
+      "Complimentary bottled water & onboard Wi-Fi"
+    ],
+    "exclusions": [
+      "5% GST extra",
+      "Monument entry, camera fees, boat rides & VIP/sugam darshan tickets",
+      "Meals (lunch/dinner), personal expenses, tips & flights/trains"
+    ],
+    "itinerary": [
+      "Day 1: Varanasi Arrival (Airport / Railway Station / Hotel) & Evening Dashashwamedh Ganga Aarti",
+      "Day 2: Morning Kashi Vishwanath Darshan & Sarnath Buddhist Heritage Tour",
+      "Day 3: Drive to Ayodhya — Shri Ram Janmabhoomi Mandir, Hanuman Garhi & Evening Saryu Aarti",
+      "Day 4: Ayodhya to Prayagraj — Triveni Sangam Boat Ride & Return Drive to Varanasi",
+      "Day 5: Morning Ghats Leisure & Drop at Varanasi Airport / Station (Lucknow Drop Option at Extra Cost)"
+    ],
+    "heroImage": "/images/home/wuinhpvqjkib8cupbfdr.webp",
+    "images": [
+      { "label": "Varanasi Ghats", "src": "/images/home/wuinhpvqjkib8cupbfdr.webp" },
+      { "label": "Sarnath Dhamek Stupa", "src": "/images/cities/sarnath-dhamek-stupa.webp" },
+      { "label": "Ayodhya Ram Janmabhoomi", "src": "/images/cities/ayodhya-ram-mandir.webp" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": true,
+    "published": true,
+    "sortOrder": 1
+  },
+  {
+    "slug": "grand-spiritual-triangle-delhi-to-kashi",
+    "title": "The Grand Spiritual Triangle: Delhi to Kashi",
+    "state": "delhi",
+    "cities": ["Delhi", "Ayodhya", "Prayagraj", "Varanasi", "Sarnath"],
+    "duration": "6 Days / 5 Nights (7D/6N recommended for relaxed highway travel)",
+    "days": 6,
+    "nights": 5,
+    "arrival": "Delhi (Airport / Railway Station / Hotel)",
+    "departure": "Delhi (Airport / Railway Station / Hotel)",
+    "routeSummary": "Delhi -> Ayodhya -> Prayagraj -> Varanasi -> Sarnath -> Delhi",
+    "highlights": [
+      "Shri Ram Janmabhoomi Mandir & Hanuman Garhi (Ayodhya)",
+      "Triveni Sangam boat ride (Prayagraj)",
+      "Ganga Aarti, Kashi Vishwanath darshan & Sarnath Buddhist heritage",
+      "Inter-state permits & fuel included (dress code, temple timings & VIP darshan rules as applicable)"
+    ],
+    "category": "Delhi & UP",
+    "mood": "Spiritual Travel",
+    "moodSlugs": ["spiritual-travel", "heritage-experience", "family-holiday"],
+    "vehicle": "Swift Dzire · Maruti Ertiga · Innova Crysta",
+    "priceINR": 39500,
+    "priceBasis": "Total for 1–2 Guests (1 Room + Breakfast) · Standard ₹39,500 ($421 approx.) · Superior ₹61,000 ($650 approx.) · Luxury ₹96,000 ($1,023 approx.)",
+    "hotelInfo": "Standard (3-Star Hotel) · Superior (4-Star Hotel) · Luxury (5-Star Hotel)",
+    "tiers": [
+      {
+        "key": "standard",
+        "label": "Standard",
+        "vehicle": "Swift Dzire",
+        "hotel": "3-Star Hotel",
+        "priceINR": 39500,
+        "referenceUsd": 421,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "superior",
+        "label": "Superior",
+        "vehicle": "Maruti Ertiga",
+        "hotel": "4-Star Hotel",
+        "priceINR": 61000,
+        "referenceUsd": 650,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      },
+      {
+        "key": "luxury",
+        "label": "Luxury",
+        "vehicle": "Innova Crysta",
+        "hotel": "5-Star Hotel",
+        "priceINR": 96000,
+        "referenceUsd": 1023,
+        "guestScope": "1–2 Guests | 1 Room + Breakfast"
+      }
+    ],
+    "groupUpgrade": "3–4 Guests: Maruti Ertiga / Innova Crysta · 5–7 Guests: Innova Crysta / Force Urbania · 8–16 Guests: Luxury Tempo Traveller (12–17 seater) · 17–35+ Guests: Mini Coach / Executive Tourist Coach (Custom Quote on WhatsApp)",
+    "goodToKnow": [
+      "5% GST extra | USD rates are approximate and billed at the prevailing exchange rate",
+      "Booking Terms: 25% advance to confirm, balance on arrival | Peak season supplements may apply",
+      "6 Days / 5 Nights highway itinerary (7D/6N recommended for relaxed highway travel)"
+    ],
+    "inclusions": [
+      "Private AC car + experienced English-speaking chauffeur",
+      "Fuel, tolls, parking, inter-state permits & driver allowance included",
+      "Hotel stay (3-Star / 4-Star / 5-Star tier) + daily breakfast (1 Room for 1–2 Guests)",
+      "Complimentary bottled water & onboard Wi-Fi"
+    ],
+    "exclusions": [
+      "5% GST extra",
+      "Monument entry, camera fees, boat rides & VIP/sugam darshan tickets",
+      "Meals (lunch/dinner), personal expenses, tips & flights/trains"
+    ],
+    "itinerary": [
+      "Day 1: Delhi Pickup (Airport / Railway Station / Hotel) & Express Highway Drive to Ayodhya",
+      "Day 2: Ayodhya — Shri Ram Janmabhoomi Mandir, Hanuman Garhi & Kanak Bhawan Darshan",
+      "Day 3: Ayodhya to Prayagraj (Triveni Sangam Boat Ride) & Evening Arrival in Varanasi",
+      "Day 4: Morning Kashi Vishwanath Darshan, Sarnath Buddhist Heritage & Dashashwamedh Ganga Aarti",
+      "Day 5: Varanasi Morning Ghats & Return Highway Drive (Optional 7D/6N Overnight Halt En Route)",
+      "Day 6: Arrival & Final Drop at Delhi (Airport / Railway Station / Hotel)"
+    ],
+    "heroImage": "/images/cities/ayodhya-ram-mandir.webp",
+    "images": [
+      { "label": "Delhi · India Gate", "src": "/images/home/udxjcriflkl0xxxpvusx.webp" },
+      { "label": "Ayodhya Ram Janmabhoomi", "src": "/images/cities/ayodhya-ram-mandir.webp" },
+      { "label": "Varanasi & Sarnath", "src": "/images/cities/sarnath-dhamek-stupa.webp" }
+    ],
+    "isCircuit": false,
+    "popular": true,
+    "featured": true,
+    "published": true,
+    "sortOrder": 1
   }
 ]

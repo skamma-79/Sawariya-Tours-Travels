@@ -12,6 +12,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { FAQS } from '../data/catalog';
 import { FOUNDER_PROFILE } from '../data/brand';
 import { findDestinationCity } from '../utils/customTrip';
+import { resolvePackageCitySlides } from '../utils/cityImages';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { updatePageMeta } from '../utils/seo';
 import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
@@ -19,6 +20,7 @@ import FleetCard from '../components/fleet/FleetCard';
 import OutstationRouteFilter, { mergeOutstationRoutes, useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
 import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
 import PackageItineraryDetails from '../components/packages/PackageItineraryDetails';
+import WhyTravelWithUs from '../components/home/WhyTravelWithUs';
 import GuestReviewsSection from '../components/reviews/GuestReviewsSection';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PriceWithUsd from '../components/common/PriceWithUsd';
@@ -91,7 +93,7 @@ export default function Home() {
     reviewsError,
     reloadReviews
   } = useCatalog();
-  const { formatPrice, currency } = useCurrency();
+  const { formatPrice, formatUsd, currency } = useCurrency();
   const { language, t } = useLanguage();
   const [pkgTab, setPkgTab] = useState('All');
   const [openFaq, setOpenFaq] = useState(0);
@@ -110,6 +112,7 @@ export default function Home() {
   } = useRouteCustomization(unifiedRoutes, routePickupFilter);
   const [circuitProgress, setCircuitProgress] = useState(0);
   const [circuitPhotoTick, setCircuitPhotoTick] = useState(0);
+  const [packagePhotoTick, setPackagePhotoTick] = useState(0);
   const [savedTrips, setSavedTrips] = useLocalList('stt_wishlist', []);
   const [selectedRentalVehicleId, setSelectedRentalVehicleId] = useState('');
   const [rentalLiveSummary, setRentalLiveSummary] = useState(null);
@@ -255,6 +258,13 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const timer = window.setInterval(() => {
+      setPackagePhotoTick((tick) => tick + 1);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -331,6 +341,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <WhyTravelWithUs />
 
       <section className="quick-actions container reveal">
         <article className="quick-card"><span className="quick-icon"><Compass /></span><div><div className="section-kicker">{t('hero.quickMade')}</div><h2>{t('hero.cardToursTitle')}</h2><p>{t('hero.quickMadeDesc')}</p><div className="quick-links"><Link to="/packages">{t('hero.exploreTours')} <ArrowRight size={15} /></Link><Link to="/custom-trip">{t('hero.buildCustomTrip')} <ArrowRight size={15} /></Link></div></div></article>
@@ -500,19 +512,23 @@ export default function Home() {
           ) : (
             <div className="package-grid" ref={packagesRef}><aside className="custom-promo"><span className="promo-icon"><Compass /></span><div className="section-kicker">{t('packagesSection.promoKicker')}</div><h3>{t('packagesSection.promoTitle')}</h3><p>{t('packagesSection.promoDesc')}</p><ul>{(Array.isArray(promoBullets) ? promoBullets : []).map((bullet) => <li key={bullet}><Check size={15} /> {bullet}</li>)}</ul><Link to="/custom-trip" className="btn btn-accent">{t('packagesSection.promoCta')} <ArrowRight size={15} /></Link></aside>
               {visiblePackages.length ? visiblePackages.map((pkg) => {
-                const pkgGallery = pkg.images?.length ? pkg.images : [{ label: pkg.title, src: pkg.heroImage || '/images/home/kex3kcdk0qyf5p9xh8ez.webp' }];
-                const activePkgPhotoIdx = circuitPhotoTick % pkgGallery.length;
-                const activePkgPhoto = pkgGallery[activePkgPhotoIdx];
+                const pkgGallery = resolvePackageCitySlides(pkg, allCities);
+                const activePkgPhotoIdx = pkgGallery.length ? packagePhotoTick % pkgGallery.length : 0;
+                const activePkgPhoto = pkgGallery[activePkgPhotoIdx] || { city: pkg.title, src: pkg.heroImage || '/images/home/kex3kcdk0qyf5p9xh8ez.webp', alt: pkg.title };
+                const pkgDaysMatch = (pkg.duration || '').match(/(\d+)\s*Day/i);
+                const pkgDays = Math.max(1, Number(pkg.days || (pkgDaysMatch ? pkgDaysMatch[1] : 1)));
+                const waivedBataINR = pkgDays * 300;
                 return (
                   <article className="package-card" key={pkg.slug}>
                     <div className="package-image">
-                      <Link to={`/packages/${pkg.slug}`} className="package-image-link" aria-label={`View details for ${pkg.title}`}>
+                      <Link to={`/packages/${pkg.slug}`} className="package-image-link" aria-label={`View details for ${pkg.title}`} data-active-city={activePkgPhoto.city} data-slide-count={pkgGallery.length}>
                         {pkgGallery.map((photo, photoIdx) => (
                           <img
-                            key={`${pkg.slug}-${photo.label || photoIdx}`}
+                            key={`${pkg.slug}-${photo.city}-${photoIdx}`}
                             src={photo.src}
-                            alt={`${pkg.title} — ${photo.label || ''}`}
+                            alt={photo.alt}
                             className={`package-slide-img ${photoIdx === activePkgPhotoIdx ? 'is-active' : ''}`}
+                            data-city={photo.city}
                             decoding="async"
                           />
                         ))}
@@ -520,16 +536,21 @@ export default function Home() {
                       <span className="package-category">{t(`packagesSection.tabs.${pkg.category}`, pkg.category)}</span>
                       <span className="duration-chip">{(pkg.duration || '').split(' / ')[0]}</span>
                       <div className="package-slide-meta">
-                        <span className="circuit-place-tag">{activePkgPhoto.label || pkg.cities[0]}</span>
-                        <span className="circuit-dots" aria-hidden="true">
-                          {pkgGallery.map((photo, dotIdx) => (
-                            <i key={`${photo.label || dotIdx}`} className={dotIdx === activePkgPhotoIdx ? 'is-active' : ''} />
-                          ))}
+                        <span className="circuit-place-tag">
+                          {activePkgPhoto.city}
+                          {pkgGallery.length > 1 ? ` · ${activePkgPhotoIdx + 1}/${pkgGallery.length}` : ''}
                         </span>
+                        {pkgGallery.length > 1 && (
+                          <span className="circuit-dots" aria-hidden="true">
+                            {pkgGallery.map((photo, dotIdx) => (
+                              <i key={`${photo.city}-${dotIdx}`} className={dotIdx === activePkgPhotoIdx ? 'is-active' : ''} />
+                            ))}
+                          </span>
+                        )}
                       </div>
                       <button className={`wishlist-toggle ${savedTrips.includes(pkg.slug) ? 'is-saved' : ''}`} aria-label={savedTrips.includes(pkg.slug) ? `Remove ${pkg.title} from saved trips` : `Save ${pkg.title}`} onClick={() => toggleSavedTrip(pkg.slug)}><Heart size={18} fill={savedTrips.includes(pkg.slug) ? 'currentColor' : 'none'} /></button>
                     </div>
-                    <div className="package-body"><h3><Link to={`/packages/${pkg.slug}`} className="package-title-link">{pkg.title}</Link></h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.tiers?.length ? 'Swift Dzire · Ertiga · Innova Tiers' : pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo?.startsWith('No hotel') || pkg.hotelInfo?.startsWith('Same-day') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><div className="package-price"><span>{t('packagesSection.startingAt')}</span><PriceWithUsd amount={pkg.priceINR} /><small>{pkg.tiers?.length ? 'Standard · Superior · Luxury options inside' : t('packagesSection.indicativeFare')}</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary">{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent">{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet">{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
+                    <div className="package-body"><h3><Link to={`/packages/${pkg.slug}`} className="package-title-link">{pkg.title}</Link></h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.tiers?.length ? 'Std: Dzire · Sup: Ertiga · Lux: Crysta / Hycross' : pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo?.startsWith('No hotel') || pkg.hotelInfo?.startsWith('Same-day') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><div className="package-price"><span>{t('packagesSection.startingAt')}</span><PriceWithUsd amount={pkg.priceINR} /><small>{pkg.tiers?.length ? 'Standard · Superior · Luxury options inside' : t('packagesSection.indicativeFare')}</small><div className="pkg-waived-line">Chauffeur Allowance: <del>{formatPrice(waivedBataINR)}</del> <strong>Free ({formatPrice(0)})</strong> <span className="pkg-waived-usd">(<del>{formatUsd(waivedBataINR)}</del>)</span></div></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary">{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent">{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet">{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
                       {expandedPackage === pkg.slug && (
                         <PackageItineraryDetails
                           pkg={pkg}

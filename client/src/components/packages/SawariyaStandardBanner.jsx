@@ -29,7 +29,7 @@ const SAWARIYA_PILLARS = [
 
 const EXECUTIVE_FLEET_GROUPS = [
   { guests: '1–2 Guests', vehicles: 'Swift Dzire / Hyundai Aura / Honda Amaze / Toyota Etios' },
-  { guests: '3–4 Guests', vehicles: 'Maruti Ertiga / Kia Carens / Innova Crysta' },
+  { guests: '3–4 Guests', vehicles: 'Maruti Ertiga / Kia Carens' },
   { guests: '5–7 Guests', vehicles: 'Innova Crysta / Innova Hycross / Force Urbania' },
   { guests: '8–16 Guests', vehicles: 'Luxury Tempo Traveller (12–17 seater)' },
   { guests: '17–35+ Guests', vehicles: 'Mini Coach / Executive Tourist Coach' }

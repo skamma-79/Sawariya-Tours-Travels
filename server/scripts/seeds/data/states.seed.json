@@ -32,7 +32,7 @@
       { "day": "Day 2", "title": "Old Delhi & South Delhi Heritage", "detail": "Red Fort, Jama Masjid, Chandni Chowk, Raj Ghat, Humayun’s Tomb, Qutub Minar & Lotus Temple." },
       { "day": "Day 3", "title": "Akshardham, Museums & Departure", "detail": "Swaminarayan Akshardham, Dilli Haat craft bazaar & local dining before your airport or hotel drop." }
     ],
-    "relatedPackageSlugs": ["classic-golden-triangle-private-tour", "delhi-heritage-day-tour"],
+    "relatedPackageSlugs": ["grand-spiritual-triangle-delhi-to-kashi", "classic-golden-triangle-private-tour", "delhi-heritage-day-tour"],
     "heroSlides": [
       { "image": "/images/home/udxjcriflkl0xxxpvusx.webp", "caption": "India Gate — New Delhi" },
       { "image": "/images/cities/xqibsk7bizmgmszjliqn.webp", "caption": "Red Fort — Old Delhi" },
@@ -127,7 +127,7 @@
       { "day": "Day 2", "title": "Kashi Vishwanath & Sarnath", "detail": "Morning temple darshan, Sarnath Buddhist complex & local silk bazaar with overnight stay." },
       { "day": "Day 3–4", "title": "Prayagraj & Ayodhya Darshan", "detail": "Triveni Sangam stop, drive to Ayodhya, hotel stay, Ram Janmabhoomi & Saryu Ghat evening visit." }
     ],
-    "relatedPackageSlugs": ["varanasi-ayodhya-spiritual-tour", "delhi-vrindavan-mathura-agra-2d1n", "agra-taj-same-day"],
+    "relatedPackageSlugs": ["sacred-ganga-divine-heartland-tour", "varanasi-ayodhya-spiritual-tour", "delhi-vrindavan-mathura-agra-2d1n", "agra-taj-same-day"],
     "heroSlides": [
       { "image": "/images/home/kex3kcdk0qyf5p9xh8ez.webp", "caption": "Taj Mahal — Agra" },
       { "image": "/images/home/wuinhpvqjkib8cupbfdr.webp", "caption": "The Ganges Ghats — Varanasi" },

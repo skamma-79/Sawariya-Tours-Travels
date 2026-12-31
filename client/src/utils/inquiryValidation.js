@@ -11,13 +11,26 @@ export function extractTenDigitPhone(rawValue = '') {
   return digits;
 }
 
-export function validatePhoneField(rawValue = '') {
+export function validatePhoneField(rawValue = '', { allowInternational = false, countryCode = '+91' } = {}) {
   const clean = String(rawValue || '').trim();
   if (!clean) {
     return 'Phone / WhatsApp number is required.';
   }
   if (HAS_LETTERS_RE.test(clean) || !ALLOWED_PHONE_CHARS_RE.test(clean)) {
     return 'Phone number must contain digits only — no letters (A–Z) or invalid characters.';
+  }
+  const allDigits = clean.replace(/\D/g, '');
+  const isNonIndiaIntl =
+    (allowInternational && countryCode && countryCode !== '+91') ||
+    (allowInternational && clean.startsWith('+') && !allDigits.startsWith('91'));
+  if (isNonIndiaIntl) {
+    if (allDigits.length < 6 || allDigits.length > 15) {
+      return `Please enter a valid international number (6–15 digits; currently ${allDigits.length}).`;
+    }
+    if (/^0+$/.test(allDigits)) {
+      return 'Please enter a valid international phone number.';
+    }
+    return '';
   }
   const tenDigits = extractTenDigitPhone(clean);
   if (tenDigits.length !== 10) {
@@ -95,4 +108,14 @@ export function collectValidationErrors(checks = []) {
       ? `Please complete / fix ${errorKeys.length} highlighted ${errorKeys.length === 1 ? 'field' : 'fields'} before submitting.`
       : ''
   };
+}
+
+export function validateReturnAfterPickup(pickupDate = '', returnDate = '') {
+  if (!returnDate) {
+    return 'Return date is required for a round trip.';
+  }
+  if (pickupDate && returnDate < pickupDate) {
+    return 'Return date cannot be earlier than the pickup date.';
+  }
+  return '';
 }
