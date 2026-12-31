@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowDown, ArrowRight, CarFront, CheckCircle2, MapPin, Navigation } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
@@ -270,8 +270,8 @@ export default function BookRide() {
               <h1>{mode === 'routes' ? t('routesSection.title') : t('pages.bookRideTitle')}</h1>
               <p className="muted">
                 {mode === 'routes'
-                  ? 'Choose trip type and pickup/destination city below to filter routes and customize your intercity journey.'
-                  : 'Select your state and city to request a custom point-to-point city transfer.'}
+                  ? 'Filter fixed one-way drops or round-trip outstation routes from Delhi / NCR, Jaipur, Uttar Pradesh, and Haryana. Select your pickup hub (airport, railway station, hotel, or custom address), vehicle class, and stops to preview a live private AC chauffeur fare.'
+                  : 'Select your pickup state, destination city, and preferred private AC car for direct point-to-point city or highway transfers.'}
               </p>
             </div>
             <div className="book-ride-mode-switch" role="tablist" aria-label="Choose route or city booking mode">
@@ -311,6 +311,16 @@ export default function BookRide() {
             <EmptyCatalogState title="No outstation routes available right now" />
           ) : (
             <>
+              <div className="section-header" style={{ marginBottom: '1rem' }}>
+                <div>
+                  <span className="section-kicker">— &nbsp; TRANSPARENT HIGHWAY TARIFFS · CHAUFFEUR INCLUDED</span>
+                  <h2>Intercity Routes &amp; Point-to-Point Cab Fares</h2>
+                  <p className="muted">
+                    Select any corridor below to inspect one-way drop pricing or round-trip estimates across Swift Dzire, Etios, Ertiga, and Innova Crysta vehicles.
+                  </p>
+                </div>
+              </div>
+
               <OutstationRouteFilter
                 tripType={tripType}
                 onTripTypeChange={handleTripTypeChange}
@@ -436,6 +446,22 @@ export default function BookRide() {
         ) : (
           <BookRideForm sourcePage="/book-a-ride" />
         )}
+
+          <aside className="city-stay-box" style={{ marginTop: '2.5rem' }}>
+            <div>
+              <span className="section-kicker">— &nbsp; FLEET OPTIONS &amp; DESTINATION PLANNING</span>
+              <h2>Compare Local Chauffeur Rentals &amp; State Travel Guides</h2>
+              <p className="muted">
+                Need an intra-city hourly package (6h/60km to 12h+) instead of a highway transfer, or planning a multi-day circuit with hotels? Explore our fleet specs, state destination guides, and booking terms.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <Link to="/fleet" className="btn btn-primary">Compare Chauffeur Fleet</Link>
+              <Link to="/explore" className="btn btn-outline">Explore Destinations</Link>
+              <Link to="/packages" className="btn btn-outline">Browse Tour Packages</Link>
+              <Link to="/custom-trip" className="btn btn-outline">Custom Trip Builder</Link>
+            </div>
+          </aside>
         </div>
       </section>
     </>

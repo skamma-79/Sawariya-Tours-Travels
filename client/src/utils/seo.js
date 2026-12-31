@@ -19,7 +19,13 @@ const OG_LOCALE_MAP = {
 
 export function getSiteUrl() {
   const configured = import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL;
-  return String(configured).trim().replace(/\/+$/, '');
+  const raw = String(configured).trim().replace(/\/+$/, '');
+  try {
+    const parsed = new URL(raw);
+    return `${parsed.protocol.toLowerCase()}//${parsed.host.toLowerCase()}${parsed.pathname === '/' ? '' : parsed.pathname}`;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
 }
 
 export function resolveAbsoluteUrl(pathOrUrl = '/') {

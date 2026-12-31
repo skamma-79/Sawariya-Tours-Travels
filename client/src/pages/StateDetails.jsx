@@ -61,7 +61,16 @@ export default function StateDetails() {
   }, [loadState]);
 
   useEffect(() => {
-    if (!state) return;
+    if (loading || error) return;
+    if (notFound || !state) {
+      updatePageMeta({
+        title: 'Destination State Not Found | Sawariya Tour and Travels',
+        description: 'The requested destination guide could not be found. Explore Rajasthan, Delhi, Uttar Pradesh, Goa, Kerala, Kashmir and Himachal Pradesh private tours.',
+        canonicalPath: '/explore',
+        robots: 'noindex, follow'
+      });
+      return;
+    }
     setActiveState(state.slug);
     const canonicalPath = state.slug === 'jaipur' ? '/explore/rajasthan/jaipur' : `/explore/${state.slug}`;
     const cityAttractions = (state.cities || []).map((c) => ({
@@ -96,7 +105,7 @@ export default function StateDetails() {
         ].filter(Boolean)
       }
     });
-  }, [state, setActiveState]);
+  }, [loading, error, notFound, state, setActiveState]);
 
   if (loading) {
     return (
@@ -117,9 +126,12 @@ export default function StateDetails() {
   if (notFound || !state) {
     return (
       <div className="container section">
-        <h2>Destination not found</h2>
+        <h1>Destination not found</h1>
         <p className="muted">Please choose a state from Explore India to view curated tours and hotel stay options.</p>
-        <Link className="btn btn-primary" to="/explore">Back to Explore India</Link>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          <Link className="btn btn-primary" to="/explore">Back to Explore India</Link>
+          <Link className="btn btn-outline" to="/packages">Browse Packages</Link>
+        </div>
       </div>
     );
   }
@@ -186,6 +198,9 @@ export default function StateDetails() {
         }}
       >
         <div className="container state-hero-content">
+          <span className="sr-only">
+            Featured {state.name} destination view: {state.heroSlides?.[0]?.caption || state.tagline}
+          </span>
           <span className="state-eyebrow"><Sparkles size={14} />{state.eyebrow || `${state.themeName || state.name} · PRIVATE TOURS`}</span>
           <h1>{state.name}</h1>
           <p>{state.intro || state.tagline}</p>
@@ -214,7 +229,9 @@ export default function StateDetails() {
             <div>
               <span className="section-kicker">— &nbsp; WHAT WE ARRANGE IN {state.name.toUpperCase()}</span>
               <h2>Multi-place travel, private car &amp; hotel stay</h2>
-              <p className="muted">Choose a car-only sightseeing plan or let our team arrange your comfortable hotel stays across every stop in {state.name}.</p>
+              <p className="muted">
+                Begin from {state.arrivalHubs} in a private AC {state.recommendedVehicle || 'chauffeur car'}, choosing car-only sightseeing or bundled {state.name} hotel stays over a recommended {state.idealDuration} window.
+              </p>
             </div>
           </div>
           <div className="state-highlight-grid">
@@ -238,9 +255,9 @@ export default function StateDetails() {
             <div>
               <span className="section-kicker">— &nbsp; CURATED {state.name.toUpperCase()} PACKAGES</span>
               <h2>Popular {state.name} packages</h2>
-              <p className="muted">Ready-made private-car itineraries you can book as-is or tailor with extra cities and hotel stays.</p>
+              <p className="muted">Curated {state.name} private-car itineraries ({state.bestTime} prime season) you can book as-is or tailor with extra stops and hotel tiers.</p>
             </div>
-            <Link className="text-link" to="/packages">View all packages <ArrowRight size={15} /></Link>
+            <Link className="text-link" to={state.slug === 'jaipur' ? '/packages?state=rajasthan' : `/packages?state=${encodeURIComponent(state.slug)}`}>View all {state.name} packages <ArrowRight size={15} /></Link>
           </div>
           {packagesLoading ? (
             <LoadingSkeletonGrid count={3} columns={3} />
@@ -309,7 +326,9 @@ export default function StateDetails() {
             <div>
               <span className="section-kicker">— &nbsp; PLACES &amp; CITIES TO EXPLORE</span>
               <h2>Where we take you in {state.name}</h2>
-              <p className="muted">Every destination opens its own detailed guide with top attractions, stay suggestions and tailored trip options.</p>
+              <p className="muted">
+                Explore {cities.slice(0, 4).map((c) => c.name).join(', ')}{cities.length > 4 ? ` and ${cities.length - 4} more stops` : ''} across {state.name} — each city guide lists sights, ideal stay duration, and direct chauffeur customization.
+              </p>
             </div>
             <Link className="text-link" to={stateCustomUrl}>
               Combine multiple cities <ArrowRight size={15} />
@@ -373,6 +392,9 @@ export default function StateDetails() {
               <div className="state-hero-actions">
                 <Link className="btn btn-accent" to={stateCustomUrl}>
                   Start {state.name} Custom Trip <ArrowRight size={16} />
+                </Link>
+                <Link className="btn btn-ghost-light" to={`/fleet?state=${encodeURIComponent(state.slug)}#car-rental-builder`}>
+                  Hire {state.name} Chauffeur Car
                 </Link>
                 <Link className="btn btn-ghost-light" to={`/book-a-ride?state=${encodeURIComponent(state.slug)}`}>
                   Outstation Cab Fares

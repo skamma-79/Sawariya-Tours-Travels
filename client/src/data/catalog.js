@@ -9,7 +9,7 @@ export const FAQS = [
   },
   {
     q: 'Are fuel, tolls, state permits, parking, and chauffeur charges clearly disclosed?',
-    a: 'Yes — transparency is our core promise. Highway journeys use a standard 250 km per calendar day minimum (or an agreed point-to-point / multi-day package fare). Your written quotation clearly separates base vehicle charges, driver daily allowance, highway tolls, state border permits, and parking with zero surprise bills at trip end.'
+    a: 'Yes — transparency is our core promise. Private chauffeur charges are already included in our car rental packages, fixed one-way drops, and quoted tour fares with zero separate driver surcharge. Highway distance plans use a standard 250 km per calendar day minimum (or an agreed package/point-to-point fare), while fuel, FASTag highway tolls, state border permits, and parking are clearly itemized upfront as included or billed at actuals before you confirm.'
   },
   {
     q: 'Which car suits my family size and suitcase count, and can large groups travel together?',

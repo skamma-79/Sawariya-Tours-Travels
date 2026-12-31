@@ -380,6 +380,9 @@ export default function Home() {
             <div
               key={`${activeState}-${slide.image}-${index}`}
               className={slideClass}
+              role={isActive ? 'img' : undefined}
+              aria-label={isActive ? (slide.caption || `Featured ${activeState} landmark`) : undefined}
+              aria-hidden={!isActive || undefined}
               style={{ backgroundImage: `linear-gradient(90deg, rgba(10,16,27,.82), rgba(10,16,27,.20)), linear-gradient(0deg, rgba(10,16,27,.64), transparent 55%), url("${slide.image}")` }}
             />
           );
@@ -709,7 +712,7 @@ export default function Home() {
             const label = item.name || item.mood;
             return (
               <Link key={`${item.slug || label}-${index}`} to={`/travel-by-mood?mood=${encodeURIComponent(label)}`} className="mood-card">
-                <img src={item.image || '/images/home/ezvikiqgdffpxbrb5ibh.webp'} alt={`${label} in India`} loading="lazy" />
+                <img src={item.image || '/images/home/ezvikiqgdffpxbrb5ibh.webp'} alt={item.tagline ? `${label} — ${item.tagline}` : `${label} private journey in India`} loading="lazy" decoding="async" />
                 <span>{t(`moodsSection.items.${label}`, label)}<ArrowRight size={14} /></span>
               </Link>
             );

@@ -9,6 +9,7 @@
   <url><loc>https://sawariyatourstravels.in/book-a-ride</loc><priority>0.9</priority></url>
   <url><loc>https://sawariyatourstravels.in/travel-by-mood</loc><priority>0.8</priority></url>
   <url><loc>https://sawariyatourstravels.in/about</loc><priority>0.7</priority></url>
+  <url><loc>https://sawariyatourstravels.in/contact</loc><priority>0.8</priority></url>
 
   <!-- Destination States (7 Active States) -->
   <url><loc>https://sawariyatourstravels.in/explore/delhi</loc><priority>0.9</priority></url>

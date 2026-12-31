@@ -39,12 +39,18 @@ export default function Packages() {
         : 'India Private Tour Packages (INR & USD)';
 
     const sourceList = (items.length ? items : allCatalogPackages).slice(0, 15);
+    const activeDescription = category && category !== 'All'
+      ? `Browse private ${category} chauffeur tour packages in India${stateFilter !== 'all' ? ` covering ${activeStateLabel}` : ''}. Transparent INR & USD starting fares with optional 3★–5★ hotel stays.`
+      : stateFilter && stateFilter !== 'all'
+        ? `Compare curated ${activeStateLabel} private car tour packages with experienced chauffeurs, clear day-wise itineraries, and flexible car-only or 3★–5★ stay tiers.`
+        : 'Compare curated Golden Triangle, Rajasthan, Uttar Pradesh spiritual and Pan-India private chauffeur tour packages with transparent starting fares and optional 3★–5★ hotels.';
+
     updatePageMeta({
       title: language === 'en'
         ? `${titlePrefix} | Sawariya Tour and Travels`
         : `${t('pages.packagesTitle')} | Sawariya Tour and Travels`,
       description: language === 'en'
-        ? 'Compare curated Golden Triangle, Rajasthan, Uttar Pradesh spiritual and Pan-India private chauffeur tour packages with transparent starting fares and optional 3★–5★ hotels.'
+        ? activeDescription
         : t('pages.packagesSubtitle'),
       canonicalPath: '/packages',
       robots: 'index, follow',
@@ -183,7 +189,17 @@ export default function Packages() {
     <section className="section">
       <div className="container">
         <h1>{t('pages.packagesTitle')}</h1>
-        <p className="muted">{t('pages.packagesSubtitle')}</p>
+        <p className="muted">
+          {language === 'en'
+            ? 'Browse verified Golden Triangle (Delhi – Agra – Jaipur), Rajasthan heritage, Uttar Pradesh spiritual, and Pan-India private tour packages. Every itinerary includes a dedicated AC car and English-conversant chauffeur, available as car-only or with optional 3★, 4★, and 5★ hotel tiers tailored to your travel pace.'
+            : t('pages.packagesSubtitle')}
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '0.85rem 0 1.35rem' }}>
+          <Link to="/custom-trip" className="btn btn-primary">Customize Your Own Itinerary <ArrowRight size={15} /></Link>
+          <Link to="/explore" className="btn btn-outline">Explore Destinations by State</Link>
+          <Link to="/fleet" className="btn btn-outline">Compare Chauffeur Fleet</Link>
+          <Link to="/book-a-ride" className="btn btn-outline">Outstation Cab Fares</Link>
+        </div>
 
         {(category === 'All' || category === 'Golden Triangle') && (
           <div className="gt-packages-strip">
@@ -264,6 +280,20 @@ export default function Packages() {
             <div style={{ marginTop: '2.5rem' }}>
               <SawariyaStandardBanner pagePath="/packages" />
             </div>
+            <aside className="city-stay-box" style={{ marginTop: '2rem' }}>
+              <div>
+                <span className="section-kicker">— &nbsp; FLEXIBLE PLANNING &amp; TRANSPARENT POLICIES</span>
+                <h2>Need Car-Only Hire, Custom Stops, or Pre-Booking Policy Details?</h2>
+                <p className="muted">
+                  Review full confirmation steps under our <Link to="/policies/booking" style={{ textDecoration: 'underline' }}>Booking Policy</Link> and <Link to="/policies/cancellation" style={{ textDecoration: 'underline' }}>Cancellation Policy</Link>, or switch to point-to-point cab tariffs and destination city guides.
+                </p>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <Link to="/explore" className="btn btn-outline">State &amp; City Guides</Link>
+                <Link to="/fleet" className="btn btn-outline">6h–12h Fleet Rentals</Link>
+                <Link to="/book-a-ride" className="btn btn-primary">Check Route Cab Rates <ArrowRight size={15} /></Link>
+              </div>
+            </aside>
           </>
         ) : (
           <EmptyCatalogState

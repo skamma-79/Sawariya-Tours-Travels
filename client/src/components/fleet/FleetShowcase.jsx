@@ -64,7 +64,7 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
 
   const whatsappUrl = buildWhatsAppUrl({
     page: '/fleet',
-    item: `${activeVehicle.name} Flexible Car Rental (12h / 80km)`,
+    item: `${activeVehicle.name} Flexible Car Rental (${displayHours}h / ${displayKm}km · Driver Included)`,
     currency,
     language
   });
@@ -162,7 +162,7 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
         <span className="section-kicker">FLEXIBLE CAR RENTAL · NO FIXED TOUR REQUIRED</span>
         <h1>{t('pages.fleetTitle')}</h1>
         <p className="fleet-lead">
-          Select any model on the left to inspect its <strong>exterior, dashboard &amp; cabin angles</strong> — your chosen vehicle syncs automatically with the <strong>Rent a Car Your Way (12 Hrs / 80 km)</strong> builder right below.
+          Select any model on the left to inspect its <strong>exterior, dashboard &amp; cabin angles</strong> — your chosen vehicle syncs automatically with the <strong>Rent a Car Your Way (6h / 8h / 10h / 12h+ Packages · Chauffeur Included)</strong> builder right below.
         </p>
 
         <div className="fleet-detail-box">

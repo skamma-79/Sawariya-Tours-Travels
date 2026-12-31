@@ -38,6 +38,19 @@ button, input, select, textarea { font-family: inherit; }
 .anim-delay-2 { animation-delay: 0.2s; }
 .anim-float { animation: floatSlow 5s ease-in-out infinite; }
 
+.visually-hidden,
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 .container {
   width: 100%;
   max-width: var(--container-max);

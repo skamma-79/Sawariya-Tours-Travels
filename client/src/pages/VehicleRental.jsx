@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useCatalog } from '../context/CatalogContext';
 import { useLanguage } from '../context/LanguageContext';
 import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
@@ -111,8 +111,9 @@ export default function VehicleRental() {
       <div className="container">
         {(vehiclesLoading || vehiclesError || !vehicles.length) && (
           <div style={{ marginBottom: '1rem' }}>
-            <span className="section-kicker">FLEXIBLE CAR RENTAL · NO FIXED TOUR REQUIRED</span>
+            <span className="section-kicker">FLEXIBLE CAR RENTAL · DRIVER INCLUDED</span>
             <h1>{t('pages.fleetTitle')}</h1>
+            <p className="muted">{t('pages.fleetSubtitle')}</p>
           </div>
         )}
         <div className="fleet-page-hero-wrap">
@@ -135,8 +136,9 @@ export default function VehicleRental() {
 
         <div className="section-header" style={{ marginTop: '2.75rem', marginBottom: '1.2rem' }}>
           <div>
-            <span className="section-kicker">— &nbsp; 12 HRS / 80 KM · CHAUFFEUR OPTIONAL</span>
+            <span className="section-kicker">— &nbsp; 6H / 8H / 10H / 12H+ PACKAGES · PRIVATE CHAUFFEUR INCLUDED</span>
             <h2>{t('fleetSection.title')}</h2>
+            <p className="muted">{t('pages.fleetSubtitle')}</p>
           </div>
         </div>
 
@@ -162,6 +164,23 @@ export default function VehicleRental() {
         ) : (
           <EmptyCatalogState title="No fleet vehicles published yet" />
         )}
+
+        <aside className="city-stay-box" style={{ marginTop: '2.5rem' }}>
+          <div>
+            <span className="section-kicker">— &nbsp; PRIVATE CHAUFFEUR RENTAL GUIDE</span>
+            <h2>Vehicle Categories, Included Chauffeur &amp; Usage Policy</h2>
+            <p className="muted">
+              Every local rental slot (6h/60km, 8h/80km, 10h/100km, or 12h/80km) includes an experienced private AC chauffeur with zero separate driver surcharge. Sedans (Swift Dzire from 6h/60km, Toyota Etios) carry up to 4 guests and 2–3 bags, Maruti Ertiga MPVs seat up to 6 guests, and Toyota Innova Crysta seats up to 7 guests with 4 bags. Highway extensions, FASTag tolls, border permits, and parking outside city limits apply at actuals under our{' '}
+              <Link to="/policies/booking" style={{ textDecoration: 'underline' }}>Booking Policy</Link>.
+            </p>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <Link to="/book-a-ride" className="btn btn-primary">Outstation &amp; One-Way Cabs</Link>
+            <Link to="/packages" className="btn btn-outline">Browse Tour Packages</Link>
+            <Link to="/custom-trip" className="btn btn-outline">Build Custom Itinerary</Link>
+            <Link to="/explore" className="btn btn-outline">Explore Destinations</Link>
+          </div>
+        </aside>
       </div>
     </section>
   );

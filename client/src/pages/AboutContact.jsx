@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Award, Briefcase, Calendar, Mail, MapPin, Phone } from 'lucide-react';
 import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { FOUNDER_PROFILE } from '../data/brand';
@@ -32,14 +32,52 @@ export default function AboutContact() {
 
   useEffect(() => {
     const siteUrl = getSiteUrl();
+    const activePath = isContactRoute ? '/contact' : '/about';
+    const travelAgencyEntity = {
+      '@type': 'TravelAgency',
+      '@id': `${siteUrl}/#travelagency`,
+      name: 'Sawariya Tour and Travels',
+      foundingDate: String(FOUNDER_PROFILE.foundedYear),
+      founder: {
+        '@type': 'Person',
+        name: FOUNDER_PROFILE.name,
+        email: FOUNDER_PROFILE.email
+      },
+      email: FOUNDER_PROFILE.companyEmail,
+      telephone: ['+91-7374817474', '+91-8561997438'],
+      areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+91-7374817474',
+        email: FOUNDER_PROFILE.companyEmail,
+        contactType: 'reservations and customer support'
+      }
+    };
+
+    const pageSchema = isContactRoute
+      ? {
+          '@type': 'ContactPage',
+          name: 'Contact Sawariya Tour and Travels',
+          description: 'Reservations phone, WhatsApp, and direct quotation inquiry desk for private India tours and chauffeur-driven cabs.',
+          url: resolveAbsoluteUrl('/contact'),
+          mainEntity: travelAgencyEntity
+        }
+      : {
+          '@type': 'AboutPage',
+          name: 'About Sawariya Tour and Travels',
+          description: `Company overview and founder profile for ${FOUNDER_PROFILE.name} (operating private India chauffeur tours since ${FOUNDER_PROFILE.foundedYear}).`,
+          url: resolveAbsoluteUrl('/about'),
+          mainEntity: travelAgencyEntity
+        };
+
     updatePageMeta({
       title: isContactRoute
-        ? 'Contact Us — About Sawariya Tour and Travels | Inquiry & Support'
+        ? 'Contact Sawariya Tour and Travels | Private Tour & Cab Inquiry Desk'
         : `About Sawariya Tour and Travels | Founder ${FOUNDER_PROFILE.name} (Since ${FOUNDER_PROFILE.foundedYear})`,
       description: isContactRoute
         ? 'Contact Sawariya Tour and Travels via phone (+91 7374817474), WhatsApp or email for private India tour quotes, outstation cabs and corporate bookings.'
         : `Founded in ${FOUNDER_PROFILE.foundedYear} by ${FOUNDER_PROFILE.name} (${FOUNDER_PROFILE.experienceYears} years experience), Sawariya Tour and Travels provides private chauffeur tours across India.`,
-      canonicalPath: '/about',
+      canonicalPath: activePath,
       robots: 'index, follow',
       image: '/images/home/udxjcriflkl0xxxpvusx.webp',
       schema: {
@@ -47,33 +85,9 @@ export default function AboutContact() {
         '@graph': [
           buildBreadcrumbListSchema([
             { name: 'Home', path: '/' },
-            { name: 'About', path: '/about' }
+            { name: isContactRoute ? 'Contact' : 'About', path: activePath }
           ]),
-          {
-            '@type': 'AboutPage',
-            name: 'About Sawariya Tour and Travels',
-            url: resolveAbsoluteUrl('/about'),
-            mainEntity: {
-              '@type': 'TravelAgency',
-              '@id': `${siteUrl}/#travelagency`,
-              name: 'Sawariya Tour and Travels',
-              foundingDate: String(FOUNDER_PROFILE.foundedYear),
-              founder: {
-                '@type': 'Person',
-                name: FOUNDER_PROFILE.name,
-                email: FOUNDER_PROFILE.email
-              },
-              email: FOUNDER_PROFILE.email,
-              telephone: ['+91-7374817474', '+91-8561997438'],
-              areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
-              contactPoint: {
-                '@type': 'ContactPoint',
-                telephone: '+91-7374817474',
-                email: FOUNDER_PROFILE.email,
-                contactType: 'customer service'
-              }
-            }
-          }
+          pageSchema
         ].filter(Boolean)
       }
     });
@@ -94,7 +108,11 @@ export default function AboutContact() {
     }
     setFieldErrors({});
     try {
-      const res = await submitInquiry({ ...form, serviceCategory: 'General Contact', sourcePage: '/contact' });
+      const res = await submitInquiry({
+        ...form,
+        serviceCategory: 'General Contact',
+        sourcePage: isContactRoute ? '/contact' : '/about'
+      });
       const refId = res?.data?.data?.inquiry?.referenceId || res?.data?.inquiry?.referenceId;
       setStatus(`Thank you! Your inquiry${refId ? ` (${refId})` : ''} has been received. We will reach out shortly.`);
       setForm({ name: '', phone: '', email: '', message: '' });
@@ -104,8 +122,8 @@ export default function AboutContact() {
   };
 
   const whatsappUrl = buildWhatsAppUrl({
-    page: '/about',
-    item: 'General Tour & Chauffeur Inquiry',
+    page: isContactRoute ? '/contact' : '/about',
+    item: isContactRoute ? 'Direct Booking & Quote Support' : 'General Tour & Chauffeur Inquiry',
     currency,
     language
   });
@@ -114,61 +132,126 @@ export default function AboutContact() {
     <section className="section about-page-section">
       <div className="container">
         <div className="about-page-head">
-          <span className="section-kicker">— &nbsp; SINCE {FOUNDER_PROFILE.foundedYear} · {FOUNDER_PROFILE.baseCity.toUpperCase()}</span>
+          <span className="section-kicker">
+            {isContactRoute
+              ? '— \u00A0 RESERVATIONS, QUOTATIONS & SUPPORT DESK'
+              : `— \u00A0 SINCE ${FOUNDER_PROFILE.foundedYear} · ${FOUNDER_PROFILE.baseCity.toUpperCase()}`}
+          </span>
           <h1>{isContactRoute ? 'Contact Sawariya Tour and Travels' : 'About Sawariya Tour and Travels'}</h1>
           <p className="muted">
-            Established in {FOUNDER_PROFILE.foundedYear}, delivering private AC chauffeur tours, curated multi-city journeys, and transparent car rentals across India.
+            {isContactRoute
+              ? `Reach our Delhi, UP & Rajasthan reservations desk by phone (+91 ${FOUNDER_PROFILE.phones[0]} / +91 ${FOUNDER_PROFILE.phones[1]}), WhatsApp, or email for written private tour quotations, local car rentals, and outstation cab support.`
+              : `Established in ${FOUNDER_PROFILE.foundedYear} by ${FOUNDER_PROFILE.name}, delivering private AC chauffeur tours, curated multi-city journeys, and transparent car rentals across India.`}
           </p>
         </div>
 
         <div className="about-layout-grid">
           <div className="about-info-col">
-            <article className="founder-bio-card">
-              <div className="founder-bio-top">
-                <span className="founder-monogram" aria-hidden="true">RS</span>
-                <div>
-                  <span className="founder-role">{FOUNDER_PROFILE.role}</span>
-                  <h2>{FOUNDER_PROFILE.name}</h2>
+            {isContactRoute ? (
+              <article className="founder-bio-card">
+                <div className="founder-bio-top">
+                  <span className="founder-monogram" aria-hidden="true">ST</span>
+                  <div>
+                    <span className="founder-role">DIRECT RESERVATIONS &amp; DESK CHANNELS</span>
+                    <h2>Book Quotes, Cabs &amp; Corporate Inquiries</h2>
+                  </div>
                 </div>
-              </div>
 
-              <div className="founder-stat-pills">
-                <span><Calendar size={13} /> Since {FOUNDER_PROFILE.foundedYear}</span>
-                <span><Award size={13} /> {FOUNDER_PROFILE.experienceYears} Years Experience</span>
-                <span><Briefcase size={13} /> Multi-Business Owner</span>
-              </div>
-
-              <p>
-                <strong>{FOUNDER_PROFILE.name}</strong> is a Delhi, UP &amp; Rajasthan-based entrepreneur who owns and operates multiple business ventures, with <strong>Sawariya Tour and Travels</strong> serving as one of his flagship hospitality and travel enterprises.
-              </p>
-              <p>
-                Backed by <strong>{FOUNDER_PROFILE.experienceYears} years of hands-on industry experience</strong>, he founded <strong>Sawariya Tour and Travels in {FOUNDER_PROFILE.foundedYear} (since {FOUNDER_PROFILE.foundedYear})</strong> with a clear mission: transparent pricing, well-maintained private AC vehicles, courteous highway chauffeurs, and personal support for both domestic families and international travellers.
-              </p>
-
-              <div className="founder-contact-list">
-                <a href={`mailto:${FOUNDER_PROFILE.email}`}>
-                  <Mail size={15} />
-                  <span><strong>Founder Email:</strong> {FOUNDER_PROFILE.email}</span>
-                </a>
-                <a href={`tel:${FOUNDER_PROFILE.phones[0]}`}>
-                  <Phone size={15} />
-                  <span><strong>Phone / WhatsApp:</strong> +91 {FOUNDER_PROFILE.phones[0]}, +91 {FOUNDER_PROFILE.phones[1]}</span>
-                </a>
-                <div>
-                  <MapPin size={15} />
-                  <span><strong>Office &amp; Service Hubs:</strong> Delhi / NCR, Uttar Pradesh (Agra, Varanasi, Ayodhya, Mathura), Rajasthan (Jaipur, Udaipur) &amp; Pan-India</span>
+                <div className="founder-stat-pills">
+                  <span><Phone size={13} /> Direct Phone &amp; WhatsApp</span>
+                  <span><Mail size={13} /> Written Quotations</span>
+                  <span><MapPin size={13} /> Delhi · UP · Rajasthan</span>
                 </div>
-              </div>
 
-              <div style={{ marginTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
-                  <WhatsAppIcon size={16} /> Chat on WhatsApp
-                </a>
-                <a href={`mailto:${FOUNDER_PROFILE.email}`} className="btn btn-outline">
-                  <Mail size={15} /> Email {FOUNDER_PROFILE.name}
-                </a>
-              </div>
-            </article>
+                <p>
+                  Whether you need a custom Golden Triangle itinerary, a point-to-point outstation cab, a flexible 6h–12h chauffeur rental, or corporate travel assistance, share your dates and passenger count to receive a transparent itemized quote.
+                </p>
+
+                <div className="founder-contact-list">
+                  <a href={`mailto:${FOUNDER_PROFILE.companyEmail}`}>
+                    <Mail size={15} />
+                    <span><strong>Reservations &amp; Privacy Desk:</strong> {FOUNDER_PROFILE.companyEmail}</span>
+                  </a>
+                  <a href={`mailto:${FOUNDER_PROFILE.email}`}>
+                    <Mail size={15} />
+                    <span><strong>Founder Escalation ({FOUNDER_PROFILE.name}):</strong> {FOUNDER_PROFILE.email}</span>
+                  </a>
+                  <a href={`tel:${FOUNDER_PROFILE.phones[0]}`}>
+                    <Phone size={15} />
+                    <span><strong>Phone / WhatsApp:</strong> +91 {FOUNDER_PROFILE.phones[0]}, +91 {FOUNDER_PROFILE.phones[1]}</span>
+                  </a>
+                  <div>
+                    <MapPin size={15} />
+                    <span><strong>Service Hubs:</strong> Delhi / NCR, Uttar Pradesh (Agra, Varanasi, Ayodhya, Mathura), Rajasthan (Jaipur, Udaipur) &amp; Pan-India</span>
+                  </div>
+                </div>
+
+                <div style={{ marginTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                  <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
+                    <WhatsAppIcon size={16} /> Chat on WhatsApp
+                  </a>
+                  <Link to="/custom-trip" className="btn btn-primary">Plan Custom Trip</Link>
+                  <Link to="/book-a-ride" className="btn btn-outline">Outstation Cab Rates</Link>
+                  <Link to="/packages" className="btn btn-outline">Tour Packages</Link>
+                  <Link to="/fleet" className="btn btn-outline">View Chauffeur Fleet</Link>
+                  <Link to="/policies/booking" className="btn btn-outline">Booking Policy</Link>
+                  <Link to="/about" className="btn btn-outline">About Company</Link>
+                </div>
+              </article>
+            ) : (
+              <article className="founder-bio-card">
+                <div className="founder-bio-top">
+                  <span className="founder-monogram" aria-hidden="true">RS</span>
+                  <div>
+                    <span className="founder-role">{FOUNDER_PROFILE.role}</span>
+                    <h2>{FOUNDER_PROFILE.name}</h2>
+                  </div>
+                </div>
+
+                <div className="founder-stat-pills">
+                  <span><Calendar size={13} /> Since {FOUNDER_PROFILE.foundedYear}</span>
+                  <span><Award size={13} /> {FOUNDER_PROFILE.experienceYears} Years Experience</span>
+                  <span><Briefcase size={13} /> Multi-Business Owner</span>
+                </div>
+
+                <p>
+                  <strong>{FOUNDER_PROFILE.name}</strong> is a Delhi, UP &amp; Rajasthan-based entrepreneur who owns and operates multiple business ventures, with <strong>Sawariya Tour and Travels</strong> serving as one of his flagship hospitality and travel enterprises.
+                </p>
+                <p>
+                  Backed by <strong>{FOUNDER_PROFILE.experienceYears} years of hands-on industry experience</strong>, he founded <strong>Sawariya Tour and Travels in {FOUNDER_PROFILE.foundedYear} (since {FOUNDER_PROFILE.foundedYear})</strong> with a clear mission: transparent pricing, well-maintained private AC vehicles, courteous highway chauffeurs, and personal support for both domestic families and international travellers.
+                </p>
+                <p>
+                  From private airport pickups in Delhi / NCR to heritage circuits across Rajasthan and spiritual journeys in Varanasi, Ayodhya, and Mathura, guests can book vehicle-only chauffeur hire or optional 3★, 4★, and 5★ stays with clear written confirmation.
+                </p>
+
+                <div className="founder-contact-list">
+                  <a href={`mailto:${FOUNDER_PROFILE.email}`}>
+                    <Mail size={15} />
+                    <span><strong>Founder Email:</strong> {FOUNDER_PROFILE.email}</span>
+                  </a>
+                  <a href={`tel:${FOUNDER_PROFILE.phones[0]}`}>
+                    <Phone size={15} />
+                    <span><strong>Phone / WhatsApp:</strong> +91 {FOUNDER_PROFILE.phones[0]}, +91 {FOUNDER_PROFILE.phones[1]}</span>
+                  </a>
+                  <div>
+                    <MapPin size={15} />
+                    <span><strong>Office &amp; Service Hubs:</strong> Delhi / NCR, Uttar Pradesh (Agra, Varanasi, Ayodhya, Mathura), Rajasthan (Jaipur, Udaipur) &amp; Pan-India</span>
+                  </div>
+                </div>
+
+                <div style={{ marginTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                  <Link to="/packages" className="btn btn-primary">Explore Tour Packages</Link>
+                  <Link to="/explore" className="btn btn-outline">India Destinations</Link>
+                  <Link to="/fleet" className="btn btn-outline">Compare Chauffeur Fleet</Link>
+                  <Link to="/book-a-ride" className="btn btn-outline">Book Outstation Ride</Link>
+                  <Link to="/custom-trip" className="btn btn-outline">Custom Trip Builder</Link>
+                  <Link to="/contact" className="btn btn-outline">Contact Operations Desk</Link>
+                  <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
+                    <WhatsAppIcon size={16} /> Chat on WhatsApp
+                  </a>
+                </div>
+              </article>
+            )}
           </div>
 
           <form id="send-inquiry" className="card about-inquiry-card" noValidate onSubmit={handleSubmit}>

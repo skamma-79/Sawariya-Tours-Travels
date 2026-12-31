@@ -190,9 +190,12 @@ export default function PackageDetails() {
   if (notFound || !pkg) {
     return (
       <div className="container section">
-        <h2>Package not found</h2>
+        <h1>Package not found</h1>
         <p className="muted">This tour package may have moved or is currently unavailable.</p>
-        <Link className="btn btn-primary" to="/packages">Back to Packages</Link>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          <Link className="btn btn-primary" to="/packages">Back to Packages</Link>
+          <Link className="btn btn-outline" to="/explore">Explore India Destinations</Link>
+        </div>
       </div>
     );
   }
@@ -204,6 +207,19 @@ export default function PackageDetails() {
   const activePriceINR = activeTier ? activeTier.priceINR : pkg.priceINR;
   const activeVehicleLabel = activeTier ? activeTier.vehicle : pkg.vehicle;
   const activeHotelLabel = activeTier ? activeTier.hotel : pkg.hotelInfo;
+  const pkgStateName = stateDisplayNames[pkg.state] || pkg.state;
+  const pkgCityTrail = (pkg.cities || []).join(' → ');
+  const pkgOverviewCopy = [
+    `This ${pkg.duration} ${String(pkg.category || 'private').toLowerCase()} journey focuses on ${pkg.routeSummary || pkgCityTrail || pkgStateName}.`,
+    pkg.arrival && pkg.departure
+      ? `Arrivals start in ${pkg.arrival} and conclude at ${pkg.departure}.`
+      : pkgStateName
+        ? `Operated across ${pkgStateName} with a dedicated private AC vehicle (${activeVehicleLabel}) and English-conversant chauffeur.`
+        : '',
+    tiers.length > 1
+      ? `Compare ${tiers.length} configurable tiers (${tiers.map((tItem) => tItem.label).join(' / ')}) with stays arranged per selection or tailor your stops.`
+      : (pkg.highlights?.[0] ? `Highlight focus: ${pkg.highlights[0]}.` : `Flexible arrangement: ${activeHotelLabel}.`)
+  ].filter(Boolean).join(' ');
 
   const isInteractiveShowcase =
     pkg.slug === 'golden-triangle-classic' ||
@@ -299,6 +315,7 @@ export default function PackageDetails() {
               <span className="badge">{pkg.category} • {pkg.duration}</span>
               <h1>{pkg.title}</h1>
               <p className="muted">{pkg.routeSummary ? `Route: ${pkg.routeSummary}` : `Cities: ${(pkg.cities || []).join(' → ')}`} | {activeVehicleLabel}</p>
+              <p style={{ margin: '0.45rem 0 0.85rem', lineHeight: 1.55 }}>{pkgOverviewCopy}</p>
 
               {(pkg.arrival || pkg.departure || pkg.snapshot) && (
                 <div className="pkg-meta-facts">
@@ -364,6 +381,25 @@ export default function PackageDetails() {
         )}
 
         <PackageItineraryDetails pkg={pkg} variant="page" />
+
+        <aside className="city-stay-box" style={{ marginTop: '2rem' }}>
+          <div>
+            <span className="section-kicker">— &nbsp; DESTINATION GUIDES, FLEET &amp; POLICIES</span>
+            <h2>Explore Connected Guides &amp; Booking Terms for {pkg.title}</h2>
+            <p className="muted">
+              Review all inclusions and exclusions listed above, explore local sightseeing details{pkgStateName ? ` in ${pkgStateName}` : ''}, or adjust pickup dates, vehicle class, and hotel stays before confirming under our{' '}
+              <Link to="/policies/booking" style={{ textDecoration: 'underline' }}>Booking Policy</Link> and <Link to="/policies/cancellation" style={{ textDecoration: 'underline' }}>Cancellation Policy</Link>.
+            </p>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            {pkg.state && (
+              <Link to={`/explore/${pkg.state}`} className="btn btn-outline">Explore {pkgStateName} Guide</Link>
+            )}
+            <Link to="/fleet" className="btn btn-outline">Compare Chauffeur Fleet</Link>
+            <Link to={`/book-a-ride${pkg.state ? `?state=${encodeURIComponent(pkg.state)}` : ''}`} className="btn btn-outline">Outstation Cab Rates</Link>
+            <Link to={customUrl} className="btn btn-primary">Tailor This Itinerary <ArrowRight size={15} /></Link>
+          </div>
+        </aside>
 
         <div style={{ marginTop: '2.25rem' }}>
           <SawariyaStandardBanner pagePath={`/packages/${pkg.slug}`} pkgTitle={pkg.title} />

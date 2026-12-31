@@ -34,6 +34,11 @@ function MoodActionRow({ profile }) {
       <Link to={`/packages?mood=${encodeURIComponent(profile.mood)}`} className="btn btn-quiet">
         Matching Packages
       </Link>
+      {profile.stateId && (
+        <Link to={`/explore/${profile.stateId}`} className="btn btn-quiet">
+          Explore {profile.state}
+        </Link>
+      )}
       <Link to={rideUrl} className="btn btn-quiet">
         Book Car
       </Link>
@@ -246,8 +251,13 @@ export default function TravelByMood() {
           <span className="section-kicker">{t('moodsSection.kicker')}</span>
           <h1>{t('moodsSection.title')}</h1>
           <p className="muted">
-            Every travel style calls for a different rhythm, vehicle cabin, hotel category, and route plan. Pick a mood below to explore its tailored format.
+            Every travel style calls for a different daily rhythm, vehicle cabin (Swift Dzire, Etios, Ertiga, or Innova Crysta), hotel category, and sightseeing pace. Select a travel mood below to compare curated regional formats, recommended routes, and matching packages.
           </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: '0.85rem' }}>
+            <Link to="/packages" className="btn btn-outline">Browse All Tour Packages</Link>
+            <Link to="/custom-trip" className="btn btn-outline">Design a Custom Trip</Link>
+            <Link to="/explore" className="btn btn-outline">Explore States &amp; Cities</Link>
+          </div>
         </div>
 
         <div className="mood-filter-bar" role="tablist" aria-label="Filter by travel mood">
@@ -309,6 +319,9 @@ export default function TravelByMood() {
                       <span className="section-kicker">{profile.eyebrow}</span>
                       <h2>{t(`moodsSection.items.${label}`, label)}</h2>
                       <p className="mood-tagline">{profile.tagline}</p>
+                      <p className="muted" style={{ fontSize: '0.84rem', marginTop: '0.35rem' }}>
+                        Recommended circuit: {profile.cities} ({profile.days}D / {profile.nights}N) in a private AC {profile.vehicle} with {getAccommodationLabel(profile.accommodation).toLowerCase()}.
+                      </p>
                     </div>
 
                     <MoodUniqueBody profile={profile} />

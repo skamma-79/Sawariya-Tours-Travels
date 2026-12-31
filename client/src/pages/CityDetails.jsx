@@ -62,7 +62,16 @@ export default function CityDetails() {
   }, [loadCity]);
 
   useEffect(() => {
-    if (!state || !city) return;
+    if (loading || error) return;
+    if (notFound || !state || !city) {
+      updatePageMeta({
+        title: 'City Travel Guide Not Found | Sawariya Tour and Travels',
+        description: 'The requested city travel guide could not be found. Browse India destinations, cities and private chauffeur sightseeing tours on Sawariya Tour and Travels.',
+        canonicalPath: stateId ? `/explore/${stateId}` : '/explore',
+        robots: 'noindex, follow'
+      });
+      return;
+    }
     setActiveState(state.slug);
     const cityPath = `/explore/${state.slug}/${city.slug}`;
     updatePageMeta({
@@ -94,7 +103,7 @@ export default function CityDetails() {
         ].filter(Boolean)
       }
     });
-  }, [state, city, setActiveState]);
+  }, [loading, error, notFound, state, city, stateId, setActiveState]);
 
   if (loading) {
     return (
@@ -115,8 +124,12 @@ export default function CityDetails() {
   if (notFound || !state || !city) {
     return (
       <div className="container section">
-        <h2>City not found</h2>
-        <Link className="btn btn-primary" to="/explore">Back to Explore India</Link>
+        <h1>City not found</h1>
+        <p className="muted">This city travel guide is unavailable. Browse active India destinations and tour packages below.</p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          <Link className="btn btn-primary" to="/explore">Back to Explore India</Link>
+          <Link className="btn btn-outline" to="/packages">Browse Packages</Link>
+        </div>
       </div>
     );
   }
@@ -179,6 +192,9 @@ export default function CityDetails() {
         }}
       >
         <div className="container state-hero-content">
+          <span className="sr-only">
+            Featured view of {city.name}, {state.name}: {city.subtitle || description}
+          </span>
           <span className="state-eyebrow"><Sparkles size={14} /> {(city.subtitle || state.themeName || state.name).toUpperCase()}</span>
           <h1>{city.name}</h1>
           <p>{description}</p>
@@ -206,7 +222,7 @@ export default function CityDetails() {
             <div>
               <span className="section-kicker">— &nbsp; TOP SIGHTSEEING</span>
               <h2>Attractions covered in {city.name}</h2>
-              <p className="muted">All spots can be covered in a flexible private AC car with photo stops and local driver guidance.</p>
+              <p className="muted">Explore {city.attractions.slice(0, 3).join(', ')}{city.attractions.length > 3 ? ` and more across ${city.name}` : ''} in a private AC car with flexible photo stops and chauffeur guidance.</p>
             </div>
           </div>
           <div className="grid-3">
@@ -271,8 +287,11 @@ export default function CityDetails() {
                 <Link to={customCityUrl} className="btn btn-primary">
                   Customize {city.name} Trip <ArrowRight size={15} />
                 </Link>
+                <Link className="btn btn-outline" to={`/packages?state=${encodeURIComponent(state.slug)}`}>
+                  {state.name} Packages
+                </Link>
                 <Link className="btn btn-outline" to={`/explore/${state.slug}`}>
-                  All {state.name} Packages
+                  {state.name} Guide
                 </Link>
               </div>
             </div>
