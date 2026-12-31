@@ -68,13 +68,16 @@ export default function BookRide() {
   const searchKey = searchParams.toString();
 
   useEffect(() => {
-    const sampleRoutes = (routes || []).slice(0, 10).map((item, idx) => ({
-      '@type': 'Offer',
-      position: idx + 1,
-      name: item.route,
-      priceCurrency: 'INR',
-      price: item.oneWayFareINR ?? item.fareINR ?? undefined
-    }));
+    const sampleRoutes = (routes || []).slice(0, 10).map((item) => {
+      const fareValue = item.oneWayFareINR ?? item.fareINR;
+      return {
+        '@type': 'Offer',
+        name: item.route,
+        ...(Number.isFinite(Number(fareValue)) && Number(fareValue) > 0
+          ? { priceCurrency: 'INR', price: Number(fareValue) }
+          : {})
+      };
+    });
 
     updatePageMeta({
       title: language === 'en'

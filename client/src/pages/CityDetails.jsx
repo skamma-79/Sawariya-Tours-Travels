@@ -107,28 +107,34 @@ export default function CityDetails() {
 
   if (loading) {
     return (
-      <div className="container section">
-        <LoadingSkeletonGrid count={3} columns={3} />
+      <div className="city-page">
+        <div className="container section">
+          <LoadingSkeletonGrid count={3} columns={3} />
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="container section">
-        <ApiErrorState message={error} onRetry={loadCity} />
+      <div className="city-page">
+        <div className="container section">
+          <ApiErrorState message={error} onRetry={loadCity} />
+        </div>
       </div>
     );
   }
 
   if (notFound || !state || !city) {
     return (
-      <div className="container section">
-        <h1>City not found</h1>
-        <p className="muted">This city travel guide is unavailable. Browse active India destinations and tour packages below.</p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <Link className="btn btn-primary" to="/explore">Back to Explore India</Link>
-          <Link className="btn btn-outline" to="/packages">Browse Packages</Link>
+      <div className="city-page">
+        <div className="container section">
+          <h1>City not found</h1>
+          <p className="muted">This city travel guide is unavailable. Browse active India destinations and tour packages below.</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <Link className="btn btn-primary" to="/explore">Back to Explore India</Link>
+            <Link className="btn btn-outline" to="/packages">Browse Packages</Link>
+          </div>
         </div>
       </div>
     );

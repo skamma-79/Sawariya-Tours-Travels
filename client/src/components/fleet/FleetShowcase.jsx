@@ -21,20 +21,25 @@ export default function FleetShowcase({ selectedVehicleId, onSelectVehicleId, on
     setActiveAngleIdx(0);
   }, [activeId]);
 
-  if (vehiclesLoading) {
-    return <LoadingSkeletonGrid count={2} columns={2} />;
-  }
-
-  if (vehiclesError) {
-    return <ApiErrorState message={vehiclesError} onRetry={reloadVehicles} />;
-  }
-
-  if (!vehicles.length) {
+  if (vehiclesLoading || vehiclesError || !vehicles.length) {
     return (
-      <EmptyCatalogState
-        title="No fleet vehicles available right now"
-        description="Please check back shortly or contact our Delhi, UP & Rajasthan desk directly."
-      />
+      <div>
+        <div style={{ marginBottom: '1.25rem' }}>
+          <span className="section-kicker">FLEXIBLE CAR RENTAL · DRIVER INCLUDED</span>
+          <h1>{t('pages.fleetTitle')}</h1>
+          <p className="muted">{t('pages.fleetSubtitle')}</p>
+        </div>
+        {vehiclesLoading ? (
+          <LoadingSkeletonGrid count={2} columns={2} />
+        ) : vehiclesError ? (
+          <ApiErrorState message={vehiclesError} onRetry={reloadVehicles} />
+        ) : (
+          <EmptyCatalogState
+            title="No fleet vehicles available right now"
+            description="Please check back shortly or contact our Delhi, UP & Rajasthan desk directly."
+          />
+        )}
+      </div>
     );
   }
 

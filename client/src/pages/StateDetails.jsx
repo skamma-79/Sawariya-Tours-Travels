@@ -109,28 +109,34 @@ export default function StateDetails() {
 
   if (loading) {
     return (
-      <div className="container section">
-        <LoadingSkeletonGrid count={3} columns={3} />
+      <div className="state-page">
+        <div className="container section">
+          <LoadingSkeletonGrid count={3} columns={3} />
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="container section">
-        <ApiErrorState message={error} onRetry={loadState} />
+      <div className="state-page">
+        <div className="container section">
+          <ApiErrorState message={error} onRetry={loadState} />
+        </div>
       </div>
     );
   }
 
   if (notFound || !state) {
     return (
-      <div className="container section">
-        <h1>Destination not found</h1>
-        <p className="muted">Please choose a state from Explore India to view curated tours and hotel stay options.</p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <Link className="btn btn-primary" to="/explore">Back to Explore India</Link>
-          <Link className="btn btn-outline" to="/packages">Browse Packages</Link>
+      <div className="state-page">
+        <div className="container section">
+          <h1>Destination not found</h1>
+          <p className="muted">Please choose a state from Explore India to view curated tours and hotel stay options.</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <Link className="btn btn-primary" to="/explore">Back to Explore India</Link>
+            <Link className="btn btn-outline" to="/packages">Browse Packages</Link>
+          </div>
         </div>
       </div>
     );

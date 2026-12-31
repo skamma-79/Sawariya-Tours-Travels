@@ -109,13 +109,6 @@ export default function VehicleRental() {
   return (
     <section className="section">
       <div className="container">
-        {(vehiclesLoading || vehiclesError || !vehicles.length) && (
-          <div style={{ marginBottom: '1rem' }}>
-            <span className="section-kicker">FLEXIBLE CAR RENTAL · DRIVER INCLUDED</span>
-            <h1>{t('pages.fleetTitle')}</h1>
-            <p className="muted">{t('pages.fleetSubtitle')}</p>
-          </div>
-        )}
         <div className="fleet-page-hero-wrap">
           <FleetShowcase
             selectedVehicleId={selectedVehicleId}
