@@ -310,7 +310,18 @@ table.fleet-table th {
 }
 .footer h2.footer-heading,
 .footer h4 { color: #fff; font-family: var(--theme-font-body); font-size: 0.95rem; margin-bottom: 0.95rem; }
-.footer a:hover { color: var(--theme-accent); }
+.footer a:hover,
+.footer-link-btn:hover { color: var(--theme-accent); }
+.footer-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
 
 /* Homepage experience */
 :root {

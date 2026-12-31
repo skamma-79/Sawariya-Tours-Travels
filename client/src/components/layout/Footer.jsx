@@ -65,6 +65,15 @@ export default function Footer() {
               <li><Link to="/policies/refund">{t('footer.refund')}</Link></li>
               <li><Link to="/policies/payment">{t('footer.payment')}</Link></li>
               <li><Link to="/policies/booking">{t('footer.bookingPolicy')}</Link></li>
+              <li>
+                <button
+                  type="button"
+                  className="footer-link-btn"
+                  onClick={() => window.dispatchEvent(new CustomEvent('sawariya:open-promise'))}
+                >
+                  The Sawariya Promise
+                </button>
+              </li>
             </ul>
           </div>
         </div>

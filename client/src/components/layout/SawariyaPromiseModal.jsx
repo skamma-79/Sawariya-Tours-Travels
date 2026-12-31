@@ -3,7 +3,7 @@ import { Award, Compass, HeartHandshake, Scale, ShieldCheck, Sparkles, X } from 
 import './SawariyaPromiseModal.css';
 
 const PROMISE_STORAGE_KEY = 'sawariya_promise_shown_v1';
-const PROMISE_DELAY_MS = 5600;
+const PROMISE_DELAY_MS = 4500;
 
 let memoryPromiseSeen = false;
 
@@ -63,6 +63,8 @@ export default function SawariyaPromiseModal() {
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
   const previousFocusRef = useRef(null);
+  const timerRef = useRef(null);
+  const deferTimerRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
 
   const dismissModal = useCallback(() => {
@@ -87,7 +89,28 @@ export default function SawariyaPromiseModal() {
     previousFocusRef.current = null;
   }, []);
 
-  // Show once per session 5-7s after initial load / preloader completes
+  // Allow opening "The Sawariya Promise" manually anytime (e.g., from Footer) even after session dismiss
+  useEffect(() => {
+    const handleManualOpen = () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (deferTimerRef.current) window.clearTimeout(deferTimerRef.current);
+      window.__SAWARIYA_PROMISE_PENDING__ = false;
+      markPromiseSeenSession();
+      const otherOpen = document.querySelector('dialog[open]:not(.promise-dialog)');
+      if (otherOpen && typeof otherOpen.close === 'function') {
+        otherOpen.close();
+      }
+      previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setIsOpen(true);
+    };
+
+    window.addEventListener('sawariya:open-promise', handleManualOpen);
+    return () => {
+      window.removeEventListener('sawariya:open-promise', handleManualOpen);
+    };
+  }, []);
+
+  // Show once per session ~5-7s after initial load / preloader completes
   useEffect(() => {
     if (hasSeenPromiseSession()) {
       window.__SAWARIYA_PROMISE_PENDING__ = false;
@@ -95,8 +118,6 @@ export default function SawariyaPromiseModal() {
     }
 
     window.__SAWARIYA_PROMISE_PENDING__ = true;
-    let timerId = null;
-    let deferTimerId = null;
     let scheduled = false;
 
     const tryOpen = () => {
@@ -104,7 +125,7 @@ export default function SawariyaPromiseModal() {
       const anyOpenDialog = document.querySelector('dialog[open]');
       if (anyOpenDialog) {
         // Wait briefly if another dialog happens to be open right now
-        deferTimerId = window.setTimeout(tryOpen, 800);
+        deferTimerRef.current = window.setTimeout(tryOpen, 800);
         return;
       }
       markPromiseSeenSession();
@@ -115,7 +136,7 @@ export default function SawariyaPromiseModal() {
     const scheduleTimer = (delayMs) => {
       if (scheduled || hasSeenPromiseSession()) return;
       scheduled = true;
-      timerId = window.setTimeout(tryOpen, delayMs);
+      timerRef.current = window.setTimeout(tryOpen, delayMs);
     };
 
     const handlePreloaderComplete = () => {
@@ -133,10 +154,10 @@ export default function SawariyaPromiseModal() {
       const doneAt = window.__SAWARIYA_PRELOADER_DONE_AT__;
       const elapsed = typeof doneAt === 'number'
         ? Math.max(0, performance.now() - doneAt)
-        : PROMISE_DELAY_MS;
-      const remainingDelay = elapsed < PROMISE_DELAY_MS
-        ? Math.max(0, PROMISE_DELAY_MS - elapsed)
-        : PROMISE_DELAY_MS;
+        : 0;
+      const remainingDelay = elapsed >= PROMISE_DELAY_MS
+        ? 0
+        : Math.max(0, PROMISE_DELAY_MS - elapsed);
       scheduleTimer(remainingDelay);
     } else {
       window.addEventListener('sawariya:preloader-complete', handlePreloaderComplete, { once: true });
@@ -144,8 +165,9 @@ export default function SawariyaPromiseModal() {
 
     return () => {
       window.removeEventListener('sawariya:preloader-complete', handlePreloaderComplete);
-      if (timerId) window.clearTimeout(timerId);
-      if (deferTimerId) window.clearTimeout(deferTimerId);
+      window.__SAWARIYA_PROMISE_PENDING__ = false;
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (deferTimerRef.current) window.clearTimeout(deferTimerRef.current);
     };
   }, []);
 
@@ -156,9 +178,13 @@ export default function SawariyaPromiseModal() {
 
     if (isOpen) {
       if (!dialog.open) {
-        if (typeof dialog.showModal === 'function') {
-          dialog.showModal();
-        } else {
+        try {
+          if (dialog.isConnected && typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute('open', '');
+          }
+        } catch {
           dialog.setAttribute('open', '');
         }
       }
