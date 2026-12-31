@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Check, Hotel, MapPin, Sparkles, X } from 'lucide-react';
 import { ACCOMMODATION_STAY_OPTIONS, buildCustomTripUrl, TRIP_DURATION_OPTIONS } from '../../utils/customTrip';
-import { useCurrency } from '../../context/CurrencyContext';
 import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
 import PriceWithUsd from '../common/PriceWithUsd';
 
@@ -141,7 +140,6 @@ function inferPopupPickup(trip, cities = []) {
 export default function CustomTripPopup() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { formatPrice } = useCurrency();
   const dialogRef = useRef(null);
   const pathnameRef = useRef(pathname);
   const handledVisitRef = useRef(false);
@@ -497,12 +495,7 @@ export default function CustomTripPopup() {
             ) : estimateLoading || !estimate ? (
               <strong>Calculating…</strong>
             ) : (
-              <>
-                <PriceWithUsd amount={estimate.estimatedTotalINR} />
-                <span className="pkg-waived-line">
-                  Chauffeur: <del>{formatPrice(estimate.breakdown?.waivedChauffeurAllowanceINR ?? (days * 300))}</del> <strong>Free ({formatPrice(0)})</strong>
-                </span>
-              </>
+              <PriceWithUsd amount={estimate.estimatedTotalINR} />
             )}
           </div>
           <button type="button" className="btn btn-primary ctp-convert-btn" onClick={handleConvert}>

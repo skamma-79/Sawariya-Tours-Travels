@@ -18,7 +18,7 @@ const parseDuration = (duration = '') => {
 };
 
 export default function PackageCard({ pkg }) {
-  const { formatPrice, formatUsd, currency } = useCurrency();
+  const { currency } = useCurrency();
   const { language } = useLanguage();
   const { stateDisplayNames, allCities } = useCatalog();
   const { days, nights } = parseDuration(pkg.duration);
@@ -61,7 +61,6 @@ export default function PackageCard({ pkg }) {
   const compactPriceNote = hasTiers
     ? 'Standard · Superior · Luxury packages — click View Details'
     : pkg.priceBasis;
-  const waivedBataINR = Math.max(1, Number(pkg.days || days || 1)) * 300;
 
   return (
     <article className="card pkg-catalog-card">
@@ -121,10 +120,6 @@ export default function PackageCard({ pkg }) {
         <div style={{ margin: 'auto 0 0.85rem', padding: '0.6rem', background: 'var(--theme-secondary)', borderRadius: 8 }}>
           <PriceWithUsd amount={pkg.priceINR} className="price-dual-pkgcard" />
           <div style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>{compactPriceNote}</div>
-          <div className="pkg-waived-line">
-            Chauffeur: <del>{formatPrice(waivedBataINR)}</del> <strong>Free ({formatPrice(0)})</strong>{' '}
-            <span className="pkg-waived-usd">(<del>{formatUsd(waivedBataINR)}</del>)</span>
-          </div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <Link to={`/packages/${pkg.slug}`} className="btn btn-primary">View Details</Link>

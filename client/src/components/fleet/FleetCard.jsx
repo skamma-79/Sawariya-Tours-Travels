@@ -1,11 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Briefcase, Check, Clock, UserCheck, Users, Wind } from 'lucide-react';
-import { useCurrency } from '../../context/CurrencyContext';
 import { useLanguage } from '../../context/LanguageContext';
 import PriceWithUsd from '../common/PriceWithUsd';
 
 export default function FleetCard({ vehicle, image, variant = 'catalog', isSelected = false, onSelectVehicle, liveQuote }) {
-  const { formatPrice, formatUsd } = useCurrency();
   const { t } = useLanguage();
   const vehicleSlug = vehicle.slug || vehicle.id;
   const cardImage = image || vehicle.heroImage || vehicle.gallery?.[0]?.src || '';
@@ -38,10 +36,6 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
           <div className="fleet-rule-head">
             <span><strong>{displayHours} Hrs / {displayKm} km</strong> Package</span>
             <PriceWithUsd amount={displayPriceINR} className="price-dual-right" />
-          </div>
-          <div className="fleet-rule-waivers">
-            <span>Chauffeur: <del>{formatPrice(499)}</del> ({formatUsd(499)}) <strong>Free</strong></span>
-            <span>Conv. Fee: <del>{formatPrice(299)}</del> ({formatUsd(299)}) <strong>Free</strong></span>
           </div>
           <small className="fleet-rule-sub">
             {hasCustomBase
@@ -92,10 +86,6 @@ export default function FleetCard({ vehicle, image, variant = 'catalog', isSelec
           <div className="fleet-rule-head">
             <span><Clock size={12} /> Package ({displayHours}h/{displayKm}km)</span>
             <PriceWithUsd amount={displayPriceINR} className="price-dual-right" />
-          </div>
-          <div className="fleet-rule-waivers">
-            <span>Chauffeur: <del>{formatPrice(499)}</del> ({formatUsd(499)}) <strong>Free</strong></span>
-            <span>Conv. Fee: <del>{formatPrice(299)}</del> ({formatUsd(299)}) <strong>Free</strong></span>
           </div>
           <small className="fleet-rule-sub">
             {hasCustomBase

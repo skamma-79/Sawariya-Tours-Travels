@@ -373,11 +373,6 @@ export default function BookRideForm({ sourcePage = '/book-a-ride', showHeading 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '0.88rem' }}>
                     <strong>Matched Corridor:</strong> {matchedRoute.route} ({matchedRoute.distanceKm} km · {matchedRoute.estimatedDuration || matchedRoute.duration})
-                    {routeEstimate && (
-                      <span style={{ display: 'block', fontSize: '0.78rem', color: 'var(--theme-muted)', marginTop: 2 }}>
-                        Chauffeur: <del>{formatPrice(routeEstimate.breakdown?.waivedChauffeurAllowanceINR ?? 300)}</del> <strong>Free ({formatPrice(0)})</strong>
-                      </span>
-                    )}
                   </span>
                   <div style={{ color: 'var(--theme-primary)', textAlign: 'right' }}>
                     {estimateLoading || !routeEstimate ? 'Calculating fare…' : <PriceWithUsd amount={routeEstimate.estimatedTotalINR} prefix="Est. " className="price-dual-right" />}

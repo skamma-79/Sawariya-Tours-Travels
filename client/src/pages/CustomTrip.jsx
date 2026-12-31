@@ -791,25 +791,55 @@ export default function CustomTrip() {
               <p><strong>Destination:</strong> {form.destinationState} ({form.cities}) • {form.days}D/{form.nights}N • {form.adults} Adults, {form.children} Children • {form.vehicle} • {getAccommodationLabel(form.accommodation)}</p>
               {estimateError ? (
                 <ApiErrorState message={estimateError} onRetry={reloadEstimate} />
+              ) : estimateLoading || !estimate ? (
+                <div className="rental-quote-summary" style={{ marginTop: '0.85rem' }}>
+                  <strong>Calculating live quotation estimate…</strong>
+                </div>
               ) : (
-                <>
-                  <h4 style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '0.45rem' }}>
-                    <span>Indicative Quotation Estimate:</span>
-                    {estimateLoading || !estimate ? (
-                      'Calculating…'
-                    ) : (
-                      <PriceWithUsd amount={estimate.estimatedTotalINR} className="price-dual-heading" />
+                <div className="rental-quote-summary" style={{ marginTop: '0.85rem' }}>
+                  <div className="rental-quote-top">
+                    <span className="rental-quote-kicker">CUSTOM ITINERARY QUOTE BREAKDOWN</span>
+                    <h3>{form.destinationState} ({form.days}D / {form.nights}N)</h3>
+                    <p>{form.vehicle} · {getAccommodationLabel(form.accommodation)}</p>
+                  </div>
+                  <dl className="rental-breakdown-list">
+                    <div>
+                      <dt>Vehicle &amp; Route Base ({form.days} Days)</dt>
+                      <dd><PriceWithUsd amount={estimate.baseINR} className="price-dual-dark price-dual-right" /></dd>
+                    </div>
+                    <div>
+                      <dt>Accommodation ({getAccommodationLabel(form.accommodation)})</dt>
+                      <dd><PriceWithUsd amount={estimate.extrasINR} className="price-dual-dark price-dual-right" /></dd>
+                    </div>
+                    <div>
+                      <dt>
+                        Chauffeur ({form.days}D)
+                        <small>Private chauffeur included — ₹0 extra charge</small>
+                      </dt>
+                      <dd>
+                        <div className="rental-waived-stack">
+                          <span className="rental-waived-fee">
+                            <del>{formatPrice(estimate.breakdown?.waivedChauffeurAllowanceINR ?? ((Number(form.days) || 1) * 300))}</del>
+                            <span>Free ({formatPrice(0)})</span>
+                          </span>
+                          <small className="price-dual-usd-dark">
+                            <del>{formatUsd(estimate.breakdown?.waivedChauffeurAllowanceINR ?? ((Number(form.days) || 1) * 300))}</del> · {formatUsd(0)}
+                          </small>
+                        </div>
+                      </dd>
+                    </div>
+                    {estimate.gstINR > 0 && (
+                      <div>
+                        <dt>GST ({estimate.gstRatePercent}%)</dt>
+                        <dd><PriceWithUsd amount={estimate.gstINR} className="price-dual-dark price-dual-right" /></dd>
+                      </div>
                     )}
-                  </h4>
-                  {estimate && (
-                    <p className="muted pkg-waived-line is-light" style={{ marginTop: 6 }}>
-                      Chauffeur ({form.days}D):{' '}
-                      <del>{formatPrice(estimate.breakdown?.waivedChauffeurAllowanceINR ?? ((Number(form.days) || 1) * 300))}</del>{' '}
-                      <strong>Free ({formatPrice(0)})</strong>{' '}
-                      <span className="pkg-waived-usd">(<del>{formatUsd(estimate.breakdown?.waivedChauffeurAllowanceINR ?? ((Number(form.days) || 1) * 300))}</del> · {formatUsd(0)})</span>
-                    </p>
-                  )}
-                </>
+                  </dl>
+                  <div className="rental-quote-total">
+                    <span>Indicative Total Estimate ({form.days}D / {form.nights}N)</span>
+                    <PriceWithUsd amount={estimate.estimatedTotalINR} className="price-dual-dark-total" />
+                  </div>
+                </div>
               )}
             </div>
           )}

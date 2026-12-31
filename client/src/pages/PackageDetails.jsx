@@ -30,7 +30,7 @@ export default function PackageDetails() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
-  const { formatPrice, formatUsd, currency } = useCurrency();
+  const { currency } = useCurrency();
   const { language } = useLanguage();
   const { stateDisplayNames } = useCatalog();
   const [pkg, setPkg] = useState(null);
@@ -131,8 +131,6 @@ export default function PackageDetails() {
   const heroImage = pkg.heroImage || pkg.images?.[0]?.src || '';
   const daysMatch = (pkg.duration || '').match(/(\d+)\s*Day/i);
   const nightsMatch = (pkg.duration || '').match(/(\d+)\s*Night/i);
-  const pkgDays = Math.max(1, Number(pkg.days || (daysMatch ? daysMatch[1] : 1)));
-  const waivedBataINR = pkgDays * 300;
   const customUrl = buildCustomTripUrl({
     state: stateDisplayNames[pkg.state] || pkg.state,
     cities: (pkg.cities || []).join(', '),
@@ -239,11 +237,6 @@ export default function PackageDetails() {
                 <PriceWithUsd amount={activePriceINR} className="price-dual-heading" />
               </h2>
               <p className="muted">{activeTier ? `${activeTier.guestScope} · ${activeTier.vehicle}` : pkg.priceBasis}</p>
-              <div className="pkg-waived-line">
-                Chauffeur ({pkgDays}D): <del>{formatPrice(waivedBataINR)}</del>{' '}
-                <strong>Free ({formatPrice(0)})</strong>{' '}
-                <span className="pkg-waived-usd">(<del>{formatUsd(waivedBataINR)}</del> · {formatUsd(0)})</span>
-              </div>
 
               {pkg.groupUpgrade && (
                 <div className="pkg-group-upgrade-note">
