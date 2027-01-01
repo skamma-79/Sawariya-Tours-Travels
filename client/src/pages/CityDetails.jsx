@@ -271,6 +271,26 @@ export default function CityDetails() {
         </div>
       </section>
 
+      {(state.bestTime || state.arrivalHubs) && (
+        <section className="section state-stays-section">
+          <div className="container">
+            <aside className="city-stay-box">
+              <div>
+                <span className="section-kicker">— &nbsp; REGIONAL VISIT PLANNING</span>
+                <h2>Plan a {city.name} visit</h2>
+                <p className="muted">
+                  {state.bestTime && <>Best time for the wider {state.name} region: {state.bestTime}. </>}
+                  {state.arrivalHubs && <>Regional arrival hubs: {state.arrivalHubs}.</>}
+                </p>
+              </div>
+              <Link to={`/explore/${state.slug}`} className="btn btn-outline">
+                View {state.name} route guidance
+              </Link>
+            </aside>
+          </div>
+        </section>
+      )}
+
       {matchingPackages.length > 0 ? (
         <section className="section state-packages-section">
           <div className="container">

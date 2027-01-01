@@ -509,7 +509,7 @@ async function renderRouteInTab({ browserWsBase, origin, seedApi, templateHtml, 
           const root = document.getElementById('root');
           if (!root) return null;
           const h1 = root.querySelector('h1');
-          const hasSkeleton = Boolean(root.querySelector('.skeleton-grid'));
+          const hasSkeleton = Boolean(root.querySelector('.skeleton-grid, .api-skeleton-card'));
           const textLen = (root.innerText || '').trim().length;
           if (!h1 || !h1.textContent.trim() || hasSkeleton || textLen < 80) return null;
           const metas = [];
