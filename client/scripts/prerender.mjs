@@ -11,6 +11,21 @@ const CLIENT_DIR = path.resolve(__dirname, '..');
 const ROOT_DIR = path.resolve(CLIENT_DIR, '..');
 const DIST_DIR = path.join(CLIENT_DIR, 'dist');
 const SEED_DIR = path.join(ROOT_DIR, 'server/scripts/seeds/data');
+const ADDITIONAL_APP_ROUTES = [
+  '/admin',
+  '/destinations',
+  '/login',
+  '/my-bookings',
+  '/register',
+  '/stories',
+  '/travel-styles'
+];
+const PRIVATE_ROUTE_ROBOTS = new Map([
+  ['/admin', 'noindex, nofollow'],
+  ['/login', 'noindex, follow'],
+  ['/my-bookings', 'noindex, nofollow'],
+  ['/register', 'noindex, follow']
+]);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -141,9 +156,12 @@ function buildSeedCatalogApi() {
 }
 
 function findBrowserExecutable() {
+  const configuredBrowser = process.env.PRERENDER_BROWSER || process.env.CHROME_PATH;
+  if (configuredBrowser) {
+    return fs.existsSync(configuredBrowser) ? configuredBrowser : '';
+  }
+
   const candidates = [
-    process.env.PRERENDER_BROWSER,
-    process.env.CHROME_PATH,
     'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
     'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -177,6 +195,98 @@ function extractSitemapRoutes() {
     }
   }
   return routes.length ? routes : ['/'];
+}
+
+function getSupportedLanguageCodes() {
+  const i18nPath = path.join(CLIENT_DIR, 'src/i18n/index.js');
+  const source = fs.readFileSync(i18nPath, 'utf8');
+  const codes = [...source.matchAll(/^\s*\{\s*code:\s*'([^']+)'/gm)].map((match) => match[1]);
+  if (!codes.includes('en')) {
+    throw new Error(`Could not read supported language codes from ${path.relative(CLIENT_DIR, i18nPath)}`);
+  }
+  return codes;
+}
+
+function getStaticRoutePaths() {
+  const appRoutes = new Set([...extractSitemapRoutes(), ...ADDITIONAL_APP_ROUTES]);
+  const paths = new Set(appRoutes);
+  const languageCodes = getSupportedLanguageCodes();
+
+  for (const code of languageCodes) {
+    paths.add(`/${code}`);
+    for (const routePath of appRoutes) {
+      paths.add(routePath === '/' ? `/${code}` : `/${code}${routePath}`);
+    }
+  }
+
+  return [...paths];
+}
+
+function getRouteOutputPath(routePath) {
+  if (routePath === '/') return path.join(DIST_DIR, 'index.html');
+  return path.join(DIST_DIR, `${routePath.replace(/^\/+/, '')}.html`);
+}
+
+function getCanonicalPath(routePath, languageCodes) {
+  const firstSegment = routePath.split('/')[1];
+  let canonicalPath = routePath;
+  if (firstSegment === 'en') {
+    canonicalPath = routePath.slice('/en'.length) || '/';
+  }
+
+  const segments = canonicalPath.split('/');
+  const locale = languageCodes.includes(segments[1]) ? segments[1] : '';
+  const localePath = locale ? `/${segments.slice(2).join('/')}` : canonicalPath;
+  const aliasTargets = {
+    '/destinations': '/explore',
+    '/travel-styles': '/travel-by-mood'
+  };
+  const targetPath = aliasTargets[localePath] || localePath || '/';
+  if (!locale) return targetPath;
+  return targetPath === '/' ? `/${locale}` : `/${locale}${targetPath}`;
+}
+
+function createRouteShell(templateHtml, routePath, siteOrigin, languageCodes) {
+  const canonicalPath = getCanonicalPath(routePath, languageCodes);
+  const canonicalUrl = new URL(canonicalPath, siteOrigin).href;
+  const firstSegment = routePath.split('/')[1];
+  const localePath = languageCodes.includes(firstSegment)
+    ? routePath.slice(firstSegment.length + 1) || '/'
+    : routePath;
+  const robots = PRIVATE_ROUTE_ROBOTS.get(localePath) || 'index, follow';
+  let html = templateHtml;
+
+  const replaceAttribute = (tagPattern, attribute, value) => {
+    let replaced = false;
+    html = html.replace(tagPattern, (tag) => {
+      replaced = true;
+      return tag.replace(
+        new RegExp(`(${attribute}=")[^"]*(")`, 'i'),
+        `$1${escapeHtmlAttr(value)}$2`
+      );
+    });
+    if (!replaced) throw new Error(`Missing ${attribute} tag while creating route shell for ${routePath}`);
+  };
+
+  replaceAttribute(/<link\b(?=[^>]*\brel="canonical")[^>]*>/i, 'href', canonicalUrl);
+  replaceAttribute(/<meta\b(?=[^>]*\bname="robots")[^>]*>/i, 'content', robots);
+  replaceAttribute(/<meta\b(?=[^>]*\bproperty="og:url")[^>]*>/i, 'content', canonicalUrl);
+  return html;
+}
+
+function writeStaticRouteShells(templateHtml) {
+  const canonicalTag = templateHtml.match(/<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"/i);
+  if (!canonicalTag) throw new Error('Root HTML template is missing its canonical link');
+  const siteOrigin = new URL(canonicalTag[1]).origin;
+  const languageCodes = getSupportedLanguageCodes();
+  const routePaths = getStaticRoutePaths();
+
+  for (const routePath of routePaths) {
+    const outFile = getRouteOutputPath(routePath);
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, createRouteShell(templateHtml, routePath, siteOrigin, languageCodes), 'utf8');
+  }
+  return routePaths;
 }
 
 function startStaticServer() {
@@ -456,9 +566,7 @@ async function renderRouteInTab({ browserWsBase, origin, seedApi, templateHtml, 
     });
     const finalSnapshot = finalEval?.result?.value || snapshot;
     const outputHtml = injectPrerenderedSnapshot(templateHtml, finalSnapshot);
-    const outFile = routePath === '/'
-      ? path.join(DIST_DIR, 'index.html')
-      : path.join(DIST_DIR, routePath.replace(/^\/+/, ''), 'index.html');
+    const outFile = getRouteOutputPath(routePath);
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, outputHtml, 'utf8');
     return { routePath, title: finalSnapshot.title, h1: finalSnapshot.h1 };
@@ -472,14 +580,15 @@ async function main() {
   if (!fs.existsSync(DIST_DIR)) {
     throw new Error('dist directory missing; run vite build first');
   }
+  const templateHtml = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
+  const routePaths = writeStaticRouteShells(templateHtml);
+  const routes = extractSitemapRoutes();
   const browserPath = findBrowserExecutable();
   if (!browserPath) {
-    console.warn('[prerender] No Chromium/Edge binary found; skipping static prerender step.');
+    console.warn(`[prerender] No Chromium/Edge binary found; generated ${routePaths.length} static route shells.`);
     return;
   }
 
-  const templateHtml = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
-  const routes = extractSitemapRoutes();
   const seedApi = buildSeedCatalogApi();
   const { server, origin } = await startStaticServer();
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'stt-prerender-'));
@@ -523,7 +632,7 @@ async function main() {
       }
     });
     await Promise.all(workers);
-    console.log(`[prerender] Rendered ${results.length}/${routes.length} routes cleanly into dist/*/index.html`);
+    console.log(`[prerender] Rendered ${results.length}/${routes.length} sitemap routes into static HTML files.`);
   } finally {
     const exitPromise = new Promise((resolve) => browserProc.once('exit', resolve));
     try {
