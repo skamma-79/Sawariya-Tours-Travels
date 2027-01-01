@@ -1,6 +1,6 @@
 import { SUPPORTED_LANGUAGES } from '../i18n';
 
-const DEFAULT_SITE_URL = 'https://sawariyatourstravels.in';
+const DEFAULT_SITE_URL = 'https://www.sawariyatourtravels.in';
 const DEFAULT_SITE_NAME = 'Sawariya Tour and Travels';
 const DEFAULT_OG_IMAGE = '/images/og-sawariya-india-tours.jpg';
 const DEFAULT_OG_ALT = 'Private chauffeur-driven India tours by Sawariya Tour and Travels';
@@ -24,14 +24,7 @@ const OG_LOCALE_MAP = {
 const ALL_LANG_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
 
 export function getSiteUrl() {
-  const configured = import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL;
-  const raw = String(configured).trim().replace(/\/+$/, '');
-  try {
-    const parsed = new URL(raw);
-    return `${parsed.protocol.toLowerCase()}//${parsed.host.toLowerCase()}${parsed.pathname === '/' ? '' : parsed.pathname}`;
-  } catch {
-    return DEFAULT_SITE_URL;
-  }
+  return DEFAULT_SITE_URL;
 }
 
 export function resolveAbsoluteUrl(pathOrUrl = '/') {

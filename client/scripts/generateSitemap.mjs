@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9,24 +8,12 @@ const CLIENT_DIR = path.resolve(__dirname, '..');
 const ROOT_DIR = path.resolve(CLIENT_DIR, '..');
 const SEED_DIR = path.join(ROOT_DIR, 'server/scripts/seeds/data');
 const OUT_SITEMAP = path.join(CLIENT_DIR, 'public/sitemap.xml');
-const SITE_URL = String(process.env.VITE_SITE_URL || 'https://sawariyatourstravels.in').trim().replace(/\/+$/, '');
+const SITE_URL = 'https://www.sawariyatourtravels.in';
 
 function readSeed(name) {
   const fullPath = path.join(SEED_DIR, name);
   if (!fs.existsSync(fullPath)) return [];
   return JSON.parse(fs.readFileSync(fullPath, 'utf8'));
-}
-
-function resolveLastMod() {
-  try {
-    const out = execSync('git log -1 --format=%cs', { cwd: ROOT_DIR, stdio: ['ignore', 'pipe', 'ignore'] })
-      .toString()
-      .trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) return out;
-  } catch {
-    // Fallback cleanly when .git is absent in isolated CI builds
-  }
-  return new Date().toISOString().slice(0, 10);
 }
 
 function escapeXml(value) {
@@ -42,7 +29,6 @@ function main() {
   const states = readSeed('states.seed.json');
   const cities = readSeed('cities.seed.json');
   const packages = readSeed('packages.seed.json');
-  const lastmod = resolveLastMod();
 
   const urlEntries = [];
   const seen = new Set();
@@ -53,7 +39,6 @@ function main() {
     seen.add(normalized);
     urlEntries.push({
       loc: `${SITE_URL}${normalized}`,
-      lastmod,
       changefreq,
       priority
     });
@@ -67,7 +52,6 @@ function main() {
   pushEntry('/fleet', '0.9', 'weekly');
   pushEntry('/book-a-ride', '0.9', 'weekly');
   pushEntry('/travel-by-mood', '0.8', 'monthly');
-  pushEntry('/stories', '0.8', 'monthly');
   pushEntry('/about', '0.7', 'monthly');
   pushEntry('/contact', '0.8', 'monthly');
 
@@ -106,7 +90,7 @@ function main() {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...urlEntries.map(
       (entry) =>
-        `  <url><loc>${escapeXml(entry.loc)}</loc><lastmod>${entry.lastmod}</lastmod><changefreq>${entry.changefreq}</changefreq><priority>${entry.priority}</priority></url>`
+        `  <url><loc>${escapeXml(entry.loc)}</loc><changefreq>${entry.changefreq}</changefreq><priority>${entry.priority}</priority></url>`
     ),
     '</urlset>',
     ''
@@ -114,7 +98,7 @@ function main() {
 
   fs.mkdirSync(path.dirname(OUT_SITEMAP), { recursive: true });
   fs.writeFileSync(OUT_SITEMAP, xml, 'utf8');
-  console.log(`[sitemap] Generated ${urlEntries.length} URLs (lastmod ${lastmod}) -> ${path.relative(CLIENT_DIR, OUT_SITEMAP)}`);
+  console.log(`[sitemap] Generated ${urlEntries.length} URLs -> ${path.relative(CLIENT_DIR, OUT_SITEMAP)}`);
 }
 
 main();
