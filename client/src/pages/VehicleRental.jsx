@@ -35,33 +35,24 @@ export default function VehicleRental() {
 
   useEffect(() => {
     const siteUrl = resolveAbsoluteUrl('/');
-    const offerItems = vehicles.map((car) => {
-      const baseHours = Number(car.basePackageHours) || 12;
-      const baseKm = Number(car.basePackageKm) || 80;
-      const baseFare = Number(car.rental12h80kmINR) || 0;
+    const vehicleServices = vehicles.map((car, index) => {
       const carSlug = car.slug || car.id;
+      const description = [
+        `${car.name} private AC rental with driver included.`,
+        car.passengers ? `Capacity: ${car.passengers}.` : '',
+        car.luggage ? `Luggage: ${car.luggage}.` : '',
+        car.idealFor ? `Ideal for: ${car.idealFor}.` : ''
+      ].filter(Boolean).join(' ');
       return {
-        '@type': 'Offer',
-        name: `${car.name} (${baseHours}h / ${baseKm} km · Driver Included)`,
-        availability: 'https://schema.org/InStock',
-        url: `${siteUrl}fleet?vehicle=${encodeURIComponent(carSlug)}`,
-        ...(baseFare > 0
-          ? {
-              priceCurrency: 'INR',
-              price: baseFare,
-              priceSpecification: {
-                '@type': 'UnitPriceSpecification',
-                price: baseFare,
-                priceCurrency: 'INR',
-                unitText: `${baseHours} hrs / ${baseKm} km`
-              }
-            }
-          : {}),
-        itemOffered: {
-          '@type': 'Product',
-          name: car.name,
-          category: car.category || 'Private Chauffeur Vehicle',
-          description: `${car.name} private AC rental (${car.passengers || '4 Pax'}, ${car.luggage || '2 Bags'}, driver included). ${car.idealFor || ''}`.trim(),
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Service',
+          name: `${car.name} private chauffeur rental`,
+          serviceType: 'Private chauffeur vehicle rental',
+          url: `${siteUrl}fleet?vehicle=${encodeURIComponent(carSlug)}`,
+          description,
+          ...(car.category ? { category: car.category } : {}),
           ...(car.heroImage ? { image: resolveAbsoluteUrl(car.heroImage) } : {})
         }
       };
@@ -93,7 +84,7 @@ export default function VehicleRental() {
             hasOfferCatalog: {
               '@type': 'OfferCatalog',
               name: 'Private AC Chauffeur Fleet',
-              itemListElement: offerItems
+              itemListElement: vehicleServices
             }
           }
         ].filter(Boolean)
