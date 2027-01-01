@@ -277,10 +277,10 @@ export default function CityDetails() {
             <aside className="city-stay-box">
               <div>
                 <span className="section-kicker">— &nbsp; REGIONAL VISIT PLANNING</span>
-                <h2>Plan a {city.name} visit</h2>
+                <h2>Plan your {city.name} visit</h2>
                 <p className="muted">
                   {state.bestTime && <>Best time for the wider {state.name} region: {state.bestTime}. </>}
-                  {state.arrivalHubs && <>Regional arrival hubs: {state.arrivalHubs}.</>}
+                  {state.arrivalHubs && <>Tour starting hubs for the region: {state.arrivalHubs}.</>}
                 </p>
               </div>
               <Link to={`/explore/${state.slug}`} className="btn btn-outline">
