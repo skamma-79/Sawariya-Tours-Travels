@@ -192,7 +192,10 @@ async function findBrowserExecutable() {
   if (!fs.existsSync(bundledBrowser)) {
     throw new Error(`Bundled prerender browser does not exist: ${bundledBrowser}`);
   }
-  return { path: bundledBrowser, args: chromium.args };
+  return {
+    path: bundledBrowser,
+    args: chromium.args.filter((arg) => arg !== '--disable-web-security')
+  };
 }
 
 function extractSitemapRoutes() {
