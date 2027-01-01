@@ -61,7 +61,7 @@ export default function AboutContact() {
         : `Founded in ${FOUNDER_PROFILE.foundedYear} by ${FOUNDER_PROFILE.name} (${FOUNDER_PROFILE.experienceYears} years experience), Sawariya Tour and Travels provides private chauffeur tours across India.`,
       canonicalPath: activePath,
       robots: 'index, follow',
-      image: '/images/og-sawariya-india-tours.jpg',
+      image: '/images/og-sawariya-tours-travels.jpg',
       schema: {
         '@context': 'https://schema.org',
         '@graph': [

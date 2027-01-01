@@ -1,10 +1,11 @@
 import { SUPPORTED_LANGUAGES } from '../i18n';
 import { FOUNDER_PROFILE } from '../data/brand';
 
-const DEFAULT_SITE_URL = 'https://www.sawariyatourtravels.in';
-const DEFAULT_SITE_NAME = 'Sawariya Tour and Travels';
-const DEFAULT_OG_IMAGE = '/images/og-sawariya-india-tours.jpg';
-const DEFAULT_OG_ALT = 'Private chauffeur-driven India tours by Sawariya Tour and Travels';
+const DEFAULT_SITE_URL = 'https://sawariyatourstravels.in';
+const DEFAULT_SITE_NAME = 'Sawariya Tours and Travels';
+const DEFAULT_ALTERNATE_SITE_NAME = 'Sawariya Tours & Travels';
+const DEFAULT_OG_IMAGE = '/images/og-sawariya-tours-travels.jpg';
+const DEFAULT_OG_ALT = 'Sawariya Tours and Travels premium private chauffeur vehicle in front of an Indian heritage palace';
 const SITE_ROOT_URL = `${DEFAULT_SITE_URL}/`;
 const TRAVEL_AGENCY_ID = `${SITE_ROOT_URL}#travelagency`;
 const WEBSITE_ID = `${SITE_ROOT_URL}#website`;
@@ -76,6 +77,7 @@ function addSiteEntities(schema) {
         '@type': 'WebSite',
         '@id': WEBSITE_ID,
         name: DEFAULT_SITE_NAME,
+        alternateName: DEFAULT_ALTERNATE_SITE_NAME,
         url: SITE_ROOT_URL,
         publisher: { '@id': TRAVEL_AGENCY_ID }
       },

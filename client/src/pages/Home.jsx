@@ -239,15 +239,15 @@ export default function Home() {
 
     updatePageMeta({
       title: language === 'en'
-        ? 'Private Chauffeur Service & India Tours | Sawariya Travels'
-        : `${t('hero.title')} | Sawariya Travels`,
+        ? 'Sawariya Tours & Travels | Premium Private Chauffeur Journeys Across India'
+        : `${t('hero.title')} | Sawariya Tours and Travels`,
       description: language === 'en'
-        ? 'Explore India with vetted English-speaking chauffeurs, private AC cars & transparent pricing across Delhi, Agra, Jaipur, Rajasthan & Uttar Pradesh.'
+        ? 'Explore India with professional chauffeurs, comfortable private vehicles, transparent pricing and personalised travel experiences across India.'
         : t('hero.subtitle'),
       canonicalPath: '/',
       robots: 'index, follow',
-      image: '/images/og-sawariya-india-tours.jpg',
-      imageAlt: 'Private chauffeur-driven India tours by Sawariya Tour and Travels',
+      image: '/images/og-sawariya-tours-travels.jpg',
+      imageAlt: 'Sawariya Tours and Travels premium private chauffeur vehicle in front of an Indian heritage palace',
       schema: {
         '@context': 'https://schema.org',
         '@graph': [
