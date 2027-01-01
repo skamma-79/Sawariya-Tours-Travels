@@ -155,10 +155,16 @@ function buildSeedCatalogApi() {
   };
 }
 
-function findBrowserExecutable() {
+async function findBrowserExecutable() {
   const configuredBrowser = process.env.PRERENDER_BROWSER || process.env.CHROME_PATH;
   if (configuredBrowser) {
-    return fs.existsSync(configuredBrowser) ? configuredBrowser : '';
+    if (!fs.existsSync(configuredBrowser)) {
+      throw new Error(`Configured prerender browser does not exist: ${configuredBrowser}`);
+    }
+    return {
+      path: configuredBrowser,
+      args: ['--headless=new', '--disable-gpu', '--no-sandbox']
+    };
   }
 
   const candidates = [
@@ -173,7 +179,20 @@ function findBrowserExecutable() {
     '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'
   ].filter(Boolean);
 
-  return candidates.find((p) => fs.existsSync(p)) || '';
+  const systemBrowser = candidates.find((p) => fs.existsSync(p));
+  if (systemBrowser) {
+    return {
+      path: systemBrowser,
+      args: ['--headless=new', '--disable-gpu', '--no-sandbox']
+    };
+  }
+
+  const { default: chromium } = await import('@sparticuz/chromium');
+  const bundledBrowser = await chromium.executablePath();
+  if (!fs.existsSync(bundledBrowser)) {
+    throw new Error(`Bundled prerender browser does not exist: ${bundledBrowser}`);
+  }
+  return { path: bundledBrowser, args: chromium.args };
 }
 
 function extractSitemapRoutes() {
@@ -516,6 +535,12 @@ async function renderRouteInTab({ browserWsBase, origin, seedApi, templateHtml, 
             metas,
             jsonLd,
             h1: h1.textContent.trim(),
+            h1Count: root.querySelectorAll('h1').length,
+            h1Visible: (() => {
+              const rect = h1.getBoundingClientRect();
+              const style = window.getComputedStyle(h1);
+              return rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';
+            })(),
             rootHtml: root.innerHTML
           };
         })()`
@@ -560,11 +585,24 @@ async function renderRouteInTab({ browserWsBase, origin, seedApi, templateHtml, 
           metas,
           jsonLd: document.getElementById('stt-jsonld')?.textContent || '',
           h1: root?.querySelector('h1')?.textContent?.trim() || '',
+          h1Count: root?.querySelectorAll('h1').length || 0,
+          h1Visible: (() => {
+            const h1 = root?.querySelector('h1');
+            if (!h1) return false;
+            const rect = h1.getBoundingClientRect();
+            const style = window.getComputedStyle(h1);
+            return rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';
+          })(),
           rootHtml: root?.innerHTML || ''
         };
       })()`
     });
     const finalSnapshot = finalEval?.result?.value || snapshot;
+    if (finalSnapshot.h1Count !== 1 || !finalSnapshot.h1 || !finalSnapshot.h1Visible) {
+      throw new Error(
+        `[prerender] ${routePath} must render exactly one visible, non-empty H1 (found ${finalSnapshot.h1Count}).`
+      );
+    }
     const outputHtml = injectPrerenderedSnapshot(templateHtml, finalSnapshot);
     const outFile = getRouteOutputPath(routePath);
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
@@ -583,20 +621,14 @@ async function main() {
   const templateHtml = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
   const routePaths = writeStaticRouteShells(templateHtml);
   const routes = extractSitemapRoutes();
-  const browserPath = findBrowserExecutable();
-  if (!browserPath) {
-    console.warn(`[prerender] No Chromium/Edge binary found; generated ${routePaths.length} static route shells.`);
-    return;
-  }
+  const browser = await findBrowserExecutable();
 
   const seedApi = buildSeedCatalogApi();
   const { server, origin } = await startStaticServer();
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'stt-prerender-'));
 
-  const browserProc = spawn(browserPath, [
-    '--headless=new',
-    '--disable-gpu',
-    '--no-sandbox',
+  const browserProc = spawn(browser.path, [
+    ...browser.args,
     '--remote-debugging-port=0',
     `--user-data-dir=${userDataDir}`,
     'about:blank'
