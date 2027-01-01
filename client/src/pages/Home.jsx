@@ -10,11 +10,10 @@ import { useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { FAQS } from '../data/catalog';
-import { FOUNDER_PROFILE } from '../data/brand';
 import { findDestinationCity } from '../utils/customTrip';
 import { resolvePackageCitySlides } from '../utils/cityImages';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { buildBreadcrumbListSchema, getSiteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, updatePageMeta } from '../utils/seo';
 import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
 import FleetCard from '../components/fleet/FleetCard';
 import OutstationRouteFilter, { mergeOutstationRoutes, useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
@@ -222,64 +221,7 @@ export default function Home() {
   }, [setActiveState]);
 
   useEffect(() => {
-    const siteUrl = getSiteUrl();
     const resolvedFaqs = Array.isArray(faqItems) && faqItems.length ? faqItems : FAQS;
-    const validReviews = Array.isArray(reviews) ? reviews.filter((r) => r && (r.reviewText || r.text || r.comment)) : [];
-    const avgRating = validReviews.length
-      ? (validReviews.reduce((acc, item) => acc + (Number(item.rating) || 5), 0) / validReviews.length).toFixed(1)
-      : null;
-
-    const travelAgencySchema = {
-      '@type': 'TravelAgency',
-      '@id': `${siteUrl}/#travelagency`,
-      name: 'Sawariya Tour and Travels',
-      url: siteUrl,
-      logo: `${siteUrl}/images/og-sawariya-india-tours.jpg`,
-      image: `${siteUrl}/images/og-sawariya-india-tours.jpg`,
-      description: 'Private chauffeur-driven car tours, Golden Triangle circuits, Rajasthan itineraries and transparent outstation cab services across India since 2014.',
-      priceRange: '₹₹–₹₹₹',
-      foundingDate: String(FOUNDER_PROFILE.foundedYear),
-      founder: {
-        '@type': 'Person',
-        name: FOUNDER_PROFILE.name,
-        email: FOUNDER_PROFILE.email
-      },
-      email: FOUNDER_PROFILE.companyEmail,
-      telephone: ['+91-7374817474', '+91-8561997438'],
-      areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Jaipur',
-        addressRegion: 'Rajasthan',
-        postalCode: '302001',
-        addressCountry: 'IN'
-      },
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '00:00',
-          closes: '23:59'
-        }
-      ],
-      ...(avgRating && validReviews.length > 0
-        ? {
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: avgRating,
-              reviewCount: String(validReviews.length)
-            }
-          }
-        : {})
-    };
-
-    const websiteSchema = {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}/#website`,
-      name: 'Sawariya Tour and Travels',
-      url: siteUrl,
-      publisher: { '@id': `${siteUrl}/#travelagency` }
-    };
 
     const faqSchema = resolvedFaqs.length
       ? {
@@ -309,14 +251,12 @@ export default function Home() {
       schema: {
         '@context': 'https://schema.org',
         '@graph': [
-          travelAgencySchema,
-          websiteSchema,
           buildBreadcrumbListSchema([{ name: 'Home', path: '/' }]),
           ...(faqSchema ? [faqSchema] : [])
         ].filter(Boolean)
       }
     });
-  }, [faqItems, reviews, language, t]);
+  }, [faqItems, language, t]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;

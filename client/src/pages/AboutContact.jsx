@@ -35,45 +35,6 @@ export default function AboutContact() {
   useEffect(() => {
     const siteUrl = getSiteUrl();
     const activePath = isContactRoute ? '/contact' : '/about';
-    const travelAgencyEntity = {
-      '@type': 'TravelAgency',
-      '@id': `${siteUrl}/#travelagency`,
-      name: 'Sawariya Tour and Travels',
-      url: siteUrl,
-      logo: resolveAbsoluteUrl('/images/og-sawariya-india-tours.jpg'),
-      image: resolveAbsoluteUrl('/images/og-sawariya-india-tours.jpg'),
-      priceRange: '₹₹–₹₹₹',
-      foundingDate: String(FOUNDER_PROFILE.foundedYear),
-      founder: {
-        '@type': 'Person',
-        name: FOUNDER_PROFILE.name,
-        email: FOUNDER_PROFILE.email
-      },
-      email: FOUNDER_PROFILE.companyEmail,
-      telephone: ['+91-7374817474', '+91-8561997438'],
-      areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Jaipur',
-        addressRegion: 'Rajasthan',
-        postalCode: '302001',
-        addressCountry: 'IN'
-      },
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '00:00',
-          closes: '23:59'
-        }
-      ],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        telephone: '+91-7374817474',
-        email: FOUNDER_PROFILE.companyEmail,
-        contactType: 'reservations and customer support'
-      }
-    };
 
     const pageSchema = isContactRoute
       ? {
@@ -81,14 +42,14 @@ export default function AboutContact() {
           name: 'Contact Sawariya Tour and Travels',
           description: 'Reservations phone, WhatsApp, and direct quotation inquiry desk for private India tours and chauffeur-driven cabs.',
           url: resolveAbsoluteUrl('/contact'),
-          mainEntity: travelAgencyEntity
+          mainEntity: { '@id': `${siteUrl}/#travelagency` }
         }
       : {
           '@type': 'AboutPage',
           name: 'About Sawariya Tour and Travels',
           description: `Company overview and founder profile for ${FOUNDER_PROFILE.name} (operating private India chauffeur tours since ${FOUNDER_PROFILE.foundedYear}).`,
           url: resolveAbsoluteUrl('/about'),
-          mainEntity: travelAgencyEntity
+          mainEntity: { '@id': `${siteUrl}/#travelagency` }
         };
 
     updatePageMeta({

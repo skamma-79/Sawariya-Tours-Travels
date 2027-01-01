@@ -1,9 +1,13 @@
 import { SUPPORTED_LANGUAGES } from '../i18n';
+import { FOUNDER_PROFILE } from '../data/brand';
 
 const DEFAULT_SITE_URL = 'https://www.sawariyatourtravels.in';
 const DEFAULT_SITE_NAME = 'Sawariya Tour and Travels';
 const DEFAULT_OG_IMAGE = '/images/og-sawariya-india-tours.jpg';
 const DEFAULT_OG_ALT = 'Private chauffeur-driven India tours by Sawariya Tour and Travels';
+const SITE_ROOT_URL = `${DEFAULT_SITE_URL}/`;
+const TRAVEL_AGENCY_ID = `${SITE_ROOT_URL}#travelagency`;
+const WEBSITE_ID = `${SITE_ROOT_URL}#website`;
 
 const OG_LOCALE_MAP = {
   en: 'en_IN',
@@ -33,6 +37,51 @@ export function resolveAbsoluteUrl(pathOrUrl = '/') {
   const siteUrl = getSiteUrl();
   const normalizedPath = raw.startsWith('/') ? raw : `/${raw}`;
   return `${siteUrl}${normalizedPath}`;
+}
+
+function addSiteEntities(schema) {
+  const pageNodes = Array.isArray(schema?.['@graph'])
+    ? schema['@graph']
+    : schema && typeof schema === 'object'
+      ? [Object.fromEntries(Object.entries(schema).filter(([key]) => key !== '@context'))]
+      : [];
+  const siteEntityIds = new Set([TRAVEL_AGENCY_ID, WEBSITE_ID]);
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TravelAgency',
+        '@id': TRAVEL_AGENCY_ID,
+        name: DEFAULT_SITE_NAME,
+        url: SITE_ROOT_URL,
+        image: resolveAbsoluteUrl(DEFAULT_OG_IMAGE),
+        description: 'Private chauffeur-driven car tours, Golden Triangle circuits, Rajasthan itineraries, and outstation cab services in India.',
+        foundingDate: String(FOUNDER_PROFILE.foundedYear),
+        founder: {
+          '@type': 'Person',
+          name: FOUNDER_PROFILE.name
+        },
+        email: FOUNDER_PROFILE.companyEmail,
+        telephone: FOUNDER_PROFILE.phones.map((phone) => `+91-${phone}`),
+        areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: `+91-${FOUNDER_PROFILE.phones[0]}`,
+          email: FOUNDER_PROFILE.companyEmail,
+          contactType: 'reservations and customer support'
+        }
+      },
+      {
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        name: DEFAULT_SITE_NAME,
+        url: SITE_ROOT_URL,
+        publisher: { '@id': TRAVEL_AGENCY_ID }
+      },
+      ...pageNodes.filter((node) => node && !siteEntityIds.has(node['@id']))
+    ]
+  };
 }
 
 export function extractLocaleFromPathname(pathname = '/') {
@@ -227,7 +276,7 @@ export function updatePageMeta({
     const script = existingScript || document.createElement('script');
     script.id = scriptId;
     script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(schema);
+    script.textContent = JSON.stringify(addSiteEntities(schema));
     if (!existingScript) {
       document.head.appendChild(script);
     }

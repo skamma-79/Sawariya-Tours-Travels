@@ -89,10 +89,7 @@ export default function TravelStories() {
               headline: guide.title,
               description: guide.summary,
               image: resolveAbsoluteUrl(guide.image),
-              author: {
-                '@type': 'Organization',
-                name: 'Sawariya Tour and Travels'
-              }
+              author: { '@id': `${siteUrl}#travelagency` }
             }))
           }
         ].filter(Boolean)
