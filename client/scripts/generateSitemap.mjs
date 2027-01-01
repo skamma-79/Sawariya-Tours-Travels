@@ -52,6 +52,7 @@ function main() {
   pushEntry('/fleet', '0.9', 'weekly');
   pushEntry('/book-a-ride', '0.9', 'weekly');
   pushEntry('/travel-by-mood', '0.8', 'monthly');
+  pushEntry('/stories', '0.7', 'monthly');
   pushEntry('/about', '0.7', 'monthly');
   pushEntry('/contact', '0.8', 'monthly');
 
