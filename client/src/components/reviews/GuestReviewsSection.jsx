@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, MapPin, Pause, Play, Quote, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MapPin, MessageSquarePlus, Pause, Play, Quote, ShieldCheck, Star } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
+import ReviewSubmissionModal from './ReviewSubmissionModal';
 
 function ReviewerAvatar({ name, avatar }) {
   const [failed, setFailed] = useState(false);
@@ -34,9 +35,10 @@ function ReviewerAvatar({ name, avatar }) {
   );
 }
 
-export default function GuestReviewsSection({ reviews = [], loading = false, error = '', onRetry }) {
+export default function GuestReviewsSection({ reviews = [], summary = null, loading = false, error = '', onRetry }) {
   const { t } = useLanguage();
   const sectionRef = useRef(null);
+  const [modalOpen, setModalOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(() => {
     if (typeof window === 'undefined') return 3;
     if (window.innerWidth <= 680) return 1;
@@ -145,11 +147,38 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
     setIndex((current) => current - 1);
   };
 
-  const averageRating = useMemo(() => {
-    if (!total) return null;
-    const sum = reviews.reduce((acc, item) => acc + (Number(item.rating) || 5), 0);
-    return (sum / total).toFixed(1);
-  }, [reviews, total]);
+  const ratingSummary = useMemo(() => {
+    if (summary && typeof summary.totalApproved === 'number') {
+      return summary;
+    }
+    if (!total) {
+      return { totalApproved: 0, averageRating: null, breakdown: [] };
+    }
+    const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    let sum = 0;
+    for (const item of reviews) {
+      const r = Math.min(5, Math.max(1, Math.round(Number(item.rating) || 0)));
+      if (r >= 1 && r <= 5) {
+        counts[r] += 1;
+        sum += r;
+      }
+    }
+    return {
+      totalApproved: total,
+      averageRating: total > 0 ? Number((sum / total).toFixed(1)) : null,
+      breakdown: [5, 4, 3, 2, 1].map((stars) => ({
+        stars,
+        count: counts[stars],
+        percentage: total > 0 ? Number(((counts[stars] / total) * 100).toFixed(1)) : 0
+      }))
+    };
+  }, [reviews, summary, total]);
+
+  const approvedCount = ratingSummary.totalApproved ?? total;
+  const averageRating = approvedCount > 0 && ratingSummary.averageRating !== null
+    ? Number(ratingSummary.averageRating).toFixed(1)
+    : null;
+  const fiveStarCount = ratingSummary.breakdown?.find((b) => b.stars === 5)?.count || 0;
 
   const displayIndex = total ? (index % total) + 1 : 0;
 
@@ -161,55 +190,63 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
             <div className="section-kicker">{t('reviews.kicker')}</div>
             <h2>{t('reviews.title')}</h2>
             <div className="reviews-summary-pills">
-              {total > 0 && averageRating ? (
+              {approvedCount > 0 && averageRating ? (
                 <>
                   <span className="reviews-rating-pill">
-                    <Star size={14} fill="currentColor" /> {averageRating} / 5
+                    <Star size={14} fill="currentColor" aria-hidden="true" /> {averageRating} / 5
                   </span>
-                  <span>{total}+ Verified Travellers</span>
-                  <span>Across India &amp; Worldwide</span>
+                  <span>{approvedCount} Approved Guest {approvedCount === 1 ? 'Review' : 'Reviews'}</span>
+                  {fiveStarCount > 0 && <span>{fiveStarCount} Five-Star Ratings</span>}
                 </>
               ) : (
-                <span>0 Verified Reviews</span>
+                <span>No approved reviews published yet — be the first to share your experience</span>
               )}
             </div>
           </div>
 
-          {total > 0 && (
           <div className="reviews-head-controls">
-            <div className="reviews-slider-nav">
-              <span className="reviews-live-badge" aria-live="polite">
-                <i className={isPaused ? 'is-paused' : ''} />
-                {String(displayIndex).padStart(2, '0')} / {String(total).padStart(2, '0')}
-              </span>
-              <button
-                type="button"
-                className="reviews-ctrl-btn"
-                aria-label={isPaused ? 'Resume reviews slider' : 'Pause reviews slider'}
-                onClick={() => setIsPaused((prev) => !prev)}
-                title={isPaused ? 'Play' : 'Pause'}
-              >
-                {isPaused ? <Play size={15} /> : <Pause size={15} />}
-              </button>
-              <button
-                type="button"
-                className="reviews-ctrl-btn"
-                aria-label="Previous review"
-                onClick={goPrev}
-              >
-                <ChevronLeft size={17} />
-              </button>
-              <button
-                type="button"
-                className="reviews-ctrl-btn"
-                aria-label="Next review"
-                onClick={goNext}
-              >
-                <ChevronRight size={17} />
-              </button>
-            </div>
+            <button
+              type="button"
+              className="btn btn-accent review-write-btn"
+              onClick={() => setModalOpen(true)}
+            >
+              <MessageSquarePlus size={16} aria-hidden="true" /> Write a Review
+            </button>
+
+            {total > 0 && (
+              <div className="reviews-slider-nav">
+                <span className="reviews-live-badge" aria-live="polite">
+                  <i className={isPaused ? 'is-paused' : ''} />
+                  {String(displayIndex).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  className="reviews-ctrl-btn"
+                  aria-label={isPaused ? 'Resume reviews slider' : 'Pause reviews slider'}
+                  onClick={() => setIsPaused((prev) => !prev)}
+                  title={isPaused ? 'Play' : 'Pause'}
+                >
+                  {isPaused ? <Play size={15} /> : <Pause size={15} />}
+                </button>
+                <button
+                  type="button"
+                  className="reviews-ctrl-btn"
+                  aria-label="Previous review"
+                  onClick={goPrev}
+                >
+                  <ChevronLeft size={17} />
+                </button>
+                <button
+                  type="button"
+                  className="reviews-ctrl-btn"
+                  aria-label="Next review"
+                  onClick={goNext}
+                >
+                  <ChevronRight size={17} />
+                </button>
+              </div>
+            )}
           </div>
-          )}
         </div>
 
         {loading ? (
@@ -217,7 +254,15 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
         ) : error ? (
           <ApiErrorState message={error} onRetry={onRetry} />
         ) : !total ? (
-          <EmptyCatalogState title="No verified guest reviews yet" />
+          <EmptyCatalogState
+            title="No published guest reviews yet"
+            description="Have you travelled with Sawariya Tour and Travels? Share your feedback for fellow guests."
+            action={(
+              <button type="button" className="btn btn-accent" onClick={() => setModalOpen(true)}>
+                <MessageSquarePlus size={16} aria-hidden="true" /> Write a Review
+              </button>
+            )}
+          />
         ) : (
         <div
           className="reviews-slider-viewport"
@@ -268,8 +313,14 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
                     <blockquote className="review-card-quote">“{review.message}”</blockquote>
 
                     <div className="review-card-footer">
-                      <span className="review-trip-chip">{review.trip}</span>
-                      {review.highlight && <span className="review-highlight-tag">{review.highlight}</span>}
+                      <span className="review-trip-chip">{review.serviceType || review.trip}</span>
+                      {review.verified === true ? (
+                        <span className="review-verified-tag">
+                          <ShieldCheck size={12} aria-hidden="true" /> Verified Traveller
+                        </span>
+                      ) : (
+                        review.highlight && <span className="review-highlight-tag">{review.highlight}</span>
+                      )}
                     </div>
                   </article>
                 </div>
@@ -279,6 +330,8 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
         </div>
         )}
       </div>
+
+      <ReviewSubmissionModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </section>
   );
 }

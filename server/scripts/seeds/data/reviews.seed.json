@@ -8,9 +8,21 @@
     "rating": 5,
     "avatar": "https://images.unsplash.com/photo-1786687054621-a701763e8c58?auto=format&fit=crop&w=240&h=240&q=80",
     "reviewText": "The website made comparing Golden Triangle routes and vehicle prices effortless. Our Innova Crysta was spotless and our chauffeur knew every sunrise point at Taj Mahal and Amber Fort.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 1
+    "sortOrder": 1,
+    "city": "Pune",
+    "country": "Maharashtra",
+    "serviceType": "Golden Triangle Classic",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-2",
@@ -21,9 +33,21 @@
     "rating": 4,
     "avatar": "https://images.unsplash.com/photo-1791138689953-a98919a2646f?auto=format&fit=crop&w=240&h=240&q=80",
     "reviewText": "Very transparent fare structure shown right on the website—tolls and chauffeur inclusions were explained clearly upfront. Road work near Jodhpur delayed us slightly, otherwise a wonderful 7-day circuit.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 2
+    "sortOrder": 2,
+    "city": "Kochi",
+    "country": "Kerala",
+    "serviceType": "Royal Forts of Rajasthan",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-3",
@@ -34,9 +58,21 @@
     "rating": 5,
     "avatar": "https://images.unsplash.com/photo-1776078171101-0776fd3a953f?auto=format&fit=crop&w=240&h=240&q=80",
     "reviewText": "Used the 8-step Custom Trip Builder on the site to combine Jaipur, Pushkar, and Udaipur with 4-star heritage stays. Received an accurate itemized quote within an hour.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 3
+    "sortOrder": 3,
+    "city": "Ahmedabad",
+    "country": "Gujarat",
+    "serviceType": "Custom India itinerary",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-4",
@@ -47,9 +83,21 @@
     "rating": 4,
     "avatar": "https://randomuser.me/api/portraits/men/32.jpg",
     "reviewText": "Booked an Ertiga for my parents across Varanasi, Prayagraj, and Ayodhya. The website’s transparent tariff section gave us confidence, and the driver handled temple drop zones patiently.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 4
+    "sortOrder": 4,
+    "city": "Chennai",
+    "country": "Tamil Nadu",
+    "serviceType": "Spiritual UP Trail",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-5",
@@ -60,9 +108,21 @@
     "rating": 5,
     "avatar": "https://randomuser.me/api/portraits/women/44.jpg",
     "reviewText": "Loved the clean UI—saved our shortlist in the wishlist drawer and clicked straight through to WhatsApp with pre-filled trip details. Hotel lakeside stay in Udaipur was super smooth.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 5
+    "sortOrder": 5,
+    "city": "Kolkata",
+    "country": "West Bengal",
+    "serviceType": "Udaipur lakes escape",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-6",
@@ -73,9 +133,21 @@
     "rating": 4,
     "avatar": "https://randomuser.me/api/portraits/men/46.jpg",
     "reviewText": "Comparing Dzire, Ertiga, and Innova Crysta side-by-side on the website helped us pick the right car for mountain luggage. Steady hill driving from Shimla to Manali even in light rain.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 6
+    "sortOrder": 6,
+    "city": "Chandigarh",
+    "country": "Punjab",
+    "serviceType": "Himalayan Escape",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-7",
@@ -86,9 +158,21 @@
     "rating": 3,
     "avatar": "https://randomuser.me/api/portraits/women/63.jpg",
     "reviewText": "Website booking flow is neat and our Jaipur day tour covered Amber Fort and Hawa Mahal nicely. Only wish weekend WhatsApp confirmation had been slightly faster during rush hour.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 7
+    "sortOrder": 7,
+    "city": "Nagpur",
+    "country": "Maharashtra",
+    "serviceType": "Jaipur sightseeing",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-8",
@@ -99,9 +183,21 @@
     "rating": 5,
     "avatar": "https://randomuser.me/api/portraits/men/52.jpg",
     "reviewText": "Every state page on Sawariya’s website has real city guides, stay tiers, and route previews. Helped us plan Jaisalmer desert camp and Udaipur without calling five agencies.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 8
+    "sortOrder": 8,
+    "city": "Hyderabad",
+    "country": "Telangana",
+    "serviceType": "Desert & Lakes circuit",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-9",
@@ -112,9 +208,21 @@
     "rating": 4,
     "avatar": "https://randomuser.me/api/portraits/women/28.jpg",
     "reviewText": "One-way and round-trip tariff cards on the homepage are super easy to understand. Clean Toyota Etios, polite chauffeur, and zero hidden charges at trip end.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 9
+    "sortOrder": 9,
+    "city": "Lucknow",
+    "country": "Uttar Pradesh",
+    "serviceType": "Agra same-day tour",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-10",
@@ -125,9 +233,21 @@
     "rating": 5,
     "avatar": "https://randomuser.me/api/portraits/men/61.jpg",
     "reviewText": "Clicked Book This Vehicle on the Innova Crysta page and the booking form already pre-filled the car! Smooth experience from website enquiry to drop-off.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 10
+    "sortOrder": 10,
+    "city": "Indore",
+    "country": "Madhya Pradesh",
+    "serviceType": "Private car rental",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-11",
@@ -138,9 +258,21 @@
     "rating": 5,
     "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&h=240&q=80",
     "reviewText": "Switching prices to AUD right in the top bar made budgeting our India holiday easy. Clear communication from Jaipur and zero surprises on interstate permits.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 11
+    "sortOrder": 11,
+    "city": "Melbourne",
+    "country": "Australia",
+    "serviceType": "Golden Triangle Classic",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-12",
@@ -151,9 +283,21 @@
     "rating": 4,
     "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&h=240&q=80",
     "reviewText": "Having the website in French helped my parents read every package inclusion comfortably. Great heritage hotel suggestions in Jaipur and Jodhpur.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 12
+    "sortOrder": 12,
+    "city": "Lyon",
+    "country": "France",
+    "serviceType": "Royal Forts of Rajasthan",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-13",
@@ -164,9 +308,21 @@
     "rating": 3,
     "avatar": "https://randomuser.me/api/portraits/men/74.jpg",
     "reviewText": "The website’s tariff transparency and policy pages are refreshingly honest. Car was punctual for Jaipur, though we look forward to instant online card checkout in Phase 3.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 13
+    "sortOrder": 13,
+    "city": "Gurugram",
+    "country": "Haryana",
+    "serviceType": "Outstation ride",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-14",
@@ -177,9 +333,21 @@
     "rating": 5,
     "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&h=240&q=80",
     "reviewText": "Browsed Kerala tea-hill packages on my phone—smooth menu, sticky header, and super clear Munnar to Alleppey route breakdown. Everything matched the quote.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 14
+    "sortOrder": 14,
+    "city": "Bengaluru",
+    "country": "Karnataka",
+    "serviceType": "South India Backwaters",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   },
   {
     "slug": "guest-15",
@@ -190,8 +358,20 @@
     "rating": 4,
     "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&h=240&q=80",
     "reviewText": "The Delhi guide separated New Delhi, Old Delhi, and South Delhi so cleanly that we planned our 2-day family trip right from the website.",
-    "verified": true,
+    "verified": false,
     "approved": true,
-    "sortOrder": 15
+    "sortOrder": 15,
+    "city": "Bhopal",
+    "country": "Madhya Pradesh",
+    "serviceType": "Delhi heritage tour",
+    "status": "approved",
+    "isRead": true,
+    "deletedAt": null,
+    "verification": {
+      "status": "legacy_seed",
+      "bookingId": null,
+      "bookingNumber": null,
+      "bookingStatus": null
+    }
   }
 ]

@@ -107,7 +107,12 @@ export const cancelBooking = (id, payload) => api.patch(`/bookings/${id}/cancel`
 
 // Review endpoints
 export const fetchReviews = (params) => api.get('/reviews', { params });
-export const submitReview = (payload) => api.post('/reviews', payload);
+export const submitReview = (payload, idempotencyKey) =>
+  api.post(
+    '/reviews',
+    payload,
+    idempotencyKey ? { headers: { 'Idempotency-Key': idempotencyKey } } : undefined
+  );
 
 // Admin Overview & Config
 export const fetchAdminOverview = () => api.get('/admin/overview');
@@ -157,7 +162,17 @@ export const updateAdminBooking = (id, payload) => api.patch(`/admin/bookings/${
 export const deleteAdminBooking = (id) => api.delete(`/admin/bookings/${id}`);
 
 export const fetchAdminReviews = (params) => api.get('/admin/reviews', { params });
+export const fetchAdminReviewById = (id) => api.get(`/admin/reviews/${id}`);
+export const markAdminReviewRead = (id, isRead = true) => api.patch(`/admin/reviews/${id}/read`, { isRead });
+export const moderateAdminReview = (id, payload) => api.patch(`/admin/reviews/${id}/moderate`, payload);
 export const approveAdminReview = (id, payload) => api.patch(`/admin/reviews/${id}/approve`, payload);
 export const deleteAdminReview = (id) => api.delete(`/admin/reviews/${id}`);
+export const restoreAdminReview = (id) => api.patch(`/admin/reviews/${id}/restore`);
+export const permanentDeleteAdminReview = (id) => api.delete(`/admin/reviews/${id}/permanent`);
+
+// Admin Notifications
+export const fetchAdminNotifications = (params) => api.get('/admin/notifications', { params });
+export const markAdminNotificationRead = (id) => api.patch(`/admin/notifications/${id}/read`);
+export const markAllAdminNotificationsRead = () => api.patch('/admin/notifications/read-all');
 
 export default api;

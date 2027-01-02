@@ -162,8 +162,9 @@ export function normalizeRoute(raw) {
 export function normalizeReview(raw) {
   if (!raw) return null;
   const id = raw.slug || raw.id || String(raw._id || '');
-  const name = raw.customerName || raw.name || 'Verified Guest';
+  const name = raw.customerName || raw.name || 'Guest Traveller';
   const message = raw.reviewText || raw.message || '';
+  const location = raw.location || [raw.city, raw.country].filter(Boolean).join(', ') || 'India';
   return {
     ...raw,
     id,
@@ -171,9 +172,14 @@ export function normalizeReview(raw) {
     customerName: name,
     message,
     reviewText: message,
-    location: raw.location || 'India',
-    trip: raw.trip || 'Private Chauffeur Tour',
-    rating: Number(raw.rating) || 5
+    city: raw.city || '',
+    country: raw.country || '',
+    location,
+    serviceType: raw.serviceType || raw.trip || 'Private Chauffeur Tour',
+    trip: raw.trip || raw.serviceType || 'Private Chauffeur Tour',
+    rating: Number(raw.rating) || 5,
+    verified: Boolean(raw.verified),
+    verificationLabel: raw.verified ? (raw.verificationLabel || 'Verified Traveller') : null
   };
 }
 
@@ -225,6 +231,7 @@ export function CatalogProvider({ children }) {
   const [oneWayFaresError, setOneWayFaresError] = useState('');
 
   const [reviews, setReviews] = useState([]);
+  const [reviewsSummary, setReviewsSummary] = useState(null);
   const [reviewsLoading, setReviewsLoading] = useState(true);
   const [reviewsError, setReviewsError] = useState('');
 
@@ -319,9 +326,13 @@ export function CatalogProvider({ children }) {
     setReviewsError('');
     try {
       const res = await fetchReviews();
-      setReviews(extractItems(res).map(normalizeReview).filter(Boolean));
+      const items = extractItems(res).map(normalizeReview).filter(Boolean);
+      const summary = res?.data?.data?.summary || res?.data?.summary || null;
+      setReviews(items);
+      setReviewsSummary(summary);
     } catch (err) {
       setReviews([]);
+      setReviewsSummary(null);
       setReviewsError(getFriendlyError(err, 'Unable to load guest reviews right now.'));
     } finally {
       setReviewsLoading(false);
@@ -419,6 +430,7 @@ export function CatalogProvider({ children }) {
     oneWayFaresError,
     reloadOneWayFares: loadOneWayFares,
     reviews,
+    reviewsSummary,
     reviewsLoading,
     reviewsError,
     reloadReviews: loadReviews,
@@ -435,7 +447,7 @@ export function CatalogProvider({ children }) {
     states, statesLoading, statesError, loadStates,
     routes, routesLoading, routesError, loadRoutes, pricingConfig,
     oneWayFares, oneWayFaresLoading, oneWayFaresError, loadOneWayFares,
-    reviews, reviewsLoading, reviewsError, loadReviews,
+    reviews, reviewsSummary, reviewsLoading, reviewsError, loadReviews,
     exploreStates, rideStates, allCities, featuredCities, stateDisplayNames
   ]);
 

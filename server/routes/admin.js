@@ -3,7 +3,15 @@ const { requireRole } = require('../middleware/auth');
 const { validateBody } = require('../middleware/validate');
 const { listInquiries, updateInquiry, deleteInquiry, adminResendInquiryEmail } = require('../controllers/inquiryController');
 const { listAllBookings, adminUpdateBooking, adminDeleteBooking, adminResendBookingEmail } = require('../controllers/bookingController');
-const { listAllReviews, approveReview, deleteReview } = require('../controllers/reviewController');
+const {
+  listAllReviews,
+  getAdminReviewById,
+  markReviewReadState,
+  approveReview,
+  deleteReview,
+  restoreReview,
+  permanentDeleteReview
+} = require('../controllers/reviewController');
 const {
   getAdminOverview,
   listAllVehiclesAdmin,
@@ -11,6 +19,9 @@ const {
   listAllStatesAdmin,
   listAllMoodsAdmin,
   listAllRoutesAdmin,
+  listAdminNotifications,
+  markAdminNotificationRead,
+  markAllAdminNotificationsRead,
   getUploadConfig,
   getEmailAutomationStatus
 } = require('../controllers/adminController');
@@ -45,7 +56,11 @@ const updateBookingSchema = {
 
 const approveReviewSchema = {
   approved: { type: 'boolean', coerce: true },
-  verified: { type: 'boolean', coerce: true }
+  status: { type: 'string', enum: ['pending', 'approved', 'hidden'] }
+};
+
+const readReviewSchema = {
+  isRead: { type: 'boolean', coerce: true, default: true }
 };
 
 const resendEmailSchema = {
@@ -77,10 +92,20 @@ router.patch('/bookings/:id', validateBody(updateBookingSchema), adminUpdateBook
 router.post('/bookings/:id/resend-email', validateBody(resendEmailSchema), adminResendBookingEmail);
 router.delete('/bookings/:id', adminDeleteBooking);
 
+// Admin Notifications
+router.get('/notifications', listAdminNotifications);
+router.patch('/notifications/read-all', markAllAdminNotificationsRead);
+router.patch('/notifications/:id/read', markAdminNotificationRead);
+
 // Admin Reviews
 router.get('/reviews', listAllReviews);
+router.get('/reviews/:id', getAdminReviewById);
+router.patch('/reviews/:id/read', validateBody(readReviewSchema), markReviewReadState);
+router.patch('/reviews/:id/moderate', validateBody(approveReviewSchema), approveReview);
 router.patch('/reviews/:id/approve', validateBody(approveReviewSchema), approveReview);
+router.patch('/reviews/:id/restore', restoreReview);
 router.patch('/reviews/:id', validateBody(approveReviewSchema), approveReview);
+router.delete('/reviews/:id/permanent', permanentDeleteReview);
 router.delete('/reviews/:id', deleteReview);
 
 module.exports = router;

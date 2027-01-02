@@ -90,6 +90,7 @@ export default function Home() {
     reloadRoutes,
     oneWayFares,
     reviews,
+    reviewsSummary,
     reviewsLoading,
     reviewsError,
     reloadReviews
@@ -800,6 +801,7 @@ export default function Home() {
 
       <GuestReviewsSection
         reviews={reviews}
+        summary={reviewsSummary}
         loading={reviewsLoading}
         error={reviewsError}
         onRetry={reloadReviews}

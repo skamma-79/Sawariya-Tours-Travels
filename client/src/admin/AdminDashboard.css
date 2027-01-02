@@ -325,3 +325,259 @@
   gap: 0.65rem;
   margin-top: 1.25rem;
 }
+
+.admin-chip.is-new {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  letter-spacing: 0.04em;
+}
+
+.admin-chip.is-warning {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.admin-review-row-new {
+  background: rgba(22, 163, 74, 0.045);
+  box-shadow: inset 3px 0 0 #16a34a;
+}
+
+.admin-review-row-new th {
+  background: rgba(240, 253, 244, 0.92);
+}
+
+.admin-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #166534;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.admin-toast-action {
+  padding: 0.28rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #d6a84b;
+  color: #111827;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.admin-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(300px, 100%);
+}
+
+.admin-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--theme-muted);
+  pointer-events: none;
+}
+
+.admin-search-input {
+  padding-left: 2.1rem;
+  min-width: 240px;
+}
+
+.admin-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.admin-notif-wrap {
+  position: relative;
+}
+
+.admin-notif-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-notif-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.admin-notif-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: min(360px, calc(100vw - 2rem));
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.2);
+}
+
+.admin-notif-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--theme-border);
+  font-size: 0.86rem;
+}
+
+.admin-notif-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--theme-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-notif-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-notif-item {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 4px;
+  padding: 0.78rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--theme-border);
+  background: transparent;
+  color: var(--theme-text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.admin-notif-item.is-unread {
+  background: rgba(22, 163, 74, 0.06);
+}
+
+.admin-notif-item:hover {
+  background: var(--theme-secondary);
+}
+
+.admin-detail-dialog {
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  padding: 0;
+  max-width: min(600px, calc(100vw - 2rem));
+  width: 100%;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  box-shadow: 0 28px 65px rgba(15, 23, 42, 0.3);
+}
+
+.admin-detail-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.admin-detail-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.58);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.admin-detail-body {
+  padding: 1.5rem;
+}
+
+.admin-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.admin-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-secondary);
+  color: var(--theme-text);
+  cursor: pointer;
+}
+
+.admin-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.admin-detail-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.admin-detail-quote {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: var(--theme-secondary);
+  border-left: 3px solid var(--theme-primary);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.admin-detail-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.65rem 1rem;
+  margin: 0 0 1.15rem;
+  font-size: 0.82rem;
+}
+
+.admin-detail-specs dt {
+  font-weight: 700;
+  color: var(--theme-muted);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+}
+
+.admin-detail-specs dd {
+  margin: 0.15rem 0 0;
+}
+
+.admin-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--theme-border);
+}

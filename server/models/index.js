@@ -10,6 +10,7 @@ const OneWayFare = require('./OneWayFare');
 const PricingConfig = require('./PricingConfig');
 const Booking = require('./Booking');
 const Review = require('./Review');
+const AdminNotification = require('./AdminNotification');
 
 module.exports = {
   Inquiry,
@@ -23,5 +24,6 @@ module.exports = {
   OneWayFare,
   PricingConfig,
   Booking,
-  Review
+  Review,
+  AdminNotification
 };

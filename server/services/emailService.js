@@ -11,6 +11,7 @@ const { buildBookingConfirmationTemplate } = require('../templates/bookingConfir
 const { buildBookingNotificationTemplate } = require('../templates/bookingNotification');
 const { buildInquiryConfirmationTemplate } = require('../templates/inquiryConfirmation');
 const { buildInquiryNotificationTemplate } = require('../templates/inquiryNotification');
+const { buildReviewAcknowledgementTemplate } = require('../templates/reviewAcknowledgement');
 
 const STRICT_EMAIL_RE = /^[^\s@<>()[\]\\,;:\"]+@[^\s@<>()[\]\\,;:\"]+\.[^\s@<>()[\]\\,;:\"]{2,}$/;
 
@@ -519,12 +520,36 @@ function resetEmailServiceState() {
   inFlightSubmissions.clear();
 }
 
+async function sendReviewAcknowledgementEmail(review, options = {}) {
+  const email = normalizeEmail(review?.customerEmail || '');
+  if (!email) {
+    return { status: 'skipped', recipient: '', attempts: 0 };
+  }
+  const mailCfg = getRawMailConfig();
+  const template = buildReviewAcknowledgementTemplate(review, {
+    businessEmail: mailCfg.businessEmail
+  });
+  return sendMailWithRetry({
+    to: email,
+    subject: template.subject,
+    html: template.html,
+    text: template.text,
+    replyTo: mailCfg.businessEmail,
+    kind: 'review',
+    recordKey: String(review._id || review.slug || Date.now()),
+    channel: 'customer',
+    maxAttempts: 2,
+    retryDelayMs: options.retryDelayMs ?? 150
+  });
+}
+
 module.exports = {
   isValidEmail,
   normalizeEmail,
   maskEmailForLog,
   sendBookingEmails,
   sendInquiryEmails,
+  sendReviewAcknowledgementEmail,
   serializeDocWithDelivery,
   resolveOrBeginSubmission,
   resetEmailServiceState

@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const {
   Inquiry,
   Booking,
@@ -7,12 +8,14 @@ const {
   City,
   Mood,
   Route,
-  Review
+  Review,
+  AdminNotification
 } = require('../models');
-const { asyncHandler } = require('../middleware/errorHandler');
+const { asyncHandler, AppError } = require('../middleware/errorHandler');
 const { sendSuccess } = require('../utils/apiResponse');
 const { getActivePricingConfig, computeRouteFaresFromConfig } = require('../services/pricingEngine');
 const { getPublicMailConfig, verifySmtpConnection } = require('../config/mailer');
+const { computeAdminStatsFromList } = require('../services/reviewService');
 
 function toPlain(doc) {
   return doc && typeof doc.toJSON === 'function' ? doc.toJSON() : { ...doc };
@@ -24,7 +27,7 @@ async function safeList(Model, sortObj = { sortOrder: 1 }) {
 }
 
 const getAdminOverview = asyncHandler(async (_req, res) => {
-  const [inquiries, bookings, vehicles, packages, states, cities, moods, routes, reviews] = await Promise.all([
+  const [inquiries, bookings, vehicles, packages, states, cities, moods, routes, reviews, unreadNotifCount] = await Promise.all([
     Inquiry.find().sort({ createdAt: -1 }),
     Booking.find().sort({ createdAt: -1 }),
     Vehicle.find().sort({ sortOrder: 1 }),
@@ -33,7 +36,10 @@ const getAdminOverview = asyncHandler(async (_req, res) => {
     City.find().sort({ sortOrder: 1 }),
     Mood.find().sort({ sortOrder: 1 }),
     Route.find().sort({ sortOrder: 1 }),
-    Review.find().sort({ createdAt: -1 })
+    Review.find().sort({ createdAt: -1 }),
+    typeof AdminNotification?.countDocuments === 'function'
+      ? AdminNotification.countDocuments({ isRead: false }).catch(() => 0)
+      : Promise.resolve(0)
   ]);
 
   const pendingInquiryStatuses = new Set([
@@ -42,6 +48,8 @@ const getAdminOverview = asyncHandler(async (_req, res) => {
     'Quotation Sent',
     'Awaiting Advance Payment'
   ]);
+
+  const reviewStats = computeAdminStatsFromList((reviews || []).map(toPlain));
 
   const stats = {
     totalInquiries: inquiries.length,
@@ -56,8 +64,13 @@ const getAdminOverview = asyncHandler(async (_req, res) => {
     totalCities: cities.length,
     totalMoods: moods.length,
     totalRoutes: routes.length,
-    pendingReviews: reviews.filter((r) => !r.approved).length,
-    approvedReviews: reviews.filter((r) => r.approved).length
+    totalReviews: reviewStats.total,
+    unreadReviews: reviewStats.unread,
+    pendingReviews: reviewStats.pending,
+    approvedReviews: reviewStats.approved,
+    hiddenReviews: reviewStats.hidden,
+    avgApprovedReviewRating: reviewStats.avgApprovedRating,
+    unreadNotifications: Number(unreadNotifCount) || 0
   };
 
   return sendSuccess(res, {
@@ -150,6 +163,58 @@ const getEmailAutomationStatus = asyncHandler(async (req, res) => {
   });
 });
 
+const listAdminNotifications = asyncHandler(async (req, res) => {
+  const unreadOnly = req.query.unreadOnly === 'true';
+  const limitRaw = Number(req.query.limit);
+  const limit = Number.isInteger(limitRaw) && limitRaw >= 1 && limitRaw <= 100 ? limitRaw : 25;
+
+  const filter = unreadOnly ? { isRead: false } : {};
+  const listQuery = AdminNotification.find(filter).sort({ createdAt: -1 });
+  const rawItems = typeof listQuery?.limit === 'function' ? await listQuery.limit(limit) : await listQuery;
+  const allUnread = await AdminNotification.find({ isRead: false });
+
+  const items = (rawItems || []).map(toPlain);
+  const unreadCount = Array.isArray(allUnread) ? allUnread.length : 0;
+
+  return sendSuccess(res, {
+    data: { items, unreadCount },
+    message: 'Admin notifications fetched'
+  });
+});
+
+const markAdminNotificationRead = asyncHandler(async (req, res) => {
+  const id = String(req.params.id || '').trim();
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    throw AppError.badRequest('Invalid notification identifier.', null, 'INVALID_ID');
+  }
+
+  const now = new Date();
+  const updated = await AdminNotification.findOneAndUpdate(
+    { _id: id },
+    { $set: { isRead: true, readAt: now } },
+    { new: true }
+  );
+  if (!updated) {
+    throw AppError.notFound('Notification not found.');
+  }
+
+  return sendSuccess(res, {
+    data: { notification: toPlain(updated) },
+    message: 'Notification marked as read'
+  });
+});
+
+const markAllAdminNotificationsRead = asyncHandler(async (_req, res) => {
+  const now = new Date();
+  if (typeof AdminNotification.updateMany === 'function') {
+    await AdminNotification.updateMany({ isRead: false }, { $set: { isRead: true, readAt: now } });
+  }
+  return sendSuccess(res, {
+    data: { unreadCount: 0 },
+    message: 'All notifications marked as read'
+  });
+});
+
 module.exports = {
   getAdminOverview,
   listAllVehiclesAdmin,
@@ -157,6 +222,9 @@ module.exports = {
   listAllStatesAdmin,
   listAllMoodsAdmin,
   listAllRoutesAdmin,
+  listAdminNotifications,
+  markAdminNotificationRead,
+  markAllAdminNotificationsRead,
   getUploadConfig,
   getEmailAutomationStatus
 };

@@ -7,6 +7,7 @@ import { useCatalog } from '../context/CatalogContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { cancelBooking, createBooking, fetchMyBookings, submitReview } from '../services/api';
+import { countMeaningfulWords, createReviewIdempotencyKey, REVIEW_MESSAGE_MAX, REVIEW_MIN_WORDS, SERVICE_TYPE_OPTIONS, validateReviewForm } from '../utils/reviewValidation';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PriceWithUsd from '../components/common/PriceWithUsd';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
@@ -30,8 +31,9 @@ export default function CustomerDashboard() {
   const [contact, setContact] = useState('');
   const [statusResult, setStatusResult] = useState(null);
 
-  const [reviewForm, setReviewForm] = useState({ trip: '', location: '', rating: 5, reviewText: '' });
-  const [reviewStatus, setReviewStatus] = useState('');
+  const [reviewForm, setReviewForm] = useState({ customerName: '', serviceType: 'Private Chauffeur Tour', city: '', country: '', rating: '', reviewText: '', bookingNumber: '' });
+  const [reviewStatus, setReviewStatus] = useState({ message: '', isError: false });
+  const [reviewBusy, setReviewBusy] = useState(false);
 
   useEffect(() => {
     updatePageMeta({
@@ -118,19 +120,47 @@ export default function CustomerDashboard() {
 
   const handleSubmitReview = async (e) => {
     e.preventDefault();
-    setReviewStatus('Submitting…');
+    if (reviewBusy) return;
+    const candidateName = (reviewForm.customerName || user?.name || '').trim();
+    const check = validateReviewForm({
+      customerName: candidateName,
+      rating: Number(reviewForm.rating),
+      reviewText: reviewForm.reviewText,
+      city: reviewForm.city,
+      country: reviewForm.country,
+      customerEmail: user?.email || ''
+    });
+    if (!check.valid) {
+      const firstErr = Object.values(check.errors)[0] || 'Please review all required fields.';
+      setReviewStatus({ message: firstErr, isError: true });
+      return;
+    }
+
+    setReviewBusy(true);
+    setReviewStatus({ message: 'Submitting…', isError: false });
     try {
       await submitReview({
-        customerName: user?.name,
-        location: reviewForm.location || 'India',
-        trip: reviewForm.trip || 'Private Chauffeur Tour',
+        customerName: candidateName,
+        city: reviewForm.city.trim(),
+        country: reviewForm.country.trim(),
+        serviceType: reviewForm.serviceType,
         rating: Number(reviewForm.rating),
-        reviewText: reviewForm.reviewText
+        reviewText: reviewForm.reviewText.trim(),
+        ...(user?.email ? { customerEmail: user.email } : {}),
+        ...(reviewForm.bookingNumber.trim() ? { bookingNumber: reviewForm.bookingNumber.trim() } : {})
+      }, createReviewIdempotencyKey());
+      setReviewStatus({
+        message: 'Thank you! Your review has been submitted and is pending admin moderation.',
+        isError: false
       });
-      setReviewStatus('Thank you! Your review has been submitted for moderation before publishing.');
-      setReviewForm({ trip: '', location: '', rating: 5, reviewText: '' });
+      setReviewForm({ customerName: user?.name || '', serviceType: 'Private Chauffeur Tour', city: '', country: '', rating: '', reviewText: '', bookingNumber: '' });
     } catch (err) {
-      setReviewStatus(err?.response?.data?.message || 'Unable to submit review right now.');
+      setReviewStatus({
+        message: err?.response?.data?.message || 'Unable to submit review right now.',
+        isError: true
+      });
+    } finally {
+      setReviewBusy(false);
     }
   };
 
@@ -356,25 +386,30 @@ export default function CustomerDashboard() {
         </div>
 
         {isAuthenticated && (
-          <form className="card" style={{ marginTop: '1.75rem' }} onSubmit={handleSubmitReview}>
+          <form className="card" style={{ marginTop: '1.75rem' }} onSubmit={handleSubmitReview} noValidate>
             <div className="card-body">
               <h2 style={{ fontSize: '1.15rem' }}><Star size={17} style={{ verticalAlign: '-2px', marginRight: 6 }} />Share Guest Feedback</h2>
               <p className="muted" style={{ fontSize: '0.86rem' }}>
-                Completed a trip with Sawariya Tours and Travels? Share your review (published after admin verification).
+                Completed a trip with Sawariya Tours and Travels? Share your review (published only after admin moderation).
               </p>
               <div className="grid-3" style={{ gap: '0.75rem' }}>
                 <div className="form-group">
-                  <label className="label" htmlFor="rev-trip">Tour / Route</label>
-                  <input id="rev-trip" className="input" placeholder="e.g. Golden Triangle Classic" value={reviewForm.trip} onChange={(e) => setReviewForm({ ...reviewForm, trip: e.target.value })} />
+                  <label className="label" htmlFor="rev-name">Full Name *</label>
+                  <input id="rev-name" className="input" required maxLength={80} placeholder={user?.name || 'Your full name'} value={reviewForm.customerName || user?.name || ''} onChange={(e) => setReviewForm({ ...reviewForm, customerName: e.target.value })} />
                 </div>
                 <div className="form-group">
-                  <label className="label" htmlFor="rev-loc">Your City</label>
-                  <input id="rev-loc" className="input" placeholder="e.g. Mumbai, Maharashtra" value={reviewForm.location} onChange={(e) => setReviewForm({ ...reviewForm, location: e.target.value })} />
+                  <label className="label" htmlFor="rev-trip">Service / Trip Type</label>
+                  <select id="rev-trip" className="select" value={reviewForm.serviceType} onChange={(e) => setReviewForm({ ...reviewForm, serviceType: e.target.value })}>
+                    {SERVICE_TYPE_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>{opt}</option>
+                    ))}
+                  </select>
                 </div>
                 <div className="form-group">
-                  <label className="label" htmlFor="rev-rating">Rating</label>
-                  <select id="rev-rating" className="select" value={reviewForm.rating} onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}>
-                    <option value={5}>5 Stars — Excellent</option>
+                  <label className="label" htmlFor="rev-rating">Star Rating *</label>
+                  <select id="rev-rating" required className="select" value={reviewForm.rating} onChange={(e) => setReviewForm({ ...reviewForm, rating: e.target.value })}>
+                    <option value="">Select 1–5 stars</option>
+                    <option value={5}>5 Stars — Exceptional</option>
                     <option value={4}>4 Stars — Very Good</option>
                     <option value={3}>3 Stars — Good</option>
                     <option value={2}>2 Stars — Fair</option>
@@ -382,12 +417,35 @@ export default function CustomerDashboard() {
                   </select>
                 </div>
               </div>
-              <div className="form-group">
-                <label className="label" htmlFor="rev-text">Your Experience *</label>
-                <textarea id="rev-text" required minLength={5} rows={3} className="textarea" placeholder="Tell future travellers about your chauffeur, car comfort & route..." value={reviewForm.reviewText} onChange={(e) => setReviewForm({ ...reviewForm, reviewText: e.target.value })} />
+              <div className="grid-3" style={{ gap: '0.75rem' }}>
+                <div className="form-group">
+                  <label className="label" htmlFor="rev-city">City (Optional)</label>
+                  <input id="rev-city" className="input" maxLength={80} placeholder="e.g. Mumbai" value={reviewForm.city} onChange={(e) => setReviewForm({ ...reviewForm, city: e.target.value })} />
+                </div>
+                <div className="form-group">
+                  <label className="label" htmlFor="rev-country">Country (Optional)</label>
+                  <input id="rev-country" className="input" maxLength={80} placeholder="e.g. India" value={reviewForm.country} onChange={(e) => setReviewForm({ ...reviewForm, country: e.target.value })} />
+                </div>
+                <div className="form-group">
+                  <label className="label" htmlFor="rev-booking">Booking Reference (Optional)</label>
+                  <input id="rev-booking" className="input" maxLength={40} placeholder="e.g. STT-BK-2026-..." value={reviewForm.bookingNumber} onChange={(e) => setReviewForm({ ...reviewForm, bookingNumber: e.target.value })} />
+                </div>
               </div>
-              <button type="submit" className="btn btn-primary">Submit Review</button>
-              {reviewStatus && <p style={{ marginTop: 10, fontWeight: 600 }}>{reviewStatus}</p>}
+              <div className="form-group">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <label className="label" htmlFor="rev-text" style={{ marginBottom: 4 }}>Your Experience *</label>
+                  <small className="muted">{countMeaningfulWords(reviewForm.reviewText)}/{REVIEW_MIN_WORDS} min words · {reviewForm.reviewText.length}/{REVIEW_MESSAGE_MAX}</small>
+                </div>
+                <textarea id="rev-text" required maxLength={REVIEW_MESSAGE_MAX} rows={3} className="textarea" placeholder="Tell future travellers about your chauffeur, car comfort & route..." value={reviewForm.reviewText} onChange={(e) => setReviewForm({ ...reviewForm, reviewText: e.target.value })} />
+              </div>
+              <button type="submit" className="btn btn-primary" disabled={reviewBusy}>
+                {reviewBusy ? 'Submitting…' : 'Submit Review'}
+              </button>
+              {reviewStatus?.message && (
+                <p role="status" style={{ marginTop: 10, fontWeight: 600, color: reviewStatus.isError ? '#991b1b' : '#166534' }}>
+                  {reviewStatus.message}
+                </p>
+              )}
             </div>
           </form>
         )}

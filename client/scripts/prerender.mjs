@@ -61,7 +61,29 @@ function buildSeedCatalogApi() {
     .sort((a, b) => (a.sortOrder ?? 99) - (b.sortOrder ?? 99));
   const rawRoutes = readSeed('routes.seed.json');
   const rawOneWay = readSeed('oneWayFares.seed.json');
-  const rawReviews = readSeed('reviews.seed.json').filter((r) => r.approved === true);
+  const rawReviews = readSeed('reviews.seed.json').filter((r) => r.approved === true && !r.deletedAt);
+  const reviewSummary = (() => {
+    const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    let sum = 0;
+    for (const r of rawReviews) {
+      const rating = Number(r.rating) || 0;
+      if (rating >= 1 && rating <= 5) {
+        counts[rating] += 1;
+        sum += rating;
+      }
+    }
+    const totalApproved = rawReviews.length;
+    return {
+      totalApproved,
+      averageRating: totalApproved > 0 ? Number((sum / totalApproved).toFixed(1)) : null,
+      distribution: counts,
+      breakdown: [5, 4, 3, 2, 1].map((stars) => ({
+        stars,
+        count: counts[stars],
+        percentage: totalApproved > 0 ? Number(((counts[stars] / totalApproved) * 100).toFixed(1)) : 0
+      }))
+    };
+  })();
   const rawPricingConfig = readSeed('pricingConfig.seed.json')[0] || {
     key: 'default',
     driverAllowancePerDayINR: 300,
@@ -146,7 +168,7 @@ function buildSeedCatalogApi() {
         return { status: 200, body: { success: true, data: { totalINR: 1599, breakdown: {} } } };
       }
       if (apiPath === '/reviews') {
-        return { status: 200, body: { success: true, data: { items: rawReviews } } };
+        return { status: 200, body: { success: true, data: { items: rawReviews, summary: reviewSummary } } };
       }
       return { status: 200, body: { success: true, data: {} } };
     }

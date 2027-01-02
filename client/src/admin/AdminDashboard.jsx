@@ -1,11 +1,17 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CalendarCheck, CarFront, Compass, LayoutDashboard, LogIn, LogOut,
+  Bell, CalendarCheck, CarFront, CheckCheck, Compass, LayoutDashboard, LogIn, LogOut,
   MapPin, MessageSquareQuote, Package as PackageIcon, Route as RouteIcon, ShieldAlert, X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { fetchAdminOverview, fetchAdminUploadConfig } from '../services/api';
+import {
+  fetchAdminNotifications,
+  fetchAdminOverview,
+  fetchAdminUploadConfig,
+  markAdminNotificationRead,
+  markAllAdminNotificationsRead
+} from '../services/api';
 import { ApiErrorState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import { updatePageMeta } from '../utils/seo';
 import AdminConfirmDialog from './components/AdminConfirmDialog';
@@ -37,6 +43,11 @@ export default function AdminDashboard() {
   const [toast, setToast] = useState(null);
   const [confirmState, setConfirmState] = useState(null);
   const [confirmBusy, setConfirmBusy] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [focusedReviewId, setFocusedReviewId] = useState('');
+  const notifWrapRef = useRef(null);
 
   useEffect(() => {
     updatePageMeta({
@@ -47,15 +58,36 @@ export default function AdminDashboard() {
     });
   }, []);
 
-  const notify = useCallback((message, isError = false) => {
-    setToast({ message, isError });
+  const notify = useCallback((message, optionsOrIsError = false) => {
+    const opts = typeof optionsOrIsError === 'boolean'
+      ? { isError: optionsOrIsError }
+      : (optionsOrIsError || {});
+    setToast({
+      message,
+      isError: Boolean(opts.isError),
+      actionLabel: opts.actionLabel || '',
+      onAction: typeof opts.onAction === 'function' ? opts.onAction : null,
+      durationMs: opts.durationMs || (opts.actionLabel ? 10000 : 4000)
+    });
   }, []);
 
   useEffect(() => {
     if (!toast) return undefined;
-    const t = window.setTimeout(() => setToast(null), 4000);
+    const t = window.setTimeout(() => setToast(null), toast.durationMs || 4000);
     return () => window.clearTimeout(t);
   }, [toast]);
+
+  const loadNotifications = useCallback(async () => {
+    if (!isAuthenticated || user?.role !== 'admin') return;
+    try {
+      const res = await fetchAdminNotifications({ limit: 15 });
+      const data = res?.data?.data || {};
+      setNotifications(data.items || []);
+      setUnreadNotifications(Number(data.unreadCount) || 0);
+    } catch {
+      // Non-blocking poll
+    }
+  }, [isAuthenticated, user?.role]);
 
   const loadOverview = useCallback(async () => {
     if (!isAuthenticated || user?.role !== 'admin') return;
@@ -78,8 +110,59 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (!authLoading && isAuthenticated && user?.role === 'admin') {
       loadOverview();
+      loadNotifications();
+      const pollTimer = window.setInterval(() => {
+        loadNotifications();
+      }, 30000);
+      return () => window.clearInterval(pollTimer);
     }
-  }, [authLoading, isAuthenticated, user?.role, loadOverview]);
+    return undefined;
+  }, [authLoading, isAuthenticated, user?.role, loadOverview, loadNotifications]);
+
+  useEffect(() => {
+    if (!notifOpen) return undefined;
+    const handleOutside = (e) => {
+      if (notifWrapRef.current && !notifWrapRef.current.contains(e.target)) {
+        setNotifOpen(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setNotifOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [notifOpen]);
+
+  const handleOpenNotification = async (notif) => {
+    setNotifOpen(false);
+    try {
+      if (!notif.isRead) {
+        await markAdminNotificationRead(notif._id);
+      }
+    } catch {
+      // Keep UI responsive
+    }
+    loadNotifications();
+    loadOverview();
+    if (notif.reviewId) {
+      setActiveTab('reviews');
+      setFocusedReviewId(String(notif.reviewId));
+    }
+  };
+
+  const handleMarkAllNotificationsRead = async () => {
+    try {
+      await markAllAdminNotificationsRead();
+      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+      setUnreadNotifications(0);
+    } catch (err) {
+      notify(err?.response?.data?.message || 'Unable to clear notifications.', true);
+    }
+  };
 
   const handleConfirm = async () => {
     if (!confirmState?.onConfirm) return;
@@ -156,7 +239,62 @@ export default function AdminDashboard() {
               Signed in as <strong>{user?.name || user?.email}</strong> · Live MongoDB catalog, pricing &amp; booking controls.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            <div className="admin-notif-wrap" ref={notifWrapRef}>
+              <button
+                type="button"
+                className="btn btn-outline admin-notif-btn"
+                aria-expanded={notifOpen}
+                aria-controls="admin-notifications-popover"
+                onClick={() => {
+                  setNotifOpen((prev) => !prev);
+                  loadNotifications();
+                }}
+              >
+                <Bell size={16} aria-hidden="true" />
+                <span>Alerts</span>
+                {unreadNotifications > 0 && (
+                  <span className="admin-notif-count" aria-label={`${unreadNotifications} unread alerts`}>
+                    {unreadNotifications}
+                  </span>
+                )}
+              </button>
+              {notifOpen && (
+                <div id="admin-notifications-popover" className="admin-notif-popover" role="region" aria-label="Review notifications">
+                  <div className="admin-notif-pop-head">
+                    <strong>Notifications ({unreadNotifications} new)</strong>
+                    {unreadNotifications > 0 && (
+                      <button type="button" className="admin-notif-clear" onClick={handleMarkAllNotificationsRead}>
+                        <CheckCheck size={14} /> Mark all read
+                      </button>
+                    )}
+                  </div>
+                  {notifications.length === 0 ? (
+                    <p className="muted" style={{ padding: '1rem', margin: 0, fontSize: '0.84rem' }}>
+                      No guest review notifications yet.
+                    </p>
+                  ) : (
+                    <ul className="admin-notif-list">
+                      {notifications.map((n) => (
+                        <li key={n._id}>
+                          <button
+                            type="button"
+                            className={`admin-notif-item ${n.isRead ? 'is-seen' : 'is-unread'}`}
+                            onClick={() => handleOpenNotification(n)}
+                          >
+                            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, width: '100%' }}>
+                              <strong>{n.title || 'New guest review received'}</strong>
+                              {!n.isRead && <span className="admin-chip is-new" style={{ fontSize: '0.65rem' }}>NEW</span>}
+                            </div>
+                            <span>{n.message}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </div>
             <Link to="/" className="btn btn-outline">View Website</Link>
             <button type="button" className="btn btn-outline" onClick={logout}><LogOut size={15} /> Sign Out</button>
           </div>
@@ -177,6 +315,11 @@ export default function AdminDashboard() {
                 onClick={() => setActiveTab(tab.id)}
               >
                 <Icon size={15} aria-hidden="true" /> {tab.label}
+                {tab.id === 'reviews' && (stats?.unreadReviews > 0 || stats?.pendingReviews > 0) && (
+                  <span className="admin-tab-badge">
+                    {stats?.unreadReviews > 0 ? `${stats.unreadReviews} new` : stats.pendingReviews}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -220,8 +363,8 @@ export default function AdminDashboard() {
                     <strong>{stats.totalRoutes}</strong>
                   </article>
                   <article className="admin-stat-card">
-                    <small>Pending Reviews</small>
-                    <strong>{stats.pendingReviews}</strong>
+                    <small>Guest Reviews (New / Pending)</small>
+                    <strong>{stats.unreadReviews ?? 0} / {stats.pendingReviews}</strong>
                   </article>
                 </div>
 
@@ -275,7 +418,16 @@ export default function AdminDashboard() {
           <InquiriesBookingsPanel onNotify={notify} onRequestConfirm={setConfirmState} onDataChanged={loadOverview} />
         )}
         {activeTab === 'reviews' && (
-          <ReviewsModerationPanel onNotify={notify} onRequestConfirm={setConfirmState} onDataChanged={loadOverview} />
+          <ReviewsModerationPanel
+            onNotify={notify}
+            onRequestConfirm={setConfirmState}
+            onDataChanged={() => {
+              loadOverview();
+              loadNotifications();
+            }}
+            focusedReviewId={focusedReviewId}
+            onClearFocusedReview={() => setFocusedReviewId('')}
+          />
         )}
       </div>
 
@@ -283,17 +435,37 @@ export default function AdminDashboard() {
         open={Boolean(confirmState)}
         title={confirmState?.title || 'Confirm action'}
         description={confirmState?.description || ''}
+        confirmLabel={confirmState?.confirmLabel || 'Confirm Delete'}
         busy={confirmBusy}
         onConfirm={handleConfirm}
         onCancel={() => !confirmBusy && setConfirmState(null)}
       />
 
       {toast && (
-        <div className={`admin-toast ${toast.isError ? 'is-error' : ''}`} role="status">
+        <div className={`admin-toast ${toast.isError ? 'is-error' : ''}`} role="status" aria-live="polite">
           <span>{toast.message}</span>
-          <button type="button" aria-label="Dismiss notification" style={{ background: 'none', border: 0, color: '#fff', cursor: 'pointer' }} onClick={() => setToast(null)}>
-            <X size={15} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {toast.actionLabel && toast.onAction && (
+              <button
+                type="button"
+                className="admin-toast-action"
+                onClick={async () => {
+                  const fn = toast.onAction;
+                  setToast(null);
+                  try {
+                    await fn();
+                  } catch (err) {
+                    notify(err?.response?.data?.message || 'Unable to undo action.', true);
+                  }
+                }}
+              >
+                {toast.actionLabel}
+              </button>
+            )}
+            <button type="button" aria-label="Dismiss notification" style={{ background: 'none', border: 0, color: '#fff', cursor: 'pointer' }} onClick={() => setToast(null)}>
+              <X size={15} />
+            </button>
+          </div>
         </div>
       )}
     </section>

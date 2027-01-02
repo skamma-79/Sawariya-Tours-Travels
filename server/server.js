@@ -5,6 +5,7 @@ const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const { connectDB, disconnectDB, maskMongoUri } = require('./config/db');
 const apiRoutes = require('./routes');
+const { createReviewRateLimiter } = require('./routes/reviews');
 const { AppError, notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const DEFAULT_PRODUCTION_ORIGINS = [
@@ -55,7 +56,7 @@ function buildCorsOptions(rawOrigin = process.env.CLIENT_ORIGIN, nodeEnv = proce
       return callback(AppError.forbidden(`Origin "${origin}" is not allowed by CORS.`, 'CORS_FORBIDDEN'));
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'X-Idempotency-Key'],
     credentials: !allowAll,
     optionsSuccessStatus: 204
   };
@@ -67,6 +68,13 @@ function createApp(options = {}) {
   const corsOptions = buildCorsOptions(options.clientOrigin ?? process.env.CLIENT_ORIGIN, nodeEnv);
 
   app.set('trust proxy', 1);
+  app.locals.enableReviewRateLimit = options.enableReviewRateLimit ?? options.enableRateLimit !== false;
+  if (options.reviewRateLimitMax || options.reviewRateLimitWindowMs) {
+    app.locals.customReviewRateLimiter = createReviewRateLimiter({
+      max: options.reviewRateLimitMax,
+      windowMs: options.reviewRateLimitWindowMs
+    });
+  }
   app.use(cors(corsOptions));
   app.options('*', cors(corsOptions));
   app.use(compression());

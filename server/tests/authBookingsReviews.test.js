@@ -4,7 +4,7 @@ const http = require('node:http');
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 
-const { User, Inquiry, Booking, Review, Package, Vehicle, Route, PricingConfig } = require('../models');
+const { User, Inquiry, Booking, Review, AdminNotification, Package, Vehicle, Route, PricingConfig } = require('../models');
 const { seedReviews, reviewsSeed } = require('../scripts/seeds/seedReviews');
 const { packagesSeed } = require('../scripts/seeds/seedPackages');
 const { vehiclesSeed } = require('../scripts/seeds/seedVehicles');
@@ -62,6 +62,7 @@ test('Auth (forced customer role), Bookings (server pricing & owner cancel), Adm
     iFind: Inquiry.find, iCreate: Inquiry.create, iUpdate: Inquiry.findOneAndUpdate, iDelete: Inquiry.findOneAndDelete,
     bFind: Booking.find, bFindOne: Booking.findOne, bCreate: Booking.create, bUpdate: Booking.findOneAndUpdate, bDelete: Booking.findOneAndDelete,
     rFind: Review.find, rFindOne: Review.findOne, rCreate: Review.create, rUpdate: Review.findOneAndUpdate, rDelete: Review.findOneAndDelete,
+    anFind: AdminNotification.find, anFindOne: AdminNotification.findOne, anCreate: AdminNotification.create, anUpdateMany: AdminNotification.updateMany, anCount: AdminNotification.countDocuments,
     pFindOne: Package.findOne, vFind: Vehicle.find, rtFindOne: Route.findOne, cfgFindOne: PricingConfig.findOne
   };
 
@@ -69,6 +70,7 @@ test('Auth (forced customer role), Bookings (server pricing & owner cancel), Adm
   const inquiryDocs = [];
   const bookingDocs = [];
   let reviewDocs = reviewsSeed.map((r) => ({ _id: new mongoose.Types.ObjectId(), ...r }));
+  const adminNotifDocs = [];
   const pkgDocs = packagesSeed.map((p) => ({ _id: new mongoose.Types.ObjectId(), ...p }));
   const vehDocs = vehiclesSeed.map((v) => ({ _id: new mongoose.Types.ObjectId(), ...v }));
   const rtDocs = routesSeed.map((r) => ({ _id: new mongoose.Types.ObjectId(), ...r }));
@@ -76,7 +78,8 @@ test('Auth (forced customer role), Bookings (server pricing & owner cancel), Adm
   const matches = (doc, q = {}) => {
     for (const [k, v] of Object.entries(q)) {
       if (k === '$or') { if (!v.some((s) => matches(doc, s))) return false; continue; }
-      if (k === '_id' || k === 'customerId') { if (String(doc[k]) !== String(v)) return false; continue; }
+      if (k === '_id' || k === 'customerId' || k === 'reviewId') { if (String(doc[k]) !== String(v)) return false; continue; }
+      if (v === null && (doc[k] === null || doc[k] === undefined)) continue;
       if (doc[k] !== v) return false;
     }
     return true;
@@ -169,6 +172,20 @@ test('Auth (forced customer role), Bookings (server pricing & owner cancel), Adm
     reviewDocs = reviewDocs.filter((r) => String(r._id) !== String(removed._id));
     return new Review(removed).toJSON();
   };
+
+  AdminNotification.find = (q = {}) => wrapList(adminNotifDocs.filter((d) => matches(d, q)));
+  AdminNotification.findOne = async (q = {}) => adminNotifDocs.find((d) => matches(d, q)) || null;
+  AdminNotification.create = async (payload) => {
+    const doc = { _id: new mongoose.Types.ObjectId(), createdAt: new Date(), ...payload };
+    adminNotifDocs.push(doc);
+    return doc;
+  };
+  AdminNotification.updateMany = async (q = {}, u = {}) => {
+    for (let i = 0; i < adminNotifDocs.length; i += 1) {
+      if (matches(adminNotifDocs[i], q)) adminNotifDocs[i] = { ...adminNotifDocs[i], ...(u.$set || {}) };
+    }
+  };
+  AdminNotification.countDocuments = async (q = {}) => adminNotifDocs.filter((d) => matches(d, q)).length;
 
   Package.findOne = async (q = {}) => {
     const f = pkgDocs.find((d) => matches(d, q));
@@ -343,6 +360,7 @@ test('Auth (forced customer role), Bookings (server pricing & owner cancel), Adm
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token1}` },
       body: JSON.stringify({
+        customerName: 'Priya Guest',
         rating: 5,
         reviewText: 'Wonderful Golden Triangle chauffeur trip!',
         approved: true // spoof attempt
@@ -377,6 +395,7 @@ test('Auth (forced customer role), Bookings (server pricing & owner cancel), Adm
     Inquiry.find = orig.iFind; Inquiry.create = orig.iCreate; Inquiry.findOneAndUpdate = orig.iUpdate; Inquiry.findOneAndDelete = orig.iDelete;
     Booking.find = orig.bFind; Booking.findOne = orig.bFindOne; Booking.create = orig.bCreate; Booking.findOneAndUpdate = orig.bUpdate; Booking.findOneAndDelete = orig.bDelete;
     Review.find = orig.rFind; Review.findOne = orig.rFindOne; Review.create = orig.rCreate; Review.findOneAndUpdate = orig.rUpdate; Review.findOneAndDelete = orig.rDelete;
+    AdminNotification.find = orig.anFind; AdminNotification.findOne = orig.anFindOne; AdminNotification.create = orig.anCreate; AdminNotification.updateMany = orig.anUpdateMany; AdminNotification.countDocuments = orig.anCount;
     Package.findOne = orig.pFindOne; Vehicle.find = orig.vFind; Route.findOne = orig.rtFindOne; PricingConfig.findOne = orig.cfgFindOne;
     if (origJwtSecret === undefined) delete process.env.JWT_SECRET;
     else process.env.JWT_SECRET = origJwtSecret;

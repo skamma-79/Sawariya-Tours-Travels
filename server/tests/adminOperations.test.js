@@ -4,7 +4,7 @@ const http = require('node:http');
 const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 
-const { Inquiry, Booking, Vehicle, Package, State, City, Mood, Route, Review, PricingConfig } = require('../models');
+const { Inquiry, Booking, Vehicle, Package, State, City, Mood, Route, Review, AdminNotification, PricingConfig } = require('../models');
 const { vehiclesSeed } = require('../scripts/seeds/seedVehicles');
 const { packagesSeed } = require('../scripts/seeds/seedPackages');
 const { statesSeed, citiesSeed } = require('../scripts/seeds/seedDestinations');
@@ -27,6 +27,7 @@ test('Admin overview and catalog listing endpoints enforce admin RBAC and return
     mFind: Mood.find,
     rFind: Route.find,
     revFind: Review.find,
+    anCount: AdminNotification.countDocuments,
     cfgFindOne: PricingConfig.findOne
   };
 
@@ -46,6 +47,7 @@ test('Admin overview and catalog listing endpoints enforce admin RBAC and return
   Mood.find = () => wrap(moodsSeed, Mood);
   Route.find = () => wrap(routesSeed, Route);
   Review.find = () => wrap([...reviewsSeed, { customerName: 'Pending', rating: 5, reviewText: 'Wait', approved: false }], Review);
+  AdminNotification.countDocuments = async () => 1;
   PricingConfig.findOne = async () => pricingConfigSeed[0];
 
   const server = http.createServer(createApp({ enableRateLimit: false }));
@@ -99,7 +101,7 @@ test('Admin overview and catalog listing endpoints enforce admin RBAC and return
     await new Promise((resolve) => server.close(resolve));
     Inquiry.find = orig.iFind; Booking.find = orig.bFind; Vehicle.find = orig.vFind; Package.find = orig.pFind;
     State.find = orig.sFind; City.find = orig.cFind; Mood.find = orig.mFind; Route.find = orig.rFind;
-    Review.find = orig.revFind; PricingConfig.findOne = orig.cfgFindOne;
+    Review.find = orig.revFind; AdminNotification.countDocuments = orig.anCount; PricingConfig.findOne = orig.cfgFindOne;
     if (origJwtSecret === undefined) delete process.env.JWT_SECRET;
     else process.env.JWT_SECRET = origJwtSecret;
   }
