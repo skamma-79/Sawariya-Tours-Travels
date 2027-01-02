@@ -38,6 +38,75 @@ const RAJASTHAN_FAQS = [
   }
 ];
 
+const UP_FAQS = [
+  {
+    q: 'How much do Uttar Pradesh spiritual and Agra tour packages cost?',
+    a: 'A Delhi to Agra Taj Mahal same-day tour costs ₹6,500 by AC Sedan, the 2D/1N Delhi–Vrindavan–Mathura–Agra package is ₹17,000, the 4D/3N Varanasi–Ayodhya–Prayagraj tour is ₹25,000 by Innova, and 3★–5★ tiered packages range from ₹31,000–₹78,000 (Varanasi 5D) to ₹39,500–₹96,000 (Delhi–Kashi 6D).'
+  },
+  {
+    q: 'Can we cover Varanasi, Ayodhya and Prayagraj in one private car tour?',
+    a: 'Yes. Choose our 4 Days / 3 Nights Spiritual UP car-only tour (₹25,000) or 5D/4N Sacred Ganga & Divine Heartland private tour (Standard ₹31,000, Superior ₹48,500, Luxury ₹78,000) with Varanasi, Sarnath, Ayodhya Ram Mandir & Triveni Sangam.'
+  },
+  {
+    q: 'Does the Agra Mathura Vrindavan private tour return to Delhi cleanly?',
+    a: 'Yes. Our 2 Days / 1 Night Delhi–Vrindavan–Mathura–Agra package (₹17,000) covers Prem Mandir, Banke Bihari Temple & Janmabhoomi on Day 1 before an overnight stop in Agra, followed by morning Taj Mahal & Agra Fort visits and evening return to Delhi.'
+  },
+  {
+    q: 'Are fixed one-way cabs available from Delhi to Agra or Lucknow routes?',
+    a: 'Yes. Fixed all-inclusive one-way Delhi–Agra cabs start at ₹3,399 (Sedan), ₹4,499 (Ertiga), and ₹6,499 (Innova Crysta), and you can also request intercity Varanasi, Ayodhya, or Agra–Lucknow transfers in a private AC vehicle.'
+  }
+];
+
+const STATE_SEO_OVERRIDES = {
+  rajasthan: {
+    title: 'Rajasthan Tour Packages with Private Driver | Sawariya',
+    description: 'Book Rajasthan tour packages with private driver across Jaipur, Jodhpur, Udaipur & Jaisalmer. 3–7 day private tours ₹16,000–₹38,000; luxury up to ₹95,500.',
+    h1: 'Rajasthan Tour Packages & Private Chauffeur Tours',
+    highlightsH2: '5–7 Day Rajasthan Itinerary & Private Driver Highlights',
+    packagesH2: 'Popular Rajasthan Tour Packages with Price',
+    staysH2: '3★–5★ Hotel & Private Car Options',
+    citiesH2: 'Best Cities to Visit in Rajasthan'
+  },
+  delhi: {
+    title: 'Delhi Travel Agency & Private Car Tours | Sawariya Tours',
+    description: 'Trusted India travel agency in Delhi for private car hire with driver, ₹3,500 Delhi tours, Delhi–Agra ₹3,399, Delhi–Jaipur ₹3,499 & Golden Triangle trips.',
+    h1: 'Delhi Travel Agency & Private Car Tours',
+    highlightsH2: 'Car Hire with Driver in Delhi & NCR Tour Standards',
+    packagesH2: 'Popular Tours & Delhi Agra Jaipur Packages from Delhi',
+    staysH2: '3★–5★ Hotel & Private Car Options',
+    citiesH2: 'Best Areas & Sightseeing Hubs in Delhi / NCR'
+  },
+  'uttar-pradesh': {
+    title: 'Uttar Pradesh Spiritual & Agra Tours | Sawariya Travels',
+    description: 'Book Uttar Pradesh spiritual & Agra tours by private car: ₹6,500 Taj day trip, ₹17,000 Mathura–Agra 2D/1N, ₹25,000 Varanasi–Ayodhya & Kashi up to ₹96,000.',
+    h1: 'Uttar Pradesh Spiritual & Agra Tour Packages',
+    highlightsH2: 'Agra Mathura Vrindavan & Varanasi Private Car Highlights',
+    packagesH2: 'Varanasi Ayodhya & Agra Tour Packages with Price',
+    staysH2: '3★–5★ Hotel & Private Car Options in Uttar Pradesh',
+    citiesH2: 'Best Cities to Visit in Uttar Pradesh'
+  },
+  goa: {
+    title: 'Goa Private Car Tours & Holiday Packages | Sawariya',
+    description: 'Plan relaxed Goa private car tours across North Goa beaches & South Goa heritage sites with vetted chauffeurs. 4D/3N Goa escapes start at ₹18,000 per cab.',
+    h1: 'Goa Beaches, Churches & Private Car Tours'
+  },
+  kerala: {
+    title: 'Kerala Backwaters & Hills Private Tours | Sawariya Travels',
+    description: 'Explore Kerala backwaters, Munnar tea hills & Alleppey houseboats by private AC car with chauffeur. 6D/5N South India & Kerala tours start from ₹29,000.',
+    h1: 'Kerala Backwaters, Munnar & Private Car Tours'
+  },
+  kashmir: {
+    title: 'Kashmir Srinagar & Gulmarg Car Tours | Sawariya Travels',
+    description: 'Discover Srinagar Dal Lake, Mughal gardens & Gulmarg snow meadows by private AC chauffeur car. 5D/4N Kashmir Valley retreat tours start from ₹26,000.',
+    h1: 'Kashmir Valley, Srinagar & Gulmarg Car Tours'
+  },
+  'himachal-pradesh': {
+    title: 'Himachal Shimla Manali Private Car Tours | Sawariya',
+    description: 'Travel Shimla heritage ridges & Manali alpine valleys with experienced hill chauffeurs in private AC cars. 6D/5N Himalayan Escape tours start from ₹29,000.',
+    h1: 'Himachal Pradesh Shimla & Manali Car Tours'
+  }
+};
+
 export default function StateDetails() {
   const { stateId } = useParams();
   const { setActiveState } = useTheme();
@@ -103,21 +172,20 @@ export default function StateDetails() {
 
     const topCities = (state.cities || []).slice(0, 4).map((c) => c.name).join(', ');
     const fallbackDesc = `Plan ${state.name} private chauffeur tours${topCities ? ` across ${topCities}` : ''} (${state.idealDuration || '4–6 Days'}) with AC cars, optional 3★–5★ stays & transparent pricing.`;
-    const stateTitle = state.slug === 'rajasthan'
-      ? 'Rajasthan Tour Packages with Private Driver | Sawariya'
-      : state.slug === 'delhi'
-        ? 'Delhi Travel Agency & Private Car Tours | Sawariya Tours'
-        : formatSeoTitle(`${state.name} Private Chauffeur Tours`, { fallback: `${state.name} Private Tours` });
-    const stateDesc = state.slug === 'rajasthan'
-      ? 'Book Rajasthan tour packages with private driver across Jaipur, Jodhpur, Udaipur & Jaisalmer. 3–7 day private tours ₹16,000–₹38,000; luxury up to ₹95,500.'
-      : state.slug === 'delhi'
-        ? 'Trusted India travel agency in Delhi for private car hire with driver, ₹3,500 Delhi tours, Delhi–Agra ₹3,399, Delhi–Jaipur ₹3,499 & Golden Triangle trips.'
-        : (fallbackDesc.length <= 155 ? fallbackDesc : (state.tagline || state.intro || fallbackDesc));
+    const stateSeo = STATE_SEO_OVERRIDES[state.slug] || null;
+    const stateTitle = stateSeo?.title || formatSeoTitle(`${state.name} Private Chauffeur Tours`, { fallback: `${state.name} Private Tours` });
+    const stateDesc = stateSeo?.description || (fallbackDesc.length <= 155 ? fallbackDesc : (state.tagline || state.intro || fallbackDesc));
 
-    const faqSchemaNode = state.slug === 'rajasthan'
+    const activeStateFaqs = state.slug === 'rajasthan'
+      ? RAJASTHAN_FAQS
+      : state.slug === 'uttar-pradesh'
+        ? UP_FAQS
+        : null;
+
+    const faqSchemaNode = activeStateFaqs
       ? {
           '@type': 'FAQPage',
-          mainEntity: RAJASTHAN_FAQS.map((item) => ({
+          mainEntity: activeStateFaqs.map((item) => ({
             '@type': 'Question',
             name: item.q,
             acceptedAnswer: {
@@ -263,13 +331,7 @@ export default function StateDetails() {
         />
         <div className="container state-hero-content">
           <span className="state-eyebrow"><Sparkles size={14} />{state.eyebrow || `${state.themeName || state.name} · PRIVATE TOURS`}</span>
-          <h1>
-            {state.slug === 'rajasthan'
-              ? 'Rajasthan Tour Packages & Private Chauffeur Tours'
-              : state.slug === 'delhi'
-                ? 'Delhi Travel Agency & Private Car Tours'
-                : `${state.name} Private Chauffeur Tours`}
-          </h1>
+          <h1>{STATE_SEO_OVERRIDES[state.slug]?.h1 || `${state.name} Private Chauffeur Tours`}</h1>
           <p>{state.intro || state.tagline}</p>
           <div className="state-hero-meta">
             <span className="state-season"><CalendarDays size={16} /> Best time: {state.bestTime}</span>
@@ -295,13 +357,7 @@ export default function StateDetails() {
           <div className="section-header">
             <div>
               <span className="section-kicker">— &nbsp; WHAT WE ARRANGE IN {state.name.toUpperCase()}</span>
-              <h2>
-                {state.slug === 'rajasthan'
-                  ? '5–7 Day Rajasthan Itinerary & Private Driver Highlights'
-                  : state.slug === 'delhi'
-                    ? 'Car Hire with Driver in Delhi & NCR Tour Standards'
-                    : 'Multi-place travel, private car & hotel stay'}
-              </h2>
+              <h2>{STATE_SEO_OVERRIDES[state.slug]?.highlightsH2 || 'Multi-place travel, private car & hotel stay'}</h2>
               <p className="muted">
                 Begin from {state.arrivalHubs} in a private AC {state.recommendedVehicle || 'chauffeur car'}, choosing car-only sightseeing or bundled {state.name} hotel stays over a recommended {state.idealDuration} window.
                 {state.slug === 'rajasthan' && (
@@ -312,6 +368,11 @@ export default function StateDetails() {
                 {state.slug === 'delhi' && (
                   <>
                     {' '}Launch our <Link to="/packages/golden-triangle-classic" style={{ textDecoration: 'underline', fontWeight: 600 }}>5-day Delhi Agra Jaipur Golden Triangle tour (₹26,000)</Link>, book fixed outstation drops via <Link to="/book-a-ride?state=delhi" style={{ textDecoration: 'underline', fontWeight: 600 }}>Delhi–Agra ₹3,399 &amp; Delhi–Jaipur ₹3,499 cabs</Link>, or <Link to="/fleet?city=New%20Delhi#car-rental-builder" style={{ textDecoration: 'underline', fontWeight: 600 }}>hire a car with driver in Delhi</Link>.
+                  </>
+                )}
+                {state.slug === 'uttar-pradesh' && (
+                  <>
+                    {' '}Book our <Link to="/packages/varanasi-ayodhya-spiritual-tour" style={{ textDecoration: 'underline', fontWeight: 600 }}>Varanasi–Ayodhya–Prayagraj tour (₹25,000)</Link>, take a <Link to="/packages/agra-taj-same-day" style={{ textDecoration: 'underline', fontWeight: 600 }}>Delhi–Agra Taj same-day tour (₹6,500)</Link>, explore <Link to="/explore/uttar-pradesh/varanasi" style={{ textDecoration: 'underline', fontWeight: 600 }}>Varanasi &amp; Sarnath guides</Link>, or check <Link to="/book-a-ride?state=uttar-pradesh" style={{ textDecoration: 'underline', fontWeight: 600 }}>Uttar Pradesh outstation cabs</Link>.
                   </>
                 )}
               </p>
@@ -337,13 +398,7 @@ export default function StateDetails() {
           <div className="section-header">
             <div>
               <span className="section-kicker">— &nbsp; CURATED {state.name.toUpperCase()} PACKAGES</span>
-              <h2>
-                {state.slug === 'rajasthan'
-                  ? 'Popular Rajasthan Tour Packages with Price'
-                  : state.slug === 'delhi'
-                    ? 'Popular Tours & Delhi Agra Jaipur Packages from Delhi'
-                    : `Popular ${state.name} packages`}
-              </h2>
+              <h2>{STATE_SEO_OVERRIDES[state.slug]?.packagesH2 || `Popular ${state.name} packages`}</h2>
               <p className="muted">Curated {state.name} private-car itineraries ({state.bestTime} prime season) you can book as-is or tailor with extra stops and hotel tiers.</p>
             </div>
             <Link className="text-link" to={state.slug === 'jaipur' ? '/packages?state=rajasthan' : `/packages?state=${encodeURIComponent(state.slug)}`}>View all {state.name} packages <ArrowRight size={15} /></Link>
@@ -369,11 +424,7 @@ export default function StateDetails() {
               <div className="section-header" style={{ marginBottom: '1.35rem' }}>
                 <div>
                   <span className="section-kicker">— &nbsp; HOTEL &amp; STAY OPTIONS</span>
-                  <h2>
-                    {(state.slug === 'rajasthan' || state.slug === 'delhi')
-                      ? '3★–5★ Hotel & Private Car Options'
-                      : `Stay comfortably in ${state.name}`}
-                  </h2>
+                  <h2>{STATE_SEO_OVERRIDES[state.slug]?.staysH2 || `Stay comfortably in ${state.name}`}</h2>
                   <p className="muted">Hotel stay is optional and confirmed separately with clear room categories in your written quotation.</p>
                 </div>
               </div>
@@ -418,13 +469,7 @@ export default function StateDetails() {
           <div className="section-header">
             <div>
               <span className="section-kicker">— &nbsp; PLACES &amp; CITIES TO EXPLORE</span>
-              <h2>
-                {state.slug === 'rajasthan'
-                  ? 'Best Cities to Visit in Rajasthan'
-                  : state.slug === 'delhi'
-                    ? 'Best Areas & Sightseeing Hubs in Delhi / NCR'
-                    : `Where we take you in ${state.name}`}
-              </h2>
+              <h2>{STATE_SEO_OVERRIDES[state.slug]?.citiesH2 || `Where we take you in ${state.name}`}</h2>
               <p className="muted">
                 Explore {cities.slice(0, 4).map((c) => c.name).join(', ')}{cities.length > 4 ? ` and ${cities.length - 4} more stops` : ''} across {state.name} — each city guide lists sights, ideal stay duration, and direct chauffeur customization.
               </p>
@@ -473,20 +518,29 @@ export default function StateDetails() {
         </div>
       </section>
 
-      {state.slug === 'rajasthan' && (
+      {(state.slug === 'rajasthan' || state.slug === 'uttar-pradesh') && (
         <section className="section section-alt">
           <div className="container">
             <div className="section-header">
               <div>
-                <span className="section-kicker">— &nbsp; RAJASTHAN TRAVEL FAQS</span>
-                <h2>Rajasthan Tour Packages FAQs</h2>
+                <span className="section-kicker">
+                  — &nbsp; {state.slug === 'rajasthan' ? 'RAJASTHAN TRAVEL FAQS' : 'UTTAR PRADESH TRAVEL FAQS'}
+                </span>
+                <h2>
+                  {state.slug === 'rajasthan'
+                    ? 'Rajasthan Tour Packages FAQs'
+                    : 'Uttar Pradesh Spiritual & Agra Tour FAQs'}
+                </h2>
               </div>
-              <Link className="text-link" to="/packages?state=rajasthan">
-                Compare Rajasthan packages with price <ArrowRight size={15} />
+              <Link
+                className="text-link"
+                to={state.slug === 'rajasthan' ? '/packages?state=rajasthan' : '/packages?state=uttar-pradesh'}
+              >
+                Compare {state.name} packages with price <ArrowRight size={15} />
               </Link>
             </div>
             <div className="faq-grid">
-              {RAJASTHAN_FAQS.map((item, index) => (
+              {(state.slug === 'rajasthan' ? RAJASTHAN_FAQS : UP_FAQS).map((item, index) => (
                 <article className="faq-item" key={item.q}>
                   <button
                     type="button"

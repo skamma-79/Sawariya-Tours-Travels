@@ -215,12 +215,17 @@ export default function GoldenTriangleShowcase({
 
   const kickerText = cfg.kickerKey ? t(cfg.kickerKey, cfg.fallbackKicker) : cfg.fallbackKicker;
   const isGoldenTrianglePageEn = isPage && resolvedSlug === 'golden-triangle-classic' && language === 'en';
+  const isVrindavanAgraPageEn = isPage && resolvedSlug === 'delhi-vrindavan-mathura-agra-2d1n' && language === 'en';
   const titleText = isGoldenTrianglePageEn
     ? 'Golden Triangle Tour — 5 Days Delhi Agra Jaipur by Car'
-    : (pkg?.title || (cfg.titleKey ? t(cfg.titleKey, cfg.fallbackTitle) : cfg.fallbackTitle));
+    : isVrindavanAgraPageEn
+      ? 'Delhi Mathura Vrindavan Agra 2 Days Tour'
+      : (pkg?.title || (cfg.titleKey ? t(cfg.titleKey, cfg.fallbackTitle) : cfg.fallbackTitle));
   const leadText = isGoldenTrianglePageEn
     ? 'Experience our 5-day Golden Triangle tour by car covering the Delhi Agra Jaipur tour route from ₹26,000 (under ₹30,000). Enjoy sunrise Taj Mahal, Agra Fort, Fatehpur Sikri & Amber Fort with one private AC vehicle, vetted chauffeur & optional 3★–5★ hotel upgrades.'
-    : (cfg.leadKey ? t(cfg.leadKey, cfg.fallbackLead) : cfg.fallbackLead);
+    : isVrindavanAgraPageEn
+      ? 'Travel comfortably on our 2 Days / 1 Night Delhi Mathura Vrindavan Agra tour by AC Innova at ₹17,000. Enjoy 8–9 hrs temple darshan in Mathura & Vrindavan, overnight Agra halt (optional 3★–5★ stay), and Taj Mahal & Agra Fort sightseeing with evening Delhi drop.'
+      : (cfg.leadKey ? t(cfg.leadKey, cfg.fallbackLead) : cfg.fallbackLead);
   const metaText = cfg.metaKey ? t(cfg.metaKey, cfg.fallbackMeta) : cfg.fallbackMeta;
 
   return (

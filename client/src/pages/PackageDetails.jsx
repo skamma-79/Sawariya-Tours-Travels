@@ -83,6 +83,123 @@ const PACKAGE_SEO_OVERRIDES = {
     overview: 'Take a same-day private round trip from Delhi with our Delhi to Agra Taj Mahal same day tour by car at ₹6,500 (under ₹10,000) for 12–14 hours in an AC Sedan. Covers sunrise Taj Mahal visit, lunch break, and Agra Fort with experienced driver support.',
     crossLinkPath: '/book-a-ride?state=delhi&pickup=New%20Delhi&destination=Agra',
     crossLinkLabel: 'Need a single drop? Book fixed One-Way Delhi–Agra Cab from ₹3,399'
+  },
+  'varanasi-ayodhya-spiritual-tour': {
+    title: 'Varanasi Ayodhya Prayagraj 4 Days Tour | Sawariya Tours',
+    description: 'Book our 4 Days / 3 Nights Varanasi Ayodhya Prayagraj tour package from ₹25,000 in a private AC Innova covering Kashi Ganga Aarti, Sarnath & Ram Mandir.',
+    h1: 'Varanasi Ayodhya Prayagraj Tour Package 4 Days',
+    overview: 'Travel comfortably across Uttar Pradesh’s sacred triangle on a 4 Days / 3 Nights Varanasi Ayodhya Prayagraj tour package starting at ₹25,000 in a private AC Innova Hycross / Crysta. Covers Kashi Vishwanath, Ganga Aarti, Sarnath, Ram Janmabhoomi Mandir, and Prayagraj Triveni Sangam.',
+    crossLinkPath: '/explore/uttar-pradesh',
+    crossLinkLabel: 'Explore all Uttar Pradesh Spiritual & Agra Tours'
+  },
+  'delhi-vrindavan-mathura-agra-2d1n': {
+    title: 'Delhi Mathura Vrindavan Agra 2 Days Tour | Sawariya',
+    description: 'Take a 2 Days / 1 Night Delhi Mathura Vrindavan Agra tour by private AC Innova from ₹17,000 covering Banke Bihari, Prem Mandir, Taj Mahal & Agra Fort.',
+    h1: 'Delhi Mathura Vrindavan Agra 2 Days Tour'
+  },
+  'sacred-ganga-divine-heartland-tour': {
+    title: 'Varanasi Ayodhya 5 Days Private Tour | Sawariya Travels',
+    description: 'Book our 5D/4N Sacred Ganga Varanasi–Sarnath–Ayodhya–Prayagraj tour with 3★–5★ stays & private AC car: Standard ₹31,000, Superior ₹48,500, Luxury ₹78,000.',
+    h1: 'Varanasi Ayodhya 5 Days Private Tour (3★–5★)',
+    overview: 'Start and conclude in Varanasi on our 5 Days / 4 Nights Sacred Ganga & Divine Heartland private tour with daily breakfast & vetted AC chauffeur tiers: Standard (3★ Hotel + Dzire) ₹31,000, Superior (4★ + Ertiga) ₹48,500, and Luxury (5★ + Innova Crysta) ₹78,000.',
+    crossLinkPath: '/explore/uttar-pradesh/ayodhya',
+    crossLinkLabel: 'View Ayodhya Ram Mandir & Saryu Ghat travel notes'
+  },
+  'grand-spiritual-triangle-delhi-to-kashi': {
+    title: 'Delhi to Varanasi Ayodhya Spiritual Tour | Sawariya',
+    description: 'Travel our 6D/5N Delhi–Ayodhya–Prayagraj–Varanasi–Sarnath Grand Spiritual Triangle by AC car with 3★–5★ stays: ₹39,500 Standard, ₹61,000 Superior, ₹96,000.',
+    h1: 'Delhi to Varanasi Ayodhya Spiritual Circuit Tour',
+    overview: 'Journey round-trip from Delhi Airport, hotel, or rail station across Ayodhya, Prayagraj, Varanasi & Sarnath on a 6 Days / 5 Nights Grand Spiritual Triangle package: Standard 3★ ₹39,500, Superior 4★ ₹61,000, or Luxury 5★ ₹96,000 for 1–2 guests.',
+    crossLinkPath: '/explore/uttar-pradesh/varanasi',
+    crossLinkLabel: 'Explore Varanasi Ganga Aarti & Kashi Vishwanath Guide'
+  },
+  'delhi-heritage-day-tour': {
+    title: 'Delhi One Day Sightseeing Tour by Car | Sawariya Tours',
+    description: 'Explore Old & New Delhi on a Delhi one day sightseeing tour by car at ₹3,500 (under ₹5,000) covering Red Fort, Qutub Minar, India Gate & Humayun’s Tomb.',
+    h1: 'Delhi One Day Sightseeing Tour by Car (Under ₹5,000)',
+    overview: 'Discover Mughal Old Delhi and imperial New Delhi landmarks over 8–10 unhurried hours on a private AC Sedan Delhi one day sightseeing tour by car at ₹3,500 (under ₹5,000), covering Red Fort, Jama Masjid, Humayun’s Tomb, Qutub Minar & India Gate.',
+    crossLinkPath: '/explore/delhi',
+    crossLinkLabel: 'View Delhi Travel Agency & hourly chauffeur options'
+  },
+  'udaipur-lakes-escape': {
+    title: 'Udaipur 4 Days Tour Package by Car | Sawariya Travels',
+    description: 'Book a 4 Days / 3 Nights Udaipur tour package by private AC car starting from ₹23,000 covering City Palace, Lake Pichola, Monsoon Palace & Aravalli drives.',
+    h1: 'Udaipur 4 Days Tour Package by Private Car',
+    overview: 'Spend 4 Days / 3 Nights touring the City of Lakes by private AC Innova Hycross / Crysta from ₹23,000, covering Udaipur City Palace, Lake Pichola, Jag Mandir boat jetties, Saheliyon Ki Bari & Sajjangarh Monsoon Palace with optional lakeside stays.',
+    crossLinkPath: '/explore/rajasthan/udaipur',
+    crossLinkLabel: 'View Udaipur Sightseeing Guide & Jaipur–Udaipur cabs (₹5,399)'
+  },
+  'royal-rajasthan-blue-city-tour': {
+    title: 'Jaipur Jodhpur Udaipur 6 Days Private Tour | Sawariya',
+    description: 'Tour Jaipur, Pushkar, Jodhpur, Ranakpur & Udaipur on our 6D/5N Royal Rajasthan private tour with 3★–5★ stays: ₹34,500 Standard, ₹54,500, or ₹91,500 Luxury.',
+    h1: 'Jaipur Jodhpur Udaipur 6 Days Private Tour',
+    overview: 'Enjoy a curated 6 Days / 5 Nights Jaipur, Pushkar, Jodhpur, Ranakpur & Udaipur private tour with 1–2 guest hotel + breakfast tiers: Standard 3★ Boutique ₹34,500, Superior 4★ Heritage ₹54,500, and Luxury 5★ Palace ₹91,500 including private sunset boat ride on Lake Pichola.',
+    crossLinkPath: '/explore/rajasthan/jodhpur',
+    crossLinkLabel: 'Explore Jodhpur Mehrangarh Fort & Blue City guide'
+  },
+  'painted-havelis-thar-desert-experience': {
+    title: 'Shekhawati & Jaisalmer Thar Desert Tour 6D | Sawariya',
+    description: 'Experience Mandawa havelis, Bikaner, Jaisalmer Fort & Sam Sand Dunes over 6D/5N: Standard ₹37,500, Superior ₹57,500, or 5-Star Luxury Thar camp at ₹95,500.',
+    h1: 'Shekhawati & Jaisalmer Thar Desert Tour 6 Days',
+    overview: 'Trace frescoed Mandawa havelis, Bikaner Junagarh Fort, Jaisalmer Golden Fort, Patwon Ki Haveli & sunset camel rides at Sam Sand Dunes finishing in Jodhpur over 6 Days / 5 Nights: Standard ₹37,500, Superior ₹57,500, or Luxury ₹95,500.',
+    crossLinkPath: '/explore/rajasthan/jaisalmer',
+    crossLinkLabel: 'View Jaisalmer Desert & Sam Dunes guide (cab ₹7,499)'
+  },
+  'desert-lakes-rajasthan': {
+    title: 'Rajasthan Desert & Lakes 6 Days Car Tour | Sawariya',
+    description: 'Discover Bikaner, Jaisalmer Sam Sand Dunes & Udaipur lakes on a 6 Days / 5 Nights private AC Innova car tour of Rajasthan starting at ₹32,000 per vehicle.',
+    h1: 'Rajasthan Desert & Lakes 6 Days Car Tour',
+    overview: 'Compare our car-only 6 Days / 5 Nights Rajasthan Desert & Lakes circuit at ₹32,000 by AC Innova, uniting Bikaner forts, Jaisalmer golden dunes & serene Udaipur lakes with complete flexibility over hotel choices.',
+    crossLinkPath: '/explore/rajasthan',
+    crossLinkLabel: 'Compare all Rajasthan Tour Packages & stay options'
+  },
+  'rajasthan-wildlife-leopard-safari-escape': {
+    title: 'Ranthambore & Jawai Leopard Safari Tour 3D | Sawariya',
+    description: 'Book a 3D/2N Ranthambore & Jawai leopard safari tour across Rajasthan with private AC car & 3★–5★ lodge tiers: Standard ₹16,000, Superior ₹25,000, ₹40,000.',
+    h1: 'Ranthambore & Jawai Leopard Safari Tour 3 Days',
+    overview: 'Combine wildlife tracking with private chauffeur comfort across Ranthambore, Jawai granite leopard hills, or Aravalli forest routes over 3 Days / 2 Nights: Standard ₹16,000, Superior ₹25,000, or Luxury ₹40,000 (safari Gypsy fees transparent extras).',
+    crossLinkPath: '/explore/rajasthan/ranthambore',
+    crossLinkLabel: 'Read Ranthambore Safari transfer notes (cab ₹2,799)'
+  },
+  'jaipur-offbeat-heritage-artisan-tour': {
+    title: 'Jaipur Offbeat Heritage & Artisan Day Tour | Sawariya',
+    description: 'Explore Jaipur offbeat stepwells, Bagru & Sanganer block-printing artisans and Nahargarh sunsets by AC car: Sedan ₹2,900, SUV ₹3,800, Innova ₹4,500.',
+    h1: 'Jaipur Offbeat Heritage & Artisan Day Tour',
+    overview: 'Go beyond standard Pink City postcards on a full-day offbeat heritage & artisan circuit covering Panna Meena Stepwell, Bagru or Sanganer block-printing studios, local markets & Nahargarh Fort sunset: Sedan ₹2,900, SUV ₹3,800, Innova ₹4,500.',
+    crossLinkPath: '/packages/jaipur-same-day-sightseeing',
+    crossLinkLabel: 'Looking for classic Amber & Hawa Mahal 1D? View ₹3,500 Jaipur Tour'
+  },
+  'goa-coastal-escape': {
+    title: 'Goa Beaches & Old Heritage 4 Days Tour | Sawariya Tours',
+    description: 'Book a 4 Days / 3 Nights Goa coastal escape from ₹18,000 in a private AC Sedan covering North & South Goa beaches, Fort Aguada and Old Goa heritage sites.',
+    h1: 'Goa Beaches & Old Heritage 4 Days Tour',
+    overview: 'Unwind across North and South Goa with a dedicated private AC Sedan over 4 Days / 3 Nights from ₹18,000 — linking coastal Fort Aguada cliffs, UNESCO Old Goa basilicas, and relaxed Palolem/Colva drives.',
+    crossLinkPath: '/explore/goa',
+    crossLinkLabel: 'Explore North & South Goa travel guides'
+  },
+  'kashmir-paradise-tour': {
+    title: 'Kashmir Srinagar & Gulmarg 5 Days Tour | Sawariya Tours',
+    description: 'Enjoy a 5 Days / 4 Nights Kashmir Valley tour of Srinagar Dal Lake, Mughal Gardens & Gulmarg slopes in a private AC car starting from ₹26,000 per vehicle.',
+    h1: 'Kashmir Valley Srinagar & Gulmarg 5 Days Tour',
+    overview: 'Experience Srinagar’s Dal Lake waterfronts, Nishat & Shalimar Mughal Gardens, and pine-ringed Gulmarg meadows in 5 Days / 4 Nights starting at ₹26,000 by AC Innova with dedicated mountain chauffeur and optional houseboat stays.',
+    crossLinkPath: '/explore/kashmir',
+    crossLinkLabel: 'Explore Srinagar & Gulmarg Valley guide'
+  },
+  'himalayan-escape': {
+    title: 'Shimla Manali Himalayan 6 Days Car Tour | Sawariya',
+    description: 'Explore Shimla Mall Road, Solang Valley & Manali alpine peaks on a 6 Days / 5 Nights private AC Innova tour of Himachal Pradesh starting from ₹29,000.',
+    h1: 'Shimla & Manali Himalayan 6 Days Car Tour',
+    overview: 'Ascend pine-covered ridges to Shimla & Kufri before continuing through scenic Beas valleys to Hadimba Temple and Solang Valley in Manali over 6 Days / 5 Nights from ₹29,000 per AC Innova.',
+    crossLinkPath: '/explore/himachal-pradesh',
+    crossLinkLabel: 'Explore Himachal Pradesh Shimla & Manali guide'
+  },
+  'kerala-backwaters': {
+    title: 'Kerala Backwaters & Munnar 6 Days Tour | Sawariya Tours',
+    description: 'Tour Kochi, Munnar tea plantations & Alleppey houseboats on a 6 Days / 5 Nights private AC Innova Kerala backwaters package starting from ₹29,000 per car.',
+    h1: 'Kerala Backwaters & Munnar 6 Days Private Car Tour',
+    overview: 'Explore Fort Kochi heritage streets, emerald Munnar tea plantations, and serene Alleppey backwater houseboats across 6 Days / 5 Nights starting at ₹29,000 by private AC Innova with optional houseboat & resort stays.',
+    crossLinkPath: '/explore/kerala',
+    crossLinkLabel: 'Explore Munnar & Alleppey backwaters guide'
   }
 };
 

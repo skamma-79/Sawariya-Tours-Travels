@@ -62,6 +62,62 @@ const CITY_SEO_OVERRIDES = {
     primaryPackageLabel: 'Spiritual UP 4D/3N ₹25,000',
     routePath: '/packages/grand-spiritual-triangle-delhi-to-kashi',
     routeLabel: 'Delhi–Kashi 6D/5N Package'
+  },
+  jaisalmer: {
+    title: 'Jaisalmer Desert Tour & Sightseeing Cab | Sawariya',
+    description: 'Book a Jaisalmer desert tour & sightseeing by car covering Sonar Quila, Havelis & Sam Sand Dunes, 6D/5N desert packages or Jaipur–Jaisalmer cabs ₹7,499.',
+    h1: 'Jaisalmer Desert Tour & Sightseeing by Private Car',
+    primaryPackagePath: '/packages/painted-havelis-thar-desert-experience',
+    primaryPackageLabel: '6D/5N Thar Desert Tour ₹37,500',
+    fleetPath: '/packages/desert-lakes-rajasthan',
+    fleetLabel: 'Desert & Lakes 6D Tour ₹32,000',
+    routePath: '/book-a-ride?state=rajasthan&pickup=Jaipur&destination=Jaisalmer',
+    routeLabel: 'One-Way Jaipur–Jaisalmer Cab ₹7,499'
+  },
+  ayodhya: {
+    title: 'Ayodhya Ram Mandir Tour & Private Cab | Sawariya Travels',
+    description: 'Arrange an Ayodhya Ram Mandir tour & private cab covering Hanuman Garhi and Saryu Ghats, plus Varanasi–Ayodhya spiritual packages starting from ₹25,000.',
+    h1: 'Ayodhya Ram Mandir Tour & Private Cab Transfers',
+    primaryPackagePath: '/packages/varanasi-ayodhya-spiritual-tour',
+    primaryPackageLabel: 'Varanasi–Ayodhya 4D/3N ₹25,000',
+    routePath: '/packages/sacred-ganga-divine-heartland-tour',
+    routeLabel: 'Sacred Ganga 5D/4N Tiered Package'
+  },
+  mathura: {
+    title: 'Mathura Vrindavan Private Car Tour | Sawariya Travels',
+    description: 'Book a Mathura Vrindavan private car tour for Banke Bihari, Prem Mandir & Krishna Janmabhoomi, or our 2D/1N Delhi–Mathura–Vrindavan–Agra tour at ₹17,000.',
+    h1: 'Mathura & Vrindavan Private Car Tour Packages',
+    primaryPackagePath: '/packages/delhi-vrindavan-mathura-agra-2d1n',
+    primaryPackageLabel: 'Delhi–Vrindavan–Mathura–Agra 2D/1N ₹17,000',
+    routePath: '/book-a-ride?state=uttar-pradesh&pickup=New%20Delhi&destination=Mathura',
+    routeLabel: 'Delhi–Mathura Outstation Cab Route'
+  },
+  'new-delhi': {
+    title: 'New Delhi Sightseeing Tour by Private Car | Sawariya',
+    description: 'Enjoy a New Delhi sightseeing tour by private car past India Gate, Humayun Tomb & Lodhi Gardens. Book 1-day Delhi heritage tours at ₹3,500 or driver hire.',
+    h1: 'New Delhi Sightseeing Tour by Private AC Car',
+    primaryPackagePath: '/packages/delhi-heritage-day-tour',
+    primaryPackageLabel: 'Delhi Heritage 1-Day Tour ₹3,500',
+    fleetPath: '/fleet?city=New%20Delhi#car-rental-builder',
+    fleetLabel: 'Car Hire in Delhi from ₹1,599'
+  },
+  ranthambore: {
+    title: 'Ranthambore Tiger Safari & Cab Tour | Sawariya Travels',
+    description: 'Plan a Ranthambore tiger safari & private car tour to Sawai Madhopur, 3D/2N Rajasthan wildlife safaris from ₹16,000 or Jaipur–Ranthambore cabs at ₹2,799.',
+    h1: 'Ranthambore Tiger Safari & Private Car Transfers',
+    primaryPackagePath: '/packages/rajasthan-wildlife-leopard-safari-escape',
+    primaryPackageLabel: '3D/2N Wildlife & Leopard Safari ₹16,000',
+    routePath: '/book-a-ride?state=rajasthan&pickup=Jaipur&destination=Ranthambore',
+    routeLabel: 'One-Way Jaipur–Ranthambore Cab ₹2,799'
+  },
+  pushkar: {
+    title: 'Pushkar Sightseeing & Brahma Temple Cabs | Sawariya',
+    description: 'Book a Pushkar sightseeing & Brahma Temple day trip by private AC car at ₹2,499 one-way from Jaipur, or pair Pushkar with 6-day Rajasthan private tours.',
+    h1: 'Pushkar Sightseeing & Brahma Temple Private Car Guide',
+    primaryPackagePath: '/packages/royal-rajasthan-blue-city-tour',
+    primaryPackageLabel: '6D/5N Jaipur–Pushkar–Udaipur ₹34,500',
+    routePath: '/book-a-ride?state=rajasthan&pickup=Jaipur&destination=Pushkar',
+    routeLabel: 'One-Way Jaipur–Pushkar Cab ₹2,499'
   }
 };
 
@@ -130,9 +186,13 @@ export default function CityDetails() {
       ? city.attractionItems
       : (city.attractions || []).map((item) => (typeof item === 'string' ? { name: item, description: '' } : item));
     const citySeo = CITY_SEO_OVERRIDES[city.slug] || null;
+    const rawCityDesc = city.description || `Explore ${city.name}, ${state.name} by private AC chauffeur car with sightseeing stops, local travel tips and optional hotel stays.`;
+    const expandedFallbackDesc = rawCityDesc.length < 128
+      ? `${rawCityDesc.replace(/\.$/, '')}. Private AC car tours & vetted chauffeur pickups by Sawariya Travels.`
+      : rawCityDesc;
     updatePageMeta({
-      title: citySeo?.title || formatSeoTitle(`${city.name}, ${state.name} Car Tours`, { fallback: `${city.name} Private Car Tours` }),
-      description: citySeo?.description || city.description || `Explore ${city.name}, ${state.name} by private AC chauffeur car with sightseeing stops, local travel tips and optional hotel stays.`,
+      title: citySeo?.title || formatSeoTitle(`${city.name}, ${state.name} Private Car Tours`, { fallback: `${city.name} Private Car Sightseeing Tours` }),
+      description: citySeo?.description || expandedFallbackDesc,
       canonicalPath: cityPath,
       robots: 'index, follow',
       image: city.image || state.heroImage,

@@ -121,6 +121,13 @@
     "duration": "4 Days / 3 Nights",
     "days": 4,
     "nights": 3,
+    "routeSummary": "Varanasi -> Sarnath -> Ayodhya -> Prayagraj Sangam",
+    "highlights": [
+      "4D/3N Varanasi Ayodhya Prayagraj tour package at ₹25,000 by AC Innova",
+      "Evening Ganga Aarti & Kashi Vishwanath temple corridor in Varanasi",
+      "Shri Ram Janmabhoomi & Hanuman Garhi darshan in Ayodhya",
+      "Triveni Sangam & peaceful temple stops in Prayagraj"
+    ],
     "category": "Delhi & UP",
     "mood": "Spiritual Travel",
     "moodSlugs": ["spiritual-travel", "family-holiday"],
@@ -239,6 +246,13 @@
     "duration": "1 Day (8–10 Hours)",
     "days": 1,
     "nights": 0,
+    "routeSummary": "Delhi Pickup -> Red Fort -> Jama Masjid -> Humayun’s Tomb -> Qutub Minar -> India Gate",
+    "highlights": [
+      "Delhi one day sightseeing tour by AC Sedan at ₹3,500 (under ₹5,000)",
+      "Old Delhi Mughal heritage around Red Fort & Jama Masjid",
+      "UNESCO Humayun’s Tomb & Qutub Minar in South Delhi",
+      "India Gate & New Delhi government boulevard drive-past"
+    ],
     "category": "Same-Day Tours",
     "mood": "Heritage Experience",
     "moodSlugs": ["heritage-experience"],
@@ -334,6 +348,13 @@
     "duration": "4 Days / 3 Nights",
     "days": 4,
     "nights": 3,
+    "routeSummary": "Jaipur -> Udaipur (City Palace -> Lake Pichola -> Monsoon Palace) -> Jaipur",
+    "highlights": [
+      "4D/3N Udaipur tour package by private AC Innova from ₹23,000",
+      "City Palace Museum & Lake Pichola sunset viewpoints",
+      "Saheliyon Ki Bari, Fateh Sagar & Sajjangarh Monsoon Palace",
+      "Flexible photo stops along scenic Aravalli highway drives"
+    ],
     "category": "Multi-Day Heritage",
     "mood": "Romantic Escape",
     "moodSlugs": ["romantic-escape"],
@@ -377,6 +398,13 @@
     "duration": "6 Days / 5 Nights",
     "days": 6,
     "nights": 5,
+    "routeSummary": "Bikaner -> Jaisalmer (Sonar Quila & Sam Sand Dunes) -> Udaipur",
+    "highlights": [
+      "6D/5N Rajasthan desert & lakes private AC car tour from ₹32,000",
+      "Junagarh Fort & heritage havelis in Bikaner",
+      "Jaisalmer Living Fort & Thar sunset dunes at Sam",
+      "Marble lake palaces & Aravalli valley drives in Udaipur"
+    ],
     "category": "Rajasthan",
     "mood": "Adventure",
     "moodSlugs": ["adventure", "group-trip"],
@@ -433,6 +461,13 @@
     "duration": "6 Days / 5 Nights",
     "days": 6,
     "nights": 5,
+    "routeSummary": "Chandigarh / Delhi Approach -> Shimla & Kufri -> Manali & Solang -> Return",
+    "highlights": [
+      "6D/5N Shimla & Manali private AC Innova car tour from ₹29,000",
+      "Shimla Ridge promenade, Christ Church & Kufri cedar vistas",
+      "Scenic Beas river valley drive toward Manali",
+      "Hadimba Devi Temple, Old Manali & Solang Valley excursion"
+    ],
     "category": "Pan-India",
     "mood": "Nature Retreat",
     "moodSlugs": ["nature-retreat", "adventure"],
@@ -489,6 +524,13 @@
     "duration": "6 Days / 5 Nights",
     "days": 6,
     "nights": 5,
+    "routeSummary": "Kochi -> Munnar Tea Estates -> Alleppey Backwaters -> Kochi",
+    "highlights": [
+      "6D/5N Kerala backwaters & Munnar AC Innova tour from ₹29,000",
+      "Fort Kochi heritage lanes & Chinese fishing nets",
+      "Misty Munnar tea gardens, dams & Western Ghats viewpoints",
+      "Alleppey palm canals & houseboat boarding transfers"
+    ],
     "category": "Pan-India",
     "mood": "Nature Retreat",
     "moodSlugs": ["nature-retreat"],
@@ -545,6 +587,13 @@
     "duration": "4 Days / 3 Nights",
     "days": 4,
     "nights": 3,
+    "routeSummary": "Goa Airport -> North Goa Beaches -> Old Goa Churches -> South Goa -> Return",
+    "highlights": [
+      "4D/3N Goa beaches & heritage AC Sedan tour from ₹18,000",
+      "North Goa coastal cliffs, Fort Aguada & Calangute shoreline",
+      "UNESCO Old Goa churches & Fontainhas Latin Quarter walk",
+      "Relaxed South Goa beaches (Palolem / Colva) & sunset drives"
+    ],
     "category": "Pan-India",
     "mood": "Weekend Getaway",
     "moodSlugs": ["weekend-getaway"],
@@ -588,6 +637,13 @@
     "duration": "5 Days / 4 Nights",
     "days": 5,
     "nights": 4,
+    "routeSummary": "Srinagar Airport -> Dal Lake & Mughal Gardens -> Gulmarg -> Srinagar Return",
+    "highlights": [
+      "5D/4N Kashmir Srinagar & Gulmarg AC Innova tour from ₹26,000",
+      "Dal Lake waterfront drives, Shalimar & Nishat Mughal Gardens",
+      "Day excursion or overnight drive into pine-framed Gulmarg",
+      "Dedicated mountain driver & seamless airport transfer support"
+    ],
     "category": "Pan-India",
     "mood": "Nature Retreat",
     "moodSlugs": ["nature-retreat", "adventure"],
@@ -632,6 +688,13 @@
     "duration": "2 Days / 1 Night",
     "days": 2,
     "nights": 1,
+    "routeSummary": "Delhi (7–8 AM) -> Vrindavan & Mathura (Full Day) -> Agra (1N Stay & Taj) -> Delhi (9–10 PM)",
+    "highlights": [
+      "2D/1N Delhi–Vrindavan–Mathura–Agra private AC Innova tour at ₹17,000",
+      "8–9 hrs temple darshan across Prem Mandir, Banke Bihari & Janmabhoomi",
+      "Evening transfer to Agra for overnight stay (optional 3★–5★ hotel)",
+      "Morning Taj Mahal & Agra Fort sightseeing with same-night Delhi drop"
+    ],
     "category": "Delhi & UP",
     "mood": "Spiritual Travel",
     "moodSlugs": ["spiritual-travel", "weekend-getaway", "family-holiday"],

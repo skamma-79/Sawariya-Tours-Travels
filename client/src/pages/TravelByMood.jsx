@@ -206,9 +206,9 @@ export default function TravelByMood() {
 
     updatePageMeta({
       title: language === 'en'
-        ? 'India Private Tour Styles & Moods | Sawariya Travels'
+        ? 'India Private Tours by Travel Mood | Sawariya Travels'
         : `${t('moodsSection.title')} | Sawariya Travels`,
-      description: 'Browse India private tours by travel mood: family holidays, romantic Udaipur lakes, Varanasi spiritual trips, Thar dunes, wildlife safaris & luxury stays.',
+      description: 'Explore India private tours by style: luxury private tours India, Rajasthan family tour, India spiritual tours & wildlife safaris with private AC cars.',
       canonicalPath: '/travel-by-mood',
       robots: 'index, follow',
       image: moods[0]?.image || '/images/home/udaipur-lake-pichola.webp',
@@ -254,9 +254,10 @@ export default function TravelByMood() {
         <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Travel by Mood', path: '/travel-by-mood' }]} />
         <div className="mood-page-head">
           <span className="section-kicker">{t('moodsSection.kicker')}</span>
-          <h1>{language === 'en' ? 'India Private Tours by Travel Style & Mood' : t('moodsSection.title')}</h1>
+          <h1>{language === 'en' ? 'India Private Tours by Travel Mood & Style' : t('moodsSection.title')}</h1>
           <p className="muted">
-            Select the travel pace that fits your group — family holidays with spacious 6–7 passenger Innova Crystas, quiet lakefront romantic escapes in Udaipur, unhurried Varanasi &amp; Ayodhya darshan circuits, pre-dawn Ranthambore tiger gate transfers, or Himalayan and Kerala nature retreats.
+            Match your journey style — whether planning luxury private tours in India with 5★ heritage stays, an unhurried Rajasthan family tour in a 6–7 seater Innova Crysta, India spiritual tours across Varanasi &amp; Ayodhya, or Ranthambore &amp; Jawai wildlife safari tours, or compare our{' '}
+            <Link to="/packages" style={{ textDecoration: 'underline', fontWeight: 600 }}>fixed India tour packages</Link>.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: '0.85rem' }}>
             <Link to="/packages" className="btn btn-outline">Browse All Tour Packages</Link>
