@@ -61,9 +61,9 @@ function addSiteEntities(schema) {
         url: SITE_ROOT_URL,
         logo: {
           '@type': 'ImageObject',
-          url: resolveAbsoluteUrl('/images/sawariya-logo.png'),
-          width: 900,
-          height: 298
+          url: resolveAbsoluteUrl('/favicon-512x512.png'),
+          width: 512,
+          height: 512
         },
         image: resolveAbsoluteUrl(DEFAULT_OG_IMAGE),
         description: 'Private chauffeur-driven car tours, Golden Triangle circuits, Rajasthan itineraries, and outstation cab services in India.',

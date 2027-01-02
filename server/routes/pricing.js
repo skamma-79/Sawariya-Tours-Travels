@@ -22,6 +22,8 @@ const pricingEstimateSchema = {
   withChauffeur: { type: 'boolean', coerce: true },
   accommodation: { type: 'string', max: 100 },
   nights: { type: 'integer', coerce: true, min: 0, max: 90 },
+  cities: { type: 'string', max: 500 },
+  citiesCount: { type: 'integer', coerce: true, min: 1, max: 30 },
   distanceKm: { type: 'number', coerce: true, min: 0, max: 25000 },
   days: { type: 'integer', coerce: true, min: 1, max: 90 },
   vehicle: { type: 'string', default: 'Swift Dzire', max: 120 },

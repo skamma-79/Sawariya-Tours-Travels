@@ -2522,6 +2522,12 @@ dialog.ctp-dialog::backdrop {
   grid-template-columns: 1fr 1fr;
   gap: 0.55rem;
 }
+.ctp-options-row-3 {
+  grid-template-columns: 1fr 1fr;
+}
+.ctp-field-vehicle {
+  grid-column: 1 / -1;
+}
 .ctp-field {
   min-width: 0;
 }
@@ -2544,11 +2550,19 @@ dialog.ctp-dialog::backdrop {
   display: grid;
   gap: 0.04rem;
   min-width: 0;
-  flex-shrink: 0;
+  flex: 1 1 auto;
 }
 .ctp-price-box small {
   font-size: 0.65rem;
   color: var(--theme-muted);
+}
+.ctp-price-breakdown {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #3a465c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ctp-price-box strong {
   font-size: 1.2rem;

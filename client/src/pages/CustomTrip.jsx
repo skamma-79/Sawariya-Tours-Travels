@@ -438,6 +438,7 @@ export default function CustomTrip() {
     days: Number(form.days) || 1,
     nights: Number(form.nights) || 0,
     accommodation: form.accommodation,
+    citiesCount: Math.max(1, selectedTokens.length),
     vehicle: form.vehicle || 'Maruti Suzuki Ertiga'
   });
 
@@ -486,6 +487,7 @@ export default function CustomTrip() {
     try {
       await submitInquiry({
         ...form,
+        citiesCount: Math.max(1, selectedTokens.length),
         state: form.pickupState,
         pickup: pickupSummary,
         destination: form.cities ? `${form.destinationState} (${form.cities})` : form.destinationState,

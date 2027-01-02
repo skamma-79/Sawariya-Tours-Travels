@@ -313,7 +313,7 @@ test('Routes API, centralized pricing engine (all modes), and Inquiry anti-tampe
     assert.equal(roundTripJson.data.breakdown.waivedChauffeurAllowanceINR, Math.round(300 * 1.8));
     assert.equal(roundTripJson.data.estimatedTotalINR, Math.round((280 * 12 + 300) * 1.8));
 
-    // 4. POST /api/pricing/estimate (custom_trip mode)
+    // 4. POST /api/pricing/estimate (custom_trip mode: baseline + ALL accommodation, vehicle & city tiers)
     const customEstRes = await fetch(`${baseUrl}/pricing/estimate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -329,6 +329,76 @@ test('Routes API, centralized pricing engine (all modes), and Inquiry anti-tampe
     assert.equal(customEst.data.base, 19000);
     assert.equal(customEst.data.extras, 11200);
     assert.equal(customEst.data.estimatedTotalINR, 30200);
+
+    // 4b. Hotel stay tiers must change price dynamically (Car-Only < Budget < 3-Star < 4-Star < 5-Star)
+    const expectedTierTotals = [
+      { accommodation: 'No hotel required', expectedExtras: 0, expectedTotal: 19000 },
+      { accommodation: 'Budget stay', expectedExtras: 7200, expectedTotal: 26200 },
+      { accommodation: 'Standard Stay', expectedExtras: 11200, expectedTotal: 30200 },
+      { accommodation: 'Premium hotel', expectedExtras: 21200, expectedTotal: 40200 },
+      { accommodation: 'Luxury hotel', expectedExtras: 44800, expectedTotal: 63800 }
+    ];
+    for (const tierSpec of expectedTierTotals) {
+      const res = await fetch(`${baseUrl}/pricing/estimate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'custom_trip',
+          days: 5,
+          nights: 4,
+          vehicle: 'Maruti Suzuki Swift Dzire',
+          accommodation: tierSpec.accommodation
+        })
+      });
+      assert.equal(res.status, 200);
+      const json = await res.json();
+      assert.equal(json.data.baseINR, 19000, `Unexpected car base for ${tierSpec.accommodation}`);
+      assert.equal(json.data.extrasINR, tierSpec.expectedExtras, `Unexpected hotel total for ${tierSpec.accommodation}`);
+      assert.equal(json.data.estimatedTotalINR, tierSpec.expectedTotal, `Unexpected total for ${tierSpec.accommodation}`);
+    }
+
+    // 4c. Vehicle tier & city count adjustments must recalculate custom_trip price dynamically
+    const ertigaRes = await fetch(`${baseUrl}/pricing/estimate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: 'custom_trip',
+        days: 5,
+        nights: 4,
+        vehicle: 'Maruti Suzuki Ertiga',
+        accommodation: 'Premium hotel',
+        citiesCount: 3
+      })
+    });
+    assert.equal(ertigaRes.status, 200);
+    const ertigaJson = await ertigaRes.json();
+    // 5 * 4750 + 1150 (3rd city hop) = 24900 vehicle/route + 4 * 5300 (21200) hotel = 46100
+    assert.equal(ertigaJson.data.breakdown.dailyVehicleINR, 4750);
+    assert.equal(ertigaJson.data.breakdown.extraCityCostINR, 1150);
+    assert.equal(ertigaJson.data.baseINR, 24900);
+    assert.equal(ertigaJson.data.extrasINR, 21200);
+    assert.equal(ertigaJson.data.estimatedTotalINR, 46100);
+
+    const crystaRes = await fetch(`${baseUrl}/pricing/estimate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: 'custom_trip',
+        days: 7,
+        nights: 6,
+        vehicle: 'Toyota Innova Crysta',
+        accommodation: 'Luxury hotel',
+        citiesCount: 4
+      })
+    });
+    assert.equal(crystaRes.status, 200);
+    const crystaJson = await crystaRes.json();
+    // dailyVehicleINR=6000 -> 7*6000=42000; extra cities (4-2)*1450=2900 -> base=44900; luxury=6*11200=67200 -> 112100
+    assert.equal(crystaJson.data.breakdown.dailyVehicleINR, 6000);
+    assert.equal(crystaJson.data.breakdown.extraCityCostINR, 2900);
+    assert.equal(crystaJson.data.baseINR, 44900);
+    assert.equal(crystaJson.data.extrasINR, 67200);
+    assert.equal(crystaJson.data.estimatedTotalINR, 112100);
 
     // 5. Security: Inquiry submission NEVER trusts client-supplied estimatedAmountINR
     const inqRes = await fetch(`${baseUrl}/inquiries`, {

@@ -164,6 +164,8 @@ const createBooking = asyncHandler(async (req, res) => {
         days: body.days,
         nights: body.nights,
         accommodation: body.accommodation,
+        cities: body.cities,
+        citiesCount: body.citiesCount,
         distanceKm: body.distanceKm,
         currency: body.preferredCurrency || 'INR'
       });

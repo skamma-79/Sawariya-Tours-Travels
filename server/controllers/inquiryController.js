@@ -60,6 +60,8 @@ async function computeAuthoritativePricing(body = {}) {
       days: body.days,
       nights: body.nights,
       accommodation: body.accommodation,
+      cities: body.cities,
+      citiesCount: body.citiesCount,
       vehicle: body.vehicle,
       currency: body.preferredCurrency || 'INR'
     });

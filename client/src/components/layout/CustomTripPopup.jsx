@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, CalendarDays, Check, Hotel, MapPin, Sparkles, X } from 'lucide-react';
+import { ArrowRight, CalendarDays, CarFront, Check, Hotel, MapPin, Sparkles, X } from 'lucide-react';
 import { ACCOMMODATION_STAY_OPTIONS, buildCustomTripUrl, TRIP_DURATION_OPTIONS } from '../../utils/customTrip';
+import { useCatalog } from '../../context/CatalogContext';
+import { useCurrency } from '../../context/CurrencyContext';
 import { useDebouncedEstimate } from '../../hooks/useDebouncedEstimate';
 import PriceWithUsd from '../common/PriceWithUsd';
 
@@ -114,6 +116,13 @@ const DURATION_OPTIONS = TRIP_DURATION_OPTIONS;
 
 const STAY_OPTIONS = ACCOMMODATION_STAY_OPTIONS;
 
+const FALLBACK_POPUP_VEHICLES = [
+  'Maruti Suzuki Swift Dzire',
+  'Toyota Etios',
+  'Maruti Suzuki Ertiga',
+  'Toyota Innova Crysta'
+];
+
 const POPUP_DELAY_AFTER_PRELOADER_MS = 7000;
 
 function inferPopupPickup(trip, cities = []) {
@@ -140,9 +149,12 @@ function inferPopupPickup(trip, cities = []) {
 export default function CustomTripPopup() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { vehicles } = useCatalog();
+  const { formatPrice } = useCurrency();
   const dialogRef = useRef(null);
   const pathnameRef = useRef(pathname);
   const handledVisitRef = useRef(false);
+  const vehicleTouchedRef = useRef(false);
   pathnameRef.current = pathname;
 
   const [isOpen, setIsOpen] = useState(false);
@@ -152,8 +164,14 @@ export default function CustomTripPopup() {
   const [days, setDays] = useState(POPUP_TRIPS[0].days);
   const [nights, setNights] = useState(POPUP_TRIPS[0].nights);
   const [accommodation, setAccommodation] = useState('Standard Stay');
+  const [vehicle, setVehicle] = useState(POPUP_TRIPS[0].vehicle);
 
   const activeTrip = POPUP_TRIPS.find((item) => item.id === selectedId) || POPUP_TRIPS[0];
+  const vehicleOptions = useMemo(() => {
+    const names = (vehicles || []).map((v) => v?.name).filter(Boolean);
+    const list = names.length ? names : FALLBACK_POPUP_VEHICLES;
+    return list.includes(vehicle) ? list : [vehicle, ...list];
+  }, [vehicles, vehicle]);
 
   useEffect(() => {
     if (handledVisitRef.current || pathname.startsWith('/custom-trip')) return undefined;
@@ -307,6 +325,9 @@ export default function CustomTripPopup() {
     setSelectedCities(trip.defaultCities);
     setDays(trip.days);
     setNights(trip.nights);
+    if (!vehicleTouchedRef.current) {
+      setVehicle(trip.vehicle);
+    }
     setPreviewSrc('');
   };
 
@@ -330,7 +351,8 @@ export default function CustomTripPopup() {
       days: Number(days) || 1,
       nights: Number(nights) || 0,
       accommodation,
-      vehicle: activeTrip.vehicle
+      citiesCount: selectedCities.length,
+      vehicle
     },
     { enabled: isOpen }
   );
@@ -346,11 +368,14 @@ export default function CustomTripPopup() {
       days,
       nights,
       accommodation,
-      vehicle: activeTrip.vehicle
+      vehicle
     });
     navigate(targetUrl);
   };
 
+  const activeStayMeta = STAY_OPTIONS.find((opt) => opt.value === accommodation);
+  const carSubtotalINR = Number(estimate?.baseINR || 0);
+  const hotelSubtotalINR = Number(estimate?.extrasINR || 0);
   const displayImage = previewSrc || activeTrip.heroImage;
 
   return (
@@ -419,13 +444,12 @@ export default function CustomTripPopup() {
         <div className="ctp-section">
           <label className="ctp-label">1. Choose Destination</label>
           <div className="ctp-region-grid">
-            {POPUP_TRIPS.map((trip, index) => {
+            {POPUP_TRIPS.map((trip) => {
               const isSelected = trip.id === activeTrip.id;
               return (
                 <button
                   key={trip.id}
                   type="button"
-                  autoFocus={index === 0}
                   className={`ctp-region-chip ${isSelected ? 'is-active' : ''}`}
                   aria-pressed={isSelected}
                   onClick={() => handlePickRegion(trip)}
@@ -439,16 +463,18 @@ export default function CustomTripPopup() {
         </div>
 
         <div className="ctp-section">
-          <label className="ctp-label">2. Pick Cities</label>
+          <label className="ctp-label">2. Pick Cities ({selectedCities.length} selected)</label>
           <div className="ctp-city-pills">
             {activeTrip.citiesList.map((city) => {
               const active = selectedCities.includes(city);
+              const isLastActive = active && selectedCities.length === 1;
               return (
                 <button
                   key={city}
                   type="button"
                   className={`ctp-city-pill ${active ? 'is-active' : ''}`}
                   aria-pressed={active}
+                  title={isLastActive ? 'At least one city stays selected' : undefined}
                   onClick={() => toggleCity(city)}
                 >
                   {active && <Check size={11} />} {city}
@@ -458,7 +484,7 @@ export default function CustomTripPopup() {
           </div>
         </div>
 
-        <div className="ctp-options-row">
+        <div className="ctp-options-row ctp-options-row-3">
           <div className="ctp-field">
             <label className="ctp-label" htmlFor="ctp-duration-select">
               <CalendarDays size={12} /> Duration
@@ -503,11 +529,32 @@ export default function CustomTripPopup() {
               ))}
             </select>
           </div>
+
+          <div className="ctp-field ctp-field-vehicle">
+            <label className="ctp-label" htmlFor="ctp-vehicle-select">
+              <CarFront size={12} /> Vehicle
+            </label>
+            <select
+              id="ctp-vehicle-select"
+              className="select"
+              value={vehicle}
+              onChange={(e) => {
+                vehicleTouchedRef.current = true;
+                setVehicle(e.target.value);
+              }}
+            >
+              {vehicleOptions.map((carName) => (
+                <option key={carName} value={carName}>
+                  {carName}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div className="ctp-footer-bar">
-          <div className="ctp-price-box">
-            <small>Indicative ({days}D/{nights}N)</small>
+          <div className="ctp-price-box" aria-live="polite">
+            <small>Indicative ({days}D/{nights}N · {selectedCities.length} {selectedCities.length === 1 ? 'city' : 'cities'})</small>
             {estimateError ? (
               <button type="button" className="btn btn-outline" onClick={reloadEstimate} style={{ padding: '0.2rem 0.6rem', fontSize: '0.78rem' }}>
                 Retry quote
@@ -515,7 +562,15 @@ export default function CustomTripPopup() {
             ) : estimateLoading || !estimate ? (
               <strong>Calculating…</strong>
             ) : (
-              <PriceWithUsd amount={estimate.estimatedTotalINR} />
+              <>
+                <PriceWithUsd amount={estimate.estimatedTotalINR} />
+                <small className="ctp-price-breakdown">
+                  Car {formatPrice(carSubtotalINR)}
+                  {hotelSubtotalINR > 0
+                    ? ` + ${activeStayMeta?.shortLabel || 'Hotel'} ${formatPrice(hotelSubtotalINR)}`
+                    : ` · ${activeStayMeta?.shortLabel || 'Car-Only'} (${formatPrice(0)})`}
+                </small>
+              </>
             )}
           </div>
           <button type="button" className="btn btn-primary ctp-convert-btn" onClick={handleConvert}>

@@ -140,6 +140,46 @@ function resolveFixedOneWayVehicleFare(fixedDoc, vehicleInfo = {}) {
   return Number(fixedDoc.sedanINR || 0);
 }
 
+const ACCOMMODATION_TIER_SPECS = [
+  { key: 'none', label: 'Car-Only (No Hotel)', aliases: ['no hotel required', 'no hotel', 'car-only', 'car only', 'none'], multiplier: 0 },
+  { key: 'budget', label: 'Budget Hotel', aliases: ['budget stay', 'budget hotel', 'budget'], multiplier: 0.65 },
+  { key: 'standard', label: 'Standard Stay · 3-Star (★★★)', aliases: ['standard stay', 'standard', '3-star', '3 star', '3★'], multiplier: 1 },
+  { key: 'premium', label: 'Premium Hotel · 4-Star (★★★★)', aliases: ['premium hotel', 'premium', 'superior', '4-star', '4 star', '4★'], multiplier: 1.9 },
+  { key: 'luxury', label: 'Luxury Hotel · 5-Star (★★★★★)', aliases: ['luxury hotel', 'luxury', '5-star', '5 star', '5★'], multiplier: 4 }
+];
+
+function resolveAccommodationPricing(accommodationInput, nightlyStandardINR = 2800) {
+  const cleanRaw = String(accommodationInput || 'Standard Stay').trim();
+  const cleanLower = cleanRaw.toLowerCase();
+
+  let spec = ACCOMMODATION_TIER_SPECS.find((item) =>
+    item.aliases.some((alias) => cleanLower === alias)
+  );
+  if (!spec) {
+    spec = ACCOMMODATION_TIER_SPECS.find((item) =>
+      item.aliases.some((alias) => cleanLower.includes(alias))
+    );
+  }
+  if (!spec) {
+    spec = ACCOMMODATION_TIER_SPECS[2];
+  }
+
+  const baseNightly = Math.max(0, Number(nightlyStandardINR) || 0);
+  const nightlyHotelINR = spec.multiplier === 0
+    ? 0
+    : spec.multiplier === 1
+      ? baseNightly
+      : Math.round((baseNightly * spec.multiplier) / 50) * 50;
+
+  return {
+    key: spec.key,
+    label: spec.label,
+    requested: cleanRaw || 'Standard Stay',
+    multiplier: spec.multiplier,
+    nightlyHotelINR
+  };
+}
+
 function buildCurrencySummary({ baseINR, driverAllowanceINR, extrasINR, discountINR, gstRatePercent, currency = 'INR', exchangeRate }) {
   const safeBase = Math.max(0, roundMoney(baseINR));
   const safeAllowance = Math.max(0, roundMoney(driverAllowanceINR));
@@ -393,12 +433,35 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
   if (inferredMode === 'custom_trip') {
     const days = Math.round(assertFiniteNumber(payload.days, 'days', { min: 1, max: 90, fallback: 4 }));
     const nights = Math.round(assertFiniteNumber(payload.nights, 'nights', { min: 0, max: 90, fallback: Math.max(0, days - 1) }));
-    const accommodation = String(payload.accommodation || 'Standard Stay');
-    const dailyVehicleINR = Number(config.customTripDailyVehicleINR ?? 3800);
-    const nightlyHotelINR = Number(config.customTripNightlyHotelINR ?? 2800);
+    const baseDailyVehicleINR = Number(config.customTripDailyVehicleINR ?? 3800);
+    const baseNightlyHotelINR = Number(config.customTripNightlyHotelINR ?? 2800);
+    const sedanBaseRatePerKm = Number(config.defaultSedanRatePerKmINR ?? 12) || 12;
 
-    const baseINR = days * dailyVehicleINR;
-    const hotelCostINR = accommodation === 'No hotel required' ? 0 : nights * nightlyHotelINR;
+    const vehicleRatePerKm = Number(vehicleInfo.ratePerKmINR || sedanBaseRatePerKm);
+    const vehicleMultiplier = Math.max(1, vehicleRatePerKm / sedanBaseRatePerKm);
+    const dailyVehicleINR = vehicleMultiplier === 1
+      ? baseDailyVehicleINR
+      : Math.round((baseDailyVehicleINR * vehicleMultiplier) / 50) * 50;
+
+    const rawCityCount = payload.citiesCount !== undefined && payload.citiesCount !== null
+      ? assertFiniteNumber(payload.citiesCount, 'citiesCount', { min: 1, max: 30, fallback: 1 })
+      : (typeof payload.cities === 'string' && payload.cities.trim()
+          ? payload.cities.split(',').map((s) => s.trim()).filter(Boolean).length
+          : 0);
+    const citiesCount = rawCityCount > 0 ? Math.round(rawCityCount) : 0;
+    const extraCitiesCount = citiesCount > 2 ? citiesCount - 2 : 0;
+    const perExtraCityINR = extraCitiesCount > 0
+      ? Math.round((75 * vehicleRatePerKm) / 50) * 50
+      : 0;
+    const extraCityCostINR = extraCitiesCount * perExtraCityINR;
+
+    const accommodationSpec = resolveAccommodationPricing(payload.accommodation, baseNightlyHotelINR);
+    const accommodation = accommodationSpec.requested;
+    const nightlyHotelINR = accommodationSpec.nightlyHotelINR;
+
+    const vehicleDaysBaseINR = days * dailyVehicleINR;
+    const baseINR = vehicleDaysBaseINR + extraCityCostINR;
+    const hotelCostINR = accommodationSpec.key === 'none' ? 0 : nights * nightlyHotelINR;
 
     const money = buildCurrencySummary({
       baseINR,
@@ -417,10 +480,19 @@ function calculateEstimateFromModels({ payload = {}, config = defaults, vehicleI
       breakdown: {
         vehicleSlug: vehicleInfo.slug,
         vehicleName: vehicleInfo.name,
+        vehicleRatePerKmINR: vehicleRatePerKm,
         days,
         nights,
+        citiesCount,
+        extraCitiesCount,
+        perExtraCityINR,
+        extraCityCostINR,
+        vehicleDaysBaseINR,
         accommodation,
+        accommodationTier: accommodationSpec.key,
+        accommodationLabel: accommodationSpec.label,
         dailyVehicleINR,
+        nightlyStandardHotelINR: baseNightlyHotelINR,
         nightlyHotelINR,
         hotelCostINR,
         driverAllowancePerDayINR,
@@ -548,6 +620,7 @@ module.exports = {
   getActivePricingConfig,
   resolveVehiclePricing,
   resolveRouteDoc,
+  resolveAccommodationPricing,
   computeRouteFaresFromConfig,
   calculateEstimateFromModels,
   estimateFareFromDb,
