@@ -7,7 +7,7 @@ import FleetCard from '../components/fleet/FleetCard';
 import FleetShowcase from '../components/fleet/FleetShowcase';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta } from '../utils/seo';
 
 const resolveFleetId = (param, vehicles) => {
   if (!param || !vehicles.length) return null;
@@ -34,7 +34,6 @@ export default function VehicleRental() {
   }, []);
 
   useEffect(() => {
-    const siteUrl = resolveAbsoluteUrl('/');
     const vehicleServices = vehicles.map((car, index) => {
       const carSlug = car.slug || car.id;
       const description = [
@@ -50,7 +49,8 @@ export default function VehicleRental() {
           '@type': 'Service',
           name: `${car.name} private chauffeur rental`,
           serviceType: 'Private chauffeur vehicle rental',
-          url: `${siteUrl}fleet?vehicle=${encodeURIComponent(carSlug)}`,
+          url: resolveAbsoluteUrl(`/fleet?vehicle=${encodeURIComponent(carSlug)}`),
+          provider: { '@id': TRAVEL_AGENCY_ID },
           description,
           ...(car.category ? { category: car.category } : {}),
           ...(car.heroImage ? { image: resolveAbsoluteUrl(car.heroImage) } : {})
@@ -60,10 +60,10 @@ export default function VehicleRental() {
 
     updatePageMeta({
       title: language === 'en'
-        ? 'Private Car Rental with Driver India | Sawariya Travels'
+        ? 'Car Rental in Jaipur & Delhi with Driver | Sawariya'
         : `${t('pages.fleetTitle')} | Sawariya Travels`,
       description: language === 'en'
-        ? 'Rent private AC chauffeur cars in India for 6h/60km to 12h+ packages. Compare Swift Dzire, Etios, Ertiga & Innova Crysta with driver fee included.'
+        ? 'Compare car rental in Jaipur & Delhi with driver rates from ₹1,599 (6h/60km) or ₹12/km. Book Swift Dzire, Etios, Ertiga & Innova Crysta with no driver fee.'
         : t('pages.fleetSubtitle'),
       canonicalPath: '/fleet',
       robots: 'index, follow',
@@ -80,6 +80,7 @@ export default function VehicleRental() {
             name: 'Private Chauffeur-Driven Car Rental in India',
             serviceType: 'AutoRental',
             url: resolveAbsoluteUrl('/fleet'),
+            provider: { '@id': TRAVEL_AGENCY_ID },
             areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
             hasOfferCatalog: {
               '@type': 'OfferCatalog',

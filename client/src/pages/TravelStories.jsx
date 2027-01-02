@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Compass, MapPin } from 'lucide-react';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta, WEBSITE_ID } from '../utils/seo';
 
 const FIELD_GUIDES = [
   {
@@ -66,10 +66,9 @@ const FIELD_GUIDES = [
 
 export default function TravelStories() {
   useEffect(() => {
-    const siteUrl = resolveAbsoluteUrl('/');
     updatePageMeta({
-      title: 'India Chauffeur Travel Guides & Tips | Sawariya Travels',
-      description: 'Practical chauffeur route guides for India: Delhi–Agra highway timing, Rajasthan seasonal pacing & 5-day Golden Triangle tips with zero fake testimonials.',
+      title: 'India Chauffeur Travel & Highway Guides | Sawariya',
+      description: 'Practical India road trip guides for international guests: Delhi-Agra Yamuna Expressway sunrise timing, Rajasthan pacing & 5-day Golden Triangle advice.',
       canonicalPath: '/stories',
       robots: 'index, follow',
       image: '/images/home/jaipur-amber-fort.webp',
@@ -83,13 +82,15 @@ export default function TravelStories() {
           {
             '@type': 'CollectionPage',
             name: 'India Private Chauffeur Field Guides & Planning Tips',
-            url: `${siteUrl}stories`,
+            url: resolveAbsoluteUrl('/stories'),
+            isPartOf: { '@id': WEBSITE_ID },
             mainEntity: FIELD_GUIDES.map((guide) => ({
               '@type': 'Article',
               headline: guide.title,
               description: guide.summary,
               image: resolveAbsoluteUrl(guide.image),
-              author: { '@id': `${siteUrl}#travelagency` }
+              author: { '@id': TRAVEL_AGENCY_ID },
+              publisher: { '@id': TRAVEL_AGENCY_ID }
             }))
           }
         ].filter(Boolean)
@@ -104,9 +105,9 @@ export default function TravelStories() {
         <div className="section-header" style={{ marginBottom: '1.5rem' }}>
           <div>
             <span className="section-kicker">— &nbsp; FACTUAL INDIA ROUTE FIELD GUIDES</span>
-            <h1>India Chauffeur Travel Guides &amp; Route Tips</h1>
+            <h1>India Chauffeur Road Trip &amp; Highway Planning Guides</h1>
             <p className="muted">
-              Practical highway pacing, sunrise monument timing, and seasonal advice prepared by our Delhi, UP &amp; Rajasthan operations team. We maintain zero fabricated reviews or invented guest stories — every verified guest testimonial appears separately when submitted.
+              Practical field notes on highway driving times, early-morning monument gates, and seasonal pacing prepared by our Delhi, Uttar Pradesh, and Rajasthan operations team. We publish factual planning advice only — zero fabricated guest stories or invented reviews.
             </p>
           </div>
         </div>

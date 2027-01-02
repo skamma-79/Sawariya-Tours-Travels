@@ -1,14 +1,15 @@
 import { SUPPORTED_LANGUAGES } from '../i18n';
 import { FOUNDER_PROFILE } from '../data/brand';
 
-const DEFAULT_SITE_URL = 'https://sawariyatourstravels.in';
+const DEFAULT_SITE_URL = 'https://www.sawariyatourtravels.in';
 const DEFAULT_SITE_NAME = 'Sawariya Tours and Travels';
 const DEFAULT_ALTERNATE_SITE_NAME = 'Sawariya Tours & Travels';
+const DEFAULT_LEGAL_NAME = 'Sawariya Tour and Travels';
 const DEFAULT_OG_IMAGE = '/images/og-sawariya-tours-travels.jpg';
 const DEFAULT_OG_ALT = 'Sawariya Tours and Travels premium private chauffeur vehicle in front of an Indian heritage palace';
 const SITE_ROOT_URL = `${DEFAULT_SITE_URL}/`;
-const TRAVEL_AGENCY_ID = `${SITE_ROOT_URL}#travelagency`;
-const WEBSITE_ID = `${SITE_ROOT_URL}#website`;
+export const TRAVEL_AGENCY_ID = `${SITE_ROOT_URL}#travelagency`;
+export const WEBSITE_ID = `${SITE_ROOT_URL}#website`;
 
 const OG_LOCALE_MAP = {
   en: 'en_IN',
@@ -52,25 +53,45 @@ function addSiteEntities(schema) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'TravelAgency',
+        '@type': ['TravelAgency', 'LocalBusiness', 'Organization'],
         '@id': TRAVEL_AGENCY_ID,
         name: DEFAULT_SITE_NAME,
+        alternateName: [DEFAULT_ALTERNATE_SITE_NAME, DEFAULT_LEGAL_NAME],
+        legalName: DEFAULT_LEGAL_NAME,
         url: SITE_ROOT_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: resolveAbsoluteUrl(DEFAULT_OG_IMAGE),
+          width: 1200,
+          height: 630
+        },
         image: resolveAbsoluteUrl(DEFAULT_OG_IMAGE),
         description: 'Private chauffeur-driven car tours, Golden Triangle circuits, Rajasthan itineraries, and outstation cab services in India.',
         foundingDate: String(FOUNDER_PROFILE.foundedYear),
         founder: {
           '@type': 'Person',
-          name: FOUNDER_PROFILE.name
+          name: FOUNDER_PROFILE.name,
+          jobTitle: FOUNDER_PROFILE.role
         },
         email: FOUNDER_PROFILE.companyEmail,
         telephone: FOUNDER_PROFILE.phones.map((phone) => `+91-${phone}`),
-        areaServed: ['Delhi', 'Uttar Pradesh', 'Rajasthan', 'India'],
+        address: {
+          '@type': 'PostalAddress',
+          addressRegion: 'Delhi, Uttar Pradesh & Rajasthan',
+          addressCountry: 'IN'
+        },
+        areaServed: [
+          { '@type': 'AdministrativeArea', name: 'Delhi / NCR' },
+          { '@type': 'State', name: 'Rajasthan' },
+          { '@type': 'State', name: 'Uttar Pradesh' },
+          { '@type': 'Country', name: 'India' }
+        ],
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: `+91-${FOUNDER_PROFILE.phones[0]}`,
           email: FOUNDER_PROFILE.companyEmail,
-          contactType: 'reservations and customer support'
+          contactType: 'reservations and customer support',
+          areaServed: 'IN'
         }
       },
       {

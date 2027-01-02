@@ -1,8 +1,174 @@
+# Sawariya Tours and Travels - Search Engine & AI Search Crawler Policy (GEO)
+# AI Search & Answer Engine crawlers are allowed on public pages while private routes remain protected.
+# GPTBot (AI training crawler) permission is configured separately (currently: DISALLOW /; set VITE_ALLOW_GPTBOT=true to allow).
+
+# --- Recognized Search Engines & AI Search / Citation Crawlers ---
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+User-agent: YouBot
+Allow: /
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
+
+# --- Separately Configurable AI Training Crawler (GPTBot) ---
+User-agent: GPTBot
+Disallow: /
+
+# --- Bulk Non-Search Web Scrapers (Blocked) ---
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+# --- Default Rule for Other Compliant Crawlers ---
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /my-bookings
 Disallow: /login
 Disallow: /register
+Disallow: /api/
+Disallow: /*/admin
+Disallow: /*/my-bookings
+Disallow: /*/login
+Disallow: /*/register
 
 Sitemap: https://www.sawariyatourtravels.in/sitemap.xml

@@ -7,6 +7,13 @@
     "duration": "5 Days / 4 Nights",
     "days": 5,
     "nights": 4,
+    "routeSummary": "Delhi -> Agra -> Fatehpur Sikri -> Jaipur -> Delhi",
+    "highlights": [
+      "5-day Golden Triangle tour by private AC car starting from ₹26,000",
+      "Taj Mahal & red sandstone Agra Fort in Agra",
+      "Fatehpur Sikri stopover en route to Pink City",
+      "Amber Fort, Hawa Mahal, City Palace & Jal Mahal in Jaipur"
+    ],
     "category": "Golden Triangle",
     "mood": "Heritage Experience",
     "moodSlugs": ["heritage-experience", "luxury-travel"],
@@ -62,6 +69,13 @@
     "duration": "1 Day (8–10 Hours)",
     "days": 1,
     "nights": 0,
+    "routeSummary": "Jaipur Hotel -> Amber Fort -> Jal Mahal -> Hawa Mahal -> City Palace -> Nahargarh",
+    "highlights": [
+      "Jaipur one day tour package by private AC car at ₹3,500",
+      "Amber Fort & Jal Mahal photo stop",
+      "Hawa Mahal, City Palace & Jantar Mantar in the walled city",
+      "Nahargarh Fort sunset overlook & Jaipur drop-off"
+    ],
     "category": "Same-Day Tours",
     "mood": "Family Holiday",
     "moodSlugs": ["family-holiday", "heritage-experience"],
@@ -161,6 +175,13 @@
     "duration": "7 Days / 6 Nights",
     "days": 7,
     "nights": 6,
+    "routeSummary": "Jaipur -> Jodhpur -> Jaisalmer (Sam Dunes) -> Udaipur",
+    "highlights": [
+      "7-day Royal Rajasthan tour package from Jaipur at ₹38,000 (AC Innova)",
+      "Amber Fort, Hawa Mahal & City Palace in Jaipur",
+      "Mehrangarh Fort & Blue City lanes in Jodhpur",
+      "Jaisalmer Fort, Sam Sand Dunes & Udaipur departure transfer"
+    ],
     "category": "Rajasthan",
     "mood": "Heritage Experience",
     "moodSlugs": ["heritage-experience", "family-holiday", "wildlife"],
@@ -262,6 +283,13 @@
     "duration": "1 Day (12–14 Hours)",
     "days": 1,
     "nights": 0,
+    "routeSummary": "Delhi Pickup -> Yamuna Expressway -> Taj Mahal -> Agra Fort -> Delhi Return",
+    "highlights": [
+      "Delhi to Agra Taj Mahal same day tour by car at ₹6,500",
+      "Early-morning Delhi hotel or airport pickup",
+      "UNESCO Taj Mahal & Agra Fort private sightseeing",
+      "Flexible meal halt & comfortable same-evening Delhi drop"
+    ],
     "category": "Same-Day Tours",
     "mood": "Romantic Escape",
     "moodSlugs": ["romantic-escape", "weekend-getaway"],

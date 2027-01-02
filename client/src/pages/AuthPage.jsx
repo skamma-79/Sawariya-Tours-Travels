@@ -25,8 +25,8 @@ export default function AuthPage({ initialMode = 'login' }) {
 
   useEffect(() => {
     updatePageMeta({
-      title: `${mode === 'register' ? 'Create Account' : 'Sign In'} | Sawariya Tour and Travels`,
-      description: 'Sign in or create a customer account to track bookings, quotations, and trip feedback with Sawariya Tour and Travels.',
+      title: `${mode === 'register' ? 'Create Account' : 'Sign In'} | Sawariya Tours and Travels`,
+      description: 'Sign in or create a customer account to track bookings, quotations, and trip feedback with Sawariya Tours and Travels.',
       canonicalPath: mode === 'register' ? '/register' : '/login',
       robots: 'noindex, follow'
     });

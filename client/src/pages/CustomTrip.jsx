@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Check, MapPin, Navigation, Plus, Search, X } from 'lucide-react';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta } from '../utils/seo';
 import { submitInquiry } from '../services/api';
 import {
   collectValidationErrors,
@@ -133,8 +133,8 @@ export default function CustomTrip() {
 
   useEffect(() => {
     updatePageMeta({
-      title: 'Custom India Tour Planner & Quote | Sawariya Travels',
-      description: 'Design a bespoke private India itinerary across Delhi, Rajasthan & Uttar Pradesh with custom pickup city, sightseeing stops, 3★–5★ hotels or car-only hire.',
+      title: 'Customized Private Tours in India | Sawariya Travels',
+      description: 'Plan customized private tours in India with vetted chauffeurs, AC cars & flexible routes. Choose Budget, 3★, 4★ or Luxury 5★ stays with written quotes.',
       canonicalPath: '/custom-trip',
       robots: 'index, follow',
       image: '/images/home/udaipur-lake-pichola.webp',
@@ -150,6 +150,7 @@ export default function CustomTrip() {
             name: 'Customized Private India Tour Itinerary Planning',
             serviceType: 'TourOperator',
             url: resolveAbsoluteUrl('/custom-trip'),
+            provider: { '@id': TRAVEL_AGENCY_ID },
             areaServed: ['Delhi', 'Rajasthan', 'Uttar Pradesh', 'Goa', 'Kerala', 'Kashmir', 'Himachal Pradesh', 'India']
           },
           {
@@ -511,9 +512,15 @@ export default function CustomTrip() {
             </span>
           </div>
         )}
-        <h1>Custom Trip Builder (8-Step Wizard)</h1>
-        <p className="muted">Step {step} of 8 — Note: Generated estimates are quotation requests, not confirmed bookings.</p>
+        <h1>Customized Private Tours in India &amp; Luxury Itinerary Builder</h1>
+        <p className="muted">
+          Design customized private tours in India and luxury private tours at your own pace across Rajasthan, Uttar Pradesh, Delhi &amp; beyond. Choose your exact pickup city, preferred destinations, Swift Dzire / Ertiga / Innova Crysta vehicle, and stay tier (Budget, 3★ Standard, 4★ Premium, or 5★ Luxury) for an itemized written quotation.
+        </p>
         <form className="card card-overflow-visible" noValidate onSubmit={handleSubmit}><div className="card-body">
+          <div style={{ marginBottom: '1rem' }}>
+            <h2 style={{ fontSize: '1.2rem', marginBottom: '0.2rem' }}>Step {step} of 8 — Configure Your Private Itinerary</h2>
+            <p className="muted" style={{ margin: 0, fontSize: '0.84rem' }}>Note: Generated estimates are quotation requests, not confirmed bookings.</p>
+          </div>
           {step === 1 && (
             <div className="custom-step1-shell">
               <div className="custom-step-panel">
@@ -905,7 +912,7 @@ export default function CustomTrip() {
           )}
           {step === 8 && (
             <div>
-              <h2 style={{ fontSize: '1.17rem' }}>8. Submit Inquiry</h2>
+              <h3 style={{ fontSize: '1.15rem' }}>8. Submit Inquiry</h3>
               <div className="form-group">
                 <label className="label" htmlFor="ct-name">Full Name *</label>
                 <input

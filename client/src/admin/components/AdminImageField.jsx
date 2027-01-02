@@ -64,6 +64,8 @@ export default function AdminImageField({
           <img
             src={value}
             alt="Preview"
+            width={72}
+            height={54}
             className="admin-image-preview"
             onError={() => setPreviewFailed(true)}
           />

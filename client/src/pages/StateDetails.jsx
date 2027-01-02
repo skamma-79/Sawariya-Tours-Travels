@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight, CalendarDays, CarFront, CheckCircle2, Clock, Compass,
-  Hotel, MapPin, ShieldCheck, Sparkles
+  Hotel, MapPin, Minus, Plus, ShieldCheck, Sparkles
 } from 'lucide-react';
 import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { useTheme } from '../context/ThemeContext';
@@ -19,6 +19,25 @@ import './StateCityDetails.css';
 
 const highlightIcons = [Compass, Hotel, CarFront, ShieldCheck];
 
+const RAJASTHAN_FAQS = [
+  {
+    q: 'How much do Rajasthan tour packages cost with a private driver?',
+    a: 'Private AC car Rajasthan tour packages start from ₹16,000 for 3 Days / 2 Nights and ₹23,000 for 4 Days / 3 Nights in Udaipur, up to ₹32,000–₹38,000 for 6–7 day Jaipur, Jodhpur, Jaisalmer & Udaipur circuits. All-inclusive hotel tiers with 3★, 4★ & 5★ stays range from ₹34,500 to ₹95,500 depending on season and vehicle class.'
+  },
+  {
+    q: 'What is included in a 5–7 day Rajasthan itinerary from Jaipur?',
+    a: 'A 5–7 day Rajasthan itinerary from Jaipur typically connects Pushkar, Jodhpur (Mehrangarh Fort & Blue City), Jaisalmer (Sonar Quila & Sam Sand Dunes), and Udaipur (Lake Pichola & City Palace) in one dedicated AC chauffeur vehicle with flexible sightseeing timings.'
+  },
+  {
+    q: 'Can I book a private driver in Rajasthan for car-only travel or add 3★–5★ hotels?',
+    a: 'Yes. You can book Rajasthan private tours as vehicle-and-chauffeur only (with upfront vehicle, fuel, toll & permit terms) or add curated 3★ Comfort, 4★ Heritage, or 5★ Luxury hotel accommodations inside one transparent written quotation.'
+  },
+  {
+    q: 'Which vehicles can international couples, families & groups choose in Rajasthan?',
+    a: 'Solo travellers and couples commonly pick AC Sedans (Swift Dzire / Etios), families of 3–7 choose SUVs (Maruti Ertiga, Innova Hycross, or Innova Crysta), and groups of 8–35+ guests travel by Force Urbania, Tempo Traveller, or coach.'
+  }
+];
+
 export default function StateDetails() {
   const { stateId } = useParams();
   const { setActiveState } = useTheme();
@@ -30,6 +49,7 @@ export default function StateDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notFound, setNotFound] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
 
   const loadState = useCallback(async () => {
     setLoading(true);
@@ -82,10 +102,35 @@ export default function StateDetails() {
     }));
 
     const topCities = (state.cities || []).slice(0, 4).map((c) => c.name).join(', ');
-    const stateDesc = `Plan ${state.name} private chauffeur tours${topCities ? ` across ${topCities}` : ''} (${state.idealDuration || '4–6 Days'}) with AC cars, optional 3★–5★ stays & transparent pricing.`;
+    const fallbackDesc = `Plan ${state.name} private chauffeur tours${topCities ? ` across ${topCities}` : ''} (${state.idealDuration || '4–6 Days'}) with AC cars, optional 3★–5★ stays & transparent pricing.`;
+    const stateTitle = state.slug === 'rajasthan'
+      ? 'Rajasthan Tour Packages with Private Driver | Sawariya'
+      : state.slug === 'delhi'
+        ? 'Delhi Travel Agency & Private Car Tours | Sawariya Tours'
+        : formatSeoTitle(`${state.name} Private Chauffeur Tours`, { fallback: `${state.name} Private Tours` });
+    const stateDesc = state.slug === 'rajasthan'
+      ? 'Book Rajasthan tour packages with private driver across Jaipur, Jodhpur, Udaipur & Jaisalmer. 3–7 day private tours ₹16,000–₹38,000; luxury up to ₹95,500.'
+      : state.slug === 'delhi'
+        ? 'Trusted India travel agency in Delhi for private car hire with driver, ₹3,500 Delhi tours, Delhi–Agra ₹3,399, Delhi–Jaipur ₹3,499 & Golden Triangle trips.'
+        : (fallbackDesc.length <= 155 ? fallbackDesc : (state.tagline || state.intro || fallbackDesc));
+
+    const faqSchemaNode = state.slug === 'rajasthan'
+      ? {
+          '@type': 'FAQPage',
+          mainEntity: RAJASTHAN_FAQS.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a
+            }
+          }))
+        }
+      : null;
+
     updatePageMeta({
-      title: formatSeoTitle(`${state.name} Private Chauffeur Tours`, { fallback: `${state.name} Private Tours` }),
-      description: stateDesc.length <= 155 ? stateDesc : (state.tagline || state.intro || stateDesc),
+      title: stateTitle,
+      description: stateDesc,
       canonicalPath,
       robots: 'index, follow',
       image: state.heroImage || state.cardImage,
@@ -103,8 +148,13 @@ export default function StateDetails() {
             description: state.intro || state.tagline,
             url: resolveAbsoluteUrl(canonicalPath),
             image: state.heroImage ? resolveAbsoluteUrl(state.heroImage) : undefined,
+            containedInPlace: {
+              '@type': 'Country',
+              name: 'India'
+            },
             includesAttraction: cityAttractions
-          }
+          },
+          faqSchemaNode
         ].filter(Boolean)
       }
     });
@@ -213,7 +263,13 @@ export default function StateDetails() {
         />
         <div className="container state-hero-content">
           <span className="state-eyebrow"><Sparkles size={14} />{state.eyebrow || `${state.themeName || state.name} · PRIVATE TOURS`}</span>
-          <h1>{state.name} Private Chauffeur Tours</h1>
+          <h1>
+            {state.slug === 'rajasthan'
+              ? 'Rajasthan Tour Packages & Private Chauffeur Tours'
+              : state.slug === 'delhi'
+                ? 'Delhi Travel Agency & Private Car Tours'
+                : `${state.name} Private Chauffeur Tours`}
+          </h1>
           <p>{state.intro || state.tagline}</p>
           <div className="state-hero-meta">
             <span className="state-season"><CalendarDays size={16} /> Best time: {state.bestTime}</span>
@@ -239,9 +295,25 @@ export default function StateDetails() {
           <div className="section-header">
             <div>
               <span className="section-kicker">— &nbsp; WHAT WE ARRANGE IN {state.name.toUpperCase()}</span>
-              <h2>Multi-place travel, private car &amp; hotel stay</h2>
+              <h2>
+                {state.slug === 'rajasthan'
+                  ? '5–7 Day Rajasthan Itinerary & Private Driver Highlights'
+                  : state.slug === 'delhi'
+                    ? 'Car Hire with Driver in Delhi & NCR Tour Standards'
+                    : 'Multi-place travel, private car & hotel stay'}
+              </h2>
               <p className="muted">
                 Begin from {state.arrivalHubs} in a private AC {state.recommendedVehicle || 'chauffeur car'}, choosing car-only sightseeing or bundled {state.name} hotel stays over a recommended {state.idealDuration} window.
+                {state.slug === 'rajasthan' && (
+                  <>
+                    {' '}Explore <Link to="/explore/rajasthan/jaipur" style={{ textDecoration: 'underline', fontWeight: 600 }}>Jaipur sightseeing tours</Link>, book a <Link to="/packages/royal-rajasthan-heritage" style={{ textDecoration: 'underline', fontWeight: 600 }}>7-day Rajasthan itinerary from Jaipur (₹38,000)</Link>, or <Link to="/fleet?state=rajasthan#car-rental-builder" style={{ textDecoration: 'underline', fontWeight: 600 }}>hire a private driver in Rajasthan</Link>.
+                  </>
+                )}
+                {state.slug === 'delhi' && (
+                  <>
+                    {' '}Launch our <Link to="/packages/golden-triangle-classic" style={{ textDecoration: 'underline', fontWeight: 600 }}>5-day Delhi Agra Jaipur Golden Triangle tour (₹26,000)</Link>, book fixed outstation drops via <Link to="/book-a-ride?state=delhi" style={{ textDecoration: 'underline', fontWeight: 600 }}>Delhi–Agra ₹3,399 &amp; Delhi–Jaipur ₹3,499 cabs</Link>, or <Link to="/fleet?city=New%20Delhi#car-rental-builder" style={{ textDecoration: 'underline', fontWeight: 600 }}>hire a car with driver in Delhi</Link>.
+                  </>
+                )}
               </p>
             </div>
           </div>
@@ -265,7 +337,13 @@ export default function StateDetails() {
           <div className="section-header">
             <div>
               <span className="section-kicker">— &nbsp; CURATED {state.name.toUpperCase()} PACKAGES</span>
-              <h2>Popular {state.name} packages</h2>
+              <h2>
+                {state.slug === 'rajasthan'
+                  ? 'Popular Rajasthan Tour Packages with Price'
+                  : state.slug === 'delhi'
+                    ? 'Popular Tours & Delhi Agra Jaipur Packages from Delhi'
+                    : `Popular ${state.name} packages`}
+              </h2>
               <p className="muted">Curated {state.name} private-car itineraries ({state.bestTime} prime season) you can book as-is or tailor with extra stops and hotel tiers.</p>
             </div>
             <Link className="text-link" to={state.slug === 'jaipur' ? '/packages?state=rajasthan' : `/packages?state=${encodeURIComponent(state.slug)}`}>View all {state.name} packages <ArrowRight size={15} /></Link>
@@ -291,7 +369,11 @@ export default function StateDetails() {
               <div className="section-header" style={{ marginBottom: '1.35rem' }}>
                 <div>
                   <span className="section-kicker">— &nbsp; HOTEL &amp; STAY OPTIONS</span>
-                  <h2>Stay comfortably in {state.name}</h2>
+                  <h2>
+                    {(state.slug === 'rajasthan' || state.slug === 'delhi')
+                      ? '3★–5★ Hotel & Private Car Options'
+                      : `Stay comfortably in ${state.name}`}
+                  </h2>
                   <p className="muted">Hotel stay is optional and confirmed separately with clear room categories in your written quotation.</p>
                 </div>
               </div>
@@ -336,7 +418,13 @@ export default function StateDetails() {
           <div className="section-header">
             <div>
               <span className="section-kicker">— &nbsp; PLACES &amp; CITIES TO EXPLORE</span>
-              <h2>Where we take you in {state.name}</h2>
+              <h2>
+                {state.slug === 'rajasthan'
+                  ? 'Best Cities to Visit in Rajasthan'
+                  : state.slug === 'delhi'
+                    ? 'Best Areas & Sightseeing Hubs in Delhi / NCR'
+                    : `Where we take you in ${state.name}`}
+              </h2>
               <p className="muted">
                 Explore {cities.slice(0, 4).map((c) => c.name).join(', ')}{cities.length > 4 ? ` and ${cities.length - 4} more stops` : ''} across {state.name} — each city guide lists sights, ideal stay duration, and direct chauffeur customization.
               </p>
@@ -384,6 +472,40 @@ export default function StateDetails() {
           </div>
         </div>
       </section>
+
+      {state.slug === 'rajasthan' && (
+        <section className="section section-alt">
+          <div className="container">
+            <div className="section-header">
+              <div>
+                <span className="section-kicker">— &nbsp; RAJASTHAN TRAVEL FAQS</span>
+                <h2>Rajasthan Tour Packages FAQs</h2>
+              </div>
+              <Link className="text-link" to="/packages?state=rajasthan">
+                Compare Rajasthan packages with price <ArrowRight size={15} />
+              </Link>
+            </div>
+            <div className="faq-grid">
+              {RAJASTHAN_FAQS.map((item, index) => (
+                <article className="faq-item" key={item.q}>
+                  <button
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={openFaq === index}
+                    onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
+                  >
+                    <span>{item.q}</span>
+                    {openFaq === index ? <Minus size={17} /> : <Plus size={17} />}
+                  </button>
+                  <div className={`faq-body-wrap ${openFaq === index ? 'faq-open' : ''}`}>
+                    <div className="faq-body">{item.a}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section state-custom-cta-section">
         <div className="container">

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, MapPin, Pause, Play, Quote, Star } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../common/AsyncState';
@@ -36,6 +36,7 @@ function ReviewerAvatar({ name, avatar }) {
 
 export default function GuestReviewsSection({ reviews = [], loading = false, error = '', onRetry }) {
   const { t } = useLanguage();
+  const sectionRef = useRef(null);
   const [visibleCount, setVisibleCount] = useState(() => {
     if (typeof window === 'undefined') return 3;
     if (window.innerWidth <= 680) return 1;
@@ -45,18 +46,46 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
+  const [isInView, setIsInView] = useState(false);
 
   const total = reviews.length;
 
   useEffect(() => {
-    const updateCount = () => {
-      if (window.innerWidth <= 680) setVisibleCount(1);
-      else if (window.innerWidth <= 1040) setVisibleCount(2);
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mqSmall = window.matchMedia('(max-width: 680px)');
+    const mqMid = window.matchMedia('(max-width: 1040px)');
+    const syncCount = () => {
+      if (mqSmall.matches) setVisibleCount(1);
+      else if (mqMid.matches) setVisibleCount(2);
       else setVisibleCount(3);
     };
-    window.addEventListener('resize', updateCount);
-    return () => window.removeEventListener('resize', updateCount);
+    syncCount();
+    mqSmall.addEventListener?.('change', syncCount);
+    mqMid.addEventListener?.('change', syncCount);
+    return () => {
+      mqSmall.removeEventListener?.('change', syncCount);
+      mqMid.removeEventListener?.('change', syncCount);
+    };
   }, []);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || total <= 1) return undefined;
+    if (typeof IntersectionObserver !== 'function') {
+      setIsInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === el) setIsInView(entry.isIntersecting);
+        });
+      },
+      { rootMargin: '120px 0px', threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [total]);
 
   // Duplicate head cards at the tail so the horizontal track wraps seamlessly forever.
   const loopSlides = useMemo(() => {
@@ -70,13 +99,13 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
   }, [total]);
 
   useEffect(() => {
-    if (isPaused || total <= 1) return undefined;
+    if (isPaused || !isInView || total <= 1) return undefined;
     const timer = window.setInterval(() => {
       setAnimate(true);
       setIndex((current) => current + 1);
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [isPaused, total]);
+  }, [isPaused, isInView, total]);
 
   const handleTransitionEnd = () => {
     if (index >= total) {
@@ -125,7 +154,7 @@ export default function GuestReviewsSection({ reviews = [], loading = false, err
   const displayIndex = total ? (index % total) + 1 : 0;
 
   return (
-    <section className="section reviews-showcase-section" aria-label="Guest reviews">
+    <section ref={sectionRef} className="section reviews-showcase-section" aria-label="Guest reviews">
       <div className="container">
         <div className="reviews-showcase-head">
           <div>

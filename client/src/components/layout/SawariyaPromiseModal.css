@@ -208,7 +208,7 @@ dialog.promise-dialog[open]:where(:not([data-closing]))::backdrop {
 
 .promise-header h2 {
   margin: 0;
-  font-family: var(--theme-font-heading, 'Cormorant Garamond', Georgia, serif);
+  font-family: var(--theme-font-heading, 'Playfair Display', Georgia, serif);
   font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.88rem);
   font-weight: 700;
   line-height: 1.12;

@@ -13,12 +13,10 @@ const DIST_DIR = path.join(CLIENT_DIR, 'dist');
 const SEED_DIR = path.join(ROOT_DIR, 'server/scripts/seeds/data');
 const ADDITIONAL_APP_ROUTES = [
   '/admin',
-  '/destinations',
   '/login',
   '/my-bookings',
   '/register',
-  '/stories',
-  '/travel-styles'
+  '/stories'
 ];
 const PRIVATE_ROUTE_ROBOTS = new Map([
   ['/admin', 'noindex, nofollow'],
@@ -235,6 +233,7 @@ function getStaticRoutePaths() {
   const languageCodes = getSupportedLanguageCodes();
 
   for (const code of languageCodes) {
+    if (code === 'en') continue;
     paths.add(`/${code}`);
     for (const routePath of appRoutes) {
       paths.add(routePath === '/' ? `/${code}` : `/${code}${routePath}`);
@@ -246,6 +245,7 @@ function getStaticRoutePaths() {
 
 function getRouteOutputPath(routePath) {
   if (routePath === '/') return path.join(DIST_DIR, 'index.html');
+  if (routePath === '/does-not-exist-404') return path.join(DIST_DIR, '404.html');
   return path.join(DIST_DIR, `${routePath.replace(/^\/+/, '')}.html`);
 }
 
@@ -623,7 +623,7 @@ async function main() {
   }
   const templateHtml = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
   const routePaths = writeStaticRouteShells(templateHtml);
-  const routes = extractSitemapRoutes();
+  const routes = [...extractSitemapRoutes(), '/does-not-exist-404'];
   const browser = await findBrowserExecutable();
 
   const seedApi = buildSeedCatalogApi();

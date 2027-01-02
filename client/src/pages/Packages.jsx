@@ -10,7 +10,7 @@ import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcas
 import SawariyaStandardBanner from '../components/packages/SawariyaStandardBanner';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
-import { buildBreadcrumbListSchema, formatSeoTitle, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, formatSeoTitle, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta, WEBSITE_ID } from '../utils/seo';
 
 const MIN_BUDGET_INR = 2000;
 const MAX_BUDGET_INR = 100000;
@@ -33,22 +33,25 @@ export default function Packages() {
   useEffect(() => {
     const activeCatLabel = category && category !== 'All' ? category : 'All Categories';
     const activeStateLabel = stateFilter && stateFilter !== 'all' ? (stateDisplayNames[stateFilter] || stateFilter) : 'India';
+    const isDefaultAllPackages = (!category || category === 'All') && (!stateFilter || stateFilter === 'all');
     const titlePrefix = category && category !== 'All'
       ? `${category} Private Tour Packages`
       : stateFilter && stateFilter !== 'all'
         ? `${activeStateLabel} Private Tour Packages`
-        : 'India Private Tour Packages & Fares';
+        : 'India Private Tour Packages with Price';
 
     const sourceList = (items.length ? items : allCatalogPackages).slice(0, 15);
     const activeDescription = category && category !== 'All'
       ? `Browse private ${category} chauffeur tour packages in India${stateFilter !== 'all' ? ` covering ${activeStateLabel}` : ''}. Transparent INR & USD starting fares with 3★–5★ hotels.`
       : stateFilter && stateFilter !== 'all'
         ? `Compare curated ${activeStateLabel} private car tour packages with vetted chauffeurs, day-wise itineraries, and flexible car-only or 3★–5★ stay tiers.`
-        : 'Compare curated Golden Triangle, Rajasthan & Uttar Pradesh private chauffeur packages with transparent starting fares and optional 3★–5★ hotel stays.';
+        : 'Compare India tour packages with price: same-day tours ₹2,900–₹6,500, Rajasthan & Golden Triangle ₹16,000–₹38,000 & 4★–5★ car tours ₹45,000–₹96,000.';
 
     updatePageMeta({
       title: language === 'en'
-        ? formatSeoTitle(titlePrefix, { fallback: 'India Private Tour Packages' })
+        ? (isDefaultAllPackages
+          ? 'India Private Tour Packages with Price | Sawariya Travels'
+          : formatSeoTitle(titlePrefix, { fallback: 'India Private Tour Packages' }))
         : formatSeoTitle(t('pages.packagesTitle')),
       description: language === 'en'
         ? activeDescription
@@ -67,6 +70,8 @@ export default function Packages() {
             '@type': 'CollectionPage',
             name: `${titlePrefix} (${activeCatLabel})`,
             url: resolveAbsoluteUrl('/packages'),
+            isPartOf: { '@id': WEBSITE_ID },
+            about: { '@id': TRAVEL_AGENCY_ID },
             mainEntity: {
               '@type': 'ItemList',
               itemListElement: sourceList.map((p, idx) => ({
@@ -192,9 +197,16 @@ export default function Packages() {
         <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Tour Packages', path: '/packages' }]} />
         <h1>{t('pages.packagesTitle')}</h1>
         <p className="muted">
-          {language === 'en'
-            ? 'Browse verified Golden Triangle (Delhi – Agra – Jaipur), Rajasthan heritage, Uttar Pradesh spiritual, and Pan-India private tour packages. Every itinerary includes a dedicated AC car and English-conversant chauffeur, available as car-only or with optional 3★, 4★, and 5★ hotel tiers tailored to your travel pace.'
-            : t('pages.packagesSubtitle')}
+          {language === 'en' ? (
+            <>
+              Browse curated India tour packages with upfront transparent prices —{' '}
+              <Link to="/explore/rajasthan" style={{ textDecoration: 'underline', textUnderlineOffset: 3, fontWeight: 600 }}>Rajasthan tour packages</Link> and{' '}
+              <Link to="/packages/golden-triangle-classic" style={{ textDecoration: 'underline', textUnderlineOffset: 3, fontWeight: 600 }}>Golden Triangle tour packages</Link>{' '}
+              from ₹16,000–₹38,000, same-day sightseeing tours under ₹5,000–₹6,500 (₹2,900–₹3,500 Jaipur &amp; ₹6,500 Delhi–Agra), and Superior 4★ &amp; Luxury 5★ private driver tiers ₹45,000–₹96,000.
+            </>
+          ) : (
+            t('pages.packagesSubtitle')
+          )}
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '0.85rem 0 1.35rem' }}>
           <Link to="/custom-trip" className="btn btn-primary">Customize Your Own Itinerary <ArrowRight size={15} /></Link>
@@ -262,6 +274,13 @@ export default function Packages() {
               <span>{formatPrice(MIN_BUDGET_INR)} <small>({formatUsd(MIN_BUDGET_INR)})</small></span>
               <span>{formatPrice(MAX_BUDGET_INR)} <small>({formatUsd(MAX_BUDGET_INR)})</small></span>
             </div>
+          </div>
+        </div>
+
+        <div className="section-header" style={{ marginTop: '0.75rem', marginBottom: '1rem' }}>
+          <div>
+            <span className="section-kicker">— &nbsp; TRANSPARENT FIXED &amp; TIERED TARIFFS</span>
+            <h2>{category === 'All' ? 'All India Private Tour Packages' : `${category} Tour Packages`}</h2>
           </div>
         </div>
 

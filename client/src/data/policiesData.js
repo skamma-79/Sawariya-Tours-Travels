@@ -1,7 +1,7 @@
 export const POLICY_META = {
   brandName: 'Sawariya Tour and Travels',
   positioning: 'Premium Private Travel Experiences Across India',
-  domain: 'SawariyaToursTravels.in',
+  domain: 'SawariyaTourTravels.in',
   founder: 'Rohit Sawariya',
   effectiveDate: '1 January 2026',
   lastUpdated: '30 December 2026',
@@ -243,7 +243,7 @@ export const POLICIES = {
       ['Domestic Bank Transfer (NEFT / IMPS / RTGS)', 'Operational Today (Verified)', 'Preferred for multi-day package deposits and corporate settlements in INR'],
       ['International Bank Wire (SWIFT)', 'Available on Written Invoice Request', 'Official account coordinates provided directly on signed invoice; sender bears international wire/intermediary fees'],
       ['INR Cash Arrival Balance (Permitted Thresholds)', 'Operational Only Where Agreed', 'Available strictly for balance settlement within lawful Indian statutory cash limits when confirmed in writing'],
-      ['Automated Online Card / Gateway Checkout (Visa, Mastercard, Amex, Razorpay, PayPal)', 'Not Enabled on Website', 'No automated card gateway checkout is live on SawariyaToursTravels.in at this stage; never enter card details on external spoof links']
+      ['Automated Online Card / Gateway Checkout (Visa, Mastercard, Amex, Razorpay, PayPal)', 'Not Enabled on Website', 'No automated card gateway checkout is live on SawariyaTourTravels.in at this stage; never enter card details on external spoof links']
     ],
     sections: [
       {
@@ -280,7 +280,7 @@ export const POLICIES = {
       {
         heading: '5. Chargebacks, Disputed Transactions & Card Security',
         points: [
-          'Zero Stored Card Data: SawariyaToursTravels.in does not collect, process, or store raw credit/debit card numbers, expiry dates, CVVs, or banking passwords.',
+          'Zero Stored Card Data: SawariyaTourTravels.in does not collect, process, or store raw credit/debit card numbers, expiry dates, CVVs, or banking passwords.',
           'Dispute Resolution First: If you spot any billing error, write immediately to info@sawariyatourtravels.in (+91 7374817474) so we can audit and resolve discrepancies directly without delay.',
           'Anti-Fraud Warning: Verify all bank details directly through info@sawariyatourtravels.in or +91 7374817474 / +91 8561997438. Do not transfer funds to unverified personal accounts.'
         ]
@@ -361,7 +361,7 @@ export const POLICIES = {
     seoDescription:
       'Read transparent service scope, private vehicle assignment, luggage limits, chauffeur guidelines, corporate travel terms, and Indian governing law.',
     intro:
-      'These Terms & Conditions govern all bespoke private chauffeur tours, intercity cab transfers, multi-day packages, corporate travel services, and optional accommodation bookings arranged through Sawariya Tour and Travels (SawariyaToursTravels.in).',
+      'These Terms & Conditions govern all bespoke private chauffeur tours, intercity cab transfers, multi-day packages, corporate travel services, and optional accommodation bookings arranged through Sawariya Tour and Travels (SawariyaTourTravels.in).',
     sections: [
       {
         heading: '1. Scope of Services & Pricing Basis',

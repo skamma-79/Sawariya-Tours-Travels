@@ -9,7 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { POLICIES, POLICY_META, POLICY_NAV } from '../data/policiesData';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta, WEBSITE_ID } from '../utils/seo';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import './PolicyPage.css';
 
@@ -79,7 +79,9 @@ export default function PolicyPage() {
             '@type': 'WebPage',
             name: content.title,
             description: content.seoDescription || content.intro,
-            url: resolveAbsoluteUrl(policyPath)
+            url: resolveAbsoluteUrl(policyPath),
+            isPartOf: { '@id': WEBSITE_ID },
+            publisher: { '@id': TRAVEL_AGENCY_ID }
           }
         ].filter(Boolean)
       }

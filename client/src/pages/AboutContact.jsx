@@ -13,7 +13,7 @@ import {
   validatePhoneField,
   validateRequiredText
 } from '../utils/inquiryValidation';
-import { buildBreadcrumbListSchema, getSiteUrl, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta, WEBSITE_ID } from '../utils/seo';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import './AboutContact.css';
@@ -33,32 +33,33 @@ export default function AboutContact() {
   };
 
   useEffect(() => {
-    const siteUrl = getSiteUrl();
     const activePath = isContactRoute ? '/contact' : '/about';
 
     const pageSchema = isContactRoute
       ? {
           '@type': 'ContactPage',
-          name: 'Contact Sawariya Tour and Travels',
+          name: 'Contact Sawariya Tours and Travels',
           description: 'Reservations phone, WhatsApp, and direct quotation inquiry desk for private India tours and chauffeur-driven cabs.',
           url: resolveAbsoluteUrl('/contact'),
-          mainEntity: { '@id': `${siteUrl}/#travelagency` }
+          isPartOf: { '@id': WEBSITE_ID },
+          mainEntity: { '@id': TRAVEL_AGENCY_ID }
         }
       : {
           '@type': 'AboutPage',
-          name: 'About Sawariya Tour and Travels',
+          name: 'About Sawariya Tours and Travels',
           description: `Company overview and founder profile for ${FOUNDER_PROFILE.name} (operating private India chauffeur tours since ${FOUNDER_PROFILE.foundedYear}).`,
           url: resolveAbsoluteUrl('/about'),
-          mainEntity: { '@id': `${siteUrl}/#travelagency` }
+          isPartOf: { '@id': WEBSITE_ID },
+          mainEntity: { '@id': TRAVEL_AGENCY_ID }
         };
 
     updatePageMeta({
       title: isContactRoute
-        ? 'Contact & Private Cab Inquiry Desk | Sawariya Travels'
-        : `About Us — Private Tours Since ${FOUNDER_PROFILE.foundedYear} | Sawariya Travels`,
+        ? 'Contact Sawariya Tours & Travels | India Booking Desk'
+        : 'Jaipur Tour and Travels Since 2014 | Sawariya Travels',
       description: isContactRoute
-        ? 'Contact Sawariya Tour and Travels by phone (+91 7374817474), WhatsApp or email for private India tour quotes, outstation cabs & corporate billing.'
-        : `Founded in ${FOUNDER_PROFILE.foundedYear} by ${FOUNDER_PROFILE.name} (${FOUNDER_PROFILE.experienceYears} years experience), Sawariya Tour and Travels provides private chauffeur tours across India.`,
+        ? 'Contact Sawariya Tours and Travels in Jaipur, Delhi & UP (+91 7374817474 / info@sawariyatourtravels.in) for tour quotes, outstation cabs & corporate bills.'
+        : 'Meet founder Rohit Sawariya and Sawariya Tour and Travels, operating private AC chauffeur cars across Jaipur, Delhi NCR, UP & Rajasthan since 2014.',
       canonicalPath: activePath,
       robots: 'index, follow',
       image: '/images/og-sawariya-tours-travels.jpg',
@@ -120,11 +121,11 @@ export default function AboutContact() {
               ? '— \u00A0 RESERVATIONS, QUOTATIONS & SUPPORT DESK'
               : `— \u00A0 SINCE ${FOUNDER_PROFILE.foundedYear} · ${FOUNDER_PROFILE.baseCity.toUpperCase()}`}
           </span>
-          <h1>{isContactRoute ? 'Contact Sawariya Tour and Travels' : 'About Sawariya Tour and Travels'}</h1>
+          <h1>{isContactRoute ? 'Contact Sawariya Tours and Travels — Quotes & Desk' : `About Sawariya Tours and Travels (Jaipur, Delhi & UP Since ${FOUNDER_PROFILE.foundedYear})`}</h1>
           <p className="muted">
             {isContactRoute
-              ? `Reach our Delhi, UP & Rajasthan reservations desk by phone (+91 ${FOUNDER_PROFILE.phones[0]} / +91 ${FOUNDER_PROFILE.phones[1]}), WhatsApp, or email for written private tour quotations, local car rentals, and outstation cab support.`
-              : `Established in ${FOUNDER_PROFILE.foundedYear} by ${FOUNDER_PROFILE.name}, delivering private AC chauffeur tours, curated multi-city journeys, and transparent car rentals across India.`}
+              ? `Reach our Jaipur, Delhi / NCR, and Uttar Pradesh reservations desk directly by phone (+91 ${FOUNDER_PROFILE.phones[0]} / +91 ${FOUNDER_PROFILE.phones[1]}), WhatsApp, or ${FOUNDER_PROFILE.companyEmail} for written private tour quotes, airport pickup transfers, or corporate GST inquiries.`
+              : `Founded in ${FOUNDER_PROFILE.foundedYear} by ${FOUNDER_PROFILE.name}, Sawariya Tour and Travels delivers private AC chauffeur journeys, curated Rajasthan and Golden Triangle tours, and transparent intercity cab service across Jaipur, Delhi / NCR, Uttar Pradesh, and Pan-India.`}
           </p>
         </div>
 

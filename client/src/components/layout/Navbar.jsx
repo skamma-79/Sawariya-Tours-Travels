@@ -19,6 +19,7 @@ export default function Navbar() {
   const [expandedDrawerItem, setExpandedDrawerItem] = useState('');
   const closeTimerRef = useRef(null);
   const navRef = useRef(null);
+  const progressBarRef = useRef(null);
   const [savedTrips, setSavedTrips] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('stt_wishlist') || '[]');
@@ -29,7 +30,6 @@ export default function Navbar() {
       return [];
     }
   });
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   const navItems = useMemo(
     () => buildNavItems((amt) => `${formatPrice(amt)} · ${formatUsd(amt)}`, t, { vehicles, packages, states, featuredCities, allCities, routes }),
@@ -40,13 +40,23 @@ export default function Navbar() {
     const updateSavedTrips = (event) => {
       setSavedTrips(event.detail || []);
     };
-    const updateProgress = () => {
+    let ticking = false;
+    const applyProgress = () => {
+      ticking = false;
+      const bar = progressBarRef.current;
+      if (!bar) return;
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0);
+      const ratio = scrollableHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    const updateProgress = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(applyProgress);
     };
     window.addEventListener('stt:wishlist-updated', updateSavedTrips);
     window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
+    applyProgress();
     return () => {
       window.removeEventListener('stt:wishlist-updated', updateSavedTrips);
       window.removeEventListener('scroll', updateProgress);
@@ -128,7 +138,7 @@ export default function Navbar() {
   return (
     <>
       <header className="navbar">
-        <div className="scroll-progress" aria-hidden="true"><i style={{ transform: `scaleX(${scrollProgress / 100})` }} /></div>
+        <div className="scroll-progress" aria-hidden="true"><i ref={progressBarRef} style={{ transform: 'scaleX(0)' }} /></div>
         <div className="container nav-inner">
           <Link to="/" className="brand-home" aria-label="Sawariya Tour and Travels home" data-no-translate><BrandLogo /></Link>
 
@@ -347,6 +357,8 @@ export default function Navbar() {
                                   <img
                                     src={subItem.image}
                                     alt=""
+                                    width={40}
+                                    height={40}
                                     className="drawer-submenu-thumb"
                                     loading="lazy"
                                     fetchpriority="low"

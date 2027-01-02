@@ -101,10 +101,30 @@ export default function WhyTravelWithUs() {
   const offsetProgressRef = useRef(0);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isInView, setIsInView] = useState(false);
   const [isPaused, setIsPaused] = useState(() =>
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
   );
+
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return undefined;
+    if (typeof IntersectionObserver !== 'function') {
+      setIsInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === el) setIsInView(entry.isIntersecting);
+        });
+      },
+      { rootMargin: '120px 0px', threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Fallback --sibling-index custom property for older browsers without native sibling-index()
   useEffect(() => {
@@ -121,9 +141,9 @@ export default function WhyTravelWithUs() {
     });
   }, []);
 
-  // Continuous automated 60fps beam progression across points 01 -> 08 (starts immediately on load)
+  // Automated throttled (~30fps) beam progression across points 01 -> 08 only when visible in viewport
   useEffect(() => {
-    if (isPaused) {
+    if (isPaused || !isInView) {
       const staticRatio = activeIndex / (POINT_COUNT - 1);
       offsetProgressRef.current = staticRatio;
       canvasRef.current?.style.setProperty('--beam-progress', String(staticRatio));
@@ -132,6 +152,7 @@ export default function WhyTravelWithUs() {
 
     let rafId = 0;
     let lastTs = null;
+    let lastPaintTs = 0;
     let lastReportedIdx = activeIndex;
 
     const tick = (ts) => {
@@ -139,21 +160,23 @@ export default function WhyTravelWithUs() {
       const dt = Math.min(Math.max(0, ts - lastTs), 50);
       lastTs = ts;
 
-      // Advance smoothly and wrap cleanly after reaching node 08 + brief hold
       const totalCycleRatio = dt / SWEEP_CYCLE_MS;
       const nextProgress = (offsetProgressRef.current + totalCycleRatio) % 1.14;
       offsetProgressRef.current = nextProgress;
 
-      const clampedBeam = Math.min(1, nextProgress);
-      canvasRef.current?.style.setProperty('--beam-progress', clampedBeam.toFixed(4));
+      if (ts - lastPaintTs >= 32) {
+        lastPaintTs = ts;
+        const clampedBeam = Math.min(1, nextProgress);
+        canvasRef.current?.style.setProperty('--beam-progress', clampedBeam.toFixed(3));
 
-      const arrivedIdx = Math.min(
-        POINT_COUNT - 1,
-        Math.floor(clampedBeam * (POINT_COUNT - 1) + 0.05)
-      );
-      if (arrivedIdx !== lastReportedIdx) {
-        lastReportedIdx = arrivedIdx;
-        setActiveIndex(arrivedIdx);
+        const arrivedIdx = Math.min(
+          POINT_COUNT - 1,
+          Math.floor(clampedBeam * (POINT_COUNT - 1) + 0.05)
+        );
+        if (arrivedIdx !== lastReportedIdx) {
+          lastReportedIdx = arrivedIdx;
+          setActiveIndex(arrivedIdx);
+        }
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -163,7 +186,7 @@ export default function WhyTravelWithUs() {
     return () => window.cancelAnimationFrame(rafId);
     // Intentionally omit activeIndex so rAF runs uninterrupted; clicks update offsetProgressRef directly.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPaused]);
+  }, [isPaused, isInView]);
 
   // Keep horizontal rail framed cleanly on large desktop screens only if ever overflowing
   useEffect(() => {

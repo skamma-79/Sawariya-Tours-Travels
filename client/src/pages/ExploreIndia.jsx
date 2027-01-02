@@ -6,7 +6,7 @@ import { useCatalog } from '../context/CatalogContext';
 import { buildCustomTripUrl } from '../utils/customTrip';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta, WEBSITE_ID } from '../utils/seo';
 import './StateCityDetails.css';
 
 export default function ExploreIndia() {
@@ -22,8 +22,8 @@ export default function ExploreIndia() {
     }));
 
     updatePageMeta({
-      title: 'Explore India Destinations by State | Sawariya Travels',
-      description: 'Discover Rajasthan, Delhi, Uttar Pradesh, Goa, Kerala, Kashmir & Himachal Pradesh with private chauffeur tours, multi-city routes and optional hotel stays.',
+      title: 'India Private Tours by State | Sawariya Tours & Travels',
+      description: 'Explore curated India private tours across Rajasthan, Delhi NCR, Uttar Pradesh, Goa, Kerala, Kashmir & Himachal with personal chauffeurs & clear pricing.',
       canonicalPath: '/explore',
       robots: 'index, follow',
       image: '/images/home/jaipur-hawa-mahal.webp',
@@ -36,8 +36,10 @@ export default function ExploreIndia() {
           ]),
           {
             '@type': 'CollectionPage',
-            name: 'Explore India Destinations by State',
+            name: 'India Private Tours by State & Circuit',
             url: resolveAbsoluteUrl('/explore'),
+            isPartOf: { '@id': WEBSITE_ID },
+            about: { '@id': TRAVEL_AGENCY_ID },
             mainEntity: {
               '@type': 'ItemList',
               itemListElement: stateListItems
@@ -55,8 +57,8 @@ export default function ExploreIndia() {
         <div className="section-header">
           <div>
             <span className="section-kicker">— &nbsp; DESTINATIONS ACROSS INDIA</span>
-            <h1>Explore India by State</h1>
-            <p className="muted">Choose any state to view multi-city routes, unique destination guides, hotel stay options, packages and state-specific custom trip planning.</p>
+            <h1>India Private Tours by State &amp; Circuit</h1>
+            <p className="muted">Plan multi-city India private tours across seven flagship regions — Rajasthan, Delhi / NCR, Uttar Pradesh, Goa, Kerala, Kashmir, and Himachal Pradesh — with one dedicated AC vehicle, an experienced chauffeur, and optional 3★–5★ hotel stays.</p>
           </div>
         </div>
 

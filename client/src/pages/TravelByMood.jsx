@@ -6,7 +6,7 @@ import {
 import { useCatalog } from '../context/CatalogContext';
 import { buildCustomTripUrl, getAccommodationLabel } from '../utils/customTrip';
 import { useLanguage } from '../context/LanguageContext';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta, WEBSITE_ID } from '../utils/seo';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
 import './TravelByMood.css';
@@ -206,9 +206,9 @@ export default function TravelByMood() {
 
     updatePageMeta({
       title: language === 'en'
-        ? 'Travel by Mood: Curated India Tours | Sawariya Travels'
+        ? 'India Private Tour Styles & Moods | Sawariya Travels'
         : `${t('moodsSection.title')} | Sawariya Travels`,
-      description: 'Explore private India chauffeur tours by travel mood: family holidays, romantic lakes, spiritual circuits, wildlife safaris, desert dunes & group convoys.',
+      description: 'Browse India private tours by travel mood: family holidays, romantic Udaipur lakes, Varanasi spiritual trips, Thar dunes, wildlife safaris & luxury stays.',
       canonicalPath: '/travel-by-mood',
       robots: 'index, follow',
       image: moods[0]?.image || '/images/home/udaipur-lake-pichola.webp',
@@ -223,6 +223,8 @@ export default function TravelByMood() {
             '@type': 'CollectionPage',
             name: 'India Tours by Travel Mood & Style',
             url: resolveAbsoluteUrl('/travel-by-mood'),
+            isPartOf: { '@id': WEBSITE_ID },
+            about: { '@id': TRAVEL_AGENCY_ID },
             mainEntity: {
               '@type': 'ItemList',
               itemListElement: moodItems
@@ -252,9 +254,9 @@ export default function TravelByMood() {
         <PageBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Travel by Mood', path: '/travel-by-mood' }]} />
         <div className="mood-page-head">
           <span className="section-kicker">{t('moodsSection.kicker')}</span>
-          <h1>{t('moodsSection.title')}</h1>
+          <h1>{language === 'en' ? 'India Private Tours by Travel Style & Mood' : t('moodsSection.title')}</h1>
           <p className="muted">
-            Every travel style calls for a different daily rhythm, vehicle cabin (Swift Dzire, Etios, Ertiga, or Innova Crysta), hotel category, and sightseeing pace. Select a travel mood below to compare curated regional formats, recommended routes, and matching packages.
+            Select the travel pace that fits your group — family holidays with spacious 6–7 passenger Innova Crystas, quiet lakefront romantic escapes in Udaipur, unhurried Varanasi &amp; Ayodhya darshan circuits, pre-dawn Ranthambore tiger gate transfers, or Himalayan and Kerala nature retreats.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: '0.85rem' }}>
             <Link to="/packages" className="btn btn-outline">Browse All Tour Packages</Link>

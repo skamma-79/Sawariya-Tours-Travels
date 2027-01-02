@@ -83,6 +83,10 @@ function createApp(options = {}) {
     );
   }
 
+  app.use('/api', (_req, res, next) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    next();
+  });
   app.use('/api', apiRoutes);
   app.use(notFoundHandler);
   app.use(errorHandler);

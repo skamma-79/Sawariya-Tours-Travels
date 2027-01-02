@@ -328,6 +328,7 @@ test('CORS strict allowlist supports comma-separated origins & blocks unlisted o
     });
     assert.equal(allowedRes.status, 200);
     assert.equal(allowedRes.headers.get('access-control-allow-origin'), 'https://sawariya-tours-travels.vercel.app');
+    assert.equal(allowedRes.headers.get('x-robots-tag'), 'noindex, nofollow');
     const health = await allowedRes.json();
     assert.equal(health.success, true);
     assert.equal(health.error, null);

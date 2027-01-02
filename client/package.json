@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/generateSitemap.mjs",
+    "prebuild": "node scripts/generateSitemap.mjs && node scripts/generateRobots.mjs",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },

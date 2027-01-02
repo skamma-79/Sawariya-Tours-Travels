@@ -6,7 +6,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PageBreadcrumb from '../components/common/PageBreadcrumb';
-import { buildBreadcrumbListSchema, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta } from '../utils/seo';
 import PriceWithUsd from '../components/common/PriceWithUsd';
 import BookRideForm from '../components/fleet/BookRideForm';
 import CorporateTravelShowcase from '../components/fleet/CorporateTravelShowcase';
@@ -82,10 +82,10 @@ export default function BookRide() {
 
     updatePageMeta({
       title: language === 'en'
-        ? 'Outstation Cab Booking & One-Way Fares | Sawariya Travels'
+        ? 'Jaipur Taxi Service & Outstation Cab Fares | Sawariya'
         : `${mode === 'routes' ? t('routesSection.title') : t('pages.bookRideTitle')} | Sawariya Travels`,
       description: language === 'en'
-        ? 'Book private outstation cabs & fixed one-way drops from Delhi NCR & Jaipur to Agra, Udaipur, Jodhpur & Varanasi with transparent tariffs & GST billing.'
+        ? 'Book reliable Jaipur taxi service & one-way cabs: Delhi to Agra ₹3,399, Delhi to Jaipur ₹3,499, Jaipur to Udaipur ₹5,399. Fixed AC chauffeur tariffs.'
         : 'Book private outstation cabs and fixed one-way drops across Delhi, Rajasthan and Uttar Pradesh.',
       canonicalPath: '/book-a-ride',
       robots: 'index, follow',
@@ -102,6 +102,7 @@ export default function BookRide() {
             name: 'Intercity & Outstation Private Cab Service India',
             serviceType: 'TaxiService',
             url: resolveAbsoluteUrl('/book-a-ride'),
+            provider: { '@id': TRAVEL_AGENCY_ID },
             areaServed: ['Delhi / NCR', 'Uttar Pradesh', 'Rajasthan', 'Haryana', 'India'],
             hasOfferCatalog: {
               '@type': 'OfferCatalog',
@@ -272,10 +273,16 @@ export default function BookRide() {
           <div className="book-ride-mode-head" style={{ marginBottom: 0 }}>
             <div>
               <span className="section-kicker">{t('routesSection.kicker')}</span>
-              <h1>{mode === 'routes' ? t('routesSection.title') : t('pages.bookRideTitle')}</h1>
+              <h1>
+                {language === 'en'
+                  ? (mode === 'routes'
+                    ? 'Jaipur Taxi Service & Outstation One-Way Cab Booking'
+                    : 'Book a Private City or Intercity Chauffeur Cab')
+                  : (mode === 'routes' ? t('routesSection.title') : t('pages.bookRideTitle'))}
+              </h1>
               <p className="muted">
                 {mode === 'routes'
-                  ? 'Filter fixed one-way drops or round-trip outstation routes from Delhi / NCR, Jaipur, Uttar Pradesh, and Haryana. Select your pickup hub (airport, railway station, hotel, or custom address), vehicle class, and stops to preview a live private AC chauffeur fare.'
+                  ? 'Book transparent one-way drops or round-trip highway cabs from Jaipur, Delhi / NCR, IGI Airport, Agra, and Haryana. Lock in fixed all-inclusive sedan fares — Delhi to Agra at ₹3,399, Delhi to Jaipur at ₹3,499, Jaipur to Ajmer ₹2,299, Jaipur to Udaipur ₹5,399, or Jaipur to Jaisalmer ₹7,499 — with toll, state tax, fuel, and private chauffeur included.'
                   : 'Select your pickup state, destination city, and preferred private AC car for direct point-to-point city or highway transfers.'}
               </p>
             </div>

@@ -35,7 +35,7 @@ export default function CustomerDashboard() {
 
   useEffect(() => {
     updatePageMeta({
-      title: 'My Bookings & Shortlist | Sawariya Tour and Travels',
+      title: 'My Bookings & Shortlist | Sawariya Tours and Travels',
       description: 'Track your confirmed chauffeur bookings, check quote status, and submit verified guest reviews.',
       canonicalPath: '/my-bookings',
       robots: 'noindex, nofollow'
@@ -360,7 +360,7 @@ export default function CustomerDashboard() {
             <div className="card-body">
               <h2 style={{ fontSize: '1.15rem' }}><Star size={17} style={{ verticalAlign: '-2px', marginRight: 6 }} />Share Guest Feedback</h2>
               <p className="muted" style={{ fontSize: '0.86rem' }}>
-                Completed a trip with Sawariya Tour and Travels? Share your review (published after admin verification).
+                Completed a trip with Sawariya Tours and Travels? Share your review (published after admin verification).
               </p>
               <div className="grid-3" style={{ gap: '0.75rem' }}>
                 <div className="form-group">

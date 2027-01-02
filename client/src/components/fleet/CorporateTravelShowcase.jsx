@@ -80,10 +80,30 @@ export default function CorporateTravelShowcase() {
   const progressRef = useRef(0);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isInView, setIsInView] = useState(false);
   const [isPaused, setIsPaused] = useState(() =>
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
   );
+
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return undefined;
+    if (typeof IntersectionObserver !== 'function') {
+      setIsInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === el) setIsInView(entry.isIntersecting);
+        });
+      },
+      { rootMargin: '120px 0px', threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Fallback --sibling-index custom property for older browsers without native sibling-index()
   useEffect(() => {
@@ -100,9 +120,9 @@ export default function CorporateTravelShowcase() {
     });
   }, []);
 
-  // Continuous automated 60fps corporate circuit pulse across checkpoints 01 -> 06
+  // Automated throttled (~30fps) corporate circuit pulse across checkpoints 01 -> 06 when in viewport
   useEffect(() => {
-    if (isPaused) {
+    if (isPaused || !isInView) {
       const staticRatio = activeIndex / (CORP_COUNT - 1);
       progressRef.current = staticRatio;
       canvasRef.current?.style.setProperty('--corp-progress', String(staticRatio));
@@ -111,6 +131,7 @@ export default function CorporateTravelShowcase() {
 
     let rafId = 0;
     let lastTs = null;
+    let lastPaintTs = 0;
     let lastIdx = activeIndex;
 
     const tick = (ts) => {
@@ -121,16 +142,19 @@ export default function CorporateTravelShowcase() {
       const nextProgress = (progressRef.current + dt / CORP_CYCLE_MS) % 1.15;
       progressRef.current = nextProgress;
 
-      const clamped = Math.min(1, nextProgress);
-      canvasRef.current?.style.setProperty('--corp-progress', clamped.toFixed(4));
+      if (ts - lastPaintTs >= 32) {
+        lastPaintTs = ts;
+        const clamped = Math.min(1, nextProgress);
+        canvasRef.current?.style.setProperty('--corp-progress', clamped.toFixed(3));
 
-      const arrivedIdx = Math.min(
-        CORP_COUNT - 1,
-        Math.floor(clamped * (CORP_COUNT - 1) + 0.06)
-      );
-      if (arrivedIdx !== lastIdx) {
-        lastIdx = arrivedIdx;
-        setActiveIndex(arrivedIdx);
+        const arrivedIdx = Math.min(
+          CORP_COUNT - 1,
+          Math.floor(clamped * (CORP_COUNT - 1) + 0.06)
+        );
+        if (arrivedIdx !== lastIdx) {
+          lastIdx = arrivedIdx;
+          setActiveIndex(arrivedIdx);
+        }
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -140,7 +164,7 @@ export default function CorporateTravelShowcase() {
     return () => window.cancelAnimationFrame(rafId);
     // Intentionally omit activeIndex so rAF runs continuously; user selection updates progressRef.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPaused]);
+  }, [isPaused, isInView]);
 
   // Smooth horizontal focus tracking on desktop rail only when overflowing
   useEffect(() => {

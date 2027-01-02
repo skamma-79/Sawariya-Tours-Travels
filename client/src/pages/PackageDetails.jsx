@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Compass, PlaneLanding, PlaneTakeoff, Users } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, Minus, PlaneLanding, PlaneTakeoff, Plus, Users } from 'lucide-react';
 import { createBooking, fetchPackageBySlug } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { normalizePackage, useCatalog } from '../context/CatalogContext';
@@ -9,13 +9,14 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
+import PackageCard from '../components/packages/PackageCard';
 import PackageItineraryDetails from '../components/packages/PackageItineraryDetails';
 import PackageTierPreview from '../components/packages/PackageTierPreview';
 import SawariyaStandardBanner from '../components/packages/SawariyaStandardBanner';
 import WhatsAppIcon from '../components/layout/WhatsAppIcon';
 import { ApiErrorState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PriceWithUsd from '../components/common/PriceWithUsd';
-import { buildBreadcrumbListSchema, formatSeoTitle, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, formatSeoTitle, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta } from '../utils/seo';
 
 const resolveAccommodationPreset = (hotel = '') => {
   const lower = String(hotel).toLowerCase();
@@ -26,6 +27,65 @@ const resolveAccommodationPreset = (hotel = '') => {
   return 'Standard Stay';
 };
 
+const GOLDEN_TRIANGLE_FAQS = [
+  {
+    q: 'How much does the 5-day Golden Triangle tour by car cost from Delhi?',
+    a: 'Our 5 Days / 4 Nights Golden Triangle tour by private AC car starts at ₹26,000 (under ₹30,000) per vehicle for car-only touring across Delhi, Agra & Jaipur. If you prefer hotels bundled in one package, choose our Classic Golden Triangle Private Tour with 3★ (₹28,500), 4★ (₹45,000), or 5★ (₹74,500) tiers.'
+  },
+  {
+    q: 'What route and sights are included in this Delhi Agra Jaipur tour?',
+    a: 'Day 1 begins with Delhi hotel pickup & local monuments, Day 2 covers Delhi to Agra (Taj Mahal & Agra Fort), Day 3 continues from Agra to Jaipur via Fatehpur Sikri, Day 4 visits Amber Fort, Hawa Mahal, City Palace & Jal Mahal, and Day 5 concludes with Jaipur drop or Delhi return.'
+  },
+  {
+    q: 'Can we customize hotel categories (3★–5★) or vehicle type for international families?',
+    a: 'Yes. This private Golden Triangle tour package uses AC Innova Hycross / Innova Crysta by default (or Sedans / Tempo Travellers / Urbania for small or large groups) and accepts 3★ Boutique, 4★ Heritage, or 5★ Luxury hotel add-ons on request.'
+  },
+  {
+    q: 'What is included vs excluded in the ₹26,000 car-only fare?',
+    a: 'The ₹26,000 starting rate includes your private AC car, experienced chauffeur, flexible pickup/drop, and planned sightseeing. Monument tickets, meals, and tolls, parking & border permits (unless bundled in a custom written quote) are excluded and listed transparently.'
+  }
+];
+
+const PACKAGE_SEO_OVERRIDES = {
+  'golden-triangle-classic': {
+    title: 'Golden Triangle Tour 5 Days by Car | Sawariya Travels',
+    description: 'Book our 5-day Golden Triangle tour by car covering the Delhi Agra Jaipur route from ₹26,000 (under ₹30,000) with private AC car, driver, tolls & permits.',
+    h1: 'Golden Triangle Tour — 5 Days Delhi Agra Jaipur by Car'
+  },
+  'classic-golden-triangle-private-tour': {
+    title: 'Golden Triangle Private Tour 3★–5★ Stays | Sawariya',
+    description: 'Book a Golden Triangle private tour from Delhi (5D/4N) with a dedicated private driver & 3★–5★ stays: Standard ₹28,500, Superior ₹45,000, Luxury ₹74,500.',
+    h1: 'Classic Golden Triangle Private Tour with 3★–5★ Stays',
+    overview: 'Built for international couples, families, and small groups seeking a Golden Triangle India private driver with accommodations pre-arranged. Compare Golden Triangle India tour package prices for 1–2 guests (1 room + breakfast): Standard (Swift Dzire + 3★ Boutique) ₹28,500, Superior (Maruti Ertiga + 4★ Heritage) ₹45,000, and Luxury (Innova Crysta + 5★ Luxury) ₹74,500 on our 5D/4N route from Delhi.',
+    crossLinkPath: '/packages/golden-triangle-classic',
+    crossLinkLabel: 'Prefer car-only (₹26,000)? View Golden Triangle Tour by Car'
+  },
+  'jaipur-same-day-sightseeing': {
+    title: 'Jaipur One Day Tour Package by Car ₹3,500 | Sawariya',
+    description: 'Book a Jaipur one day tour package by car at ₹3,500 (under ₹5,000) for Amber Fort, Hawa Mahal & City Palace with private AC Jaipur sightseeing cab.',
+    h1: 'Jaipur One Day Tour Package by Car (Sightseeing Cab)',
+    overview: 'Explore Jaipur’s royal palaces and hilltop forts in 8–10 unhurried hours with our Jaipur one day tour package by car at ₹3,500 (under ₹5,000). Your dedicated AC Jaipur sightseeing cab and Jaipur darshan cab covers Amber Fort, Jal Mahal, Hawa Mahal, City Palace, Jantar Mantar & Nahargarh Sunset with clear Jaipur city tour taxi fare.',
+    crossLinkPath: '/explore/rajasthan/jaipur',
+    crossLinkLabel: 'Explore complete Jaipur Sightseeing Guide & hourly car rentals (₹1,599)'
+  },
+  'royal-rajasthan-heritage': {
+    title: 'Royal Rajasthan Tour Package 7 Days | Sawariya Travels',
+    description: 'Book our Royal Rajasthan tour package 7 days from Jaipur at ₹38,000 covering Jaipur, Jodhpur, Jaisalmer & Udaipur in a private AC car with chauffeur.',
+    h1: 'Royal Rajasthan Tour Package 7 Days from Jaipur',
+    overview: 'One of our most popular Rajasthan tour packages from Jaipur, this 7 Days / 6 Nights royal circuit starts at ₹38,000 in an AC Innova Hycross / Innova Crysta. Travel privately from Jaipur through Jodhpur (Mehrangarh Fort), Jaisalmer (Sonar Quila & Sam Sand Dunes), and Udaipur with optional 3★–5★ heritage stays.',
+    crossLinkPath: '/explore/rajasthan',
+    crossLinkLabel: 'Compare all Rajasthan Tour Packages (₹16,000–₹95,500)'
+  },
+  'agra-taj-same-day': {
+    title: 'Delhi to Agra Taj Mahal Same Day Tour by Car | Sawariya',
+    description: 'Book a Delhi to Agra Taj Mahal same day tour by car at ₹6,500 (under ₹10,000) covering Taj Mahal & Agra Fort, or one-way Delhi–Agra cab from ₹3,399.',
+    h1: 'Delhi to Agra Taj Mahal Same Day Tour by Car',
+    overview: 'Take a same-day private round trip from Delhi with our Delhi to Agra Taj Mahal same day tour by car at ₹6,500 (under ₹10,000) for 12–14 hours in an AC Sedan. Covers sunrise Taj Mahal visit, lunch break, and Agra Fort with experienced driver support.',
+    crossLinkPath: '/book-a-ride?state=delhi&pickup=New%20Delhi&destination=Agra',
+    crossLinkLabel: 'Need a single drop? Book fixed One-Way Delhi–Agra Cab from ₹3,399'
+  }
+};
+
 export default function PackageDetails() {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
@@ -33,7 +93,7 @@ export default function PackageDetails() {
   const { isAuthenticated } = useAuth();
   const { currency } = useCurrency();
   const { language } = useLanguage();
-  const { stateDisplayNames } = useCatalog();
+  const { stateDisplayNames, packages: allCatalogPackages } = useCatalog();
   const [pkg, setPkg] = useState(null);
   const [selectedTierKey, setSelectedTierKey] = useState(() => searchParams.get('tier') || '');
   const [loading, setLoading] = useState(true);
@@ -41,6 +101,7 @@ export default function PackageDetails() {
   const [error, setError] = useState('');
   const [bookingStatus, setBookingStatus] = useState('');
   const [bookingBusy, setBookingBusy] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
 
   const loadPackage = useCallback(async () => {
     setLoading(true);
@@ -116,7 +177,8 @@ export default function PackageDetails() {
           highPrice: Math.max(...tierPrices),
           offerCount: tierPrices.length,
           availability: 'https://schema.org/InStock',
-          url: resolveAbsoluteUrl(pkgUrlPath)
+          url: resolveAbsoluteUrl(pkgUrlPath),
+          seller: { '@id': TRAVEL_AGENCY_ID }
         }
       : basePrice > 0
         ? {
@@ -124,7 +186,8 @@ export default function PackageDetails() {
             priceCurrency: 'INR',
             price: basePrice,
             availability: 'https://schema.org/InStock',
-            url: resolveAbsoluteUrl(pkgUrlPath)
+            url: resolveAbsoluteUrl(pkgUrlPath),
+            seller: { '@id': TRAVEL_AGENCY_ID }
           }
         : undefined;
 
@@ -137,9 +200,24 @@ export default function PackageDetails() {
 
     const shortDuration = String(pkg.duration || '').split('(')[0].trim();
     const shortTitle = String(pkg.title || '').replace(/\s*\([^)]*\)\s*$/, '').trim() || pkg.title;
+    const pkgSeo = PACKAGE_SEO_OVERRIDES[pkg.slug] || null;
+    const faqSchemaNode = pkg.slug === 'golden-triangle-classic'
+      ? {
+          '@type': 'FAQPage',
+          mainEntity: GOLDEN_TRIANGLE_FAQS.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a
+            }
+          }))
+        }
+      : null;
+
     updatePageMeta({
-      title: formatSeoTitle(`${shortTitle}${shortDuration ? ` (${shortDuration})` : ''}`, { fallback: shortTitle }),
-      description: `Book ${shortTitle}${shortDuration ? ` (${shortDuration})` : ''}${citiesText ? ` covering ${citiesText}` : ''} with private AC car, chauffeur & fuel${basePrice > 0 ? ` from ₹${basePrice.toLocaleString('en-IN')}` : ''}.`,
+      title: pkgSeo?.title || formatSeoTitle(`${shortTitle}${shortDuration ? ` (${shortDuration})` : ''}`, { fallback: shortTitle }),
+      description: pkgSeo?.description || `Book ${shortTitle}${shortDuration ? ` (${shortDuration})` : ''}${citiesText ? ` covering ${citiesText}` : ''} with private AC car, chauffeur & fuel${basePrice > 0 ? ` from ₹${basePrice.toLocaleString('en-IN')}` : ''}.`,
       canonicalPath: pkgUrlPath,
       robots: 'index, follow',
       image: pkgImage,
@@ -149,11 +227,12 @@ export default function PackageDetails() {
           buildBreadcrumbListSchema(breadcrumbItems),
           {
             '@type': 'TouristTrip',
-            name: pkg.title,
-            description: `${pkg.title} (${pkg.duration}) — ${pkg.routeSummary || citiesText}. ${pkg.hotelInfo || ''}`.trim(),
+            name: pkgSeo?.h1 || pkg.title,
+            description: pkgSeo?.description || `${pkg.title} (${pkg.duration}) — ${pkg.routeSummary || citiesText}. ${pkg.hotelInfo || ''}`.trim(),
             url: resolveAbsoluteUrl(pkgUrlPath),
             image: resolveAbsoluteUrl(pkgImage),
             touristType: pkg.category || 'Private Tour',
+            provider: { '@id': TRAVEL_AGENCY_ID },
             itinerary: {
               '@type': 'ItemList',
               itemListElement: (pkg.cities || []).map((cityName, idx) => ({
@@ -163,7 +242,8 @@ export default function PackageDetails() {
               }))
             },
             ...(offerSchema ? { offers: offerSchema } : {})
-          }
+          },
+          faqSchemaNode
         ].filter(Boolean)
       }
     });
@@ -226,6 +306,19 @@ export default function PackageDetails() {
   const isInteractiveShowcase =
     pkg.slug === 'golden-triangle-classic' ||
     pkg.slug === 'delhi-vrindavan-mathura-agra-2d1n';
+  const pkgSeo = PACKAGE_SEO_OVERRIDES[pkg.slug] || null;
+  const seenRelated = new Set([pkg.slug]);
+  const relatedPackages = [];
+  for (const candidate of [
+    ...(allCatalogPackages || []).filter((item) => item && item.state === pkg.state),
+    ...(allCatalogPackages || []).filter((item) => item && item.category === pkg.category),
+    ...(allCatalogPackages || [])
+  ]) {
+    if (!candidate || seenRelated.has(candidate.slug)) continue;
+    seenRelated.add(candidate.slug);
+    relatedPackages.push(candidate);
+    if (relatedPackages.length >= 3) break;
+  }
   const heroImage = pkg.heroImage || pkg.images?.[0]?.src || '';
   const daysMatch = (pkg.duration || '').match(/(\d+)\s*Day/i);
   const nightsMatch = (pkg.duration || '').match(/(\d+)\s*Night/i);
@@ -317,9 +410,19 @@ export default function PackageDetails() {
             )}
             <div className="pkg-detail-summary">
               <span className="badge">{pkg.category} • {pkg.duration}</span>
-              <h1>{pkg.title}</h1>
+              <h1>{pkgSeo?.h1 || pkg.title}</h1>
               <p className="muted">{pkg.routeSummary ? `Route: ${pkg.routeSummary}` : `Cities: ${(pkg.cities || []).join(' → ')}`} | {activeVehicleLabel}</p>
-              <p style={{ margin: '0.45rem 0 0.85rem', lineHeight: 1.55 }}>{pkgOverviewCopy}</p>
+              <p style={{ margin: '0.45rem 0 0.85rem', lineHeight: 1.55 }}>
+                {pkgSeo?.overview || pkgOverviewCopy}
+                {pkgSeo?.crossLinkPath && (
+                  <>
+                    {' '}
+                    <Link to={pkgSeo.crossLinkPath} style={{ textDecoration: 'underline', fontWeight: 600 }}>
+                      {pkgSeo.crossLinkLabel}
+                    </Link>
+                  </>
+                )}
+              </p>
 
               {(pkg.arrival || pkg.departure || pkg.snapshot) && (
                 <div className="pkg-meta-facts">
@@ -385,6 +488,57 @@ export default function PackageDetails() {
         )}
 
         <PackageItineraryDetails pkg={pkg} variant="page" />
+
+        {pkg.slug === 'golden-triangle-classic' && (
+          <section style={{ marginTop: '2.25rem' }} aria-labelledby="gt-faqs-heading">
+            <div className="section-header" style={{ marginBottom: '1rem' }}>
+              <div>
+                <span className="section-kicker">— &nbsp; GOLDEN TRIANGLE FAQ</span>
+                <h2 id="gt-faqs-heading">Golden Triangle Tour 5 Days FAQs</h2>
+              </div>
+              <Link className="text-link" to="/packages/classic-golden-triangle-private-tour">
+                Compare 3★–5★ hotel tier package <ArrowRight size={15} />
+              </Link>
+            </div>
+            <div className="faq-grid">
+              {GOLDEN_TRIANGLE_FAQS.map((item, index) => (
+                <article className="faq-item" key={item.q}>
+                  <button
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={openFaq === index}
+                    onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
+                  >
+                    <span>{item.q}</span>
+                    {openFaq === index ? <Minus size={17} /> : <Plus size={17} />}
+                  </button>
+                  <div className={`faq-body-wrap ${openFaq === index ? 'faq-open' : ''}`}>
+                    <div className="faq-body">{item.a}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {relatedPackages.length > 0 && (
+          <section style={{ marginTop: '2.25rem' }} aria-labelledby="related-packages-heading">
+            <div className="section-header" style={{ marginBottom: '1rem' }}>
+              <div>
+                <span className="section-kicker">— &nbsp; MORE PRIVATE CIRCUITS</span>
+                <h2 id="related-packages-heading">
+                  Related {pkgStateName ? `${pkgStateName} & India` : 'India'} Tour Packages
+                </h2>
+              </div>
+              <Link className="text-link" to="/packages">
+                All India packages <ArrowRight size={15} />
+              </Link>
+            </div>
+            <div className="grid-3">
+              {relatedPackages.map((item) => <PackageCard key={item.slug} pkg={item} />)}
+            </div>
+          </section>
+        )}
 
         <aside className="city-stay-box" style={{ marginTop: '2rem' }}>
           <div>

@@ -9,6 +9,18 @@ const ROOT_DIR = path.resolve(CLIENT_DIR, '..');
 const SEED_DIR = path.join(ROOT_DIR, 'server/scripts/seeds/data');
 const OUT_SITEMAP = path.join(CLIENT_DIR, 'public/sitemap.xml');
 const SITE_URL = 'https://www.sawariyatourtravels.in';
+const EXCLUDED_EXACT_ROUTES = new Set([
+  '/admin',
+  '/login',
+  '/register',
+  '/my-bookings',
+  '/destinations',
+  '/travel-styles',
+  '/explore/jaipur',
+  '/en',
+  '/404'
+]);
+const EXCLUDED_PREFIXES = ['/admin/', '/my-bookings/', '/en/', '/api/'];
 
 function readSeed(name) {
   const fullPath = path.join(SEED_DIR, name);
@@ -35,7 +47,13 @@ function main() {
 
   const pushEntry = (routePath, priority, changefreq) => {
     const normalized = routePath === '/' ? '/' : `/${String(routePath).replace(/^\/+/, '').replace(/\/+$/, '')}`;
-    if (seen.has(normalized)) return;
+    if (
+      EXCLUDED_EXACT_ROUTES.has(normalized) ||
+      EXCLUDED_PREFIXES.some((prefix) => normalized.startsWith(prefix)) ||
+      seen.has(normalized)
+    ) {
+      return;
+    }
     seen.add(normalized);
     urlEntries.push({
       loc: `${SITE_URL}${normalized}`,

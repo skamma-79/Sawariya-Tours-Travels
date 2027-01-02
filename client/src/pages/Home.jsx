@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight,
@@ -13,17 +13,18 @@ import { FAQS } from '../data/catalog';
 import { findDestinationCity } from '../utils/customTrip';
 import { resolvePackageCitySlides } from '../utils/cityImages';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { buildBreadcrumbListSchema, updatePageMeta } from '../utils/seo';
+import { buildBreadcrumbListSchema, resolveAbsoluteUrl, TRAVEL_AGENCY_ID, updatePageMeta, WEBSITE_ID } from '../utils/seo';
 import CarRentalBuilder from '../components/fleet/CarRentalBuilder';
 import FleetCard from '../components/fleet/FleetCard';
 import OutstationRouteFilter, { mergeOutstationRoutes, useRouteCustomization } from '../components/fleet/OutstationRouteFilter';
 import GoldenTriangleShowcase from '../components/packages/GoldenTriangleShowcase';
-import PackageItineraryDetails from '../components/packages/PackageItineraryDetails';
 import { CircuitCardMedia, PackageCardMedia } from '../components/home/RotatingCardMedia';
 import WhyTravelWithUs from '../components/home/WhyTravelWithUs';
 import GuestReviewsSection from '../components/reviews/GuestReviewsSection';
 import { ApiErrorState, EmptyCatalogState, LoadingSkeletonGrid } from '../components/common/AsyncState';
 import PriceWithUsd from '../components/common/PriceWithUsd';
+
+const PackageItineraryDetails = lazy(() => import('../components/packages/PackageItineraryDetails'));
 
 const packageTabs = ['All', 'Golden Triangle', 'Rajasthan', 'Delhi & UP', 'Same-Day Tours', 'Multi-Day Heritage', 'Pan-India'];
 const regionHeroTitles = {
@@ -237,13 +238,16 @@ export default function Home() {
         }
       : null;
 
+    const homeTitle = language === 'en'
+      ? 'Private Driver India & Tours | Sawariya Tours and Travels'
+      : `${t('hero.title')} | Sawariya Tours and Travels`;
+    const homeDescription = language === 'en'
+      ? 'Book a vetted private driver in India for Golden Triangle & Rajasthan tours. AC sedans ₹1,599, one-way cabs ₹3,399, 5D Golden Triangle from ₹26,000.'
+      : t('hero.subtitle');
+
     updatePageMeta({
-      title: language === 'en'
-        ? 'Sawariya Tours & Travels | Premium Private Chauffeur Journeys Across India'
-        : `${t('hero.title')} | Sawariya Tours and Travels`,
-      description: language === 'en'
-        ? 'Explore India with professional chauffeurs, comfortable private vehicles, transparent pricing and personalised travel experiences across India.'
-        : t('hero.subtitle'),
+      title: homeTitle,
+      description: homeDescription,
       canonicalPath: '/',
       robots: 'index, follow',
       image: '/images/og-sawariya-tours-travels.jpg',
@@ -252,6 +256,14 @@ export default function Home() {
         '@context': 'https://schema.org',
         '@graph': [
           buildBreadcrumbListSchema([{ name: 'Home', path: '/' }]),
+          {
+            '@type': 'WebPage',
+            name: homeTitle,
+            description: homeDescription,
+            url: resolveAbsoluteUrl('/'),
+            isPartOf: { '@id': WEBSITE_ID },
+            about: { '@id': TRAVEL_AGENCY_ID }
+          },
           ...(faqSchema ? [faqSchema] : [])
         ].filter(Boolean)
       }
@@ -326,6 +338,8 @@ export default function Home() {
         {activeSlides.map((slide, index) => {
           const isActive = slideIndex === index;
           const isPrev = prevSlideIndex === index;
+          const isNext = slideCount > 1 && index === (slideIndex + 1) % slideCount;
+          if (!isActive && !isPrev && !isNext && index !== 0) return null;
           const slideClass = isActive
             ? `hero-slide hero-slide-active${prevSlideIndex === null ? ' is-initial' : ''}`
             : isPrev
@@ -559,12 +573,14 @@ export default function Home() {
                     </PackageCardMedia>
                     <div className="package-body"><h3><Link to={`/packages/${pkg.slug}`} className="package-title-link">{pkg.title}</Link></h3><p className="package-route">{pkg.cities.join(' → ')}</p><div className="package-specs"><span><CheckCircle2 size={14} />{pkg.duration}</span><span><CheckCircle2 size={14} />{pkg.tiers?.length ? 'Std: Dzire · Sup: Ertiga · Lux: Crysta / Hycross' : pkg.vehicle}</span><span><CheckCircle2 size={14} />{pkg.hotelInfo?.startsWith('No hotel') || pkg.hotelInfo?.startsWith('Same-day') ? t('packagesSection.sameDayReturn') : t('packagesSection.hotelOptional')}</span></div><div className="package-price"><span>{t('packagesSection.startingAt')}</span><PriceWithUsd amount={pkg.priceINR} /><small>{pkg.tiers?.length ? 'Standard · Superior · Luxury options inside' : t('packagesSection.indicativeFare')}</small></div><div className="package-actions"><Link to={`/packages/${pkg.slug}`} className="btn btn-primary" aria-label={`${t('packagesSection.viewDetails')} — ${pkg.title}`}>{t('packagesSection.viewDetails')}</Link><Link to="/book-a-ride" className="btn btn-accent" aria-label={`${t('packagesSection.bookNow')} — ${pkg.title}`}>{t('packagesSection.bookNow')}</Link><Link to="/custom-trip" className="btn btn-quiet" aria-label={`${t('packagesSection.customizeTrip')} — ${pkg.title}`}>{t('packagesSection.customizeTrip')}</Link><a className="btn btn-quiet" aria-label={`${t('packagesSection.getQuote')} — ${pkg.title}`} href={buildWhatsAppUrl({ page: `/packages/${pkg.slug}`, item: pkg.title, currency, language })} target="_blank" rel="noreferrer">{t('packagesSection.getQuote')}</a></div><button className="itinerary-toggle" aria-expanded={expandedPackage === pkg.slug} onClick={() => setExpandedPackage(expandedPackage === pkg.slug ? null : pkg.slug)}>{expandedPackage === pkg.slug ? t('packagesSection.hideItinerary') : t('packagesSection.viewFullItinerary')}<ChevronDown size={16} /></button>
                       {expandedPackage === pkg.slug && (
-                        <PackageItineraryDetails
-                          pkg={pkg}
-                          variant="compact"
-                          includedLabel={t('packagesSection.included')}
-                          excludedLabel={t('packagesSection.notIncluded')}
-                        />
+                        <Suspense fallback={null}>
+                          <PackageItineraryDetails
+                            pkg={pkg}
+                            variant="compact"
+                            includedLabel={t('packagesSection.included')}
+                            excludedLabel={t('packagesSection.notIncluded')}
+                          />
+                        </Suspense>
                       )}</div>
                   </article>
                 );

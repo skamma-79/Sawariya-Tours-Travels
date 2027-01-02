@@ -374,6 +374,8 @@ export default function CustomTripPopup() {
         <img
           src={displayImage}
           alt={`${activeTrip.label} custom tour view`}
+          width={640}
+          height={360}
           className="ctp-hero-img"
           loading="lazy"
           fetchpriority="low"
@@ -400,7 +402,7 @@ export default function CustomTripPopup() {
                 onClick={() => setPreviewSrc(pic.src)}
                 aria-label={`Preview ${pic.label}`}
               >
-                <img src={pic.src} alt={pic.label} loading="lazy" fetchpriority="low" />
+                <img src={pic.src} alt={pic.label} width={160} height={96} loading="lazy" fetchpriority="low" />
                 <span>{pic.label}</span>
               </button>
             ))}
@@ -428,7 +430,7 @@ export default function CustomTripPopup() {
                   aria-pressed={isSelected}
                   onClick={() => handlePickRegion(trip)}
                 >
-                  <img src={trip.heroImage} alt="" loading="lazy" fetchpriority="low" aria-hidden="true" />
+                  <img src={trip.heroImage} alt="" width={44} height={44} loading="lazy" fetchpriority="low" aria-hidden="true" />
                   <span>{trip.label}</span>
                 </button>
               );

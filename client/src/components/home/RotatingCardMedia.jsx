@@ -26,6 +26,7 @@ function usePrefersReducedMotion() {
 function useViewportSlideIndex(containerRef, slideCount, intervalMs) {
   const [tick, setTick] = useState(0);
   const [inView, setInView] = useState(false);
+  const [hasEnteredView, setHasEnteredView] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -37,15 +38,19 @@ function useViewportSlideIndex(containerRef, slideCount, intervalMs) {
     if (!el || slideCount <= 1) return undefined;
     if (typeof IntersectionObserver !== 'function') {
       setInView(true);
+      setHasEnteredView(true);
       return undefined;
     }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.target === el) setInView(entry.isIntersecting);
+          if (entry.target === el) {
+            setInView(entry.isIntersecting);
+            if (entry.isIntersecting) setHasEnteredView(true);
+          }
         });
       },
-      { rootMargin: '100px 0px', threshold: 0.05 }
+      { rootMargin: '150px 0px', threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -59,18 +64,22 @@ function useViewportSlideIndex(containerRef, slideCount, intervalMs) {
     return () => window.clearInterval(timer);
   }, [inView, reducedMotion, slideCount, intervalMs]);
 
-  return slideCount > 0 ? tick % slideCount : 0;
+  return {
+    activeIndex: slideCount > 0 ? tick % slideCount : 0,
+    hasEnteredView
+  };
 }
 
 export function CircuitCardMedia({ circuit, gallery = [], index = 0 }) {
   const cardRef = useRef(null);
-  const activePhotoIndex = useViewportSlideIndex(cardRef, gallery.length, 2500);
+  const { activeIndex: activePhotoIndex, hasEnteredView } = useViewportSlideIndex(cardRef, gallery.length, 2500);
   const activePhoto = gallery[activePhotoIndex] || gallery[0] || { label: circuit.title, src: '/images/home/agra-taj-mahal.webp' };
+  const renderGallery = hasEnteredView ? gallery : gallery.slice(0, 1);
 
   return (
     <>
       <div className="circuit-media-stage" ref={cardRef}>
-        {gallery.map((photo, photoIdx) => (
+        {renderGallery.map((photo, photoIdx) => (
           <img
             key={`${circuit.title}-${photo.label}`}
             src={photo.src}
@@ -111,12 +120,13 @@ export function PackageCardMedia({
   children = null
 }) {
   const mediaRef = useRef(null);
-  const activeIndex = useViewportSlideIndex(mediaRef, slides.length, 1600);
+  const { activeIndex, hasEnteredView } = useViewportSlideIndex(mediaRef, slides.length, 1600);
   const activeSlide = slides[activeIndex] || slides[0] || {
     city: pkg?.title || 'India',
     src: pkg?.heroImage || '/images/home/agra-taj-mahal.webp',
     alt: pkg?.title || 'India Tour'
   };
+  const renderSlides = hasEnteredView ? slides : slides.slice(0, 1);
 
   if (variant === 'catalog') {
     if (!slides.length) return null;
@@ -129,7 +139,7 @@ export function PackageCardMedia({
         data-active-city={activeSlide?.city || ''}
         data-slide-count={slides.length}
       >
-        {slides.map((slide, idx) => (
+        {renderSlides.map((slide, idx) => (
           <img
             key={`${pkg.slug}-${slide.city}-${idx}`}
             src={slide.src}
@@ -176,7 +186,7 @@ export function PackageCardMedia({
         data-active-city={activeSlide.city}
         data-slide-count={slides.length}
       >
-        {slides.map((photo, photoIdx) => (
+        {renderSlides.map((photo, photoIdx) => (
           <img
             key={`${pkg.slug}-${photo.city}-${photoIdx}`}
             src={photo.src}
@@ -190,22 +200,25 @@ export function PackageCardMedia({
             decoding="async"
           />
         ))}
-      </Link>
-      <span className="package-category">{categoryLabel || pkg.category}</span>
-      <span className="duration-chip">{(pkg.duration || '').split(' / ')[0]}</span>
-      <div className="package-slide-meta">
-        <span className="circuit-place-tag">
-          {activeSlide.city}
-          {slides.length > 1 ? ` · ${activeIndex + 1}/${slides.length}` : ''}
-        </span>
-        {slides.length > 1 && (
-          <span className="circuit-dots" aria-hidden="true">
-            {slides.map((photo, dotIdx) => (
-              <i key={`${photo.city}-${dotIdx}`} className={dotIdx === activeIndex ? 'is-active' : ''} />
-            ))}
+        <span className="package-category">{categoryLabel || pkg.category}</span>
+        <span className="duration-chip">{pkg.duration.split(' / ')[0]}</span>
+        <div className="package-slide-meta">
+          <span className="circuit-place-tag">
+            {activeSlide.city}
+            {slides.length > 1 ? ` · ${activeIndex + 1}/${slides.length}` : ''}
           </span>
-        )}
-      </div>
+          {slides.length > 1 && (
+            <span className="circuit-dots" aria-hidden="true">
+              {slides.map((photo, dotIdx) => (
+                <i
+                  key={`${photo.city}-${dotIdx}`}
+                  className={dotIdx === activeIndex ? 'is-active' : ''}
+                />
+              ))}
+            </span>
+          )}
+        </div>
+      </Link>
       {children}
     </div>
   );

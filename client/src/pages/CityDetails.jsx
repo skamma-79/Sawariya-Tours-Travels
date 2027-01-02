@@ -14,6 +14,57 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { buildBreadcrumbListSchema, formatSeoTitle, resolveAbsoluteUrl, updatePageMeta } from '../utils/seo';
 import './StateCityDetails.css';
 
+const CITY_SEO_OVERRIDES = {
+  jaipur: {
+    title: 'Jaipur Sightseeing Tour & Cab Packages | Sawariya Travels',
+    description: 'Book a private Jaipur sightseeing tour & Jaipur tour packages from ₹2,900–₹3,500 (under ₹5,000) or rent AC cabs with driver from ₹1,599 (6h/60km, ₹12/km).',
+    h1: 'Jaipur Sightseeing Tour & Private Car Packages',
+    attractionsHeading: 'Places Covered in Jaipur City Sightseeing Tour',
+    stayHeading: 'Car Rental in Jaipur with Driver & Hotel Stay Options',
+    packagesHeading: 'Jaipur Tour Packages & One-Day Sightseeing Trips',
+    primaryPackagePath: '/packages/jaipur-same-day-sightseeing',
+    primaryPackageLabel: 'Jaipur 1-Day Tour Package ₹3,500',
+    fleetPath: '/fleet?city=Jaipur#car-rental-builder',
+    fleetLabel: 'Car Rental in Jaipur (₹1,599 / ₹12 km)'
+  },
+  agra: {
+    title: 'Agra Taj Mahal Private Car Tours & Transfers | Sawariya',
+    description: 'Visit the Taj Mahal, Agra Fort & Fatehpur Sikri by private AC car. Book same-day Agra tour packages from Delhi (₹6,500) or one-way Delhi–Agra cabs ₹3,399.',
+    h1: 'Agra Taj Mahal Sightseeing & Private Car Tours',
+    primaryPackagePath: '/packages/agra-taj-same-day',
+    primaryPackageLabel: 'Delhi–Agra Same-Day Tour ₹6,500',
+    routePath: '/book-a-ride?state=delhi&pickup=New%20Delhi&destination=Agra',
+    routeLabel: 'One-Way Delhi–Agra Cab ₹3,399'
+  },
+  udaipur: {
+    title: 'Udaipur Sightseeing Tours & Lake City Cabs | Sawariya',
+    description: 'Explore Udaipur City Palace, Lake Pichola & Monsoon Palace by private AC chauffeur car, multi-day Rajasthan tours or fixed Jaipur–Udaipur cabs from ₹5,399.',
+    h1: 'Udaipur Sightseeing Tours & Private Car Packages',
+    primaryPackagePath: '/packages/udaipur-lakes-escape',
+    primaryPackageLabel: 'Udaipur 4D/3N Tour ₹23,000',
+    routePath: '/book-a-ride?state=rajasthan&pickup=Jaipur&destination=Udaipur',
+    routeLabel: 'One-Way Jaipur–Udaipur Cab ₹5,399'
+  },
+  jodhpur: {
+    title: 'Jodhpur Blue City Private Car Tours & Cabs | Sawariya',
+    description: 'Tour Mehrangarh Fort, Umaid Bhawan Palace & Jaswant Thada in Jodhpur by private AC car with driver, Rajasthan circuits or Jaipur–Jodhpur cabs from ₹4,599.',
+    h1: 'Jodhpur Blue City Sightseeing & Private Car Tours',
+    primaryPackagePath: '/packages/royal-rajasthan-heritage',
+    primaryPackageLabel: '7-Day Rajasthan Tour ₹38,000',
+    routePath: '/book-a-ride?state=rajasthan&pickup=Jaipur&destination=Jodhpur',
+    routeLabel: 'One-Way Jaipur–Jodhpur Cab ₹4,599'
+  },
+  varanasi: {
+    title: 'Varanasi Kashi & Sarnath Private Car Tours | Sawariya',
+    description: 'Experience Varanasi Ganga Aarti, Kashi Vishwanath Corridor, Dashashwamedh Ghat & Sarnath by private AC chauffeur car or spiritual Uttar Pradesh packages.',
+    h1: 'Varanasi Private Car Sightseeing & Spiritual Tours',
+    primaryPackagePath: '/packages/varanasi-ayodhya-spiritual-tour',
+    primaryPackageLabel: 'Spiritual UP 4D/3N ₹25,000',
+    routePath: '/packages/grand-spiritual-triangle-delhi-to-kashi',
+    routeLabel: 'Delhi–Kashi 6D/5N Package'
+  }
+};
+
 export default function CityDetails() {
   const { stateId, cityId } = useParams();
   const { setActiveState } = useTheme();
@@ -78,9 +129,10 @@ export default function CityDetails() {
     const attractionList = Array.isArray(city.attractionItems) && city.attractionItems.length
       ? city.attractionItems
       : (city.attractions || []).map((item) => (typeof item === 'string' ? { name: item, description: '' } : item));
+    const citySeo = CITY_SEO_OVERRIDES[city.slug] || null;
     updatePageMeta({
-      title: formatSeoTitle(`${city.name}, ${state.name} Car Tours`, { fallback: `${city.name} Private Car Tours` }),
-      description: city.description || `Explore ${city.name}, ${state.name} by private AC chauffeur car with sightseeing stops, local travel tips and optional hotel stays.`,
+      title: citySeo?.title || formatSeoTitle(`${city.name}, ${state.name} Car Tours`, { fallback: `${city.name} Private Car Tours` }),
+      description: citySeo?.description || city.description || `Explore ${city.name}, ${state.name} by private AC chauffeur car with sightseeing stops, local travel tips and optional hotel stays.`,
       canonicalPath: cityPath,
       robots: 'index, follow',
       image: city.image || state.heroImage,
@@ -99,6 +151,14 @@ export default function CityDetails() {
             description: city.description || city.subtitle,
             url: resolveAbsoluteUrl(cityPath),
             image: (city.image || state.heroImage) ? resolveAbsoluteUrl(city.image || state.heroImage) : undefined,
+            containedInPlace: {
+              '@type': 'AdministrativeArea',
+              name: state.name,
+              containedInPlace: {
+                '@type': 'Country',
+                name: 'India'
+              }
+            },
             includesAttraction: attractionList.map((attraction) => ({
               '@type': 'TouristAttraction',
               name: attraction.name,
@@ -163,6 +223,8 @@ export default function CityDetails() {
     vehicle: state.recommendedVehicle || 'Maruti Suzuki Ertiga'
   });
 
+  const citySeo = CITY_SEO_OVERRIDES[city.slug] || null;
+
   const normalizeToken = (val = '') => val.toLowerCase().trim();
   const cityTokens = new Set(
     [city.slug, city.name, ...String(city.name || '').split(/&|,|\band\b/i)]
@@ -212,7 +274,7 @@ export default function CityDetails() {
         />
         <div className="container state-hero-content">
           <span className="state-eyebrow"><Sparkles size={14} /> {(city.subtitle || state.themeName || state.name).toUpperCase()}</span>
-          <h1>{city.name} Private Car Sightseeing &amp; Tour Guide</h1>
+          <h1>{citySeo?.h1 || `${city.name} Private Car Sightseeing & Tour Guide`}</h1>
           <p>{description}</p>
           <div className="state-hero-meta">
             <span className="state-season"><Clock size={16} /> Recommended stay: {idealStay}</span>
@@ -237,8 +299,22 @@ export default function CityDetails() {
           <div className="section-header">
             <div>
               <span className="section-kicker">— &nbsp; TOP SIGHTSEEING</span>
-              <h2>Attractions covered in {city.name}</h2>
-              <p className="muted">Explore {city.attractions.slice(0, 3).join(', ')}{city.attractions.length > 3 ? ` and more across ${city.name}` : ''} in a private AC car with flexible photo stops and chauffeur guidance.</p>
+              <h2>{citySeo?.attractionsHeading || `Attractions covered in ${city.name}`}</h2>
+              <p className="muted">
+                Explore {city.attractions.slice(0, 3).join(', ')}{city.attractions.length > 3 ? ` and more across ${city.name}` : ''} in a private AC car with flexible photo stops and chauffeur guidance.
+                {citySeo && (
+                  <>
+                    {' '}Book <Link to={citySeo.primaryPackagePath} style={{ textDecoration: 'underline', fontWeight: 600 }}>{citySeo.primaryPackageLabel}</Link>
+                    {citySeo.fleetPath && (
+                      <>, browse <Link to={citySeo.fleetPath} style={{ textDecoration: 'underline', fontWeight: 600 }}>{citySeo.fleetLabel}</Link></>
+                    )}
+                    {citySeo.routePath && (
+                      <>, or reserve a <Link to={citySeo.routePath} style={{ textDecoration: 'underline', fontWeight: 600 }}>{citySeo.routeLabel}</Link></>
+                    )}
+                    {' '}or return to <Link to={`/explore/${state.slug}`} style={{ textDecoration: 'underline', fontWeight: 600 }}>{state.name} tour packages</Link>.
+                  </>
+                )}
+              </p>
             </div>
           </div>
           <div className="grid-3">
@@ -256,7 +332,7 @@ export default function CityDetails() {
           <div className="city-stay-box">
             <div>
               <span className="section-kicker"><Hotel size={14} /> STAY &amp; COMFORT</span>
-              <h2>Hotel Stay Options in {city.name}</h2>
+              <h2>{citySeo?.stayHeading || `Hotel Stay Options in ${city.name}`}</h2>
               <p className="muted">{hotelNote}</p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
@@ -297,7 +373,7 @@ export default function CityDetails() {
             <div className="section-header">
               <div>
                 <span className="section-kicker">— &nbsp; PACKAGES INCLUDING {city.name.toUpperCase()}</span>
-                <h2>Recommended tours</h2>
+                <h2>{citySeo?.packagesHeading || 'Recommended tours'}</h2>
               </div>
               <Link className="text-link" to={`/explore/${state.slug}`}>Back to {state.name} guide <ArrowRight size={15} /></Link>
             </div>
